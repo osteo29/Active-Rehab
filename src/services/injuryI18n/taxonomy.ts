@@ -109,6 +109,15 @@ const ACTIVITY_LABELS: Record<string, {en: string; ar: string}> = {
   'Competitive sport': {en: 'Competitive sport', ar: 'الرياضة التنافسية'},
   'Youth sport': {en: 'Youth sport', ar: 'رياضة الشباب'},
   'School activity': {en: 'School activity', ar: 'النشاط المدرسي'},
+  'Jumping sports': {en: 'Jumping sports', ar: 'الرياضات التي تعتمد على القفز'},
+  Sport: {en: 'Sport', ar: 'الرياضة'},
+  'Return-to-training': {en: 'Return-to-training', ar: 'العودة للتدريب'},
+  'Post-operative rehab': {en: 'Post-operative rehab', ar: 'تأهيل ما بعد الجراحة'},
+  'Growing athletes': {en: 'Growing athletes', ar: 'رياضيون في مرحلة النمو'},
+  'Older adults': {en: 'Older adults', ar: 'كبار السن'},
+  'Bone-loading sports': {en: 'Bone-loading sports', ar: 'الرياضات التي تحمّل العظام'},
+  'Gripping tasks': {en: 'Gripping tasks', ar: 'المهام التي تعتمد على القبض'},
+  'Racket or throwing sports': {en: 'Racket or throwing sports', ar: 'رياضات المضرب والرمي'},
 };
 
 export function translateCategory(category: string, lang: Language): string {

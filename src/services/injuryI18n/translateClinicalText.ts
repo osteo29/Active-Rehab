@@ -1,6 +1,11 @@
 import phrases from './clinicalPhrases.ar.json';
 
-type PhraseBase = {goals: Record<string, string>; cautions: Record<string, string>; markers: Record<string, string>};
+type PhraseBase = {
+  goals: Record<string, string>;
+  cautions: Record<string, string>;
+  markers: Record<string, string>;
+  redFlags: Record<string, string>;
+};
 const base = phrases as PhraseBase;
 
 const NUM = '(\\d+(?:\\.\\d+)?)';
@@ -16,7 +21,7 @@ const RULES: Array<{test: RegExp; build: (match: RegExpMatchArray) => string}> =
   {test: new RegExp(`^${NUM}% weekly (.+)$`, 'i'), build: (m) => `${m[1]}% أسبوعيًا: ${m[2]}`},
 ];
 
-export type ClinicalKind = 'goals' | 'cautions' | 'markers';
+export type ClinicalKind = 'goals' | 'cautions' | 'markers' | 'redFlags';
 
 /**
  * Arabic for a short clinical phrase. Exact reviewed wording first, then a small set of

@@ -18,3 +18,23 @@ describe('clinical phrase translation', () => {
     expect(translateClinicalText('Prevention', 'goals', 'en')).toBe('Prevention');
   });
 });
+
+describe('red flag phrases', () => {
+  it('translates every red flag in the protocol data', async () => {
+    const {getAllInjuries} = await import('../injuryDatabase');
+    const {translateClinicalText} = await import('./translateClinicalText');
+    const missing = new Set<string>();
+    for (const injury of getAllInjuries() as Array<{redFlags?: string[]}>) {
+      for (const flag of injury.redFlags || []) {
+        if (translateClinicalText(flag, 'redFlags', 'ar') === flag) missing.add(flag);
+      }
+    }
+    expect([...missing]).toEqual([]);
+  });
+
+  it('leaves English unchanged and keeps unknown phrases as written', async () => {
+    const {translateClinicalText} = await import('./translateClinicalText');
+    expect(translateClinicalText('Night pain', 'redFlags', 'en')).toBe('Night pain');
+    expect(translateClinicalText('Unmapped phrase', 'redFlags', 'ar')).toBe('Unmapped phrase');
+  });
+});

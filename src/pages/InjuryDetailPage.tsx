@@ -397,7 +397,9 @@ export default function InjuryDetailPage() {
   const localizedOverview = translated.overview;
   const phases = injury.phases || [];
   const printPlans = getRehabStagePlans(injury, lang);
-  const redFlags = normalizeStringList(injury.redFlags);
+  const redFlags = normalizeStringList(injury.redFlags).map((flag) =>
+    translateClinicalText(normalizeCopy(flag), 'redFlags', isAr ? 'ar' : 'en'),
+  );
   const commonIn = (injury.commonIn || [])
     .map((item) => translateActivityContext(normalizeCopy(item), lang))
     .filter(Boolean);
@@ -677,7 +679,11 @@ export default function InjuryDetailPage() {
                   <div className={injuryStatCard}>
                     <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'ملخص الخطة' : 'Plan focus'}</div>
                     <div className="mt-2 text-sm font-semibold leading-6 text-ink-soft">
-                      {normalizeCopy(injury.rehabSummary || (currentPhase?.focus || ''))}
+                      {isAr
+                        ? phases.length
+                          ? `${phases.length} ${phases.length <= 10 ? 'مراحل تأهيلية' : 'مرحلة تأهيلية'} لمنطقة ${bodyRegionDisplay} تشمل ${totalExercisePlans} تمرينًا تفصيليًا، مع أهداف ومحاذير وقواعد تدرّج لكل مرحلة.`
+                          : 'تدرّج تأهيلي منظم.'
+                        : normalizeCopy(injury.rehabSummary || (currentPhase?.focus || ''))}
                     </div>
                   </div>
                   <div className={injuryStatCard}>
@@ -750,7 +756,11 @@ export default function InjuryDetailPage() {
                       ? isAr
                         ? 'راجع نقاط التغذية، الوجبات، والمكملات الآمنة خلال التعافي.'
                         : 'Review recovery nutrition, meal examples, and supplement safety.'
-                      : normalizeCopy(currentPhase?.focus || currentPhase?.goals[0] || '')}
+                      : isAr
+                        ? /[\u0600-\u06FF]/.test(currentPhase?.focus || '')
+                          ? normalizeCopy(currentPhase?.focus || '')
+                          : localizedOverview
+                        : normalizeCopy(currentPhase?.focus || currentPhase?.goals[0] || '')}
                   </div>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
