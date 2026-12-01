@@ -168,7 +168,7 @@ const SiteHeader = memo(function SiteHeader({
     event.preventDefault();
     const term = query.trim();
     setSearchOpen(false);
-    navigate(`${navigationPaths.injuries(lang)}${term ? `?q=${encodeURIComponent(term)}` : ''}`);
+    navigate(`/${lang}/search${term ? `?q=${encodeURIComponent(term)}` : ''}`);
   };
 
   const primary: NavItem[] = [
