@@ -2,6 +2,7 @@ import {Printer, X} from 'lucide-react';
 import {useEffect} from 'react';
 import type {InjuryProtocol} from '../../services/injuryDatabase';
 import type {RehabStagePlan} from '../../services/injuryRehabProtocols';
+import {translateExerciseLabel, translatePhaseLabel} from '../../services/injuryI18n/translateLabels';
 
 type ProtocolPrintSheetProps = {
   injury: InjuryProtocol;
@@ -77,7 +78,7 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
           return (
             <section key={plan.phaseId} className="break-inside-avoid border-b border-ink/10 pb-5 last:border-0">
               <h2 className="text-base font-black">
-                {index + 1}. {plan.phaseLabel}
+                {index + 1}. {translatePhaseLabel(plan.phaseLabel, isAr ? 'ar' : 'en')}
                 {plan.duration ? <span className="font-normal text-ink-soft"> · {plan.duration}</span> : null}
               </h2>
               {showFocus ? <p className="mt-1 text-sm leading-6 text-ink-soft">{plan.focus}</p> : null}
@@ -99,7 +100,7 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
                         .join(' · ');
                       return (
                         <tr key={`${plan.phaseId}-${item.label}-${itemIndex}`} className="border-b border-ink/10 align-top">
-                          <td className="py-1.5 pr-2 font-bold" dir="ltr">{item.label}</td>
+                          <td className="py-1.5 pr-2 font-bold" dir="ltr">{translateExerciseLabel(item.label, isAr ? 'ar' : 'en')}</td>
                           <td className="py-1.5 pr-2" dir="ltr">{dose}</td>
                           {hasNotes ? <td className="py-1.5">{notes || '-'}</td> : null}
                         </tr>

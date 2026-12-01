@@ -1496,7 +1496,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -1507,7 +1507,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -1631,7 +1631,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -1642,7 +1642,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -1766,7 +1766,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -1777,7 +1777,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -2004,7 +2004,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -2015,7 +2015,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -2331,7 +2331,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -2342,7 +2342,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -2595,7 +2595,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -2606,7 +2606,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -2834,7 +2834,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -2845,7 +2845,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -2969,7 +2969,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -2980,7 +2980,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {
@@ -3104,7 +3104,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Resistance Training (primary muscles)",
-          "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+          "Neuromuscular Control Exercises",
           "Functional Movement Training",
           "Flexibility / Mobility Work",
           "Cardiovascular Conditioning"
@@ -3115,7 +3115,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps (light to moderate)"
           },
           {
-            "label": "Concentric/eccentric loading - progress weekly Neuromuscular Control Exercises",
+            "label": "Neuromuscular Control Exercises",
             "sets": "3 x 20 - 30 sec Balance and proprioception - single-leg or single-arm"
           },
           {

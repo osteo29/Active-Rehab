@@ -10,6 +10,7 @@ import {getVideoExercisesForMuscles} from '../services/exerciseBiomechanicsServi
 import {getNutritionGoalMatches} from '../services/injuryNutritionMatcher';
 import {getInjuryRehabLinks} from '../services/injuryRehabLinks';
 import {getRehabStagePlans} from '../services/injuryRehabProtocols';
+import {translateExerciseLabel, translatePhaseLabel} from '../services/injuryI18n/translateLabels';
 import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
@@ -119,7 +120,7 @@ function ExercisePlanCard({plan, isAr, panelClass, libraryHref}: ExercisePlanCar
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="text-lg font-black text-ink">{normalizeCopy(plan.label)}</div>
+          <div className="text-lg font-black text-ink">{normalizeCopy(translateExerciseLabel(plan.label, isAr ? 'ar' : 'en'))}</div>
           <div className="mt-2 flex flex-wrap gap-2">
             {plan.sets ? (
               <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
@@ -245,7 +246,7 @@ function PhaseSummaryCard({
           <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>{normalizeCopy(phase.duration)}</div>
         </div>
       </div>
-      <div className="mt-2 text-base font-black">{normalizeCopy(phase.label)}</div>
+      <div className="mt-2 text-base font-black">{normalizeCopy(translatePhaseLabel(phase.label, isAr ? 'ar' : 'en'))}</div>
       <div className={`mt-2 text-sm leading-6 ${active ? 'text-white/90' : 'text-ink-soft'}`}>
         {phase.focus ? normalizeCopy(phase.focus) : normalizeCopy(phase.goals[0] || '')}
       </div>
@@ -739,7 +740,7 @@ export default function InjuryDetailPage() {
                         ? 'التغذية والمكملات'
                         : 'Nutrition and supplements'
                       : currentPhase
-                        ? normalizeCopy(currentPhase.label)
+                        ? normalizeCopy(translatePhaseLabel(currentPhase.label, isAr ? 'ar' : 'en'))
                         : ''}
                   </div>
                   <div className="mt-3 text-sm leading-7 text-white/75">
@@ -868,7 +869,7 @@ export default function InjuryDetailPage() {
                         <div className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft/80">
                           {isAr ? `المرحلة ${activeTab + 1}` : `Phase ${activeTab + 1}`}
                         </div>
-                        <h2 className="mt-2 text-2xl font-black text-ink">{normalizeCopy(currentPhase.label)}</h2>
+                        <h2 className="mt-2 text-2xl font-black text-ink">{normalizeCopy(translatePhaseLabel(currentPhase.label, isAr ? 'ar' : 'en'))}</h2>
                       </div>
                       <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-4 py-2 text-sm font-semibold text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
                         <Clock3 className="h-4 w-4 text-gold-ink" />
