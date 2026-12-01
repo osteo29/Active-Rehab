@@ -12,9 +12,9 @@ const Footer = memo(({t, lang}: {t: any; lang: Language}) => {
     {
       title: t.footer.categories.product,
       links: [
-        {label: t.footer.links.calculators, href: '#calculators', anchor: true},
-        {label: t.footer.links.insights, href: '#blog', anchor: true},
-        {label: t.footer.links.architect, href: '#architect', anchor: true},
+        {label: t.footer.links.calculators, href: navigationPaths.calculators(lang)},
+        {label: t.footer.links.insights, href: navigationPaths.insights(lang)},
+        {label: t.footer.links.architect, href: navigationPaths.calculators(lang)},
       ],
     },
     {

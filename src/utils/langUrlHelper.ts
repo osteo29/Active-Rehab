@@ -62,6 +62,8 @@ export function extractLangFromPath(pathname: string): Language | null {
 export const navigationPaths = {
   home: (lang: Language) => `/${lang}/`,
   calculators: (lang: Language) => `/${lang}/calculators`,
+  calculatorsDetail: (lang: Language, slug: string) => `/${lang}/calculators/${slug}`,
+  nutritionTools: (lang: Language) => `/${lang}/tools/nutrition`,
   
   // Public pages
   privacy: (lang: Language) => `/${lang}/privacy`,

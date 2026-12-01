@@ -218,6 +218,11 @@ const SiteHeader = memo(function SiteHeader({
       icon: <Calculator className="h-4 w-4" />,
     },
     {
+      label: isAr ? 'أدوات التغذية' : 'Nutrition tools',
+      href: navigationPaths.nutritionTools(lang),
+      icon: <Utensils className="h-4 w-4" />,
+    },
+    {
       label: isAr ? 'تواصل معنا' : 'Contact',
       href: navigationPaths.contact(lang),
       icon: <Mail className="h-4 w-4" />,

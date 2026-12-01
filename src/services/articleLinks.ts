@@ -1,6 +1,6 @@
 import type {Language} from './translations';
 const ROUTE_MAP: Record<string, string> = {
-  '/calculators': '/#calculators', '/assistant': '/assistant', '/dashboard': '/dashboard',
+  '/assistant': '/assistant', '/dashboard': '/dashboard',
   '/injuries': '/injuries', '/diets': '/diets', '/insights': '/insights', '/exercises': '/exercises',
 };
 export function resolveArticleLink(href: string, lang: Language): {href: string; internal: boolean} | null {

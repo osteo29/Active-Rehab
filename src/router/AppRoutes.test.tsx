@@ -10,15 +10,28 @@ vi.mock('../services/languagePreference', () => ({
 }));
 
 vi.mock('../pages/HomeRoute', () => ({
-  default: ({scrollToId, calculatorSlug}: {scrollToId?: string; calculatorSlug?: string}) => {
+  default: () => {
+    const location = useLocation();
+    return <div data-testid="home-route">{location.pathname}</div>;
+  },
+}));
+
+vi.mock('../pages/CalculatorsPage', () => ({
+  default: ({initialCalculatorId}: {initialCalculatorId?: string | null}) => {
     const location = useLocation();
     return (
-      <div data-testid="home-route">
+      <div data-testid="calculators-page">
         <span>{location.pathname}</span>
-        <span>{scrollToId ?? 'no-scroll-target'}</span>
-        <span>{calculatorSlug ?? 'no-calculator'}</span>
+        <span>{initialCalculatorId ?? 'no-calculator'}</span>
       </div>
     );
+  },
+}));
+
+vi.mock('../pages/NutritionToolsPage', () => ({
+  default: () => {
+    const location = useLocation();
+    return <div data-testid="nutrition-tools-page">{location.pathname}</div>;
   },
 }));
 
@@ -77,13 +90,37 @@ describe('AppRoutes smoke tests', () => {
     });
   });
 
+  it('renders the calculators page on its own route', async () => {
+    renderRoutes('/en/calculators');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('calculators-page')).toHaveTextContent('/en/calculators');
+    });
+  });
+
+  it('opens a calculator detail route with the calculator preselected', async () => {
+    renderRoutes('/en/calculators/bmi');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('calculators-page')).toHaveTextContent('/en/calculators/bmi');
+      expect(screen.getByTestId('calculators-page')).toHaveTextContent('BMI');
+    });
+  });
+
+  it('renders the nutrition tools page', async () => {
+    renderRoutes('/en/tools/nutrition');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('nutrition-tools-page')).toHaveTextContent('/en/tools/nutrition');
+    });
+  });
+
   it('falls back to the calculators index when the calculator slug is unknown', async () => {
     renderRoutes('/en/calculators/not-a-real-calculator');
 
     await waitFor(() => {
-      expect(screen.getByTestId('home-route')).toHaveTextContent('/en/calculators');
-      expect(screen.getByTestId('home-route')).toHaveTextContent('calculators');
-      expect(screen.getByTestId('home-route')).toHaveTextContent('no-calculator');
+      expect(screen.getByTestId('calculators-page')).toHaveTextContent('/en/calculators');
+      expect(screen.getByTestId('calculators-page')).toHaveTextContent('no-calculator');
     });
   });
 });

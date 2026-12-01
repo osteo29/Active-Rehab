@@ -440,6 +440,44 @@ function calculatorDetailRoute(
   };
 }
 
+function nutritionToolsRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/tools/nutrition`,
+    lang,
+    title: isAr ? 'أدوات التغذية: قاعدة الأغذية وفحص التداخلات' : 'Nutrition tools: food database and interaction check',
+    description: isAr
+      ? 'ابحث في قاعدة الأغذية، احسب سعرات الوجبة، وافحص التداخلات بين الأدوية والعناصر الغذائية.'
+      : 'Search the food database, total a meal calories, and check drug-nutrient interactions.',
+    body: layout(
+      lang,
+      isAr ? 'أدوات التغذية' : 'Nutrition tools',
+      isAr ? 'قاعدة أغذية وفحص تداخلات في صفحة واحدة' : 'A food database and an interaction check on one page',
+      isAr
+        ? 'صفحة أدوات التغذية تجمع قاعدة الأغذية القابلة للبحث وحساب سعرات الوجبة وفحص التداخلات بين الأدوية والعناصر الغذائية، والقيم فيها تقديرية للاستخدام التعليمي.'
+        : 'The nutrition tools page brings together a searchable food database, meal calorie totals, and a drug-nutrient interaction check. Values are estimates for educational use.',
+      [
+        section(
+          isAr ? 'إيه اللي هتلاقيه هنا' : 'What you will find',
+          `<ul>
+            <li>${isAr ? 'بحث في قاعدة الأغذية حسب الفئة' : 'Search the food database by category'}</li>
+            <li>${isAr ? 'إضافة أصناف لوجبة وحساب إجمالي السعرات' : 'Add foods to a meal and total the calories'}</li>
+            <li>${isAr ? 'فحص سريع للتداخلات بين الأدوية والعناصر' : 'A quick drug-nutrient interaction check'}</li>
+          </ul>`,
+        ),
+        section(
+          isAr ? 'روابط مفيدة' : 'Helpful next steps',
+          `<ul class="link-list">
+            <li><a href="/${lang}/calculators">${isAr ? 'الحاسبات والملف الصحي' : 'Calculators and health profile'}</a></li>
+            <li><a href="/${lang}/diets">${isAr ? 'الأنظمة الغذائية' : 'Diets and regimens'}</a></li>
+            <li><a href="/${lang}/insights">${isAr ? 'مقالات التغذية' : 'Nutrition articles'}</a></li>
+          </ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
 function insightsRoute(lang: Lang): RouteDefinition {
   const isAr = lang === 'ar';
   const articles = getArticles(lang);
@@ -1422,6 +1460,7 @@ const staticRoutes: RouteDefinition[] = [
     anatomyRoute(lang),
     ...Object.values(MUSCLE_LIBRARY).map((muscle) => musclePageRoute(lang, muscle)),
     calculatorsRoute(lang),
+    nutritionToolsRoute(lang),
     ...CALCULATOR_PAGE_CONFIGS.map((calculator) => calculatorDetailRoute(lang, calculator)),
     insightsRoute(lang),
     injuriesRoute(lang),

@@ -35,6 +35,7 @@ type SitemapFile = {
 const staticRoutes: RouteEntry[] = [
   {path: '/', changefreq: 'weekly', priority: '1.0', lastmod: GENERATED_LASTMOD},
   {path: '/calculators', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
+  {path: '/tools/nutrition', changefreq: 'monthly', priority: '0.7', lastmod: GENERATED_LASTMOD},
   ...CALCULATOR_PAGE_CONFIGS.map((calculator) => ({
     path: `/calculators/${calculator.slug}`,
     changefreq: 'weekly',

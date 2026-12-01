@@ -1,15 +1,11 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
-import type {CalculatorType} from './features/tools/app/types';
-import {useAIDietPlan} from './hooks/useAIDietPlan';
-import {useAppDerivedContent} from './hooks/useAppDerivedContent';
-import {useArchitectProfile} from './hooks/useArchitectProfile';
-import {useCalculatorWorkspace} from './hooks/useCalculatorWorkspace';
 import {setPreferredLanguage} from './services/languagePreference';
 import {translations, type Language} from './services/translations';
 import {usePublishedArticles} from './services/articleStudio';
 import {DeferredHomeSection, IconComponent} from './components/home/AppShellHelpers';
 import Hero from './components/home/Hero';
 import InjuryProtocolsHighlight from './components/home/InjuryProtocolsHighlight';
+import ToolsIndexSection from './components/home/ToolsIndexSection';
 import Footer from './components/layout/Footer';
 import Navigation from './components/layout/Navigation';
 import ConsentBanner from './components/monetization/ConsentBanner';
@@ -17,19 +13,14 @@ import ConsentBanner from './components/monetization/ConsentBanner';
 const MyRecoveryJourney = lazy(() => import('./components/dashboard/MyRecoveryJourney'));
 const AboutSection = lazy(() => import('./components/home/AboutSection'));
 const BlogSection = lazy(() => import('./components/home/BlogSection'));
-const SupportToolsSection = lazy(() => import('./components/home/SupportToolsSection'));
-const HealthProfileSection = lazy(() => import('./components/architect/HealthProfileSection'));
-const CalculatorSection = lazy(() => import('./components/app/CalculatorSection'));
 
 export default function App({
   theme,
   onToggleTheme,
-  initialCalculatorId = null,
   lang: routeLang,
 }: {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  initialCalculatorId?: CalculatorType;
   lang: Language;
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -46,43 +37,7 @@ export default function App({
   }, [routeLang]);
 
   const t = translations[lang];
-  const {
-    architectDraft,
-    architectMetrics,
-    architectProfile,
-    architectResultsRef,
-    calculateArchitectProfile,
-    initialArchitectProfile,
-    setArchitectProfile,
-    updateArchitectDraft,
-  } = useArchitectProfile();
-
-  const {
-    aiDietPlan,
-    generateAIDietPlan,
-    isGeneratingPlan,
-  } = useAIDietPlan({
-    architectMetrics,
-    architectProfile,
-    lang,
-  });
-
-  const calculator = useCalculatorWorkspace({
-    architectProfile,
-    initialArchitectProfile,
-    initialCalculatorId,
-    lang,
-    setArchitectProfile,
-    t,
-  });
-
   const {articles} = usePublishedArticles(lang);
-  const {assessmentSnapshot, practicalGuide} = useAppDerivedContent({
-    activeCalculator: calculator.activeCalculator,
-    healthInterpretation: calculator.healthInterpretation,
-    lang,
-    result: calculator.result,
-  });
 
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -96,10 +51,8 @@ export default function App({
         t={t}
         lang={lang}
         setLang={setLang}
-        calculators={calculator.calculators}
         theme={theme}
         onToggleTheme={onToggleTheme}
-        setActiveCalculator={(id) => calculator.setActiveCalculator(id as CalculatorType)}
         isSidebarOpen={isSidebarOpen}
         setIsSidebarOpen={setIsSidebarOpen}
       />
@@ -119,51 +72,8 @@ export default function App({
           </div>
         </section>
 
-        {/* Health profile & nutrition architect */}
-        <DeferredHomeSection id="architect" className="border-b border-line py-12 dark:bg-transparent sm:py-16">
-          <HealthProfileSection
-            aiDietPlan={aiDietPlan}
-            architectDraft={architectDraft}
-            architectMetrics={architectMetrics}
-            architectProfile={architectProfile}
-            architectResultsRef={architectResultsRef}
-            calculateArchitectProfile={calculateArchitectProfile}
-            generateAIDietPlan={generateAIDietPlan}
-            isGeneratingPlan={isGeneratingPlan}
-            lang={lang}
-            setArchitectProfile={setArchitectProfile}
-            t={t}
-            updateArchitectDraft={updateArchitectDraft}
-          />
-        </DeferredHomeSection>
-
-        {/* Calculators suite */}
-        <DeferredHomeSection id="calculators" className="border-b border-line bg-paper-deep/40 py-12 dark:bg-[#0b0906] sm:py-16">
-          <CalculatorSection
-            assessmentSnapshot={assessmentSnapshot}
-            controller={calculator}
-            lang={lang}
-            practicalGuide={practicalGuide}
-            t={t}
-          />
-        </DeferredHomeSection>
-
-        {/* Food database & drug-nutrient checker */}
-        <DeferredHomeSection className="border-b border-line py-12 sm:py-16">
-          <SupportToolsSection
-            lang={lang}
-            t={t}
-            foodCategory={calculator.foodCategory}
-            setFoodCategory={calculator.setFoodCategory}
-            showFoodTable={calculator.showFoodTable}
-            setShowFoodTable={calculator.setShowFoodTable}
-            foodSearch={calculator.foodSearch}
-            setFoodSearch={calculator.setFoodSearch}
-            filteredFoods={calculator.filteredFoods}
-            addFoodToMeal={calculator.addFoodToMeal}
-            setIsCustomModalOpen={calculator.setIsCustomModalOpen}
-          />
-        </DeferredHomeSection>
+        {/* Index of every tool; each one has its own page */}
+        <ToolsIndexSection lang={lang} />
 
         {/* Insights & articles */}
         <DeferredHomeSection id="blog" className="border-b border-line bg-paper-deep/40 py-12 dark:bg-[#0b0906] sm:py-16">

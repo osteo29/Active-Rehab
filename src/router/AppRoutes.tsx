@@ -37,6 +37,8 @@ const ExerciseSystemDetailPage = lazy(() => import('../pages/ExerciseSystemDetai
 const TrackingDashboardPage = lazy(() => import('../pages/TrackingDashboardPage'));
 const AuthPage = lazy(() => import('../pages/AuthPage'));
 const AuthCallbackPage = lazy(() => import('../pages/AuthCallbackPage'));
+const CalculatorsPage = lazy(() => import('../pages/CalculatorsPage'));
+const NutritionToolsPage = lazy(() => import('../pages/NutritionToolsPage'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
 function RootRedirect() {
@@ -65,14 +67,14 @@ function AdminArticlesRedirect() {
   return <Navigate to={navigationPaths.adminArticles(lang)} replace />;
 }
 
-function CalculatorRouteRedirect({theme, onToggleTheme}: {theme: 'light' | 'dark'; onToggleTheme: () => void}) {
+function CalculatorDetailRoute() {
   const {lang = 'en', calculator} = useParams<{lang: 'en' | 'ar'; calculator: CalculatorPageSlug}>();
   const page = getCalculatorPageBySlug(calculator);
   if (!page) {
     return <Navigate to={navigationPaths.calculators(lang)} replace />;
   }
 
-  return <HomeRoute scrollToId="calculators" calculatorSlug={page.slug} theme={theme} onToggleTheme={onToggleTheme} />;
+  return <CalculatorsPage initialCalculatorId={page.calculatorId} />;
 }
 
 function LegacyExerciseSlugRedirect() {
@@ -85,8 +87,9 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
     <Routes>
       <Route path="/" element={<RootRedirect />} />
       <Route path="/:lang" element={<HomeRoute theme={theme} onToggleTheme={onToggleTheme} />} />
-      <Route path="/:lang/calculators" element={<HomeRoute scrollToId="calculators" theme={theme} onToggleTheme={onToggleTheme} />} />
-      <Route path="/:lang/calculators/:calculator" element={<CalculatorRouteRedirect theme={theme} onToggleTheme={onToggleTheme} />} />
+      <Route path="/:lang/calculators" element={<CalculatorsPage />} />
+      <Route path="/:lang/calculators/:calculator" element={<CalculatorDetailRoute />} />
+      <Route path="/:lang/tools/nutrition" element={<NutritionToolsPage />} />
 
       <Route path="/:lang/privacy" element={<PrivacyPolicy />} />
       <Route path="/:lang/terms" element={<TermsOfService />} />
@@ -129,6 +132,7 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       {[
         '/calculators',
         '/calculators/:calculator',
+        '/tools/nutrition',
         '/privacy',
         '/terms',
         '/cookies',
