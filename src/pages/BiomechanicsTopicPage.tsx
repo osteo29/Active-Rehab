@@ -6,6 +6,7 @@ import usePreferredLang from './usePreferredLang';
 import {LeverDiagram, PlanesDiagram, RollGlideDiagram} from '../components/biomechanics/Diagrams';
 import JointModel from '../components/biomechanics/JointModel';
 import RelatedContent from '../components/biomechanics/RelatedContent';
+import SourceReferences from '../components/biomechanics/SourceReferences';
 import LeverLab from '../components/biomechanics/LeverLab';
 import {biomechanicsTopics, getBiomechanicsTopic} from '../services/biomechanics/topics';
 import {buildAbsoluteUrl} from '../services/site';
@@ -69,6 +70,8 @@ export default function BiomechanicsTopicPage() {
               );
             })}
           </div>
+
+          <SourceReferences isAr={isAr} ids={topic.referenceIds} />
 
           <RelatedContent regions={topic.relatedRegions ?? []} lang={lang} />
 

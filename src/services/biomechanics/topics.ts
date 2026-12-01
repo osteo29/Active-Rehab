@@ -12,6 +12,8 @@ export type BiomechanicsTopic = {
   track: 'foundations' | 'regional';
   sections: BiomechanicsSection[];
   relatedRegions?: string[];
+  /** Verified sources this lesson cites, by id from ./references */
+  referenceIds?: string[];
 };
 
 export const biomechanicsTopics: BiomechanicsTopic[] = [
@@ -184,6 +186,11 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
       },
     ],
     relatedRegions: ['knee', 'shoulder'],
+    referenceIds: [
+      'sheehan-2007-patellar-tendon-moment-arm',
+      'hik-ackland-2018-shoulder-moment-arms',
+      'ackland-2008-shoulder-moment-arms',
+    ],
   },
 ];
 
