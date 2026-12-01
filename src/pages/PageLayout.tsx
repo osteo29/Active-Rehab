@@ -3,6 +3,7 @@ import {ArrowRight} from 'lucide-react';
 import {Link, useLocation} from 'react-router-dom';
 import SiteHeader from '../components/layout/SiteHeader';
 import OfflineNotice from '../components/layout/OfflineNotice';
+import BackToTop from '../components/layout/BackToTop';
 import LibraryNav from '../components/library/LibraryNav';
 import {useStoredTheme} from '../hooks/useStoredTheme';
 import {navigationPaths} from '../utils/langUrlHelper';
@@ -54,6 +55,7 @@ export default function PageLayout({
       </a>
 
       <OfflineNotice />
+      <BackToTop />
       <SiteHeader lang={lang} theme={theme} onToggleTheme={toggleTheme} menuLabel={isAr ? 'فتح القائمة' : 'Open menu'} />
 
       <main
