@@ -1,5 +1,6 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {biomechanicsTopics} from '../src/services/biomechanics/topics';
 import {EXERCISE_FINDER_STATIC_SLUGS} from '../src/components/common/exercise-finder/constants';
 import {TRAINING_SYSTEMS} from '../src/components/common/exercise-finder/data/training-systems';
 import {CALCULATOR_PAGE_CONFIGS} from '../src/services/calculatorPages';
@@ -66,6 +67,13 @@ const staticRoutes: RouteEntry[] = [
   })),
   {path: '/injuries', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
   {path: '/insights', changefreq: 'weekly', priority: '0.8', lastmod: GENERATED_LASTMOD},
+  {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', lastmod: GENERATED_LASTMOD},
+  ...biomechanicsTopics.map((topic) => ({
+    path: `/biomechanics/${topic.slug}`,
+    changefreq: 'monthly' as const,
+    priority: '0.75',
+    lastmod: GENERATED_LASTMOD,
+  })),
   {path: '/diets', changefreq: 'monthly', priority: '0.85', lastmod: GENERATED_LASTMOD},
   {path: '/privacy', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
   {path: '/about', changefreq: 'monthly', priority: '0.7', lastmod: GENERATED_LASTMOD},

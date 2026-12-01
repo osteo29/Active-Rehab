@@ -13,6 +13,7 @@ import {CALCULATOR_PAGE_CONFIGS} from './src/services/calculatorPages';
 import {INJURY_CANONICAL_PARENT_MAP, normalizeExerciseUrlSlug} from './src/services/seoAliases';
 import {buildAbsoluteUrl, getSiteUrl} from './src/services/site';
 import {TRAINING_SYSTEMS} from './src/components/common/exercise-finder/data/training-systems';
+import {biomechanicsTopics} from './src/services/biomechanics/topics';
 import musclesLibraryData from './json/muscles_library.json';
 import muscleExercisesIndex from './json/muscle_exercises_index.json';
 import videoPublishDates from './json/video-publish-dates.json';
@@ -1454,6 +1455,72 @@ function musclePageRoute(lang: Lang, muscle: MuscleRecord): RouteDefinition {
   };
 }
 
+
+function biomechanicsIndexRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  const foundations = biomechanicsTopics.filter((topic) => topic.track === 'foundations');
+  const regional = biomechanicsTopics.filter((topic) => topic.track === 'regional');
+  const list = (topics: typeof biomechanicsTopics) =>
+    `<ul class="link-list">${topics
+      .map((topic) => `<li><a href="/${lang}/biomechanics/${topic.slug}">${text(topic.title[lang])}</a> — ${text(topic.summary[lang])}</li>`)
+      .join('')}</ul>`;
+  return {
+    path: `/${lang}/biomechanics`,
+    lang,
+    title: isAr ? 'الميكانيكا الحيوية للتأهيل' : 'Rehabilitation biomechanics',
+    description: isAr
+      ? 'دروس في ميكانيكا المفاصل والقوى وأذرع العزم ودورة المشي، بأمثلة محسوبة ورسوم من إعداد الموقع.'
+      : 'Lessons on joint mechanics, force, moment arms and the gait cycle, with worked examples and diagrams drawn by the site.',
+    body: layout(
+      lang,
+      isAr ? 'الميكانيكا الحيوية' : 'Biomechanics',
+      isAr ? 'كيف يتحرك الجسم ولماذا تختلف الأحمال بين المفاصل' : 'How the body moves and why load differs between joints',
+      isAr
+        ? 'مسار تأسيسي ثم مسارات لكل منطقة. كل درس يشرح المفهوم بلغتنا، وأي رقم مقاس مذكور كما ورد في مصدره.'
+        : 'A foundations track, then a track per region. Each lesson explains the concept in our own words, and any measured number is quoted as its source reports it.',
+      [
+        section(isAr ? 'الأساسيات' : 'Foundations', list(foundations)),
+        ...(regional.length ? [section(isAr ? 'حسب المنطقة' : 'By region', list(regional))] : []),
+      ],
+    ),
+  };
+}
+
+function biomechanicsTopicRoute(lang: Lang, topic: (typeof biomechanicsTopics)[number]): RouteDefinition {
+  const isAr = lang === 'ar';
+  const path = `/${lang}/biomechanics/${topic.slug}`;
+  const url = absoluteUrl(path);
+  return {
+    path,
+    lang,
+    title: topic.title[lang],
+    description: topic.summary[lang],
+    body: layout(
+      lang,
+      isAr ? 'الميكانيكا الحيوية' : 'Biomechanics',
+      topic.title[lang],
+      topic.summary[lang],
+      topic.sections.map((topicSection) =>
+        section(
+          topicSection.heading[lang],
+          topicSection.body.map((paragraph) => `<p>${text(paragraph[lang])}</p>`).join(''),
+        ),
+      ),
+    ),
+    structuredData: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: topic.title[lang],
+        description: topic.summary[lang],
+        url,
+        inLanguage: lang,
+        isPartOf: {'@type': 'CollectionPage', url: absoluteUrl(`/${lang}/biomechanics`)},
+      },
+    ],
+  };
+}
+
 const staticRoutes: RouteDefinition[] = [
   ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
     homeRoute(lang),
@@ -1467,6 +1534,8 @@ const staticRoutes: RouteDefinition[] = [
     dietsRoute(lang),
     ...dietRegimensCatalog.map((diet) => dietDetailRoute(lang, diet)),
     ...(['about', 'contact', 'privacy', 'terms', 'cookies', 'disclaimer', 'attribution'] as const).map((page) => infoPageRoute(lang, page)),
+    biomechanicsIndexRoute(lang),
+    ...biomechanicsTopics.map((topic) => biomechanicsTopicRoute(lang, topic)),
     exercisesRoute(lang),
     ...EXERCISE_FINDER_STATIC_SLUGS.map((slug) => exercisesRoute(lang, slug)),
     exerciseSystemsRoute(lang),
