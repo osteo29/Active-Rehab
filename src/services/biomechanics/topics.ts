@@ -164,7 +164,7 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
           },
           {
             en: 'Worked example. The knee flexes from 0 to 90 degrees in 1.5 seconds. Average angular velocity is 90 divided by 1.5, which is 60 degrees per second. If the same 90 degrees took 3 seconds, the average would be 30 degrees per second. The angle is the same in both; only the time changed.',
-            ar: 'مثال محسوب. تثني الركبة من 0 إلى 90 درجة في 1.5 ثانية. متوسط السرعة الزاوية = 90 ÷ 1.5 = 60 درجة في الثانية. وإذا استغرق نفس المدى 3 ثوانٍ لكان المتوسط 30 درجة في الثانية. الزاوية نفسها في الحالتين، والذي تغيّر هو الزمن.',
+            ar: 'مثال محسوب. تثني الركبة من 0 إلى 90 درجة في 1.5 ثانية. متوسط السرعة الزاوية = ⁦90 ÷ 1.5 = 60⁩ درجة في الثانية. وإذا استغرق نفس المدى 3 ثوانٍ لكان المتوسط 30 درجة في الثانية. الزاوية نفسها في الحالتين، والذي تغيّر هو الزمن.',
           },
         ],
       },
@@ -177,7 +177,7 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
           },
           {
             en: 'Worked example. The quadriceps pulls with 500 N, and the perpendicular distance from the knee axis to the patellar tendon is 0.045 m. The internal moment is 500 times 0.045, which is 22.5 N·m. A shank weight creating 40 N at 0.15 m produces 6 N·m in the opposite direction. The internal moment is larger, so the knee extends. Change either distance and the balance changes with it.',
-            ar: 'مثال محسوب. تشد العضلة الرباعية بقوة 500 نيوتن، والمسافة العمودية من محور الركبة إلى وتر الرضفة 0.045 متر. إذن العزم الداخلي = 500 × 0.045 = 22.5 نيوتن·متر. ووزن الساق ينتج قوة 40 نيوتن على مسافة 0.15 متر، أي عزم خارجي 6 نيوتن·متر في الاتجاه المضاد. العزم الداخلي أكبر، لذلك تبسط الركبة. ولو تغيّرت أي من المسافتين تغيّر التوازن معها.',
+            ar: 'مثال محسوب. تشد العضلة الرباعية بقوة 500 نيوتن، والمسافة العمودية من محور الركبة إلى وتر الرضفة 0.045 متر. إذن العزم الداخلي = ⁦500 × 0.045 = 22.5⁩ نيوتن·متر. ووزن الساق ينتج قوة 40 نيوتن على مسافة 0.15 متر، أي عزم خارجي 6 نيوتن·متر في الاتجاه المضاد. العزم الداخلي أكبر، لذلك تبسط الركبة. ولو تغيّرت أي من المسافتين تغيّر التوازن معها.',
           },
         ],
       },
@@ -225,7 +225,7 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
         body: [
           {
             en: 'Walking speed is step length multiplied by cadence. With a step length of 0.7 m and a cadence of 110 steps per minute, the speed is 0.7 times 110, which is 77 m per minute, or about 1.28 m per second. To walk faster you lengthen the step, raise the cadence, or both, and each choice loads the joints differently. That is why a person can walk at the same speed with a short quick gait or a long slow one and feel very different doing it.',
-            ar: 'سرعة المشي = طول الخطوة × عدد الخطوات في الدقيقة. بطول خطوة 0.7 متر وعدد خطوات 110 في الدقيقة، تكون السرعة 0.7 × 110 = 77 مترًا في الدقيقة، أي نحو 1.28 متر في الثانية. ولكي تمشي أسرع تُطيل الخطوة أو تزيد الإيقاع أو كليهما، وكل اختيار يحمّل المفاصل بشكل مختلف. لهذا قد يمشي شخصان بالسرعة نفسها، أحدهما بخطوات قصيرة سريعة والآخر بخطوات طويلة بطيئة، ويشعر كل منهما بشيء مختلف.',
+            ar: 'سرعة المشي = طول الخطوة × عدد الخطوات في الدقيقة. بطول خطوة 0.7 متر وعدد خطوات 110 في الدقيقة، تكون السرعة ⁦0.7 × 110 = 77⁩ مترًا في الدقيقة، أي نحو ⁦1.28⁩ متر في الثانية. ولكي تمشي أسرع تُطيل الخطوة أو تزيد الإيقاع أو كليهما، وكل اختيار يحمّل المفاصل بشكل مختلف. لهذا قد يمشي شخصان بالسرعة نفسها، أحدهما بخطوات قصيرة سريعة والآخر بخطوات طويلة بطيئة، ويشعر كل منهما بشيء مختلف.',
           },
         ],
       },
