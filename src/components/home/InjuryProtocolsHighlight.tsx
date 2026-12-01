@@ -4,6 +4,7 @@ import {Link} from 'react-router-dom';
 import type {InjuryCatalogEntry} from '../../services/injuryService';
 import {translateBodyRegion} from '../../services/injuryI18n';
 import type {Language} from '../../services/translations';
+import useReveal from '../../hooks/useReveal';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
 /** Canonical English keys, so a region link keeps working when the language changes. */
@@ -11,6 +12,7 @@ const REGION_KEYS = ['Knee', 'Shoulder', 'Back', 'Neck', 'Ankle', 'Hip', 'Wrist'
 
 export default function InjuryProtocolsHighlight({lang}: {lang: Language}) {
   const isAr = lang === 'ar';
+  const {ref, isIn} = useReveal<HTMLDivElement>();
   const [injuries, setInjuries] = useState<InjuryCatalogEntry[]>([]);
 
   useEffect(() => {
@@ -57,16 +59,17 @@ export default function InjuryProtocolsHighlight({lang}: {lang: Language}) {
           </Link>
         </div>
 
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div ref={ref} className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {regions.length === 0
             ? Array.from({length: 8}).map((_, index) => (
                 <div key={index} className="card-flat h-[74px] animate-pulse bg-white/40 dark:bg-white/5" />
               ))
-            : regions.map((region) => (
+            : regions.map((region, index) => (
                 <Link
                   key={region.key}
                   to={`${navigationPaths.injuries(lang)}?region=${encodeURIComponent(region.key)}`}
-                  className="card-surface group flex items-center justify-between px-4 py-4"
+                  className={`card-surface group flex items-center justify-between px-4 py-4 reveal ${isIn ? 'is-in' : ''}`}
+                  style={{transitionDelay: isIn ? `${index * 45}ms` : undefined}}
                 >
                   <div>
                     <div className="text-sm font-bold text-ink">{region.label}</div>

@@ -2,6 +2,7 @@ import type {ComponentType} from 'react';
 import {Link} from 'react-router-dom';
 import {Activity, ArrowRight, BookOpen, ClipboardList, Dumbbell, HeartPulse, LayoutDashboard, Stethoscope, Utensils} from 'lucide-react';
 import type {Language} from '../../services/translations';
+import useReveal from '../../hooks/useReveal';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
 type ToolCard = {
@@ -14,6 +15,7 @@ type ToolCard = {
 
 export default function ToolsIndexSection({lang}: {lang: Language}) {
   const isAr = lang === 'ar';
+  const {ref, isIn} = useReveal<HTMLDivElement>();
 
   const tools: ToolCard[] = [
     {
@@ -95,11 +97,16 @@ export default function ToolsIndexSection({lang}: {lang: Language}) {
           </div>
         </div>
 
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {tools.map((tool) => {
+        <div ref={ref} className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map((tool, index) => {
             const Icon = tool.icon;
             return (
-              <Link key={tool.key} to={tool.href} className="card-surface group flex flex-col gap-3 p-5">
+              <Link
+                key={tool.key}
+                to={tool.href}
+                className={`card-surface group flex flex-col gap-3 p-5 reveal ${isIn ? 'is-in' : ''}`}
+                style={{transitionDelay: isIn ? `${index * 55}ms` : undefined}}
+              >
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-ink/10 text-gold-ink dark:bg-gold-ink/15">
                   <Icon className="h-5 w-5" />
                 </span>
