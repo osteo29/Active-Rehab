@@ -176,7 +176,7 @@ export default function AnatomyPage() {
   const pageTitle = isAr ? 'مكتبة التشريح والتمارين المصورة' : 'Clinical Anatomy & Video Rehabilitation Engine';
 
   return (
-    <PageLayout title={pageTitle}>
+    <PageLayout title={pageTitle} hideTitle wide flat>
       <Seo
         title={activeMuscle
           ? (isAr ? `تشريح وتمارين ${activeMuscle.name_ar || activeMuscle.name}` : `${activeMuscle.name} anatomy and exercises`)
@@ -189,16 +189,16 @@ export default function AnatomyPage() {
       />
       <div className="not-prose space-y-8">
         {/* Header Hero Section */}
-        <section className="relative overflow-hidden rounded-[2.5rem] border border-slate-200 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.15),transparent_55%),linear-gradient(180deg,#ffffff,#f8fafc)] p-6 sm:p-10 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+        <section className="relative overflow-hidden rounded-2xl border border-line bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.15),transparent_55%),linear-gradient(180deg,#ffffff,#f8fafc)] p-6 sm:p-10 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-health-green/30 bg-health-green/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green-dark dark:text-health-green">
               <ShieldCheck className="h-4 w-4" />
               <span>{isAr ? 'مكتبة تشريح وتمارين تعليمية' : 'Anatomy and exercise education library'}</span>
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            <h1 className="text-3xl font-black tracking-tight text-ink dark:text-white sm:text-4xl">
               {isAr ? 'مكتبة التشريح الوظيفي وتمارين التأهيل' : 'Functional Anatomy & Video Rehabilitation Library'}
             </h1>
-            <p className="text-base leading-8 text-slate-600 dark:text-slate-300">
+            <p className="text-base leading-8 text-ink-soft dark:text-slate-300">
               {isAr
                 ? 'مكتبة تشريح تفاعلية وتمارين تعليمية. الفيديوهات من ناشريها الأصليين على يوتيوب، وقد تتغير إتاحتها. ليست بديلا عن التقييم الطبي أو خطة علاج فردية.'
                 : 'Interactive clinical anatomy index of 107 human muscles with verified illustrations, full O/I/A/N/B specs, plus 117 rehabilitation exercises with clinical coaching cues and inline video demos where available.'}
@@ -207,34 +207,34 @@ export default function AnatomyPage() {
 
           {/* Quick Metrics Bar */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
-              <div className="text-2xl font-black text-slate-900 dark:text-white">{allMuscles.length}</div>
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{isAr ? 'عضلة موثقة بالصور O/I/A/N/B' : 'Muscles with Diagrams'}</div>
+            <div className="rounded-2xl border border-line/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
+              <div className="text-2xl font-black text-ink dark:text-white">{allMuscles.length}</div>
+              <div className="text-xs font-medium text-ink-soft dark:text-ink-soft/80">{isAr ? 'عضلة موثقة بالصور O/I/A/N/B' : 'Muscles with Diagrams'}</div>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
+            <div className="rounded-2xl border border-line/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
               <div className="text-2xl font-black text-health-green">{allVideoExercises.filter((exercise) => exercise.youtubeId).length}</div>
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{isAr ? 'تمرين بالفيديو المباشر' : 'Video Rehab Exercises'}</div>
+              <div className="text-xs font-medium text-ink-soft dark:text-ink-soft/80">{isAr ? 'تمرين بالفيديو المباشر' : 'Video Rehab Exercises'}</div>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
-              <div className="text-2xl font-black text-slate-900 dark:text-white">756</div>
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{isAr ? 'إجمالي تمارين المنصة' : 'Total Exercise Catalog'}</div>
+            <div className="rounded-2xl border border-line/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
+              <div className="text-2xl font-black text-ink dark:text-white">756</div>
+              <div className="text-xs font-medium text-ink-soft dark:text-ink-soft/80">{isAr ? 'إجمالي تمارين المنصة' : 'Total Exercise Catalog'}</div>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
+            <div className="rounded-2xl border border-line/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-800/80">
               <div className="text-2xl font-black text-amber-500">YouTube</div>
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{isAr ? 'قد تظهر إعلانات من يوتيوب' : 'YouTube may show ads'}</div>
+              <div className="text-xs font-medium text-ink-soft dark:text-ink-soft/80">{isAr ? 'قد تظهر إعلانات من يوتيوب' : 'YouTube may show ads'}</div>
             </div>
           </div>
         </section>
 
         {/* View Switcher Tabs */}
-        <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
-          <div className="inline-flex rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800">
+        <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-line pb-4 dark:border-slate-800">
+          <div className="inline-flex rounded-2xl bg-paper-deep/60 p-1.5 dark:bg-slate-800">
             <button
               onClick={() => setActiveTab('muscles')}
               className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition ${
                 activeTab === 'muscles'
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-white text-ink shadow-sm dark:bg-slate-900 dark:text-white'
+                  : 'text-ink-soft hover:text-ink dark:text-ink-soft/80 dark:hover:text-white'
               }`}
             >
               <Activity className="h-4 w-4 text-health-green" />
@@ -244,8 +244,8 @@ export default function AnatomyPage() {
               onClick={() => setActiveTab('videos')}
               className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition ${
                 activeTab === 'videos'
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-white text-ink shadow-sm dark:bg-slate-900 dark:text-white'
+                  : 'text-ink-soft hover:text-ink dark:text-ink-soft/80 dark:hover:text-white'
               }`}
             >
               <Film className="h-4 w-4 text-rose-500" />
@@ -253,7 +253,7 @@ export default function AnatomyPage() {
             </button>
           </div>
 
-          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-semibold text-ink-soft dark:text-ink-soft/80">
             {activeTab === 'muscles'
               ? isAr ? `${filteredMuscles.length} عضلة مطابقة` : `${filteredMuscles.length} muscles found`
               : isAr ? `${filteredVideos.length} تمرين فيديو مطابق` : `${filteredVideos.length} video exercises found`}
@@ -263,7 +263,7 @@ export default function AnatomyPage() {
         {/* Search & Region Filter Bar */}
         <section className="space-y-4">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 rtl:left-auto rtl:right-4" />
+            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-soft/80 rtl:left-auto rtl:right-4" />
             <input
               type="text"
               aria-label={activeTab === 'muscles' ? (isAr ? 'ابحث عن عضلة' : 'Search muscles') : (isAr ? 'ابحث عن تمرين' : 'Search exercises')}
@@ -278,7 +278,7 @@ export default function AnatomyPage() {
                     ? 'ابحث باسم التمرين، المفصل المستهدف، نمط الحركة، أو العضلة (مثال: Bird-Dog, ركبة, Lumbar, Glute)...'
                     : 'Search by exercise name, target joint, pattern, or muscle (e.g. Bird-Dog, Lumbar, Abduction)...'
               }
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm font-medium text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-health-green focus:outline-none focus:ring-2 focus:ring-health-green/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 rtl:pl-4 rtl:pr-12"
+              className="w-full rounded-2xl border border-line bg-white py-3.5 pl-12 pr-4 text-sm font-medium text-ink shadow-sm placeholder:text-ink-soft/80 focus:border-health-green focus:outline-none focus:ring-2 focus:ring-health-green/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 rtl:pl-4 rtl:pr-12"
             />
           </div>
 
@@ -313,7 +313,7 @@ export default function AnatomyPage() {
                   className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     isActive
                       ? 'bg-slate-900 text-white shadow dark:bg-health-green dark:text-slate-950'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                      : 'border border-line bg-white text-ink-soft hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   <span>{isAr ? cat.ar : cat.en}</span>
@@ -321,7 +321,7 @@ export default function AnatomyPage() {
                     className={`rounded-full px-2 py-0.5 text-[10px] ${
                       isActive
                         ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                        : 'bg-paper-deep/60 text-ink-soft dark:bg-slate-800 dark:text-ink-soft/80'
                     }`}
                   >
                     {count}
@@ -347,12 +347,12 @@ export default function AnatomyPage() {
                       navigate(`/${lang}/anatomy/${muscle.slug}`);
                       setModalPlayingVideo(null);
                     }}
-                    className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-health-green/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+                    className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-health-green/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div>
                       {/* Direct Medical Image Preview */}
                       {muscle.image_url ? (
-                        <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-2 dark:border-slate-800/60 dark:bg-slate-800/50 flex items-center justify-center">
+                        <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl border border-line bg-paper-deep/40 p-2 dark:border-slate-800/60 dark:bg-slate-800/50 flex items-center justify-center">
                           <img
                             src={muscle.image_url}
                             alt={muscle.name}
@@ -365,13 +365,13 @@ export default function AnatomyPage() {
                           </div>
                         </div>
                       ) : (
-                        <div className="mb-4 flex h-36 w-full items-center justify-center rounded-xl bg-slate-100 text-slate-400 dark:bg-slate-800">
+                        <div className="mb-4 flex h-36 w-full items-center justify-center rounded-xl bg-paper-deep/60 text-ink-soft/80 dark:bg-slate-800">
                           <Activity className="h-10 w-10 opacity-40" />
                         </div>
                       )}
 
                       <div className="flex items-start justify-between gap-2">
-                        <span className="inline-block rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="inline-block rounded-md bg-paper-deep/60 px-2.5 py-1 text-[11px] font-bold text-ink-soft dark:bg-slate-800 dark:text-slate-300">
                           {isAr ? REGION_CATEGORIES.find((region) => region.id === muscle.region)?.ar || muscle.region : muscle.region.replace('_', ' ').toUpperCase()}
                         </span>
                         {totalExercises > 0 && (
@@ -383,30 +383,30 @@ export default function AnatomyPage() {
                       </div>
 
                       <div className="mt-3">
-                        <h3 className="text-base font-black text-slate-900 group-hover:text-health-green dark:text-white">
+                        <h3 className="text-base font-black text-ink group-hover:text-health-green dark:text-white">
                           {muscle.name}
                         </h3>
                         {muscle.name_ar && muscle.name_ar !== muscle.name && (
-                          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">{muscle.name_ar}</div>
+                          <div className="text-xs font-bold text-ink-soft dark:text-ink-soft/80">{muscle.name_ar}</div>
                         )}
                       </div>
 
                       {muscle.action && (
-                        <p className="mt-3 line-clamp-2 text-xs leading-5 text-slate-600 dark:text-slate-400">
-                          <span className="font-bold text-slate-700 dark:text-slate-300">{isAr ? 'الحركة: ' : 'Action: '}</span>
+                        <p className="mt-3 line-clamp-2 text-xs leading-5 text-ink-soft dark:text-ink-soft/80">
+                          <span className="font-bold text-ink-soft dark:text-slate-300">{isAr ? 'الحركة: ' : 'Action: '}</span>
                           {muscle.action}
                         </p>
                       )}
 
                       {muscle.innervation && (
-                        <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-                          <span className="font-semibold text-slate-600 dark:text-slate-300">{isAr ? 'العصب: ' : 'Nerve: '}</span>
+                        <div className="mt-2 text-[11px] text-ink-soft dark:text-ink-soft/80">
+                          <span className="font-semibold text-ink-soft dark:text-slate-300">{isAr ? 'العصب: ' : 'Nerve: '}</span>
                           {muscle.innervation}
                         </div>
                       )}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-health-green dark:border-slate-800">
+                    <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs font-bold text-health-green dark:border-slate-800">
                       <span>{isAr ? 'عرض التفاصيل والتشريح الكامل' : 'View anatomy & exercises'}</span>
                       <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                     </div>
@@ -416,8 +416,8 @@ export default function AnatomyPage() {
             </div>
 
             {filteredMuscles.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
-                <BookOpen className="mx-auto h-8 w-8 text-slate-400" />
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-paper-deep/40 p-12 text-center text-ink-soft dark:border-slate-800 dark:bg-slate-900/50">
+                <BookOpen className="mx-auto h-8 w-8 text-ink-soft/80" />
                 <div className="mt-3 text-sm font-bold">{isAr ? 'لم يتم العثور على عضلات مطابقة للبحث' : 'No muscles match your search criteria'}</div>
               </div>
             )}
@@ -434,12 +434,12 @@ export default function AnatomyPage() {
                 return (
                   <div
                     key={ex.id}
-                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-health-green/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:border-health-green/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
                   >
                     {/* Video Player Header */}
                     <div className="relative aspect-video w-full bg-slate-950">
                       {!ex.youtubeId ? (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-slate-900 text-slate-500">
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-slate-900 text-ink-soft">
                           <Film className="h-8 w-8" />
                           <span className="text-xs font-bold">{isAr ? 'فيديو الشرح غير متاح بعد' : 'Video demo not available yet'}</span>
                         </div>
@@ -495,10 +495,10 @@ export default function AnatomyPage() {
 
                         {/* Titles */}
                         <div className="mt-3">
-                          <h3 className="text-base font-black text-slate-900 dark:text-white">
+                          <h3 className="text-base font-black text-ink dark:text-white">
                             {isAr ? ex.nameAr : ex.nameEn}
                           </h3>
-                          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          <div className="text-xs font-semibold text-ink-soft dark:text-ink-soft/80">
                             {isAr ? ex.nameEn : ex.nameAr}
                           </div>
                         </div>
@@ -506,12 +506,12 @@ export default function AnatomyPage() {
                         {/* Muscles Target */}
                         <div className="mt-3 space-y-1 text-xs">
                           <div>
-                            <span className="font-bold text-slate-700 dark:text-slate-300">{isAr ? 'العضلة الأساسية: ' : 'Primary Muscle: '}</span>
+                            <span className="font-bold text-ink-soft dark:text-slate-300">{isAr ? 'العضلة الأساسية: ' : 'Primary Muscle: '}</span>
                             <span className="font-semibold text-health-green-dark dark:text-health-green">{ex.primaryMuscle}</span>
                           </div>
                           {ex.secondaryMuscles && (
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                              <span className="font-medium text-slate-600 dark:text-slate-300">{isAr ? 'عضلات مساعدة: ' : 'Stabilizers: '}</span>
+                            <div className="text-[11px] text-ink-soft dark:text-ink-soft/80">
+                              <span className="font-medium text-ink-soft dark:text-slate-300">{isAr ? 'عضلات مساعدة: ' : 'Stabilizers: '}</span>
                               <span>{ex.secondaryMuscles}</span>
                             </div>
                           )}
@@ -528,7 +528,7 @@ export default function AnatomyPage() {
 
                       {/* Footer Actions */}
                       {ex.youtubeId ? (
-                        <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                        <div className="flex items-center justify-between border-t border-line pt-3 text-xs font-bold text-ink-soft dark:border-slate-800 dark:text-ink-soft/80">
                           <button
                             type="button"
                             onClick={() => setPlayingVideoId(isPlaying ? null : ex.id)}
@@ -542,7 +542,7 @@ export default function AnatomyPage() {
                             href={`https://www.youtube.com/watch?v=${ex.youtubeId}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                            className="inline-flex items-center gap-1 text-ink-soft/80 hover:text-ink-soft dark:hover:text-slate-200"
                           >
                             <span>YouTube</span>
                             <ExternalLink className="h-3 w-3" />
@@ -556,8 +556,8 @@ export default function AnatomyPage() {
             </div>
 
             {filteredVideos.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
-                <Film className="mx-auto h-8 w-8 text-slate-400" />
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-paper-deep/40 p-12 text-center text-ink-soft dark:border-slate-800 dark:bg-slate-900/50">
+                <Film className="mx-auto h-8 w-8 text-ink-soft/80" />
                 <div className="mt-3 text-sm font-bold">{isAr ? 'لم يتم العثور على تمارين فيديو مطابقة للبحث' : 'No video exercises match your search criteria'}</div>
               </div>
             )}
@@ -567,7 +567,7 @@ export default function AnatomyPage() {
         {/* ----------------- MODAL DETAIL FOR SELECTED MUSCLE ----------------- */}
         {activeMuscle && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
-            <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="anatomy-dialog-title" className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="anatomy-dialog-title" className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-8">
               {/* Close Button */}
               <button
                 aria-label={isAr ? 'إغلاق تفاصيل العضلة' : 'Close muscle details'}
@@ -575,7 +575,7 @@ export default function AnatomyPage() {
                   navigate(`/${lang}/anatomy`);
                   setModalPlayingVideo(null);
                 }}
-                className="absolute right-5 top-5 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white rtl:left-5 rtl:right-auto"
+                className="absolute right-5 top-5 rounded-full p-2 text-ink-soft/80 hover:bg-paper-deep/60 hover:text-ink-soft dark:hover:bg-slate-800 dark:hover:text-white rtl:left-5 rtl:right-auto"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -585,15 +585,15 @@ export default function AnatomyPage() {
                 <div className="inline-block rounded-md bg-health-green/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-health-green">
                   {activeMuscle.region.replace('_', ' ')}
                 </div>
-                <h2 id="anatomy-dialog-title" className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{activeMuscle.name}</h2>
+                <h2 id="anatomy-dialog-title" className="mt-2 text-2xl font-black text-ink dark:text-white">{activeMuscle.name}</h2>
                 {activeMuscle.name_ar && (
-                  <div className="text-base font-bold text-slate-500 dark:text-slate-400">{activeMuscle.name_ar}</div>
+                  <div className="text-base font-bold text-ink-soft dark:text-ink-soft/80">{activeMuscle.name_ar}</div>
                 )}
               </div>
 
               {/* High-Res Anatomical Diagram Preview */}
               {activeMuscle.image_url && (
-                <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-800/50">
+                <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-paper-deep/40 p-4 text-center dark:border-slate-800 dark:bg-slate-800/50">
                   <img
                     src={activeMuscle.image_url}
                     alt={activeMuscle.name}
@@ -601,7 +601,7 @@ export default function AnatomyPage() {
                     decoding="async"
                     className="mx-auto max-h-72 w-full object-contain"
                   />
-                  <div className="mt-2 text-[11px] text-slate-400">
+                  <div className="mt-2 text-[11px] text-ink-soft/80">
                     {isAr ? activeMuscle.image_caption_ar || 'رسم تشريحي من ويكيميديا كومنز' : activeMuscle.image_caption || 'Anatomical illustration from Wikimedia Commons'}
                     {activeMuscle.image_source && (
                       <div className="mt-1 flex justify-center gap-2">
@@ -634,7 +634,7 @@ export default function AnatomyPage() {
                     <span>{isAr ? 'مشغل الفيديو التأهيلي المباشر' : 'Rehab Video Demonstration'}</span>
                     <button
                       onClick={() => setModalPlayingVideo(null)}
-                      className="text-slate-400 hover:text-white"
+                      className="text-ink-soft/80 hover:text-white"
                     >
                       {isAr ? 'إغلاق الفيديو' : 'Close Video'}
                     </button>
@@ -643,54 +643,54 @@ export default function AnatomyPage() {
               )}
 
               {/* Anatomy Details Specs */}
-              <div className="mt-6 space-y-3 rounded-2xl bg-slate-50 p-4 text-xs leading-6 dark:bg-slate-800/60">
+              <div className="mt-6 space-y-3 rounded-2xl bg-paper-deep/40 p-4 text-xs leading-6 dark:bg-slate-800/60">
                 {activeMuscle.action && (
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'الوظيفة الحركية (Action): ' : 'Action: '}</span>
-                    <span className="text-slate-700 dark:text-slate-300">{activeMuscle.action}</span>
+                    <span className="font-bold text-ink dark:text-white">{isAr ? 'الوظيفة الحركية (Action): ' : 'Action: '}</span>
+                    <span className="text-ink-soft dark:text-slate-300">{activeMuscle.action}</span>
                   </div>
                 )}
                 {activeMuscle.origin && (
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'المنشأ (Origin): ' : 'Origin: '}</span>
-                    <span className="text-slate-700 dark:text-slate-300">{activeMuscle.origin}</span>
+                    <span className="font-bold text-ink dark:text-white">{isAr ? 'المنشأ (Origin): ' : 'Origin: '}</span>
+                    <span className="text-ink-soft dark:text-slate-300">{activeMuscle.origin}</span>
                   </div>
                 )}
                 {activeMuscle.insertion && (
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'الاندغام (Insertion): ' : 'Insertion: '}</span>
-                    <span className="text-slate-700 dark:text-slate-300">{activeMuscle.insertion}</span>
+                    <span className="font-bold text-ink dark:text-white">{isAr ? 'الاندغام (Insertion): ' : 'Insertion: '}</span>
+                    <span className="text-ink-soft dark:text-slate-300">{activeMuscle.insertion}</span>
                   </div>
                 )}
                 {activeMuscle.innervation && (
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'العصب المغذي (Innervation): ' : 'Innervation: '}</span>
-                    <span className="text-slate-700 dark:text-slate-300">{activeMuscle.innervation}</span>
+                    <span className="font-bold text-ink dark:text-white">{isAr ? 'العصب المغذي (Innervation): ' : 'Innervation: '}</span>
+                    <span className="text-ink-soft dark:text-slate-300">{activeMuscle.innervation}</span>
                   </div>
                 )}
                 {activeMuscle.blood_supply && (
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'التروية الدموية (Blood Supply): ' : 'Blood Supply: '}</span>
-                    <span className="text-slate-700 dark:text-slate-300">{activeMuscle.blood_supply}</span>
+                    <span className="font-bold text-ink dark:text-white">{isAr ? 'التروية الدموية (Blood Supply): ' : 'Blood Supply: '}</span>
+                    <span className="text-ink-soft dark:text-slate-300">{activeMuscle.blood_supply}</span>
                   </div>
                 )}
               </div>
 
               {/* Linked Exercises Section */}
               <div className="mt-6 space-y-4">
-                <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
+                <div className="flex items-center gap-2 text-sm font-black text-ink dark:text-white">
                   <Dumbbell className="h-4 w-4 text-health-green" />
                   <span>{isAr ? 'التمارين المرتبطة بهذه العضلة في المنصة' : 'Targeted Exercises in Active Rehab'}</span>
                 </div>
 
                 {activeMuscleExercises.primary.length > 0 && (
                   <div>
-                    <div className="mb-2 text-xs font-bold text-slate-500">{isAr ? 'عضلة محركة أساسية (Primary Target)' : 'Primary Mover'}</div>
+                    <div className="mb-2 text-xs font-bold text-ink-soft">{isAr ? 'عضلة محركة أساسية (Primary Target)' : 'Primary Mover'}</div>
                     <div className="flex flex-wrap gap-2">
                       {activeMuscleExercises.primary.map((ex) => (
                         <div
                           key={ex.id}
-                          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                         >
                           <span>{isAr ? ex.name_ar || ex.name : ex.name}</span>
                           {ex.youtube_id && (
@@ -716,12 +716,12 @@ export default function AnatomyPage() {
 
                 {activeMuscleExercises.stabilizer.length > 0 && (
                   <div>
-                    <div className="mb-2 text-xs font-bold text-slate-500">{isAr ? 'عضلة مثبتة أو مساعدة (Stabilizer / Synergist)' : 'Stabilizer / Synergist'}</div>
+                    <div className="mb-2 text-xs font-bold text-ink-soft">{isAr ? 'عضلة مثبتة أو مساعدة (Stabilizer / Synergist)' : 'Stabilizer / Synergist'}</div>
                     <div className="flex flex-wrap gap-2">
                       {activeMuscleExercises.stabilizer.map((ex) => (
                         <div
                           key={ex.id}
-                          className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-300"
+                          className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-paper-deep/40 px-3 py-1.5 text-xs font-medium text-ink-soft dark:border-slate-700 dark:bg-slate-850 dark:text-slate-300"
                         >
                           <span>{isAr ? ex.name_ar || ex.name : ex.name}</span>
                           {ex.youtube_id && (
@@ -746,7 +746,7 @@ export default function AnatomyPage() {
                 )}
 
                 {activeMuscleExercises.primary.length === 0 && activeMuscleExercises.stabilizer.length === 0 && (
-                  <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
+                  <div className="rounded-xl border border-dashed border-line p-4 text-center text-xs text-ink-soft">
                     {isAr ? 'لا توجد تمارين مسجلة محددة لهذه العضلة بالاسم حتى الآن.' : 'No direct exercises currently recorded for this muscle.'}
                   </div>
                 )}
@@ -759,7 +759,7 @@ export default function AnatomyPage() {
                     to={`${navigationPaths.exercises(lang)}/${normalizeExerciseUrlSlug(activeMuscleExerciseRegion)}`}
                     className="flex items-center justify-between gap-3 rounded-2xl border border-health-green/30 bg-health-green/5 px-4 py-3 transition hover:border-health-green/60 hover:bg-health-green/10"
                   >
-                    <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
+                    <div className="flex items-center gap-2 text-sm font-black text-ink dark:text-white">
                       <Dumbbell className="h-4 w-4 text-health-green" />
                       <span>
                         {isAr
@@ -775,7 +775,7 @@ export default function AnatomyPage() {
               {/* Related injuries and protocols for this region */}
               {activeMuscleInjuries.length > 0 && (
                 <div className="mt-6 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
+                  <div className="flex items-center gap-2 text-sm font-black text-ink dark:text-white">
                     <Activity className="h-4 w-4 text-health-green" />
                     <span>{isAr ? 'إصابات وبروتوكولات مرتبطة بهذه المنطقة' : 'Injuries and protocols for this region'}</span>
                   </div>
@@ -784,10 +784,10 @@ export default function AnatomyPage() {
                       <Link
                         key={link.href}
                         to={link.href}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm transition hover:border-health-green/40 hover:text-health-green dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-sm transition hover:border-health-green/40 hover:text-health-green dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
                         <span>{link.label}</span>
-                        <ChevronRight className="h-3 w-3 text-slate-400 rtl:rotate-180" />
+                        <ChevronRight className="h-3 w-3 text-ink-soft/80 rtl:rotate-180" />
                       </Link>
                     ))}
                     {activeMuscleInjuryTotal > activeMuscleInjuries.length && (

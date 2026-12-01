@@ -53,18 +53,18 @@ export default function InsightsPage() {
         canonicalPath="/insights"
         hreflangs={buildHreflangs('/insights')}
       />
-      <PageLayout title={lang === 'en' ? 'Insights' : 'المقالات'}>
-        <section className="rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-health-green/10 p-6 shadow-sm sm:p-8">
+      <PageLayout title={lang === 'en' ? 'Insights' : 'المقالات'} hideTitle wide flat>
+        <section className="rounded-2xl border border-line bg-paper-deep/40 p-6 sm:p-8">
           <div className="max-w-3xl">
             <div className="mb-3 inline-flex items-center rounded-full border border-health-green/15 bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-health-green-dark">
               {lang === 'en' ? 'Growth content hub' : 'مركز محتوى للنمو'}
             </div>
-            <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
+            <h1 className="text-3xl font-black leading-tight text-ink sm:text-4xl">
               {lang === 'en'
                 ? 'Guides that connect rehab, nutrition, and real next steps'
                 : 'مقالات تربط التأهيل والتغذية بالخطوات العملية'}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-8 text-ink-soft sm:text-lg">
               {lang === 'en'
                 ? 'Search, filter, and move from reading into practical tools like calculators, rehab pathways, and recovery tracking.'
                 : 'ابحث وصفِّ المحتوى ثم انتقل من القراءة إلى أدوات عملية مثل الحاسبات ومسارات التأهيل ومتابعة التعافي.'}
@@ -72,19 +72,19 @@ export default function InsightsPage() {
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-              <Search className="h-4 w-4 text-slate-400" />
+            <label className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm">
+              <Search className="h-4 w-4 text-ink-soft/80" />
               <input
                 aria-label={lang === 'en' ? 'Search articles' : 'البحث في المقالات'}
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={lang === 'en' ? 'Search articles, topics, or categories...' : 'ابحث في المقالات أو التصنيفات...'}
-                className="w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
+                className="w-full bg-transparent text-sm text-ink-soft outline-none placeholder:text-ink-soft/80"
               />
             </label>
 
-            <div role="status" aria-live="polite" className="text-sm text-slate-500">
+            <div role="status" aria-live="polite" className="text-sm text-ink-soft">
               {lang === 'en'
                 ? `${filteredArticles.length} articles ready to explore`
                 : `${filteredArticles.length} مقالًا جاهزًا للاستكشاف`}
@@ -105,7 +105,7 @@ export default function InsightsPage() {
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                     isActive
                       ? 'bg-health-green text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:border-health-green/30 hover:text-health-green-dark'
+                      : 'border border-line bg-white text-ink-soft hover:border-health-green/30 hover:text-health-green-dark'
                   }`}
                 >
                   {label}
@@ -119,7 +119,7 @@ export default function InsightsPage() {
           <section className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
             <Link
               to={`/${lang}/insights/${featuredArticle.slug}`}
-              className="group rounded-[2rem] border border-slate-200 bg-slate-900 p-6 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-8"
+              className="group rounded-2xl border border-line bg-[#16130e] p-6 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-8"
             >
               <div className="mb-3 flex flex-wrap gap-3 text-sm text-white/70">
                 <span>{articleCategoryLabel(featuredArticle.category, lang)}</span>
@@ -139,11 +139,11 @@ export default function InsightsPage() {
               </div>
             </Link>
 
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-black text-slate-900">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-black text-ink">
                 {lang === 'en' ? 'Reading paths' : 'مسارات للقراءة'}
               </h3>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
+              <p className="mt-2 text-sm leading-7 text-ink-soft">
                 {lang === 'en'
                   ? 'Use the filters to move between rehab, nutrition, and performance topics without losing context.'
                   : 'استخدم الفلاتر للتنقل بين التأهيل والتغذية والأداء بدون فقدان السياق.'}
@@ -151,12 +151,12 @@ export default function InsightsPage() {
               <div className="mt-5 space-y-3">
                 <Link
                   to={`/${lang}/injuries`}
-                  className="block rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
+                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
                 >
-                  <div className="text-sm font-bold text-slate-900">
+                  <div className="text-sm font-bold text-ink">
                     {lang === 'en' ? 'From article to injury journey' : 'من المقال إلى مسار إصابة'}
                   </div>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <p className="mt-1 text-sm leading-6 text-ink-soft">
                     {lang === 'en'
                       ? 'Open structured rehab pathways after reading related guides.'
                       : 'افتح مسارات تأهيل منظمة بعد قراءة الأدلة المرتبطة.'}
@@ -164,12 +164,12 @@ export default function InsightsPage() {
                 </Link>
                 <Link
                   to={`/${lang}/calculators`}
-                  className="block rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
+                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
                 >
-                  <div className="text-sm font-bold text-slate-900">
+                  <div className="text-sm font-bold text-ink">
                     {lang === 'en' ? 'Turn education into targets' : 'حوّل المعرفة إلى أهداف'}
                   </div>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <p className="mt-1 text-sm leading-6 text-ink-soft">
                     {lang === 'en'
                       ? 'Move into intake and recovery planning with calculators.'
                       : 'انتقل إلى تخطيط الاحتياجات والتعافي عبر الحاسبات.'}
@@ -186,17 +186,17 @@ export default function InsightsPage() {
               <Link
                 key={article.slug}
                 to={`/${lang}/insights/${article.slug}`}
-                className="group rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-health-green/30 hover:shadow-md"
+                className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-health-green/30 hover:shadow-md"
               >
-                <div className="mb-3 flex flex-wrap gap-3 text-sm text-slate-400">
+                <div className="mb-3 flex flex-wrap gap-3 text-sm text-ink-soft/80">
                   <span>{articleCategoryLabel(article.category, lang)}</span>
                   <span>&bull;</span>
                   <span>{article.date}</span>
                   <span>&bull;</span>
                   <span>{getReadingTime(article.content, lang)}</span>
                 </div>
-                <h2 className="text-2xl font-bold leading-tight text-slate-900">{article.title}</h2>
-                <p className="mt-3 text-slate-600">{article.excerpt}</p>
+                <h2 className="text-2xl font-bold leading-tight text-ink">{article.title}</h2>
+                <p className="mt-3 text-ink-soft">{article.excerpt}</p>
                 <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-health-green-dark">
                   <span>{lang === 'en' ? 'Open article' : 'افتح المقال'}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100" />
@@ -207,11 +207,11 @@ export default function InsightsPage() {
         ) : null}
 
         {!filteredArticles.length ? (
-          <section className="mt-8 rounded-[2rem] border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-            <h2 className="text-2xl font-black text-slate-900">
+          <section className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-paper-deep/40 p-10 text-center">
+            <h2 className="text-2xl font-black text-ink">
               {lang === 'en' ? 'No matching articles yet' : 'لا توجد مقالات مطابقة الآن'}
             </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
+            <p className="mt-3 text-sm leading-7 text-ink-soft">
               {lang === 'en'
                 ? 'Try another keyword or switch the topic filter to discover more guides.'
                 : 'جرّب كلمة بحث أخرى أو غيّر الفلتر لاكتشاف مزيد من الأدلة.'}

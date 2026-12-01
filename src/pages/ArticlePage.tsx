@@ -9,6 +9,7 @@ import Seo from '../components/seo/Seo';
 import {usePublishedArticles} from '../services/articleStudio';
 import type {Article} from '../services/articles';
 import {buildAbsoluteUrl} from '../services/site';
+import {navigationPaths} from '../utils/langUrlHelper';
 import type {Language} from '../services/translations';
 
 type ArticleBlock =
@@ -52,7 +53,7 @@ function renderInline(text: string, lang: Language): ReactNode[] {
     const {internal: isInternal, href: resolvedHref} = resolved;
 
     return isInternal ? (
-      <Link key={`${resolvedHref}-${index}`} to={resolvedHref} className="font-semibold text-health-green hover:underline">
+      <Link key={`${resolvedHref}-${index}`} to={resolvedHref} className="font-semibold text-gold-ink underline decoration-gold-ink/30 underline-offset-2 hover:decoration-gold-ink">
         {label}
       </Link>
     ) : (
@@ -61,7 +62,7 @@ function renderInline(text: string, lang: Language): ReactNode[] {
         href={resolvedHref}
         target="_blank"
         rel="noreferrer"
-        className="font-semibold text-health-green hover:underline"
+        className="font-semibold text-gold-ink underline decoration-gold-ink/30 underline-offset-2 hover:decoration-gold-ink"
       >
         {label}
       </a>
@@ -164,8 +165,8 @@ function renderBlocks(blocks: ArticleBlock[], lang: Language): ReactNode[] {
     }
 
     return (
-      <h2 id={block.anchor} key={`h2-${index}`} className="scroll-mt-24 pt-2 text-2xl font-bold text-slate-900">
-        <a href={`#${block.anchor}`} className="transition hover:text-health-green-dark">
+      <h2 id={block.anchor} key={`h2-${index}`} className="scroll-mt-24 pt-4 text-xl font-black tracking-tight text-ink sm:text-2xl">
+        <a href={`#${block.anchor}`} className="transition hover:text-gold-ink">
           {block.text}
         </a>
       </h2>
@@ -293,7 +294,7 @@ export default function ArticlePage() {
         <PageLayout title={lang === 'en' ? 'Article not found' : 'المقال غير موجود'}>
           <p>{lang === 'en' ? 'This article is not available.' : 'هذا المقال غير متاح.'}</p>
           <p>
-            <Link to={`/${lang}/insights`} className="font-semibold text-health-green hover:underline">
+            <Link to={`/${lang}/insights`} className="font-semibold text-gold-ink underline decoration-gold-ink/30 underline-offset-2 hover:decoration-gold-ink">
               {lang === 'en' ? 'Back to insights' : 'العودة إلى المقالات'}
             </Link>
           </p>
@@ -403,114 +404,120 @@ export default function ArticlePage() {
           articleExcerpt: article.excerpt,
         }}
       />
-      <PageLayout title={article.title}>
+      <PageLayout title={article.title} hideTitle wide flat>
         <article className="not-prose">
-          <header className="rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="mb-4 flex flex-wrap gap-3 text-sm text-slate-500">
-              <span>{article.category}</span>
-              <span>&bull;</span>
-              <span>{article.date}</span>
-              <span>&bull;</span>
-              <span>{getReadingTime(article.content, lang)}</span>
-            </div>
+          <nav aria-label={lang === 'en' ? 'Breadcrumb' : 'مسار التنقل'} className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-soft">
+            <Link to={navigationPaths.home(lang)} className="transition hover:text-ink">
+              {lang === 'en' ? 'Home' : 'الرئيسية'}
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link to={navigationPaths.insights(lang)} className="transition hover:text-ink">
+              {lang === 'en' ? 'Articles' : 'المقالات'}
+            </Link>
+          </nav>
 
-            <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl">{article.title}</h1>
-            <p className="mt-4 text-lg leading-8 text-slate-700">{article.excerpt}</p>
+          <header className="border-b border-line pb-6">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-gold-ink">
+              <span>{article.category}</span>
+              <span aria-hidden="true">•</span>
+              <span className="text-ink-soft">{article.date}</span>
+              <span aria-hidden="true">•</span>
+              <span className="text-ink-soft">{getReadingTime(article.content, lang)}</span>
+            </div>
+            <h1 className="mt-3 max-w-3xl text-[30px] font-black leading-tight tracking-tight text-ink sm:text-[40px]">
+              {article.title}
+            </h1>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-soft sm:text-lg">{article.excerpt}</p>
           </header>
 
-          {headings.length >= 3 ? (
-            <nav
-              aria-label={lang === 'en' ? 'Article sections' : 'أقسام المقال'}
-              className="mt-6 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <div className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-slate-400">
-                {lang === 'en' ? 'Jump To Section' : 'انتقل إلى القسم'}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {headings.map((heading) => (
-                  <a
-                    key={heading.anchor}
-                    href={`#${heading.anchor}`}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-600 transition hover:border-health-green/40 hover:bg-health-green/5 hover:text-health-green-dark"
-                  >
-                    {heading.text}
-                  </a>
-                ))}
-              </div>
-            </nav>
-          ) : null}
-
-          <div className="mt-8 space-y-5 leading-8 text-slate-700">{renderBlocks(blocks, lang)}</div>
-
-          {growthLinks.length > 0 ? (
-            <section className="mt-10 rounded-[2rem] border border-health-green/15 bg-gradient-to-br from-health-green/5 via-white to-sky-50 p-6 sm:p-8">
-              <div className="mb-5">
-                <h2 className="text-2xl font-black text-slate-900">
-                  {lang === 'en' ? 'What to do next' : 'ما الخطوة التالية؟'}
-                </h2>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
-                  {lang === 'en'
-                    ? 'Keep the momentum going by turning this article into an action, tool, or deeper rehab path.'
-                    : 'حافظ على الزخم وحول هذا المقال إلى خطوة عملية أو أداة أو مسار تأهيل أعمق.'}
-                </p>
+          <div className="mt-8 flex flex-col gap-10 lg:flex-row">
+            <div className="min-w-0 flex-1">
+              <div className="max-w-3xl space-y-5 text-[16px] leading-[1.85] text-ink-soft sm:text-[17px]">
+                {renderBlocks(blocks, lang)}
               </div>
 
-              <div className="grid gap-4 md:grid-cols-3">
-                {growthLinks.map((link) => {
-                  const Icon = link.icon;
+              {growthLinks.length > 0 ? (
+                <section className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-xl font-black tracking-tight text-ink">
+                    {lang === 'en' ? 'What to do next' : 'ما الخطوة التالية؟'}
+                  </h2>
+                  <p className="mt-1 text-sm text-ink-soft">
+                    {lang === 'en'
+                      ? 'Turn the article into an action, a tool, or a deeper rehab path.'
+                      : 'حوّل المقال لخطوة عملية أو أداة أو مسار تأهيل أعمق.'}
+                  </p>
+                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {growthLinks.map((link) => {
+                      const Icon = link.icon;
+                      return (
+                        <Link key={link.to} to={link.to} className="card-surface group p-4">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-paper-deep/70 dark:bg-white/5">
+                            <Icon className="h-4 w-4 text-gold-ink" />
+                          </span>
+                          <h3 className="mt-3 text-sm font-bold text-ink">{link.title}</h3>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft">{link.description}</p>
+                          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-gold-ink">
+                            {lang === 'en' ? 'Open' : 'افتح'}
+                            <ArrowRight className={`h-3 w-3 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </section>
+              ) : null}
 
-                  return (
-                    <Link
-                      key={link.to}
-                      to={link.to}
-                      className="group rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-health-green/30 hover:shadow-md"
-                    >
-                      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-health-green/10 text-health-green-dark">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <h3 className="text-lg font-bold text-slate-900">{link.title}</h3>
-                      <p className="mt-2 text-sm leading-7 text-slate-600">{link.description}</p>
-                      <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-health-green-dark">
-                        <span>{lang === 'en' ? 'Open next step' : 'افتح الخطوة التالية'}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100" />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ) : null}
+              {relatedArticles.length > 0 ? (
+                <section className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-xl font-black tracking-tight text-ink">
+                    {lang === 'en' ? 'Keep reading' : 'استمر في القراءة'}
+                  </h2>
+                  <div className="mt-4 divide-y divide-line">
+                    {relatedArticles.map((entry) => (
+                      <Link
+                        key={entry.slug}
+                        to={navigationPaths.insightsDetail(lang, entry.slug)}
+                        className="group flex items-start justify-between gap-4 py-4"
+                      >
+                        <div>
+                          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                            {entry.category} • {entry.date}
+                          </div>
+                          <h3 className="mt-1 text-base font-bold text-ink transition group-hover:text-gold-ink">
+                            {entry.title}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{entry.excerpt}</p>
+                        </div>
+                        <ArrowRight className={`mt-1 h-4 w-4 shrink-0 text-ink-soft ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </div>
 
-          {relatedArticles.length > 0 ? (
-            <section className="mt-10 rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8">
-              <div className="mb-5">
-                <h2 className="text-2xl font-black text-slate-900">
-                  {lang === 'en' ? 'Keep reading' : 'استمر في القراءة'}
-                </h2>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
-                  {lang === 'en'
-                    ? 'Continue with nearby topics to connect the article with practical tools and performance context.'
-                    : 'كمّل القراءة في موضوعات قريبة حتى تربط الفكرة بالأدوات العملية والسياق التدريبي.'}
-                </p>
-              </div>
-
-              <div className="grid gap-4">
-                {relatedArticles.map((entry) => (
-                  <Link
-                    key={entry.slug}
-                    to={`/${lang}/insights/${entry.slug}`}
-                    className="rounded-3xl border border-slate-200 bg-white p-5 transition-all hover:border-health-green/30 hover:shadow-sm"
-                  >
-                    <div className="mb-2 text-sm text-slate-400">
-                      {entry.category} • {entry.date}
-                    </div>
-                    <h3 className="mb-2 text-xl font-bold text-slate-900">{entry.title}</h3>
-                    <p className="text-slate-600">{entry.excerpt}</p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ) : null}
+            {headings.length >= 3 ? (
+              <aside className="lg:sticky lg:top-24 lg:w-60 lg:shrink-0 lg:self-start">
+                <nav aria-label={lang === 'en' ? 'Article sections' : 'أقسام المقال'} className="border-s border-line ps-4">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    {lang === 'en' ? 'On this page' : 'في هذا المقال'}
+                  </div>
+                  <ul className="mt-3 space-y-2">
+                    {headings.map((heading) => (
+                      <li key={heading.anchor}>
+                        <a
+                          href={`#${heading.anchor}`}
+                          className="block text-sm font-semibold leading-snug text-ink-soft transition hover:text-ink"
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </aside>
+            ) : null}
+          </div>
         </article>
       </PageLayout>
     </>
