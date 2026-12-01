@@ -387,6 +387,7 @@ export default function InjuryDetailPage() {
       category: injury.category,
       regionEn: injury.bodyRegion,
       overviewEn: injury.overview || '',
+      phaseCount: injury.phases?.length ?? 0,
     },
     lang,
   );
