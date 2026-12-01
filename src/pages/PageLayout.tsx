@@ -1,7 +1,8 @@
 import {type ReactNode} from 'react';
 import {ArrowRight} from 'lucide-react';
-import {Link} from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 import SiteHeader from '../components/layout/SiteHeader';
+import LibraryNav from '../components/library/LibraryNav';
 import {useStoredTheme} from '../hooks/useStoredTheme';
 import {navigationPaths} from '../utils/langUrlHelper';
 import usePreferredLang from './usePreferredLang';
@@ -20,6 +21,7 @@ export default function PageLayout({
   hideTitle = false,
   wide = false,
   flat = false,
+  libraryNav = false,
 }: {
   title: string;
   children: ReactNode;
@@ -28,10 +30,13 @@ export default function PageLayout({
   hideTitle?: boolean;
   wide?: boolean;
   flat?: boolean;
+  /** Show the shared Protocols / Exercises / Anatomy / Systems strip. */
+  libraryNav?: boolean;
 }) {
   const lang = usePreferredLang();
   const isAr = lang === 'ar';
   const {theme, toggleTheme} = useStoredTheme();
+  const {pathname} = useLocation();
   const maxWidth = wide ? 'max-w-7xl' : 'max-w-5xl';
 
   return (
@@ -54,6 +59,8 @@ export default function PageLayout({
         tabIndex={-1}
         className={`mx-auto w-full ${maxWidth} flex-1 px-4 pb-28 pt-8 sm:px-6 md:pb-16 lg:px-8`}
       >
+        <div key={pathname} className="page-enter">
+        {libraryNav ? <LibraryNav lang={lang} /> : null}
         {!hideTitle ? (
           <div className="mb-8 border-b border-line pb-6">
             <h1 className="text-[28px] font-black leading-tight tracking-tight text-ink sm:text-4xl">{title}</h1>
@@ -93,6 +100,7 @@ export default function PageLayout({
               </div>
             </section>
           ) : null}
+        </div>
         </div>
       </main>
     </div>

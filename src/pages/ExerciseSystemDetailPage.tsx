@@ -35,7 +35,7 @@ export default function ExerciseSystemDetailPage() {
  const canonicalPath = `/exercises/systems/${system.id}`;
 
  return (
-  <PageLayout title={isAr ? system.titleAr : system.title}>
+  <PageLayout title={isAr ? system.titleAr : system.title} libraryNav>
    <Seo
     title={isAr ? `${system.titleAr} | شرح النظام والخطة الأسبوعية` : `${system.title} | Training system guide and weekly plan`}
     description={isAr ? content.seoSummaryAr : content.seoSummaryEn}

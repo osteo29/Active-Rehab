@@ -15,7 +15,7 @@ export default function ExerciseSystemsPage() {
  const canonicalPath = '/exercises/systems';
 
  return (
-  <PageLayout title={isAr ? 'أنظمة التمارين' : 'Training Systems'}>
+  <PageLayout title={isAr ? 'أنظمة التمارين' : 'Training Systems'} libraryNav>
    <Seo
     title={isAr ? 'أنظمة التمارين | مقارنة التقسيمات والخطط الأسبوعية' : 'Training systems | Compare workout splits and weekly plans'}
     description={isAr ? 'قارن بين أنظمة التمارين المختلفة، وافتح صفحة كل نظام لمعرفة الشرح الكامل والخطة الأسبوعية والتمارين المرتبطة.' : 'Compare training systems, then open each system page for the full explanation, weekly structure, and linked exercise pages.'}

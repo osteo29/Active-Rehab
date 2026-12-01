@@ -34,6 +34,7 @@ import {REHAB_REGION_CONFIG} from '../services/rehabRegionConfig';
 import {denormalizeExerciseUrlSlug, normalizeExerciseUrlSlug} from '../services/seoAliases';
 import {prepareMedicalText} from '../services/textEncoding';
 import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
+import ConnectedRail from '../components/library/ConnectedRail';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 
@@ -134,7 +135,7 @@ export default function ExerciseRegionPage() {
    );
 
  return (
-  <PageLayout title={safeText(isAr ? `دليل تمارين ${label}` : `${label} Exercise Guide`)}>
+  <PageLayout title={safeText(isAr ? `دليل تمارين ${label}` : `${label} Exercise Guide`)} libraryNav>
    <Seo
     title={seoTitle}
     description={seoDescription}
@@ -150,6 +151,27 @@ export default function ExerciseRegionPage() {
      <ChevronRight className="h-4 w-4" />
      <span className="font-semibold text-ink">{label}</span>
     </nav>
+
+    <ConnectedRail
+      lang={lang}
+      groups={[
+        {
+          key: 'protocols',
+          title: isAr ? 'بروتوكولات تستخدم هذه التمارين' : 'Protocols using these exercises',
+          links: regionProtocolLinks.map((item) => ({label: item.label, href: item.href})),
+        },
+        {
+          key: 'muscles',
+          title: isAr ? 'العضلات في هذه المنطقة' : 'Muscles in this region',
+          links: libraryMuscleLinks.map((item) => ({label: item.label, href: item.href})),
+        },
+        {
+          key: 'systems',
+          title: isAr ? 'أنظمة تدريب' : 'Training systems',
+          links: [{label: isAr ? 'كل الأنظمة' : 'All systems', href: navigationPaths.exerciseSystems(lang)}],
+        },
+      ]}
+    />
 
     <section className="overflow-hidden rounded-2xl border border-line bg-paper-deep/40 p-6 sm:p-8">
      <div className="flex flex-wrap items-start justify-between gap-4">

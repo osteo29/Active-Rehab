@@ -31,6 +31,7 @@ import {
   injurySubtle,
   injuryTitle,
 } from './injuryPageStyles';
+import ConnectedRail from '../components/library/ConnectedRail';
 import PageLayout from './PageLayout';
 import {navigationPaths} from '../utils/langUrlHelper';
 import usePreferredLang from './usePreferredLang';
@@ -705,6 +706,31 @@ export default function InjuryDetailPage() {
               </div>
             </div>
           </section>
+
+          <ConnectedRail
+            lang={lang}
+            groups={[
+              {
+                key: 'exercises',
+                title: isAr ? 'تمارين هذه المنطقة' : 'Exercises for this region',
+                links: relatedExerciseLinks.map((item) => ({label: item.label, href: item.href})),
+              },
+              {
+                key: 'muscles',
+                title: isAr ? 'العضلات المستهدفة' : 'Targeted muscles',
+                links: relatedMuscleLinks.map((item) => ({label: item.label, href: item.href})),
+              },
+              {
+                key: 'protocols',
+                title: isAr ? 'بروتوكولات مشابهة' : 'Similar protocols',
+                links: relatedInjuries.map((item) => ({
+                  label: item.name,
+                  href: navigationPaths.injuryDetail(lang, item.slug || item.id),
+                })),
+              },
+            ]}
+          />
+
 
           <section className="grid gap-6 xl:grid-cols-[0.32fr_0.68fr]">
             <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">

@@ -23,6 +23,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import ConnectedRail from '../components/library/ConnectedRail';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 import {
@@ -176,7 +177,24 @@ export default function AnatomyPage() {
   const pageTitle = isAr ? 'مكتبة التشريح والتمارين المصورة' : 'Clinical Anatomy & Video Rehabilitation Engine';
 
   return (
-    <PageLayout title={pageTitle} hideTitle wide flat>
+    <PageLayout title={pageTitle} hideTitle wide flat libraryNav>
+      <ConnectedRail
+        lang={lang}
+        groups={[
+          {
+            key: 'protocols',
+            title: isAr ? 'بروتوكولات هذه المنطقة' : 'Protocols for this region',
+            links: activeMuscleInjuries.map((item) => ({label: item.label, href: item.href})),
+          },
+          {
+            key: 'exercises',
+            title: isAr ? 'تمارين هذه المنطقة' : 'Exercises for this region',
+            links: activeMuscleExerciseRegion
+              ? [{label: isAr ? 'دليل تمارين المنطقة' : 'Region exercise guide', href: navigationPaths.exercisesMuscle(lang, activeMuscleExerciseRegion)}]
+              : [],
+          },
+        ]}
+      />
       <Seo
         title={activeMuscle
           ? (isAr ? `تشريح وتمارين ${activeMuscle.name_ar || activeMuscle.name}` : `${activeMuscle.name} anatomy and exercises`)

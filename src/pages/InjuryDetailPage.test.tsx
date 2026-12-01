@@ -221,7 +221,8 @@ describe('InjuryDetailPage', () => {
       expect(screen.getAllByText(/Test Injury/i).length).toBeGreaterThan(0);
     });
 
-    expect(screen.getByText('Quadriceps exercises')).toBeInTheDocument();
+    // The connected rail near the top repeats the same link, by design.
+    expect(screen.getAllByText('Quadriceps exercises').length).toBeGreaterThan(0);
     expect(screen.getByText('Useful for rebuilding knee strength.')).toBeInTheDocument();
 
     expect(screen.getByText('Muscles involved (anatomy library)')).toBeInTheDocument();

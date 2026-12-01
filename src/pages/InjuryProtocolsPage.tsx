@@ -163,7 +163,7 @@ export default function InjuryProtocolsPage() {
         hreflangs={buildHreflangs('/injuries')}
         structuredData={structuredData}
       />
-      <PageLayout title={title} hideTitle wide flat>
+      <PageLayout title={title} hideTitle wide flat libraryNav>
         <div className="space-y-8">
           <section>
             <p className="eyebrow">{isAr ? 'مكتبة سريرية' : 'Clinical library'}</p>

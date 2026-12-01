@@ -49,7 +49,7 @@ export default function ExercisesPage() {
   ];
 
   return (
-    <PageLayout title={title} wide flat>
+    <PageLayout title={title} wide flat libraryNav>
       <div className="space-y-12">
         <section>
           <p className="eyebrow">{isAr ? 'مركز التمارين' : 'Exercises hub'}</p>
