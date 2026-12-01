@@ -8,6 +8,7 @@ import {EXERCISE_FINDER_STATIC_ARABIC_LABELS, SUB_MUSCLE_AR_LABELS} from './cons
 import {EXERCISE_NAMES_AR} from './exerciseNamesAr';
 import type {Exercise, ExerciseType, MainMuscle} from './types';
 import {getExerciseMuscleLinks, getExerciseProtocolLinks} from '../../../services/crossLinks';
+import {getExerciseSlug} from '../../../services/exerciseService';
 
 const MUSCLE_GRADIENT: Record<MainMuscle, string> = {
   chest: 'from-rose-500/90 to-pink-400/80',
@@ -62,7 +63,10 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
   const TypeIcon = TYPE_ICON[exercise.exerciseType] || Dumbbell;
 
   return (
-    <article className={`medical-card h-full border-l-4 p-5 sm:p-6 ${difficultyBorderMap[exercise.level]}`}>
+    <article
+      id={`exercise-${getExerciseSlug(exercise.name)}`}
+      className={`medical-card h-full border-l-4 p-5 sm:p-6 ${difficultyBorderMap[exercise.level]} scroll-mt-24`}
+    >
       <div className="flex h-full flex-col gap-4">
         <div className={`-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 flex items-center gap-3 rounded-t-[inherit] bg-gradient-to-r ${gradient} px-5 py-3 sm:px-6`}>
           <TypeIcon className="h-5 w-5 text-white/90" aria-hidden="true" />

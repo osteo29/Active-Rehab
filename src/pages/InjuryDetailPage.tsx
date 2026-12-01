@@ -1,5 +1,5 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
-import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, ShieldAlert, Sparkles, Stethoscope, Tags} from 'lucide-react';
+import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {getCurrentUser, isSupabaseConfigured, onSupabaseAuthChange, type User} from '../lib/supabase';
@@ -32,6 +32,7 @@ import {
   injuryTitle,
 } from './injuryPageStyles';
 import ConnectedRail from '../components/library/ConnectedRail';
+import {findLibraryExerciseForPlan} from '../services/exerciseNameIndex';
 import PageLayout from './PageLayout';
 import {navigationPaths} from '../utils/langUrlHelper';
 import usePreferredLang from './usePreferredLang';
@@ -88,9 +89,10 @@ type ExercisePlanCardProps = {
   plan: import('../services/injuryDatabase').ExercisePlan;
   isAr: boolean;
   panelClass: string;
+  libraryHref?: string | null;
 };
 
-function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
+function ExercisePlanCard({plan, isAr, panelClass, libraryHref}: ExercisePlanCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const tags = (plan.alternatives || []).map(normalizeCopy).filter(Boolean);
   const hasDetails = tags.length > 0 || (plan.cues?.length ?? 0) > 0;
@@ -138,6 +140,16 @@ function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
               </span>
             ) : null}
           </div>
+          {libraryHref ? (
+            <Link
+              to={libraryHref}
+              onClick={(event) => event.stopPropagation()}
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-gold-ink transition hover:text-ink"
+            >
+              <Library className="h-3.5 w-3.5" />
+              {isAr ? 'افتح التمرين في مكتبة التمارين' : 'Open in the exercise library'}
+            </Link>
+          ) : null}
         </div>
         {hasDetails ? (
           <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-gold-ink">
@@ -596,6 +608,41 @@ export default function InjuryDetailPage() {
                   )}
                 </div>
 
+                {isTracked ? (
+                  <div className="max-w-sm">
+                    <div className="flex items-center justify-between text-xs font-bold text-ink-soft">
+                      <span>
+                        {isAr
+                          ? `المرحلة ${activeJourneyRecord?.currentPhase || 1} من ${phases.length || activeJourneyRecord?.totalPhases || 1}`
+                          : `Phase ${activeJourneyRecord?.currentPhase || 1} of ${phases.length || activeJourneyRecord?.totalPhases || 1}`}
+                      </span>
+                      <span className="text-gold-ink">
+                        {Math.round(
+                          ((activeJourneyRecord?.currentPhase || 1) /
+                            (phases.length || activeJourneyRecord?.totalPhases || 1)) *
+                            100,
+                        )}
+                        %
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep dark:bg-white/10">
+                      <div
+                        className="phase-progress h-full rounded-full bg-gold-ink"
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.round(
+                              ((activeJourneyRecord?.currentPhase || 1) /
+                                (phases.length || activeJourneyRecord?.totalPhases || 1)) *
+                                100,
+                            ),
+                          )}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className={injuryStatCard}>
                     <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'ملخص الخطة' : 'Plan focus'}</div>
@@ -852,7 +899,13 @@ export default function InjuryDetailPage() {
                     {currentPhase.exercisePlans?.length ? (
                       <div className="grid gap-4">
                         {currentPhase.exercisePlans.map((plan, idx) => (
-                          <ExercisePlanCard key={`${plan.label}-${idx}`} plan={plan} isAr={isAr} panelClass={injuryPanelInset} />
+                          <ExercisePlanCard
+                            key={`${plan.label}-${idx}`}
+                            plan={plan}
+                            isAr={isAr}
+                            panelClass={injuryPanelInset}
+                            libraryHref={findLibraryExerciseForPlan(plan.label, lang)?.href ?? null}
+                          />
                         ))}
                       </div>
                     ) : (

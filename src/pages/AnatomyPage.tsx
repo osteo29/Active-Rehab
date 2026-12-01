@@ -207,9 +207,9 @@ export default function AnatomyPage() {
       />
       <div className="not-prose space-y-8">
         {/* Header Hero Section */}
-        <section className="relative overflow-hidden rounded-2xl border border-line bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.15),transparent_55%),linear-gradient(180deg,#ffffff,#f8fafc)] p-6 sm:p-10 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+        <section className="relative overflow-hidden rounded-2xl border border-line bg-paper-deep/40 p-6 sm:p-10 dark:bg-white/5">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-health-green/30 bg-health-green/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green-dark dark:text-health-green">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-ink dark:bg-[#17140f]">
               <ShieldCheck className="h-4 w-4" />
               <span>{isAr ? 'مكتبة تشريح وتمارين تعليمية' : 'Anatomy and exercise education library'}</span>
             </div>
@@ -330,7 +330,7 @@ export default function AnatomyPage() {
                   onClick={() => setSelectedRegion(cat.id)}
                   className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     isActive
-                      ? 'bg-slate-900 text-white shadow dark:bg-health-green dark:text-slate-950'
+                      ? 'bg-ink text-paper shadow dark:bg-[#e3b65f] dark:text-[#16130e]'
                       : 'border border-line bg-white text-ink-soft hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
@@ -393,7 +393,7 @@ export default function AnatomyPage() {
                           {isAr ? REGION_CATEGORIES.find((region) => region.id === muscle.region)?.ar || muscle.region : muscle.region.replace('_', ' ').toUpperCase()}
                         </span>
                         {totalExercises > 0 && (
-                          <div className="inline-flex items-center gap-1 rounded-full bg-health-green/10 px-2.5 py-0.5 text-[11px] font-semibold text-health-green-dark dark:text-health-green">
+                          <div className="inline-flex items-center gap-1 rounded-full bg-paper-deep px-2.5 py-0.5 text-[11px] font-semibold text-gold-ink dark:bg-white/10">
                             <Dumbbell className="h-3 w-3" />
                             <span>{totalExercises} {isAr ? 'تمرين' : 'ex'}</span>
                           </div>
@@ -485,7 +485,7 @@ export default function AnatomyPage() {
                             loading="lazy"
                           />
                           <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px] transition group-hover/thumb:bg-black/10" />
-                          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-health-green text-slate-950 shadow-xl transition-transform duration-300 group-hover/thumb:scale-110">
+                          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper shadow-xl dark:bg-[#e3b65f] dark:text-[#16130e] transition-transform duration-300 group-hover/thumb:scale-110">
                             <Play className="h-6 w-6 fill-current pl-0.5" />
                           </div>
                           <div className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">
@@ -500,7 +500,7 @@ export default function AnatomyPage() {
                       <div>
                         {/* Badges */}
                         <div className="flex flex-wrap gap-1.5">
-                          <span className="rounded-md bg-health-green/10 px-2 py-0.5 text-[10px] font-bold text-health-green-dark dark:text-health-green">
+                          <span className="rounded-md bg-paper-deep px-2 py-0.5 text-[10px] font-bold text-gold-ink dark:bg-white/10">
                             {ex.region}
                           </span>
                           <span className="rounded-md bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:text-blue-400">
@@ -600,7 +600,7 @@ export default function AnatomyPage() {
 
               {/* Modal Header */}
               <div className="pr-10 rtl:pl-10 rtl:pr-0">
-                <div className="inline-block rounded-md bg-health-green/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-health-green">
+                <div className="inline-block rounded-md bg-paper-deep px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-gold-ink dark:bg-white/10">
                   {activeMuscle.region.replace('_', ' ')}
                 </div>
                 <h2 id="anatomy-dialog-title" className="mt-2 text-2xl font-black text-ink dark:text-white">{activeMuscle.name}</h2>
@@ -775,7 +775,7 @@ export default function AnatomyPage() {
                 <div className="mt-6">
                   <Link
                     to={`${navigationPaths.exercises(lang)}/${normalizeExerciseUrlSlug(activeMuscleExerciseRegion)}`}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-health-green/30 bg-health-green/5 px-4 py-3 transition hover:border-health-green/60 hover:bg-health-green/10"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-3 transition hover:border-ink/30 hover:bg-paper-deep/60 dark:bg-[#17140f]"
                   >
                     <div className="flex items-center gap-2 text-sm font-black text-ink dark:text-white">
                       <Dumbbell className="h-4 w-4 text-health-green" />

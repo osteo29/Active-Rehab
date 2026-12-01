@@ -757,3 +757,39 @@ html[lang='ar'] .hero-accent {
     animation: none !important;
   }
 }
+
+/* Phase progress: fills once when the page opens. */
+.phase-progress {
+  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: phaseFill 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes phaseFill {
+  from {
+    width: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* TEMP font comparison (removed before commit) */
+@font-face{font-family:'Almarai Display';src:url('/fonts/almarai-800-arabic.woff2') format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Archivo Black Display';src:url('/fonts/archivo-black-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal Display';src:url('/fonts/tajawal-800-arabic.woff2') format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Sora Display';src:url('/fonts/sora-700-latin.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex Arabic Display';src:url('/fonts/plex-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Plex Sans Display';src:url('/fonts/plex-sans-700-latin.woff2') format('woff2');font-weight:700;font-display:swap}
+
+html.font-2 .display{font-family:'Sora Display',var(--font-sans)!important;letter-spacing:-0.02em}
+html.font-2[lang='ar'] .display{font-family:'Tajawal Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.16}
+
+html.font-3 .display{font-family:'Archivo Black Display',var(--font-sans)!important;letter-spacing:-0.03em;font-weight:400}
+html.font-3[lang='ar'] .display{font-family:'Almarai Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.14;font-weight:800}
+
+html.font-4 .display{font-family:'Plex Sans Display',var(--font-sans)!important;letter-spacing:-0.03em}
+html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.16}

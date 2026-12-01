@@ -39,6 +39,13 @@ export default function App({
   const t = translations[lang];
   const {articles} = usePublishedArticles(lang);
 
+  // font-param (temporary comparison harness)
+  useEffect(() => {
+    const variant = new URLSearchParams(window.location.search).get('font');
+    document.documentElement.classList.remove('font-2', 'font-3', 'font-4');
+    if (variant && variant !== '1') document.documentElement.classList.add(`font-${variant}`);
+  }, []);
+
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
