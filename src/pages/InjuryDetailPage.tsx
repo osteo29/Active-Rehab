@@ -355,7 +355,7 @@ export default function InjuryDetailPage() {
 
   if (!injury) {
     return (
-      <PageLayout title={isAr ? 'جارٍ تحميل البروتوكول' : 'Loading protocol'} hideTitle wide flat>
+      <PageLayout title={isAr ? 'جارٍ تحميل البروتوكول' : 'Loading protocol'} hideTitle wide flat libraryNav>
         <div className={`${injuryPanelMuted} text-sm text-ink-soft dark:text-ink-soft/80`}>
           {isAr ? 'جارٍ تحميل تفاصيل الإصابة...' : 'Loading injury details...'}
         </div>
@@ -536,7 +536,7 @@ export default function InjuryDetailPage() {
         structuredData={structuredData}
         hreflangs={hreflangs}
       />
-      <PageLayout title={labels.title} hideTitle wide flat>
+      <PageLayout title={labels.title} hideTitle wide flat libraryNav>
         <div className="space-y-8 not-prose">
           <section className={injuryHeroShell}>
             <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
@@ -586,7 +586,7 @@ export default function InjuryDetailPage() {
                           totalPhases: phases.length || 3,
                         });
                       }}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-bold text-ink shadow-md transition hover:bg-[#d3aa54]"
+                      className="btn btn-gold inline-flex items-center gap-2 px-5 py-3 text-sm font-bold"
                     >
                       <Activity className="h-4 w-4" />
                       <span>
