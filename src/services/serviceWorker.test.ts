@@ -4,7 +4,7 @@ import {describe,it,expect,vi} from 'vitest';
 function harness(){
  const handlers:Record<string,(event:any)=>void>={};
  const cache={put:vi.fn(async()=>{}),addAll:vi.fn(async()=>{})};
- const caches={match:vi.fn(async(_request:any):Promise<Response|undefined>=>undefined),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['activerehab-v6','physiohub-v6','another-app','activerehab-v7']),delete:vi.fn(async(_key:string)=>true)};
+ const caches={match:vi.fn(async(_request:any):Promise<Response|undefined>=>undefined),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['activerehab-v6','physiohub-v6','another-app','activerehab-v8']),delete:vi.fn(async(_key:string)=>true)};
  const fetch=vi.fn(async(_request:any):Promise<Response>=>new Response('network'));
  runInNewContext(readFileSync('public/sw.js','utf8'),{self:{location:{origin:'https://active.test'},addEventListener:(name:string,fn:any)=>{handlers[name]=fn},skipWaiting:vi.fn(),clients:{claim:vi.fn()}},caches,fetch,Response,URL});
  function request(path:string,navigation=false){let response:Promise<Response>|undefined;const waits:Promise<any>[]=[];handlers.fetch({request:{url:new URL(path,'https://active.test').href,method:'GET',mode:navigation?'navigate':'cors',headers:new Headers({accept:navigation?'text/html':'*/*'})},respondWith:(p:Promise<Response>)=>{response=p},waitUntil:(p:Promise<any>)=>waits.push(p)});return {response,waits}}

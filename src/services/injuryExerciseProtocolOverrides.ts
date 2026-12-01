@@ -229,23 +229,18 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Clearance from surgeon + physio"
         ],
         "exercises": [
-          "T-Agility Test Drills 4 -",
+          "T-Agility Test Drills",
           "Reactive Change-of-Direction",
-          "leg)",
           "Sport-Specific Drills"
         ],
         "exercisePlans": [
           {
-            "label": "T-Agility Test Drills 4 -",
+            "label": "T-Agility Test Drills",
             "sets": "6 sets Progressive speed increase over weeks"
           },
           {
             "label": "Reactive Change-of-Direction",
             "sets": "3 x 10 reps Controlled, then progress to reactive cues Plyometric Progression (single-"
-          },
-          {
-            "label": "leg)",
-            "sets": "3 x 8 reps Lateral hops, bounding, depth jumps - master each before progressing"
           },
           {
             "label": "Sport-Specific Drills",
@@ -282,7 +277,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "SLR (Flexion)",
           "Ankle Pumps",
           "Prone Knee Hang (extension)",
-          "Cryotherapy 15 -"
+          "Cryotherapy"
         ],
         "exercisePlans": [
           {
@@ -302,7 +297,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 5 min Achieve neutral 0° extension"
           },
           {
-            "label": "Cryotherapy 15 -",
+            "label": "Cryotherapy",
             "sets": "20 min every 2h Post-exercise swelling management"
           }
         ]
@@ -332,7 +327,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip Strengthening Circuit",
           "Abductors, extensors, external rotators TKE (band)",
           "Single-leg Balance",
-          "Stationary Bike 20 -"
+          "Stationary Bike"
         ],
         "exercisePlans": [
           {
@@ -356,7 +351,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 30 sec Eyes open then closed, unstable surface progression"
           },
           {
-            "label": "Stationary Bike 20 -",
+            "label": "Stationary Bike",
             "sets": "30 min No pain, moderate resistance"
           }
         ]
@@ -577,7 +572,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip Abduction (side-lying)",
           "Hip External Rotation (clamshell)",
           "Quad Sets + Biofeedback",
-          "Stationary Bike (pain-free range) 15 -"
+          "Stationary Bike (pain-free range)"
         ],
         "exercisePlans": [
           {
@@ -597,7 +592,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps VMO focus, biofeedback if available"
           },
           {
-            "label": "Stationary Bike (pain-free range) 15 -",
+            "label": "Stationary Bike (pain-free range)",
             "sets": "20 min High seat to limit flexion load"
           }
         ]
@@ -1074,7 +1069,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Leg Press",
           "Step-downs",
           "Single-leg Balance",
-          "Cycling outdoors 20 -",
+          "Cycling outdoors",
           "Pool Walking"
         ],
         "exercisePlans": [
@@ -1091,7 +1086,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec Eyes open then closed"
           },
           {
-            "label": "Cycling outdoors 20 -",
+            "label": "Cycling outdoors",
             "sets": "30 min Low impact, excellent for ROM and strength"
           },
           {
@@ -1321,7 +1316,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full training pain-free",
           "Race participation"
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -1458,7 +1454,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -1474,7 +1470,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -1593,7 +1589,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -1609,7 +1605,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -1728,7 +1724,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -1744,7 +1740,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -1860,7 +1856,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain controlled to ≤4/10 during exercise",
           "Walking 20 min without significant pain increase",
           "Patient engaged with self-management education"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -1879,7 +1876,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Walking 45 min without limiting pain",
           "Stair use with reciprocal pattern and controlled descent",
           "WOMAC pain sub-score improved ≥30%"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -1895,11 +1893,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Annual review - monitor radiographic and functional progression"
         ],
         "exercises": [
-          "• Pain ≥7/10 despite 3 -"
+          "Pain ≥7/10 despite"
         ],
         "exercisePlans": [
           {
-            "label": "• Pain ≥7/10 despite 3 -",
+            "label": "Pain ≥7/10 despite",
             "sets": "6 months optimal conservative management • Significant functional limitation in daily life • Radiographic Grade III - IV OA with clinical correlation • Zhang W et al. (2008). EULAR evidence-based recommendations for the diagnosis and management of hip OA. Ann Rheum Dis. • Fransen M et al. (2014). Exercise for osteoarthritis of the hip. Cochrane Database Syst Rev. • Bennell KL & Hinman RS. (2011). A review of the clinical evidence for exercise in osteoarthritis of the hip and knee. J Sci Med Sport. • National Institute for Health and Care Excellence. (2022). Osteoarthritis: care and management. NICE Guideline NG226."
           }
         ]
@@ -1912,12 +1910,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Load Management & Symptom Control",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Strengthening & Graduated Return",
-        "duration": "Week 4 - 12"
+        "duration": "Week 4 - 12",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -1931,7 +1931,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hirano A et al. (2002). Magnetic resonance imaging of Osgood-Schlatter disease. Skeletal Radiol.",
           "Ladenhauf HN et al. (2020). Osgood-Schlatter disease: a 2020 update of a common knee condition in children. Curr Opin Pediatr.",
           "Smith JM & Bhimji SS. (2021). Osgood-Schlatter disease. StatPearls."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -1961,7 +1962,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -1977,7 +1978,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -2288,7 +2289,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -2304,7 +2305,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -2552,7 +2553,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -2568,7 +2569,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -2685,8 +2686,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Pendulums",
-          "Elbow and wrist ROM",
-          "free)"
+          "Elbow and wrist ROM"
         ],
         "exercisePlans": [
           {
@@ -2696,10 +2696,6 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           {
             "label": "Elbow and wrist ROM",
             "sets": "3 x 20 reps Maintain distal function Isometric shoulder muscles (pain-"
-          },
-          {
-            "label": "free)",
-            "sets": "3 x 10 reps Below painful range"
           }
         ]
       },
@@ -2796,7 +2792,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -2812,7 +2808,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -2931,7 +2927,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -2947,7 +2943,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -3066,7 +3062,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Isometric Activation (primary muscle group)",
           "Adjacent Joint ROM",
           "Gentle Aerobic Conditioning (pain-free mode)",
-          "Cryotherapy / Compression 15 -"
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -3082,7 +3078,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Bike, pool, or arm ergometer - based on injury site"
           },
           {
-            "label": "Cryotherapy / Compression 15 -",
+            "label": "Cryotherapy / Compression",
             "sets": "20 min x 3 - 4/day Oedema and pain management"
           }
         ]
@@ -3465,10 +3461,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Plantar Fascia Stretch (intrinsic)",
-          "activity Calf Stretching (gastrocnemius)",
+          "Calf Stretching (gastrocnemius)",
           "Towel / Marble Scrunches",
           "Short Foot Exercise",
-          "Ice Massage 5 -"
+          "Ice Massage"
         ],
         "exercisePlans": [
           {
@@ -3476,7 +3472,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 30 sec each foot Pull toes back before stepping - pre-"
           },
           {
-            "label": "activity Calf Stretching (gastrocnemius)",
+            "label": "Calf Stretching (gastrocnemius)",
             "sets": "3 x 45 sec each Knee straight - reduce tension on fascia"
           },
           {
@@ -3488,7 +3484,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, 5 sec hold Arch activation - dome the foot without curling toes"
           },
           {
-            "label": "Ice Massage 5 -",
+            "label": "Ice Massage",
             "sets": "10 min Frozen water bottle rolling - post activity"
           }
         ]
@@ -3601,7 +3597,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Ankle ROM (AROM all planes)",
-          "Ankle Pumps Every hour,",
+          "Ankle Pumps Every hour",
           "Calf Raises (bilateral, seated)",
           "Pool Walking"
         ],
@@ -3611,7 +3607,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps each direction Alphabet tracing - restore dorsiflexion priority"
           },
           {
-            "label": "Ankle Pumps Every hour,",
+            "label": "Ankle Pumps Every hour",
             "sets": "20 reps Oedema management - elevation between sessions"
           },
           {
@@ -3648,7 +3644,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Peroneal Strengthening (band eversion)",
           "Single-leg Balance",
           "Step-ups and Step-downs",
-          "Stationary Bike 20 -"
+          "Stationary Bike"
         ],
         "exercisePlans": [
           {
@@ -3668,7 +3664,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Functional loading - eccentric control"
           },
           {
-            "label": "Stationary Bike 20 -",
+            "label": "Stationary Bike",
             "sets": "30 min Cardiovascular and ROM"
           }
         ]
@@ -3694,7 +3690,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Single-leg Calf Raises",
           "Plyometrics",
-          "directional Agility Drills"
+          "Agility Drills"
         ],
         "exercisePlans": [
           {
@@ -3706,7 +3702,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Bilateral → unilateral, sagittal → multi-"
           },
           {
-            "label": "directional Agility Drills",
+            "label": "Agility Drills",
             "sets": "3 sets Sport-specific cutting and direction changes"
           }
         ]
@@ -3740,9 +3736,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Isometric Eversion (band, mid-range)",
-          "band - immediate analgesic effect Isometric Plantarflexion (wall)",
+          "Isometric Plantarflexion (wall)",
           "provoking pain Single-leg Balance (stable surface)",
-          "stress Bike / Swimming 20 -"
+          "Bike / Swimming"
         ],
         "exercisePlans": [
           {
@@ -3750,7 +3746,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 45 sec, 70 - 80% effort Foot on floor, push outward against fixed"
           },
           {
-            "label": "band - immediate analgesic effect Isometric Plantarflexion (wall)",
+            "label": "Isometric Plantarflexion (wall)",
             "sets": "5 x 45 sec Maintain tendon activation without"
           },
           {
@@ -3758,7 +3754,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec Proprioceptive loading with minimal tendon"
           },
           {
-            "label": "stress Bike / Swimming 20 -",
+            "label": "Bike / Swimming",
             "sets": "30 min Maintain cardiovascular fitness - low peroneal load"
           }
         ]
@@ -3786,8 +3782,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Eversion with Resistance Band (slow tempo)",
           "standard for tendinopathy Single-leg Calf Raises (eversion bias)",
-          "loads peroneus longus Resisted Plantarflexion/Eversion (Theraband)",
-          "loading pattern Step-up with Lateral Load",
+          "Resisted Plantarflexion/Eversion (Theraband)",
+          "Step-up with Lateral Load",
           "Single-leg Balance (foam)"
         ],
         "exercisePlans": [
@@ -3800,11 +3796,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 12 reps, slow eccentric Roll off the lateral border of foot at top -"
           },
           {
-            "label": "loads peroneus longus Resisted Plantarflexion/Eversion (Theraband)",
+            "label": "Resisted Plantarflexion/Eversion (Theraband)",
             "sets": "3 x 15 reps Combined motion - functional peroneal"
           },
           {
-            "label": "loading pattern Step-up with Lateral Load",
+            "label": "Step-up with Lateral Load",
             "sets": "3 x 12 reps each Functional closed chain peroneal activation"
           },
           {
@@ -3839,12 +3835,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
         ],
         "exercises": [
-          "Lateral Bounds (bilateral ® unilateral)",
+          "Lateral Bounds (bilateral → unilateral)",
           "peroneal control Agility Ladder (lateral patterns)"
         ],
         "exercisePlans": [
           {
-            "label": "Lateral Bounds (bilateral ® unilateral)",
+            "label": "Lateral Bounds (bilateral → unilateral)",
             "sets": "3 x 10 reps each Energy storage loading - land softly with"
           },
           {
@@ -3885,8 +3881,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Isometric Tibialis Posterior (arch doming)",
-          "curling toes, sub-maximal Seated Calf Raises (bilateral)",
-          "acute phase Ankle Pumps & AROM",
+          "Seated Calf Raises (bilateral)",
+          "Ankle Pumps & AROM",
           "Pool Walking / Hydrotherapy"
         ],
         "exercisePlans": [
@@ -3895,11 +3891,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps, 10 sec hold Short foot exercise - dome arch without"
           },
           {
-            "label": "curling toes, sub-maximal Seated Calf Raises (bilateral)",
+            "label": "Seated Calf Raises (bilateral)",
             "sets": "3 x 20 reps Low load - avoid full single-leg load in"
           },
           {
-            "label": "acute phase Ankle Pumps & AROM",
+            "label": "Ankle Pumps & AROM",
             "sets": "3 x 20 reps each Maintain ankle mobility and reduce oedema"
           },
           {
@@ -3930,11 +3926,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Single-leg Heel Raise (eccentric focus)",
-          "intervention for PTTD Tibialis Posterior Resistance (band)",
-          "mirrors function of TP Short Foot / Arch Doming",
-          "medial longitudinal arch Step-up with Arch Control",
+          "PTTD Tibialis Posterior Resistance (band)",
+          "TP Short Foot / Arch Doming",
+          "Step-up with Arch Control",
           "height Single-leg Balance (arch awareness)",
-          "foam/unstable surface Hip Abductor & Glute Strengthening"
+          "Hip Abductor & Glute Strengthening"
         ],
         "exercisePlans": [
           {
@@ -3942,15 +3938,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 15 reps, slow 4-sec lowering Eccentric tibialis posterior loading - key"
           },
           {
-            "label": "intervention for PTTD Tibialis Posterior Resistance (band)",
+            "label": "PTTD Tibialis Posterior Resistance (band)",
             "sets": "3 x 20 reps Inversion + plantarflexion combined -"
           },
           {
-            "label": "mirrors function of TP Short Foot / Arch Doming",
+            "label": "TP Short Foot / Arch Doming",
             "sets": "3 x 20 reps, 5 sec hold Activate intrinsic foot muscles - support"
           },
           {
-            "label": "medial longitudinal arch Step-up with Arch Control",
+            "label": "Step-up with Arch Control",
             "sets": "3 x 15 reps each Functional loading with cue to maintain arch"
           },
           {
@@ -3958,7 +3954,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec Maintain arch position - progress to"
           },
           {
-            "label": "foam/unstable surface Hip Abductor & Glute Strengthening",
+            "label": "Hip Abductor & Glute Strengthening",
             "sets": "3 x 15 reps Reduce tibial internal rotation - reduce TP tendon stress"
           }
         ]
@@ -4035,8 +4031,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Ankle AROM (pain-free range)",
           "forced inversion Intrinsic Foot Strengthening (towel scrunches)",
-          "offloading subtalar joint Single-leg Balance (stable)",
-          "wobble Cryotherapy / Compression"
+          "Single-leg Balance (stable)",
+          "Cryotherapy / Compression"
         ],
         "exercisePlans": [
           {
@@ -4048,11 +4044,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Maintain foot muscle activation while"
           },
           {
-            "label": "offloading subtalar joint Single-leg Balance (stable)",
+            "label": "Single-leg Balance (stable)",
             "sets": "3 x 30 sec Proprioceptive activation - avoid inversion"
           },
           {
-            "label": "wobble Cryotherapy / Compression",
+            "label": "Cryotherapy / Compression",
             "sets": "15 min x 3 - 4/day Sinus tarsi oedema and inflammation management"
           }
         ]
@@ -4081,10 +4077,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Peroneal Eversion (band)",
           "subtalar control Calf Raises (bilateral then unilateral)",
-          "position Short Foot / Arch Doming",
+          "Short Foot / Arch Doming",
           "Single-leg Balance (foam pad)",
-          "perturbation Step-up and Step-down",
-          "controlled range Hip and Glute Strengthening"
+          "Step-up and Step-down",
+          "Hip and Glute Strengthening"
         ],
         "exercisePlans": [
           {
@@ -4096,7 +4092,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Full ROM - maintain subtalar neutral"
           },
           {
-            "label": "position Short Foot / Arch Doming",
+            "label": "Short Foot / Arch Doming",
             "sets": "3 x 20 reps Intrinsic support for midtarsal stability"
           },
           {
@@ -4104,11 +4100,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec Subtalar proprioception - progress to"
           },
           {
-            "label": "perturbation Step-up and Step-down",
+            "label": "Step-up and Step-down",
             "sets": "3 x 15 reps each Functional closed chain loading in"
           },
           {
-            "label": "controlled range Hip and Glute Strengthening",
+            "label": "Hip and Glute Strengthening",
             "sets": "3 x 15 reps Reduce excessive pronation forces through the subtalar joint"
           }
         ]
@@ -4137,17 +4133,17 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Lee KB et al. (2008). Subtalar arthroscopy for sinus tarsi syndrome. Arthroscopy."
         ],
         "exercises": [
-          "at week 14 Lateral Agility Drills",
-          "sinus tarsi pain Plyometric Hopping (bilateral ® unilateral)",
+          "Lateral Agility Drills",
+          "sinus tarsi pain Plyometric Hopping (bilateral → unilateral)",
           "Sport-Specific Training Progressive sessions Full sport with ankle support until"
         ],
         "exercisePlans": [
           {
-            "label": "at week 14 Lateral Agility Drills",
+            "label": "Lateral Agility Drills",
             "sets": "3 x 4 sets Controlled direction changes - monitor"
           },
           {
-            "label": "sinus tarsi pain Plyometric Hopping (bilateral ® unilateral)",
+            "label": "sinus tarsi pain Plyometric Hopping (bilateral → unilateral)",
             "sets": "3 x 10 reps Gradual energy storage loading"
           },
           {
@@ -4187,7 +4183,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "upper body weights Stationary Bike (unaffected leg)",
-          "loading Hip Strengthening (side-lying)"
+          "Hip Strengthening (side-lying)"
         ],
         "exercisePlans": [
           {
@@ -4195,7 +4191,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "20 min Cardiovascular maintenance - no foot"
           },
           {
-            "label": "loading Hip Strengthening (side-lying)",
+            "label": "Hip Strengthening (side-lying)",
             "sets": "3 x 20 reps Prevent deconditioning - maintain proximal strength"
           }
         ]
@@ -4225,9 +4221,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Pool Walking (aquatic WB)",
           "permitted Ankle AROM (all planes)",
-          "eversion - avoid forced inversion Bilateral Calf Raises",
-          "weight bearing through forefoot Peroneal Strengthening (band)",
-          "zone II Single-leg Balance (stable)"
+          "Bilateral Calf Raises",
+          "Peroneal Strengthening (band)",
+          "II Single-leg Balance (stable)"
         ],
         "exercisePlans": [
           {
@@ -4239,15 +4235,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps each Restore dorsiflexion, plantarflexion,"
           },
           {
-            "label": "eversion - avoid forced inversion Bilateral Calf Raises",
+            "label": "Bilateral Calf Raises",
             "sets": "3 x 20 reps Begin when FWB pain-free - progress"
           },
           {
-            "label": "weight bearing through forefoot Peroneal Strengthening (band)",
+            "label": "Peroneal Strengthening (band)",
             "sets": "3 x 20 reps Restore lateral foot stabilisers - protect"
           },
           {
-            "label": "zone II Single-leg Balance (stable)",
+            "label": "II Single-leg Balance (stable)",
             "sets": "3 x 30 sec Proprioception restoration - when FWB tolerated"
           }
         ]
@@ -4279,8 +4275,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Single-leg Calf Raises",
-          "flat surface, 10% weekly Lateral Band Walks",
-          "refracture zone Plyometric Hopping (bilateral ® unilateral)"
+          "Lateral Band Walks",
+          "refracture zone Plyometric Hopping (bilateral → unilateral)"
         ],
         "exercisePlans": [
           {
@@ -4288,11 +4284,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 15 reps Full ROM eccentric emphasis - symmetry target before running Walk-Run Progression Stage program Begin week 12 with surgeon clearance -"
           },
           {
-            "label": "flat surface, 10% weekly Lateral Band Walks",
+            "label": "Lateral Band Walks",
             "sets": "3 x 20 steps Peroneal and lateral foot stability - protect"
           },
           {
-            "label": "refracture zone Plyometric Hopping (bilateral ® unilateral)",
+            "label": "refracture zone Plyometric Hopping (bilateral → unilateral)",
             "sets": "3 x 10 reps Bilateral first - monitor lateral foot pain response Sport-Specific Drills Progressive sessions Cutting, pivoting - with carbon fibre plate insole support"
           }
         ]
@@ -4328,7 +4324,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Ankle Pumps (within boot)",
-          "oedema reduction Quad Sets & SLR",
+          "Quad Sets & SLR",
           "maintain fitness Hip Strengthening (unaffected + affected side)"
         ],
         "exercisePlans": [
@@ -4337,7 +4333,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "10 reps every hour Immediate post-op - DVT prevention and"
           },
           {
-            "label": "oedema reduction Quad Sets & SLR",
+            "label": "Quad Sets & SLR",
             "sets": "3 x 20 reps Maintain lower limb muscle activation while Upper Body Conditioning As tolerated Seated dumbbell work, arm ergometer -"
           },
           {
@@ -4369,10 +4365,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Ankle AROM - all planes",
-          "priority to normalise gait Pool Walking",
+          "Pool Walking",
           "FWB on land Bilateral Calf Raises (seated then standing)",
           "FWB pain-free Peroneal Eversion (band)",
-          "post fibula ORIF Single-leg Balance (stable)",
+          "ORIF Single-leg Balance (stable)",
           "Stationary Bike"
         ],
         "exercisePlans": [
@@ -4381,7 +4377,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps each Alphabet tracing - restore dorsiflexion as"
           },
           {
-            "label": "priority to normalise gait Pool Walking",
+            "label": "Pool Walking",
             "sets": "20 min Offloaded WB - ideal bridge from NWB to"
           },
           {
@@ -4393,7 +4389,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Lateral stabiliser strengthening - critical"
           },
           {
-            "label": "post fibula ORIF Single-leg Balance (stable)",
+            "label": "ORIF Single-leg Balance (stable)",
             "sets": "3 x 30 sec Begin week 8 - 10 when FWB achieved"
           },
           {
@@ -4429,10 +4425,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Single-leg Calf Raises",
-          "target before running Step-ups and Step-downs",
-          "strength >80% Plyometric Hopping",
-          "strength ³85% symmetry Agility Drills 3 -",
-          "3 -"
+          "Step-ups and Step-downs",
+          "Plyometric Hopping",
+          "Agility Drills"
         ],
         "exercisePlans": [
           {
@@ -4440,20 +4435,16 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 15 reps, eccentric Full ROM, slow 4-sec lowering - symmetry"
           },
           {
-            "label": "target before running Step-ups and Step-downs",
+            "label": "Step-ups and Step-downs",
             "sets": "3 x 15 reps each Eccentric quadriceps and calf control - functional loading Walk-Run Progression Stage program Begin week 12 - 14 with pain-free FWB and"
           },
           {
-            "label": "strength >80% Plyometric Hopping",
+            "label": "Plyometric Hopping",
             "sets": "3 x 10 reps Bilateral first - then unilateral when"
           },
           {
-            "label": "strength ³85% symmetry Agility Drills 3 -",
+            "label": "Agility Drills",
             "sets": "4 sets Shuttle runs, T-drill, lateral cuts - progressive speed Sport-Specific Training Progressive sessions Full sport return with ankle brace for first"
-          },
-          {
-            "label": "3 -",
-            "sets": "6 months"
           }
         ]
       }
@@ -4487,21 +4478,21 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Surgeon clearance for progressive WB at 6-week review"
         ],
         "exercises": [
-          "- begin day 1 Toe Splay (gentle)",
-          "while protecting hallux Knee and Hip ROM / Strengthening",
-          "phase Cryotherapy and Elevation"
+          "Toe Splay (gentle)",
+          "Knee and Hip ROM / Strengthening",
+          "Cryotherapy and Elevation"
         ],
         "exercisePlans": [
           {
-            "label": "- begin day 1 Toe Splay (gentle)",
+            "label": "Toe Splay (gentle)",
             "sets": "3 x 10 reps Lesser toe intrinsic activation - maintain"
           },
           {
-            "label": "while protecting hallux Knee and Hip ROM / Strengthening",
+            "label": "Knee and Hip ROM / Strengthening",
             "sets": "3 x 15 reps Maintain proximal strength during protected"
           },
           {
-            "label": "phase Cryotherapy and Elevation",
+            "label": "Cryotherapy and Elevation",
             "sets": "20 min x 4 - 6/day Oedema control - critical first 2 weeks"
           }
         ]
@@ -4530,10 +4521,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Hallux MTP Passive ROM (dorsiflexion)",
-          "restore Towel Scrunches / Marble Pickups",
-          "support Short Foot Exercise",
-          "windlass mechanism Bilateral Calf Raises",
-          "bilateral to unilateral Single-leg Balance"
+          "Towel Scrunches / Marble Pickups",
+          "Short Foot Exercise",
+          "Bilateral Calf Raises",
+          "Single-leg Balance"
         ],
         "exercisePlans": [
           {
@@ -4541,19 +4532,19 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, gentle Goal ³60° DF for normal gait - critical to"
           },
           {
-            "label": "restore Towel Scrunches / Marble Pickups",
+            "label": "Towel Scrunches / Marble Pickups",
             "sets": "3 x 20 reps Intrinsic foot muscle activation - arch"
           },
           {
-            "label": "support Short Foot Exercise",
+            "label": "Short Foot Exercise",
             "sets": "3 x 15 reps, 5 sec hold Arch doming - hallux contributes to"
           },
           {
-            "label": "windlass mechanism Bilateral Calf Raises",
+            "label": "Bilateral Calf Raises",
             "sets": "3 x 20 reps Through hallux loading - progress from"
           },
           {
-            "label": "bilateral to unilateral Single-leg Balance",
+            "label": "Single-leg Balance",
             "sets": "3 x 30 sec Proprioception and intrinsic loading with hallux in neutral Gait Retraining Walking sessions Heel-toe pattern with push-off through hallux - correct antalgic gait"
           }
         ]
@@ -4586,7 +4577,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Single-leg Calf Raises (full ROM through hallux)",
           "forefoot Hallux Strengthening (towel flexion)",
-          "pain-free Plyometric Hopping"
+          "Plyometric Hopping"
         ],
         "exercisePlans": [
           {
@@ -4598,7 +4589,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Flexor hallucis brevis activation - hallux abductor strength Walk-Run Progression Stage program Begin when 20 single-leg calf raises"
           },
           {
-            "label": "pain-free Plyometric Hopping",
+            "label": "Plyometric Hopping",
             "sets": "3 x 10 reps bilateral Bilateral first - monitor hallux MTP pain Sport-Specific Drills Progressive sessions Cutting and pivoting with appropriate footwear"
           }
         ]
@@ -4636,7 +4627,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Isometric Dorsiflexion (foot against wall)",
           "exercise Isometric Inversion (foot against fixed surface)",
-          "inversion + dorsiflexion Bike / Swimming 20 -",
+          "Bike / Swimming",
           "TA loading Calf Stretching (gastrocnemius)"
         ],
         "exercisePlans": [
@@ -4649,7 +4640,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 45 sec Combined tibialis anterior function -"
           },
           {
-            "label": "inversion + dorsiflexion Bike / Swimming 20 -",
+            "label": "Bike / Swimming",
             "sets": "30 min Cardiovascular maintenance with minimal"
           },
           {
@@ -4684,7 +4675,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "4-sec eccentric lowering Resisted Inversion (band)",
           "anterior action Heel Walking (forefoot elevated)",
           "progressive distance Step-down (heel control focus)",
-          "plantarflexion on descent Single-leg Balance"
+          "Single-leg Balance"
         ],
         "exercisePlans": [
           {
@@ -4704,7 +4695,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Eccentric tibialis anterior activity - controls"
           },
           {
-            "label": "plantarflexion on descent Single-leg Balance",
+            "label": "Single-leg Balance",
             "sets": "3 x 45 sec Proprioception - dorsiflexion control under load"
           }
         ]
@@ -4735,17 +4726,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Pogo Hops (bilateral)",
-          "pain-free",
           "Agility Ladder (high knee pattern)"
         ],
         "exercisePlans": [
           {
             "label": "Pogo Hops (bilateral)",
             "sets": "3 x 20 reps Dorsiflexion energy storage - fast elastic tibialis anterior loading Walk-Run Progression Stage program, 10% weekly Flat surface first - introduce hills after"
-          },
-          {
-            "label": "pain-free",
-            "sets": "20 min jog"
           },
           {
             "label": "Agility Ladder (high knee pattern)",
@@ -4786,15 +4772,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Ready for progressive strengthening"
         ],
         "exercises": [
-          "Walking (paced, flat surface) 10 -",
+          "Walking (paced, flat surface)",
           "normal spinal loading Knee-to-Chest Stretch (lumbar flexion)",
           "symptom-guide Cat-Camel (lumbar flexion/extension)",
           "synovial fluid circulation Prone Lying (extension bias if centralising)",
-          "with flexion Diaphragmatic Breathing"
+          "Diaphragmatic Breathing"
         ],
         "exercisePlans": [
           {
-            "label": "Walking (paced, flat surface) 10 -",
+            "label": "Walking (paced, flat surface)",
             "sets": "20 min x 2/day Best evidence for acute LBP - maintain"
           },
           {
@@ -4810,7 +4796,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 5 min McKenzie extension if pain peripheralises"
           },
           {
-            "label": "with flexion Diaphragmatic Breathing",
+            "label": "Diaphragmatic Breathing",
             "sets": "5 min x 3/day Reduce sympathetic nervous system activation - pain modulation"
           }
         ]
@@ -4840,12 +4826,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Dead Bug (contralateral arm/leg)",
-          "- maintain neutral spine throughout Bird Dog",
-          "spinal stabilisation Bridge (isometric ® dynamic)",
-          "activation Side Plank (modified ® full)",
-          "lumborum and obliques Prone Plank",
-          "spine maintained Hip Flexor Stretch",
-          "lordosis stress Walking Program (progressive)"
+          "Bird Dog",
+          "spinal stabilisation Bridge (isometric → dynamic)",
+          "activation Side Plank (modified → full)",
+          "Prone Plank",
+          "Hip Flexor Stretch",
+          "Walking Program (progressive)"
         ],
         "exercisePlans": [
           {
@@ -4853,27 +4839,27 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps each side Deep abdominal + transversus abdominis"
           },
           {
-            "label": "- maintain neutral spine throughout Bird Dog",
+            "label": "Bird Dog",
             "sets": "3 x 10 reps each side Multifidus + contralateral glute - isometric"
           },
           {
-            "label": "spinal stabilisation Bridge (isometric ® dynamic)",
+            "label": "spinal stabilisation Bridge (isometric → dynamic)",
             "sets": "3 x 15 reps Glute max + hamstrings - posterior chain"
           },
           {
-            "label": "activation Side Plank (modified ® full)",
+            "label": "activation Side Plank (modified → full)",
             "sets": "3 x 20 - 30 sec each Lateral core stability - quadratus"
           },
           {
-            "label": "lumborum and obliques Prone Plank",
+            "label": "Prone Plank",
             "sets": "3 x 20 - 30 sec Global core endurance - neutral lumbar"
           },
           {
-            "label": "spine maintained Hip Flexor Stretch",
+            "label": "Hip Flexor Stretch",
             "sets": "3 x 45 sec each Reduce anterior pelvic tilt - reduce lumbar"
           },
           {
-            "label": "lordosis stress Walking Program (progressive)",
+            "label": "Walking Program (progressive)",
             "sets": "30 min daily Best evidence intervention for LBP - graded increase"
           }
         ]
@@ -4906,9 +4892,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Romanian Deadlift (hip hinge)",
-          "lumbar spine Goblet Squat",
-          "functional loading progression Pallof Press (anti-rotation)",
-          "and work demands Step-ups and Lunges"
+          "Goblet Squat",
+          "Pallof Press (anti-rotation)",
+          "Step-ups and Lunges"
         ],
         "exercisePlans": [
           {
@@ -4916,15 +4902,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Teach hip-dominant lifting pattern - protect"
           },
           {
-            "label": "lumbar spine Goblet Squat",
+            "label": "Goblet Squat",
             "sets": "4 x 12 reps Full squat pattern with anterior load -"
           },
           {
-            "label": "functional loading progression Pallof Press (anti-rotation)",
+            "label": "Pallof Press (anti-rotation)",
             "sets": "3 x 12 reps each Trunk rotation control - functional sport"
           },
           {
-            "label": "and work demands Step-ups and Lunges",
+            "label": "Step-ups and Lunges",
             "sets": "3 x 12 reps each Unilateral loading - mirror real-world demands Sport/Work-Specific Training Progressive sessions Return to full demands with graduated loading protocol Self-Management Education Ongoing Exercise is medicine - daily movement as long-term strategy"
           }
         ]
@@ -5009,8 +4995,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Bridge Progressions",
           "Side Plank",
           "Sciatic Nerve Mobilisation (progressive)",
-          "tissue mobilisation Lumbar Rotation Stretches",
-          "Walking (progressive duration) 30 -"
+          "Lumbar Rotation Stretches",
+          "Walking (progressive duration)"
         ],
         "exercisePlans": [
           {
@@ -5034,11 +5020,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Seated slump ® standing ® walking neural"
           },
           {
-            "label": "tissue mobilisation Lumbar Rotation Stretches",
+            "label": "Lumbar Rotation Stretches",
             "sets": "3 x 30 sec each Restore rotation ROM - pain-guided"
           },
           {
-            "label": "Walking (progressive duration) 30 -",
+            "label": "Walking (progressive duration)",
             "sets": "45 min daily Best evidence for radiculopathy recovery"
           }
         ]
@@ -5074,9 +5060,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Romanian Deadlift (progressive load)",
-          "and recurrence prevention Back Squat / Goblet Squat",
-          "progress load weekly Pallof Press",
-          "spine protection Suitcase Carry / Farmers Walk"
+          "Back Squat / Goblet Squat",
+          "Pallof Press",
+          "Suitcase Carry / Farmers Walk"
         ],
         "exercisePlans": [
           {
@@ -5084,15 +5070,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Hip-dominant pattern - key for back health"
           },
           {
-            "label": "and recurrence prevention Back Squat / Goblet Squat",
+            "label": "Back Squat / Goblet Squat",
             "sets": "4 x 12 reps Full lower limb and spinal loading -"
           },
           {
-            "label": "progress load weekly Pallof Press",
+            "label": "Pallof Press",
             "sets": "3 x 12 reps Anti-rotation core strength - functional"
           },
           {
-            "label": "spine protection Suitcase Carry / Farmers Walk",
+            "label": "Suitcase Carry / Farmers Walk",
             "sets": "3 x 20 m each Lateral trunk stability under asymmetric load Sport/Work-Specific Training Progressive sessions Graduated return with technique coaching"
           }
         ]
@@ -5131,8 +5117,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Cervical Retraction (chin tucks)",
           "cervical retraction; key first exercise Cervical Retraction + Extension (if centralising)",
-          "centralises Neural Mobilisation - Median Nerve Slider",
-          "movement - gentle nerve gliding Cervical Collar (soft, short-term) Max 1 -"
+          "Neural Mobilisation - Median Nerve Slider",
+          "movement - gentle nerve gliding Cervical Collar (soft, short-term) Max"
         ],
         "exercisePlans": [
           {
@@ -5144,11 +5130,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps McKenzie extension direction if arm pain"
           },
           {
-            "label": "centralises Neural Mobilisation - Median Nerve Slider",
+            "label": "Neural Mobilisation - Median Nerve Slider",
             "sets": "3 x 10 reps each Wrist ext/flex with elbow + shoulder"
           },
           {
-            "label": "movement - gentle nerve gliding Cervical Collar (soft, short-term) Max 1 -",
+            "label": "movement - gentle nerve gliding Cervical Collar (soft, short-term) Max",
             "sets": "2 weeks Offload neural foramen - use sparingly to avoid deconditioning Upper Cervical Traction (manual) Per physiotherapist Opens neural foramen - often immediate symptom relief"
           }
         ]
@@ -5177,41 +5163,36 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Deep cervical flexor endurance improving"
         ],
         "exercises": [
-          "flexion)",
           "Cervical ROM - all planes",
-          "- symptom-guided Scapular Retraction (seated)",
-          "upper trap dominance Prone Y/T/W",
-          "muscular overload Neural Mobilisation (progressive)",
-          "symptoms allow Thoracic Extension Mobilisation",
-          "compensatory cervical stress Shoulder Shrugs + Strengthening"
+          "Scapular Retraction (seated)",
+          "Prone Y/T/W",
+          "Neural Mobilisation (progressive)",
+          "Thoracic Extension Mobilisation",
+          "Shoulder Shrugs + Strengthening"
         ],
         "exercisePlans": [
-          {
-            "label": "flexion)",
-            "sets": "3 x 10 reps, 10 sec hold Longus colli + longus capitis - use pressure biofeedback target 22 - 30 mmHg"
-          },
           {
             "label": "Cervical ROM - all planes",
             "sets": "3 x 15 reps Rotation, lateral flexion, flexion, extension"
           },
           {
-            "label": "- symptom-guided Scapular Retraction (seated)",
+            "label": "Scapular Retraction (seated)",
             "sets": "3 x 20 reps, 5 sec hold Lower and middle trapezius - reduce"
           },
           {
-            "label": "upper trap dominance Prone Y/T/W",
+            "label": "Prone Y/T/W",
             "sets": "3 x 12 reps Scapular stabilisers - reduces cervical"
           },
           {
-            "label": "muscular overload Neural Mobilisation (progressive)",
+            "label": "Neural Mobilisation (progressive)",
             "sets": "3 x 10 reps each Progression from sliders to tensioners as"
           },
           {
-            "label": "symptoms allow Thoracic Extension Mobilisation",
+            "label": "Thoracic Extension Mobilisation",
             "sets": "3 x 10 reps Restore thoracic kyphosis - reduce"
           },
           {
-            "label": "compensatory cervical stress Shoulder Shrugs + Strengthening",
+            "label": "Shoulder Shrugs + Strengthening",
             "sets": "3 x 15 reps Upper and lower trapezius balanced loading"
           }
         ]
@@ -5246,9 +5227,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Deep Neck Flexor Training (progressive load)",
-          "endurance improves Overhead Press (light ® moderate)",
-          "symptoms fully resolved Pull-ups / Lat Pulldown",
-          "- offloads cervical spine Deadlift (hip hinge pattern)"
+          "endurance improves Overhead Press (light → moderate)",
+          "Pull-ups / Lat Pulldown",
+          "offloads cervical spine Deadlift (hip hinge pattern)"
         ],
         "exercisePlans": [
           {
@@ -5256,15 +5237,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Add resistance or longer holds as"
           },
           {
-            "label": "endurance improves Overhead Press (light ® moderate)",
+            "label": "endurance improves Overhead Press (light → moderate)",
             "sets": "4 x 10 reps Begin below 90° - progress when arm"
           },
           {
-            "label": "symptoms fully resolved Pull-ups / Lat Pulldown",
+            "label": "Pull-ups / Lat Pulldown",
             "sets": "4 x 10 reps Scapular depression and retraction strength"
           },
           {
-            "label": "- offloads cervical spine Deadlift (hip hinge pattern)",
+            "label": "offloads cervical spine Deadlift (hip hinge pattern)",
             "sets": "4 x 10 reps Full spinal loading - after full symptom resolution Sport-Specific Training Progressive sessions Return to full demands with progressive cervical loading tolerance"
           }
         ]
@@ -5304,8 +5285,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pelvic Tilt (posterior tilt to neutral)",
           "shear force at slip level Dead Bug (modified - knees only)",
           "lumbar extension Bridge (isometric hold)",
-          "position Walking (paced, flat surface) 20 -",
-          "without provocative forces Hip Flexor Stretch"
+          "position Walking (paced, flat surface)",
+          "Hip Flexor Stretch"
         ],
         "exercisePlans": [
           {
@@ -5321,11 +5302,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps, 5 sec hold Posterior chain activation in neutral spine"
           },
           {
-            "label": "position Walking (paced, flat surface) 20 -",
+            "label": "position Walking (paced, flat surface)",
             "sets": "30 min daily Low-impact loading - maintain fitness"
           },
           {
-            "label": "without provocative forces Hip Flexor Stretch",
+            "label": "Hip Flexor Stretch",
             "sets": "3 x 45 sec each Tight hip flexors increase anterior pelvic tilt - worsen listhesis stress"
           }
         ]
@@ -5357,11 +5338,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Dead Bug (full progression)",
           "transversus abdominis co-activation Bird Dog (progression to loaded)",
-          "allow extension Side Plank (progression)",
-          "shear Prone Plank",
-          "stability Hip Strengthening Circuit",
-          "lumbopelvic stress Step-ups and Split Squat",
-          "spine maintained Stationary Bike / Pool Walking"
+          "Side Plank (progression)",
+          "Prone Plank",
+          "Hip Strengthening Circuit",
+          "Step-ups and Split Squat",
+          "Stationary Bike / Pool Walking"
         ],
         "exercisePlans": [
           {
@@ -5373,23 +5354,23 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps each Maintain neutral lumbar spine - do NOT"
           },
           {
-            "label": "allow extension Side Plank (progression)",
+            "label": "Side Plank (progression)",
             "sets": "3 x 30 - 45 sec each Lateral core - reduce rotational and lateral"
           },
           {
-            "label": "shear Prone Plank",
+            "label": "Prone Plank",
             "sets": "3 x 30 - 45 sec Global core endurance - key for spinal"
           },
           {
-            "label": "stability Hip Strengthening Circuit",
+            "label": "Hip Strengthening Circuit",
             "sets": "3 x 15 reps each Glute max, glute med, hamstrings - reduce"
           },
           {
-            "label": "lumbopelvic stress Step-ups and Split Squat",
+            "label": "Step-ups and Split Squat",
             "sets": "3 x 12 reps each Unilateral lower limb loading - neutral"
           },
           {
-            "label": "spine maintained Stationary Bike / Pool Walking",
+            "label": "Stationary Bike / Pool Walking",
             "sets": "30 min Cardiovascular conditioning - spine-friendly modalities"
           }
         ]
@@ -5427,9 +5408,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Romanian Deadlift (hip hinge)",
-          "lumbar throughout Trap Bar Deadlift",
-          "reduced shear force Leg Press",
-          "position Pallof Press (anti-rotation)"
+          "Trap Bar Deadlift",
+          "Leg Press",
+          "Pallof Press (anti-rotation)"
         ],
         "exercisePlans": [
           {
@@ -5437,15 +5418,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Hip-dominant loading - maintain neutral"
           },
           {
-            "label": "lumbar throughout Trap Bar Deadlift",
+            "label": "Trap Bar Deadlift",
             "sets": "4 x 10 reps Safer spinal loading than barbell deadlift -"
           },
           {
-            "label": "reduced shear force Leg Press",
+            "label": "Leg Press",
             "sets": "4 x 12 reps Axial loading in controlled spine-neutral"
           },
           {
-            "label": "position Pallof Press (anti-rotation)",
+            "label": "Pallof Press (anti-rotation)",
             "sets": "3 x 12 reps each Rotational core stability for sport-specific demands Sport-Specific Return Program Progressive stages Gradual return - avoid high-impact until 6 months symptom-free Core Maintenance Program 3 x per week lifelong Prevent deconditioning and recurrence - non-negotiable long-term"
           }
         ]
@@ -5486,8 +5467,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Cervical Retraction (chin tucks)",
           "scalene tension on brachial plexus Scalene Stretch (lateral cervical flexion + rotation)",
           "Pectoralis Minor Stretch (doorway)",
-          "costoclavicular space Scapular Retraction + Depression",
-          "opens thoracic outlet Diaphragmatic Breathing",
+          "Scapular Retraction + Depression",
+          "Diaphragmatic Breathing",
           "Neural Mobilisation - Median/Ulnar Sliders"
         ],
         "exercisePlans": [
@@ -5504,11 +5485,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec Key restriction in TOS - opens"
           },
           {
-            "label": "costoclavicular space Scapular Retraction + Depression",
+            "label": "Scapular Retraction + Depression",
             "sets": "3 x 20 reps, 5 sec hold First rib depression via lower trapezius -"
           },
           {
-            "label": "opens thoracic outlet Diaphragmatic Breathing",
+            "label": "Diaphragmatic Breathing",
             "sets": "5 min x 3/day Scalene muscles are accessory breathers - reduce overuse via diaphragm retraining"
           },
           {
@@ -5539,29 +5520,24 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Scapular position corrected at rest"
         ],
         "exercises": [
-          "flexion)",
-          "overload on brachial plexus Prone Y/T/W",
-          "depression and retraction Serratus Anterior - Wall Slide",
-          "costoclavicular space First Rib Mobilisation (self)",
+          "Prone Y/T/W",
+          "Serratus Anterior - Wall Slide",
+          "First Rib Mobilisation (self)",
           "reduces scalene attachment tension Thoracic Extension (foam roller)",
-          "compensatory cervical forward posture Brachial Plexus Neural Tensioner (progressive)",
-          "control Shoulder ER/IR Band (below 90°)"
+          "Brachial Plexus Neural Tensioner (progressive)",
+          "Shoulder ER/IR Band (below 90°)"
         ],
         "exercisePlans": [
           {
-            "label": "flexion)",
-            "sets": "3 x 10 reps, 10 sec hold Longus colli activation - reduces scalene"
-          },
-          {
-            "label": "overload on brachial plexus Prone Y/T/W",
+            "label": "Prone Y/T/W",
             "sets": "3 x 12 reps Lower and middle trapezius - scapular"
           },
           {
-            "label": "depression and retraction Serratus Anterior - Wall Slide",
+            "label": "Serratus Anterior - Wall Slide",
             "sets": "3 x 15 reps Upward scapular rotation - opens"
           },
           {
-            "label": "costoclavicular space First Rib Mobilisation (self)",
+            "label": "First Rib Mobilisation (self)",
             "sets": "3 x 10 reps Posterior depression of first rib via towel -"
           },
           {
@@ -5569,11 +5545,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Restore thoracic extension - reduces"
           },
           {
-            "label": "compensatory cervical forward posture Brachial Plexus Neural Tensioner (progressive)",
+            "label": "Brachial Plexus Neural Tensioner (progressive)",
             "sets": "3 x 10 reps Progress from slider to tensioner as symptoms allow - maintain symptom"
           },
           {
-            "label": "control Shoulder ER/IR Band (below 90°)",
+            "label": "Shoulder ER/IR Band (below 90°)",
             "sets": "3 x 20 reps Rotator cuff strength - maintain arm function without provoking TOS"
           }
         ]
@@ -5606,7 +5582,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Overhead Press (progressive)",
-          "as symptoms allow Pull-ups / Lat Pulldown"
+          "Pull-ups / Lat Pulldown"
         ],
         "exercisePlans": [
           {
@@ -5614,7 +5590,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Begin below 90° - increase range weekly"
           },
           {
-            "label": "as symptoms allow Pull-ups / Lat Pulldown",
+            "label": "Pull-ups / Lat Pulldown",
             "sets": "4 x 10 reps Scapular depression strength - opens thoracic outlet with each rep Sport-Specific Upper Body Loading Progressive sessions Throwing, swimming, racquet sport - graded return program Postural Maintenance Education Daily habit Workstation, sleep position, carrying habits - long-term self-management"
           }
         ]
@@ -5654,11 +5630,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Posterior Pelvic Tilt (supine)",
-          "canal; core activation without extension Knee-to-Chest Stretch (bilateral)",
-          "immediate symptom relief position Seated Lumbar Flexion (slumped)",
-          "Stationary Bike (slightly forward lean) 20 -",
-          "- reduces claudication vs treadmill Aquatic Walking (pool) 20 -",
-          "distance before symptom onset Abdominal Isometrics (supine)"
+          "Knee-to-Chest Stretch (bilateral)",
+          "Seated Lumbar Flexion (slumped)",
+          "Stationary Bike (slightly forward lean)",
+          "Aquatic Walking (pool)",
+          "Abdominal Isometrics (supine)"
         ],
         "exercisePlans": [
           {
@@ -5666,23 +5642,23 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, 5 sec hold Flatten lumbar lordosis - opens spinal"
           },
           {
-            "label": "canal; core activation without extension Knee-to-Chest Stretch (bilateral)",
+            "label": "Knee-to-Chest Stretch (bilateral)",
             "sets": "3 x 45 sec Lumbar flexion - opens posterior canal;"
           },
           {
-            "label": "immediate symptom relief position Seated Lumbar Flexion (slumped)",
+            "label": "Seated Lumbar Flexion (slumped)",
             "sets": "3 x 20 reps Canal opening position - useful rest position for symptom relief during walking"
           },
           {
-            "label": "Stationary Bike (slightly forward lean) 20 -",
+            "label": "Stationary Bike (slightly forward lean)",
             "sets": "30 min Flexion-biased cardiovascular conditioning"
           },
           {
-            "label": "- reduces claudication vs treadmill Aquatic Walking (pool) 20 -",
+            "label": "Aquatic Walking (pool)",
             "sets": "30 min Offloaded walking - allows greater"
           },
           {
-            "label": "distance before symptom onset Abdominal Isometrics (supine)",
+            "label": "Abdominal Isometrics (supine)",
             "sets": "3 x 15 reps, 10 sec hold Transversus abdominis - stabilise spine in flexion-neutral position"
           }
         ]
@@ -5713,10 +5689,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Dead Bug (neutral pelvis)",
-          "maintain posterior pelvic tilt throughout Side-lying Hip Abduction",
+          "Side-lying Hip Abduction",
           "and claudication pattern Bridge (progression to single-leg)",
-          "neutral/flexion bias Sit-to-Stand Progression",
-          "critical for independence Treadmill Walking (slight incline forward lean) 15 -",
+          "Sit-to-Stand Progression",
+          "critical for independence Treadmill Walking (slight incline forward lean)",
           "Leg Press (bilateral, 60 - 90°)",
           "extension loading Cycling (recumbent or upright lean forward)"
         ],
@@ -5726,7 +5702,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Transversus abdominis + multifidus -"
           },
           {
-            "label": "maintain posterior pelvic tilt throughout Side-lying Hip Abduction",
+            "label": "Side-lying Hip Abduction",
             "sets": "3 x 20 reps Glute medius - reduces lateral trunk shift"
           },
           {
@@ -5734,11 +5710,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Posterior chain - glute max activation in"
           },
           {
-            "label": "neutral/flexion bias Sit-to-Stand Progression",
+            "label": "Sit-to-Stand Progression",
             "sets": "3 x 15 reps Functional quad and glute strengthening -"
           },
           {
-            "label": "critical for independence Treadmill Walking (slight incline forward lean) 15 -",
+            "label": "critical for independence Treadmill Walking (slight incline forward lean)",
             "sets": "30 min Reduce lumbar extension moment - increases walking tolerance vs flat treadmill"
           },
           {
@@ -5780,12 +5756,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "measurements. Arch Phys Med Rehabil."
         ],
         "exercises": [
-          "stenosis Pool Walking / Swimming (non-freestyle) 30 -",
+          "Pool Walking / Swimming (non-freestyle)",
           "plank, dead bug, bridge Balance Training (single-leg, foam)"
         ],
         "exercisePlans": [
           {
-            "label": "stenosis Pool Walking / Swimming (non-freestyle) 30 -",
+            "label": "Pool Walking / Swimming (non-freestyle)",
             "sets": "45 min Sustained pain-free cardiovascular loading - lifelong recommendation Progressive Core Endurance Program 3 x week Maintain canal-opening muscle support -"
           },
           {
@@ -5829,9 +5805,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Knee-to-Chest Stretches (single + bilateral)",
           "pain-relief position Lumbar Rotation Stretch (supine hook-lying)",
-          "barrier, do not force Cat-Camel",
-          "- improve synovial fluid circulation Posterior Pelvic Tilt (standing, wall)",
-          "facets Walking (paced) 15 -"
+          "Cat-Camel",
+          "improve synovial fluid circulation Posterior Pelvic Tilt (standing, wall)",
+          "Walking (paced)"
         ],
         "exercisePlans": [
           {
@@ -5843,15 +5819,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 30 sec each Gentle facet mobilisation - stop at pain"
           },
           {
-            "label": "barrier, do not force Cat-Camel",
+            "label": "Cat-Camel",
             "sets": "3 x 10 reps Segmental lumbar flexion/extension mobility"
           },
           {
-            "label": "- improve synovial fluid circulation Posterior Pelvic Tilt (standing, wall)",
+            "label": "improve synovial fluid circulation Posterior Pelvic Tilt (standing, wall)",
             "sets": "3 x 20 reps Reduce lumbar lordosis - offload posterior"
           },
           {
-            "label": "facets Walking (paced) 15 -",
+            "label": "Walking (paced)",
             "sets": "20 min x 2/day Controlled loading - better than rest; use pain as guide"
           }
         ]
@@ -5881,11 +5857,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Dead Bug (full progression)",
-          "posterior pelvic tilt throughout Bird Dog",
-          "dynamic stabilisation Side Plank",
-          "joints Hip Flexor Stretch (kneeling)",
+          "Bird Dog",
+          "Side Plank",
+          "Hip Flexor Stretch (kneeling)",
           "facet compression Glute Strengthening (bridge, hip thrust)",
-          "facet joint load Lumbar Rotation Mobility (standing)",
+          "Lumbar Rotation Mobility (standing)",
           "pain allows Walking (progressive duration)"
         ],
         "exercisePlans": [
@@ -5894,15 +5870,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps each Deep stabiliser activation - maintain"
           },
           {
-            "label": "posterior pelvic tilt throughout Bird Dog",
+            "label": "Bird Dog",
             "sets": "3 x 10 reps each Multifidus + contralateral glute - facet joint"
           },
           {
-            "label": "dynamic stabilisation Side Plank",
+            "label": "Side Plank",
             "sets": "3 x 30 - 45 sec each Lateral core - reduce lateral shear on facet"
           },
           {
-            "label": "joints Hip Flexor Stretch (kneeling)",
+            "label": "Hip Flexor Stretch (kneeling)",
             "sets": "3 x 45 sec each Tight psoas increases lumbar lordosis and"
           },
           {
@@ -5910,7 +5886,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Posterior pelvic tilt via glute max - reduces"
           },
           {
-            "label": "facet joint load Lumbar Rotation Mobility (standing)",
+            "label": "Lumbar Rotation Mobility (standing)",
             "sets": "3 x 15 reps each Progressive facet joint loading in rotation as"
           },
           {
@@ -5948,8 +5924,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Romanian Deadlift",
-          "posterior chain loading Goblet Squat",
-          "tolerance improves Pallof Press"
+          "Goblet Squat",
+          "Pallof Press"
         ],
         "exercisePlans": [
           {
@@ -5957,11 +5933,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Hip hinge - protect lumbar facets via"
           },
           {
-            "label": "posterior chain loading Goblet Squat",
+            "label": "Goblet Squat",
             "sets": "4 x 12 reps Full squat - progress load as facet"
           },
           {
-            "label": "tolerance improves Pallof Press",
+            "label": "Pallof Press",
             "sets": "3 x 12 reps each Anti-rotation - protect facets from rotational overload in sport Sport-Specific Training Progressive sessions Gradual return with technique coaching - avoid end-range extension under load"
           }
         ]
@@ -6002,7 +5978,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Posterior Pelvic Tilt (supine)",
           "Clamshell (band)",
           "posterior oblique sling system Inner Range Quad (SLR in slight flexion)",
-          "pelvic instability Side-lying Hip Abduction",
+          "Side-lying Hip Abduction",
           "activation Walking (short, even surfaces)"
         ],
         "exercisePlans": [
@@ -6019,7 +5995,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps VMO + hip stabiliser activation - reduce"
           },
           {
-            "label": "pelvic instability Side-lying Hip Abduction",
+            "label": "Side-lying Hip Abduction",
             "sets": "3 x 20 reps Anterior oblique and posterior oblique sling"
           },
           {
@@ -6051,19 +6027,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Full return to daily activities"
         ],
         "exercises": [
-          "maintained)",
           "force closure maintained throughout Bridge + Hip Abduction (clamshell at top)",
           "contralateral latissimus dorsi Side Plank (progression to abduction at top)",
-          "contralateral hip adductors Hip Thrust (heavy)",
-          "strengthening exercise Pallof Press",
+          "Hip Thrust (heavy)",
+          "Pallof Press",
           "Step-up (lateral and forward)",
           "SIJ pain response Walking (progressive)"
         ],
         "exercisePlans": [
-          {
-            "label": "maintained)",
-            "sets": "3 x 10 reps TA co-contraction with limb movement -"
-          },
           {
             "label": "force closure maintained throughout Bridge + Hip Abduction (clamshell at top)",
             "sets": "3 x 15 reps Posterior oblique sling - glute max +"
@@ -6073,11 +6044,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 30 sec each Anterior oblique sling - obliques +"
           },
           {
-            "label": "contralateral hip adductors Hip Thrust (heavy)",
+            "label": "Hip Thrust (heavy)",
             "sets": "3 x 15 reps Glute max loading - key posterior sling"
           },
           {
-            "label": "strengthening exercise Pallof Press",
+            "label": "Pallof Press",
             "sets": "3 x 12 reps each Rotational SIJ stability under controlled load"
           },
           {
@@ -6118,7 +6089,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Single-leg Romanian Deadlift",
-          "master form before heavy loading Lateral Lunge"
+          "Lateral Lunge"
         ],
         "exercisePlans": [
           {
@@ -6126,7 +6097,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Posterior sling under unilateral load -"
           },
           {
-            "label": "master form before heavy loading Lateral Lunge",
+            "label": "Lateral Lunge",
             "sets": "4 x 12 reps each Frontal plane hip loading - SIJ compression in adduction Running Progression Stage program Begin when single-leg hop pain-free - straight then curves Sport-Specific Training Progressive sessions Gradual return - continue SIJ belt for first 4 weeks of sport Maintenance Sling Program 3 x per week Lifelong exercise habit - SIJ relies on muscle not ligament for stability"
           }
         ]
@@ -6156,7 +6127,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Deep gluteal pain ≤3/10 with sitting 20+ min",
           "No acute sciatic radiation during daily activities",
           "Piriformis stretch tolerated without nerve pain"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -6175,7 +6147,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Sitting tolerance ≥45 min without pain",
           "Deep gluteal pain ≤1/10 with all Phase 2 exercises",
           "Hip ER strength ≥80% symmetry"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -6196,7 +6169,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hopayian K et al. (2010). The clinical features of the piriformis syndrome: a systematic review. Eur Spine J.",
           "Boyajian-O'Neill LA et al. (2008). Diagnosis and management of piriformis syndrome. J Am Osteopath Assoc.",
           "Fishman LM et al. (2002). Piriformis syndrome: diagnosis, treatment, and outcome - a 10-year study. Arch Phys Med Rehabil."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -6234,8 +6208,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Cervical Retraction (chin tucks)",
           "correction Cervical AROM (rotation, lateral flexion)",
-          "range; restore full ROM progressively Scapular Retraction + Depression",
-          "cervical facet loading Heat + Soft Tissue Therapy 10 -"
+          "ROM progressively Scapular Retraction + Depression",
+          "Heat + Soft Tissue Therapy"
         ],
         "exercisePlans": [
           {
@@ -6247,11 +6221,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps each Pain-guided - move into comfortable"
           },
           {
-            "label": "range; restore full ROM progressively Scapular Retraction + Depression",
+            "label": "ROM progressively Scapular Retraction + Depression",
             "sets": "3 x 20 reps, 5 sec hold Reduce upper trapezius dominance and"
           },
           {
-            "label": "cervical facet loading Heat + Soft Tissue Therapy 10 -",
+            "label": "Heat + Soft Tissue Therapy",
             "sets": "15 min pre-exercise Reduce periarticular muscle spasm - improve mobility of treatment session Pillow Adjustment Education Immediate Correct sleeping position - avoid excessive cervical extension or lateral flexion overnight"
           }
         ]
@@ -6282,10 +6256,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Deep Cervical Flexor Training (CCFT)",
           "avoid SCM substitution Cervical Rotation AROM (progressive)",
-          "- facet joint mobility maintenance Cervical Lateral Flexion Stretch",
-          "stretch - reduce facet compression Prone Y/T/W",
+          "Cervical Lateral Flexion Stretch",
+          "Prone Y/T/W",
           "tension Thoracic Extension (foam roller, towel)",
-          "compensatory cervical facet loading Isometric Cervical Strengthening (multi-directional)"
+          "Isometric Cervical Strengthening (multi-directional)"
         ],
         "exercisePlans": [
           {
@@ -6297,11 +6271,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps each Progress to end-range as symptoms allow"
           },
           {
-            "label": "- facet joint mobility maintenance Cervical Lateral Flexion Stretch",
+            "label": "Cervical Lateral Flexion Stretch",
             "sets": "3 x 45 sec each Contralateral scalene and levator scapulae"
           },
           {
-            "label": "stretch - reduce facet compression Prone Y/T/W",
+            "label": "Prone Y/T/W",
             "sets": "3 x 12 reps Lower and middle trapezius - reduce compensatory upper cervical muscle"
           },
           {
@@ -6309,7 +6283,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Restore thoracic mobility - reduces"
           },
           {
-            "label": "compensatory cervical facet loading Isometric Cervical Strengthening (multi-directional)",
+            "label": "Isometric Cervical Strengthening (multi-directional)",
             "sets": "3 x 10 reps, 5 sec hold Flexion, extension, rotation resistance - cervical muscle endurance"
           }
         ]
@@ -6345,17 +6319,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "DCF Training (progressive)",
-          "build to",
           "Overhead Press (progressive load)"
         ],
         "exercisePlans": [
           {
             "label": "DCF Training (progressive)",
             "sets": "4 x 10 reps Progress hold duration and resistance -"
-          },
-          {
-            "label": "build to",
-            "sets": "10 x 10 sec at 30 mmHg"
           },
           {
             "label": "Overhead Press (progressive load)",
@@ -6396,8 +6365,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Cervical AROM - all planes (immediate)",
           "important intervention - prevents chronic Cervical Retraction (chin tucks)",
-          "posterior facet and ligament tension Shoulder Shrugs + Rolls",
-          "normalise shoulder girdle mechanics Heat Application"
+          "Shoulder Shrugs + Rolls",
+          "Heat Application"
         ],
         "exercisePlans": [
           {
@@ -6409,11 +6378,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps, 5 sec hold Restore natural cervical curve - reduce"
           },
           {
-            "label": "posterior facet and ligament tension Shoulder Shrugs + Rolls",
+            "label": "Shoulder Shrugs + Rolls",
             "sets": "3 x 15 reps Reduce upper trapezius spasm -"
           },
           {
-            "label": "normalise shoulder girdle mechanics Heat Application",
+            "label": "Heat Application",
             "sets": "15 min x 3 - 4/day Reduce paraspinal muscle spasm - improve mobility Graded Activity + Return to Normal Activities Daily Stay active at work and home - prolonged rest increases chronicity risk"
           }
         ]
@@ -6443,10 +6412,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Deep Cervical Flexor Training (CCFT)",
-          "biofeedback Cervical ROM - progressive",
-          "symptoms allow Scapular Retraction + Prone Y/T/W",
-          "reduce cervical compensatory tension Cervical Isometrics (multi-directional)",
-          "- restore cervical strength symmetry Graded Exercise / Aerobic Conditioning 20 -"
+          "Cervical ROM - progressive",
+          "Scapular Retraction + Prone Y/T/W",
+          "Cervical Isometrics (multi-directional)",
+          "Graded Exercise / Aerobic Conditioning"
         ],
         "exercisePlans": [
           {
@@ -6454,19 +6423,19 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps, 10 sec hold Restores DCF function - most impaired muscle group in WAD; use pressure"
           },
           {
-            "label": "biofeedback Cervical ROM - progressive",
+            "label": "Cervical ROM - progressive",
             "sets": "3 x 15 reps each direction Full range - including combined movements (rotation + extension) as"
           },
           {
-            "label": "symptoms allow Scapular Retraction + Prone Y/T/W",
+            "label": "Scapular Retraction + Prone Y/T/W",
             "sets": "3 x 12 - 15 reps Restore scapular and upper back control -"
           },
           {
-            "label": "reduce cervical compensatory tension Cervical Isometrics (multi-directional)",
+            "label": "Cervical Isometrics (multi-directional)",
             "sets": "3 x 10 reps, 5 sec hold Flexion, extension, lateral flexion, rotation"
           },
           {
-            "label": "- restore cervical strength symmetry Graded Exercise / Aerobic Conditioning 20 -",
+            "label": "Graded Exercise / Aerobic Conditioning",
             "sets": "30 min Exercise-induced analgesia - highly effective for pain sensitisation in WAD Thoracic Manipulation / Mobilisation Per physiotherapist Strong evidence - reduces cervical pain and improves ROM in WAD"
           }
         ]
@@ -6541,9 +6510,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Breathing Exercises (diaphragmatic)",
-          "pneumonia with limited mobility Ankle Pumps + Lower Limb AROM",
-          "with reduced mobility Isometric Gluteal Sets",
-          "spinal loading Hip Extension in Standing (gentle)",
+          "Ankle Pumps + Lower Limb AROM",
+          "Isometric Gluteal Sets",
+          "Hip Extension in Standing (gentle)",
           "maintained; no forward lean Gentle Walking (with brace if prescribed)"
         ],
         "exercisePlans": [
@@ -6552,15 +6521,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 min x 4/day Maintain chest expansion - prevents"
           },
           {
-            "label": "pneumonia with limited mobility Ankle Pumps + Lower Limb AROM",
+            "label": "Ankle Pumps + Lower Limb AROM",
             "sets": "10 reps every hour DVT prevention - critical in acute fracture"
           },
           {
-            "label": "with reduced mobility Isometric Gluteal Sets",
+            "label": "Isometric Gluteal Sets",
             "sets": "3 x 20 reps Maintain hip extensor activation without"
           },
           {
-            "label": "spinal loading Hip Extension in Standing (gentle)",
+            "label": "Hip Extension in Standing (gentle)",
             "sets": "3 x 15 reps Posterior chain activation - neutral spine"
           },
           {
@@ -6598,10 +6567,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Prone Back Extension (isometric, Mackenzie)",
           "spinal extensors protect vertebral body Standing Back Extension (hands behind back)",
-          "reversal; safe weight-bearing position Scapular Retraction + Posterior Row (band)",
+          "Scapular Retraction + Posterior Row (band)",
           "kyphosis load on fractured vertebrae Hip Hinge (Romanian Deadlift - spine neutral)",
           "extension during functional tasks Balance Training (static + dynamic)",
-          "prevention in osteoporosis Walking (progressive) 30 -"
+          "Walking (progressive)"
         ],
         "exercisePlans": [
           {
@@ -6613,7 +6582,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Functional extension - thoracic kyphosis"
           },
           {
-            "label": "reversal; safe weight-bearing position Scapular Retraction + Posterior Row (band)",
+            "label": "Scapular Retraction + Posterior Row (band)",
             "sets": "3 x 20 reps Mid-thoracic extensor activation - reduce"
           },
           {
@@ -6625,7 +6594,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec each Fall prevention - most important injury"
           },
           {
-            "label": "prevention in osteoporosis Walking (progressive) 30 -",
+            "label": "Walking (progressive)",
             "sets": "45 min daily Weight-bearing - bone loading stimulus; best non-pharmacological osteoporosis intervention Tai Chi or Similar Balance Programme 3 x week Strong evidence for fall reduction in older adults with osteoporosis"
           }
         ]
@@ -6658,7 +6627,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Giangregorio LM et al. (2015). Too fit to fracture: exercise recommendations for individuals with osteoporosis or osteoporotic",
           "vertebral fracture. Osteoporos Int.",
           "Sherrington C et al. (2019). Exercise for preventing falls in older people living in the community. Cochrane."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -6696,10 +6666,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Thoracic Extension (foam roller / towel roll)",
-          "- key mobilisation exercise Prone Back Extension (passive and active)",
-          "progress to active extension hold",
+          "key mobilisation exercise Prone Back Extension (passive and active)",
           "Pectoralis Major Stretch (doorway)",
-          "kyphosis - critical to address Chin Tuck + Cervical Retraction"
+          "Chin Tuck + Cervical Retraction"
         ],
         "exercisePlans": [
           {
@@ -6707,19 +6676,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps, 5 sec hold Extend over foam roller at apex of kyphosis"
           },
           {
-            "label": "- key mobilisation exercise Prone Back Extension (passive and active)",
+            "label": "key mobilisation exercise Prone Back Extension (passive and active)",
             "sets": "3 x 10 reps Gravity-assisted thoracic extension -"
-          },
-          {
-            "label": "progress to active extension hold",
-            "sets": "5 sec"
           },
           {
             "label": "Pectoralis Major Stretch (doorway)",
             "sets": "3 x 45 sec Anterior chest tightness perpetuates"
           },
           {
-            "label": "kyphosis - critical to address Chin Tuck + Cervical Retraction",
+            "label": "Chin Tuck + Cervical Retraction",
             "sets": "3 x 15 reps Correct compensatory forward head posture - improve sagittal alignment Standing Postural Awareness Hourly cue Wall stand: head, shoulders, hips, heels touching - proprioceptive correction"
           }
         ]
@@ -6754,7 +6719,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "to resistance band across shoulders Seated Row (cable / band)",
           "lower trapezius priority Dead Bug (spine neutral - NOT kyphotic)",
           "neutral - not flexion-biased Hip Flexor Stretch (Thomas position)",
-          "extension Chin Tuck with Resistance Band"
+          "Chin Tuck with Resistance Band"
         ],
         "exercisePlans": [
           {
@@ -6778,7 +6743,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 45 sec each Anterior chain flexibility - prevents anterior pelvic tilt and compensatory lumbar"
           },
           {
-            "label": "extension Chin Tuck with Resistance Band",
+            "label": "Chin Tuck with Resistance Band",
             "sets": "3 x 15 reps DCF strengthening - reduce forward head compensatory posture"
           }
         ]
@@ -6854,17 +6819,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Directional preference identified"
         ],
         "exercises": [
-          "range)",
           "directional preference early Prone Lying (passive extension)",
           "spine Neural Mobilisation (intercostal / thoracic)",
           "gentle neural gliding Thoracic Extension (foam roller - mid-thoracic)",
-          "avoid if worsens symptoms Walking (paced) 15 -"
+          "Walking (paced)"
         ],
         "exercisePlans": [
-          {
-            "label": "range)",
-            "sets": "3 x 10 reps each Symptom-guided movement - identify"
-          },
           {
             "label": "directional preference early Prone Lying (passive extension)",
             "sets": "3 x 5 min Extension bias if symptoms centralise - McKenzie approach adapted for thoracic"
@@ -6878,7 +6838,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Segmental mobilisation at disc level -"
           },
           {
-            "label": "avoid if worsens symptoms Walking (paced) 15 -",
+            "label": "Walking (paced)",
             "sets": "20 min x 2/day Controlled axial loading - better than rest; monitor for myelopathic gait change"
           }
         ]
@@ -6908,9 +6868,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Thoracic Extension Strengthening (prone Y/T/W)",
           "Seated Row",
           "kyphosis and disc compression Dead Bug (thoracic neutral)",
-          "stress Thoracic Rotation Mobility (seated)",
-          "and below disc level Hip Flexor Stretch",
-          "compensation - restore sagittal alignment Walking (progressive) 30 -"
+          "Thoracic Rotation Mobility (seated)",
+          "Hip Flexor Stretch",
+          "Walking (progressive)"
         ],
         "exercisePlans": [
           {
@@ -6926,15 +6886,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Core stabilisation without thoracic flexion"
           },
           {
-            "label": "stress Thoracic Rotation Mobility (seated)",
+            "label": "Thoracic Rotation Mobility (seated)",
             "sets": "3 x 15 reps each Restore thoracic rotation - segment above"
           },
           {
-            "label": "and below disc level Hip Flexor Stretch",
+            "label": "Hip Flexor Stretch",
             "sets": "3 x 45 sec each Reduce thoracolumbar junction"
           },
           {
-            "label": "compensation - restore sagittal alignment Walking (progressive) 30 -",
+            "label": "Walking (progressive)",
             "sets": "45 min daily Graded axial loading - best general intervention"
           }
         ]
@@ -6967,21 +6927,16 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Bouthors C et al. (2018). Surgical treatment of thoracic disc herniations: a systematic review. Eur Spine J."
         ],
         "exercises": [
-          "spine)",
-          "hinge pattern priority Overhead Press",
-          "- avoid kyphotic collapse Pull-ups / Lat Pulldown"
+          "Overhead Press",
+          "Pull-ups / Lat Pulldown"
         ],
         "exercisePlans": [
           {
-            "label": "spine)",
-            "sets": "4 x 10 reps Graduated return to axial loading - hip"
-          },
-          {
-            "label": "hinge pattern priority Overhead Press",
+            "label": "Overhead Press",
             "sets": "4 x 10 reps Thoracic extension maintained throughout"
           },
           {
-            "label": "- avoid kyphotic collapse Pull-ups / Lat Pulldown",
+            "label": "Pull-ups / Lat Pulldown",
             "sets": "4 x 10 reps Thoracic decompression movement - distraction force through disc Sport-Specific Return Progressive sessions Gradual return - contact sport with medical clearance only"
           }
         ]
@@ -7017,21 +6972,21 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain £4/10 with walking"
         ],
         "exercises": [
-          "Ankle Pumps (immediate post-op) 10 x every hour DVT prevention - begin in recovery room Walking (hospital corridors - same day) 5 -",
-          "before movement, no trunk twisting Diaphragmatic Breathing",
-          "or respiratory compromise Quad Sets + Ankle Pumps"
+          "Ankle Pumps (immediate post-op) 10 x every hour DVT prevention - begin in recovery room Walking (hospital corridors - same day)",
+          "Diaphragmatic Breathing",
+          "Quad Sets + Ankle Pumps"
         ],
         "exercisePlans": [
           {
-            "label": "Ankle Pumps (immediate post-op) 10 x every hour DVT prevention - begin in recovery room Walking (hospital corridors - same day) 5 -",
+            "label": "Ankle Pumps (immediate post-op) 10 x every hour DVT prevention - begin in recovery room Walking (hospital corridors - same day)",
             "sets": "10 min x 3 - 4/day Early mobilisation is safe and improves outcomes - avoid sitting to standing repeatedly Log Roll Technique (bed mobility) Every position change Protect operative site - engage core"
           },
           {
-            "label": "before movement, no trunk twisting Diaphragmatic Breathing",
+            "label": "Diaphragmatic Breathing",
             "sets": "5 min x 4/day Prevent atelectasis - especially if epidural"
           },
           {
-            "label": "or respiratory compromise Quad Sets + Ankle Pumps",
+            "label": "Quad Sets + Ankle Pumps",
             "sets": "3 x 20 reps Maintain lower limb activation while mobility limited"
           }
         ]
@@ -7063,10 +7018,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Posterior Pelvic Tilt",
           "reestablish motor control post-laminectomy Heel Slides (AAROM lumbar flexion)",
           "root symptoms worsen Dead Bug (modified - arms only initially)",
-          "maintain posterior pelvic tilt Bridge (bilateral)",
-          "hamstrings in neutral spine Walking Program (progressive) 20 -",
-          "rehabilitation intervention post-laminectomy Stationary Bike (week 6+)",
-          "radiculopathy present)"
+          "Bridge (bilateral)",
+          "Walking Program (progressive)",
+          "Stationary Bike (week 6+)"
         ],
         "exercisePlans": [
           {
@@ -7082,20 +7036,16 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps Gradual progression of core loading -"
           },
           {
-            "label": "maintain posterior pelvic tilt Bridge (bilateral)",
+            "label": "Bridge (bilateral)",
             "sets": "3 x 15 reps Posterior chain activation - glute max and"
           },
           {
-            "label": "hamstrings in neutral spine Walking Program (progressive) 20 -",
+            "label": "Walking Program (progressive)",
             "sets": "30 min daily Increase by 5 min per week - best"
           },
           {
-            "label": "rehabilitation intervention post-laminectomy Stationary Bike (week 6+)",
+            "label": "Stationary Bike (week 6+)",
             "sets": "20 min Low-impact cardiovascular - slight forward lean reduces posterior element stress Neural Mobilisation (sciatic slider - if"
-          },
-          {
-            "label": "radiculopathy present)",
-            "sets": "3 x 10 reps Prevent scar tethering of nerve root - begin week 4 with gentle sliders"
           }
         ]
       },
@@ -7134,10 +7084,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Dead Bug - full progression",
-          "exercise Bird Dog - weighted progression",
-          "paraspinal muscles Side Plank (modified ® full)",
+          "Bird Dog - weighted progression",
+          "paraspinal muscles Side Plank (modified → full)",
           "obliques Romanian Deadlift (hip hinge)",
-          "hip-dominant movement pattern Leg Press (60 - 90°)"
+          "Leg Press (60 - 90°)"
         ],
         "exercisePlans": [
           {
@@ -7145,11 +7095,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 10 reps each Full contralateral arm/leg extension - cornerstone post-laminectomy core"
           },
           {
-            "label": "exercise Bird Dog - weighted progression",
+            "label": "Bird Dog - weighted progression",
             "sets": "3 x 10 reps each Multifidus loading - important post-laminectomy as surgery disrupts"
           },
           {
-            "label": "paraspinal muscles Side Plank (modified ® full)",
+            "label": "paraspinal muscles Side Plank (modified → full)",
             "sets": "3 x 30 - 45 sec each Lateral core - quadratus lumborum and"
           },
           {
@@ -7157,7 +7107,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Posterior chain strength - protect spine via"
           },
           {
-            "label": "hip-dominant movement pattern Leg Press (60 - 90°)",
+            "label": "Leg Press (60 - 90°)",
             "sets": "4 x 12 reps Lower limb strengthening without excessive spinal compressive load Sport-Specific Return Program Progressive stages Return to golf, running, cycling - graded protocol; contact sport after surgeon clearance Ergonomic and Lifting Education Ongoing Correct lifting technique, posture, load management - lifelong spine protection"
           }
         ]
@@ -7187,7 +7137,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 with daily activities and exercise",
           "No clicking, locking, or giving way with walking",
           "Hip AROM improving in pain-free range"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7208,7 +7159,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip abductor strength ≥75% symmetry (dynamometry or manual testing)",
           "Single-leg balance ≥45 sec without pelvic drop",
           "Pain ≤2/10 with all phase 2 exercises"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7232,7 +7184,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Enseki KR et al. (2006). The hip joint: arthroscopic procedures and postoperative rehabilitation. J Orthop Sports Phys Ther.",
           "Lewis CL & Sahrmann SA. (2006). Acetabular labral tears. Phys Ther.",
           "Reiman MP & Thorborg K. (2014). Clinical examination and physical assessment of hip joint-related pain in athletes. Int J Sports Phys Ther."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7260,7 +7213,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "FWB with single assistive device (one crutch / stick)",
           "Wound healed - sutures/staples removed",
           "Hip ROM improving within precaution limits"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7281,7 +7235,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Walking independently without assistive device",
           "No Trendelenburg sign at self-selected walking speed",
           "Hip abductor strength ≥70% symmetry"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7305,7 +7260,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Minns Lowe CJ et al. (2009). Effectiveness of physiotherapy exercise following hip arthroplasty. BMC Musculoskelet Disord.",
           "Westby MD & Backman CL. (2010). Patient and health professional views on rehabilitation practices and outcomes following THA and TKA. Physiother Can.",
           "Artz N et al. (2015). Effectiveness of physiotherapy exercise following THA: systematic review. BMC Musculoskelet Disord."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7332,7 +7288,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Walking pain-free without antalgic gait",
           "Isometric strength 70% or greater of contralateral side",
           "Pain ≤3/10 during all Phase 1 exercises"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7353,7 +7310,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hamstring strength ≥80% symmetry (dynamometry preferred)",
           "Jogging 15 min continuously without pain or limp",
           "Full knee extension ROM - no end-range tightness"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7377,7 +7335,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Petersen J et al. (2011). Preventive effect of eccentric training on acute hamstring injuries in men's soccer. AJSM.",
           "Ekstrand J et al. (2012). Hamstring muscle injuries in professional football: the correlation of MRI findings with return to play. BJSM.",
           "Docking SI et al. (2016). Rehabilitation of hamstring muscle injuries: a literature review. Curr Sports Med Rep."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7404,7 +7363,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 during isometrics",
           "Morning stiffness <20 min",
           "Provocative positions identified and successfully modified"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7424,7 +7384,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip abductor strength ≥80% symmetry",
           "Single-leg squat with minimal pelvic drop",
           "Walking 30 min pain-free"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7448,7 +7409,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Fearon AM et al. (2014). Hip abductor muscle volumes in women with greater trochanteric pain syndrome. J Sci Med Sport.",
           "Grimaldi A & Fearon A. (2015). Gluteal tendinopathy: integrating pathomechanics and clinical features in its management. J Orthop Sports Phys Ther.",
           "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7475,7 +7437,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 with daily activities",
           "Impingement-provoking activities identified and modified",
           "Hip ROM improving in pain-free range"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7495,7 +7458,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip abductor strength ≥80% symmetry",
           "Pain ≤2/10 during all phase 2 exercises",
           "Movement quality: no excessive IR or anterior pelvic tilt in squatting and stair tasks"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7519,7 +7483,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wall PD et al. (2016). Nonoperative treatment for femoroacetabular impingement: a systematic review. AJSM.",
           "Freke MD et al. (2016). Physical impairments in symptomatic femoroacetabular impingement. J Orthop Sports Phys Ther.",
           "Kemp JL et al. (2016). Physiotherapy for people with hip-related pain. BJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7546,7 +7511,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Walking pain-free without antalgic gait",
           "Pain ≤3/10 during isometric hip flexion",
           "No pain at rest"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7566,7 +7532,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Hip flexor strength ≥80% symmetry",
           "Full pain-free hip extension ROM",
           "Jogging 15 min continuously without pain"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7588,7 +7555,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Philippon MJ et al. (2009). Rehabilitation after arthroscopic repair of intra-articular disorders. Clin Sports Med.",
           "Morelli V & Smith V. (2001). Groin injuries in athletes. Am Fam Physician.",
           "Tyler TF et al. (2010). The association of hip strength and flexibility with the incidence of adductor muscle strains in professional ice hockey players. AJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7614,7 +7582,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Walking pain-free without antalgic gait",
           "Isometric adduction strength ≥60% symmetry pain-free"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7634,7 +7603,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Adductor strength ≥80% symmetry",
           "Jogging 15 min without medial groin pain",
           "Full pain-free hip abduction ROM"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7657,7 +7627,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Esteve E et al. (2015). Groin injuries in football. Br J Sports Med.",
           "Serner A et al. (2014). Management of acute adductor longus injuries in male football players. BJSM.",
           "Tyler TF et al. (2002). The effectiveness of a preseason exercise program to prevent adductor muscle strains in professional ice hockey players. AJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7682,7 +7653,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Painful snapping episodes reduced in frequency",
           "Pain ≤3/10 during daily activities"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7701,7 +7673,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with provocation of snap (snap may still occur)",
           "Hip flexor or abductor strength ≥80% symmetry",
           "Walking and stairs pain-free"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7722,7 +7695,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Polesello GC et al. (2013). Surgical treatment of iliopsoas-related snapping hip. Hip Int.",
           "Winston P et al. (2007). Etiology, diagnosis, and treatment of runners' snapping hip syndrome. Phys Sportsmed.",
           "Provencher MT et al. (2004). Arthroscopic treatment of the snapping iliopsoas tendon. AJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7749,7 +7723,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 during isometrics",
           "Morning stiffness <15 min",
           "Provocative activities identified and modified"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7769,7 +7744,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wrist extension strength ≥80% symmetry",
           "Heavy loading tolerated without 24h pain spike",
           "Grip strength ≥80% symmetry"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7793,7 +7769,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Raman J et al. (2012). A systematic review comparing the effects of nonoperative treatment options for tennis elbow. Orthop J Sports Med.",
           "Tyler TF et al. (2010). Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis. J Shoulder Elbow Surg.",
           "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7820,7 +7797,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wrist AROM >50% of contralateral side",
           "Oedema significantly reduced",
           "Grip strength beginning to improve - progressing each session"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7839,7 +7817,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wrist ROM ≥75% of contralateral side",
           "Grip strength ≥70% symmetry",
           "Pain ≤2/10 with light functional tasks"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7862,7 +7841,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Valdes K & Marik T. (2010). A systematic review of conservative interventions for osteoarthritis of the hand joint. J Hand Ther.",
           "Smock E et al. (2011). Physiotherapy for distal radius fractures. Physiotherapy.",
           "Wakefield AE & McQueen MM. (2000). The role of physiotherapy and clinical predictors of outcome after fracture of the distal radius. J Bone Joint Surg."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7888,7 +7868,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 during isometrics",
           "Morning stiffness <15 min",
           "Ulnar nerve symptoms (if present) reducing"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7908,7 +7889,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wrist flexion strength ≥80% symmetry",
           "Heavy loading tolerated without 24h pain spike",
           "Grip strength ≥80% symmetry"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -7931,7 +7913,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Steunebrink M et al. (2013). Extracorporeal shockwave therapy for medial epicondylalgia in recreational athletes. J Orthop Sports Phys Ther.",
           "Sims SE et al. (2014). Nonoperative treatment of medial epicondyle tendinopathy. Hand Clin.",
           "Vaquero-Picado A et al. (2016). Lateral epicondylitis of the elbow. EFORT Open Rev."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -7958,7 +7941,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 at rest and with AROM",
           "Full elbow AROM within brace limits (if worn)",
           "No ulnar nerve symptoms"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -7977,7 +7961,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Forearm flexor-pronator strength ≥80% symmetry",
           "Valgus stress test pain-free (Grade I - II cases)",
           "Shoulder and scapular strength ≥80% symmetry"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -8000,7 +7985,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wilk KE et al. (2009). Rehabilitation after ulnar collateral ligament reconstruction of the elbow in overhead throwing athletes. J Orthop Sports Phys Ther.",
           "Dines JS et al. (2009). Treatment of grade III elbow medial UCL injuries in throwers with and without ulnar nerve rerouting. J Sports Med.",
           "Vitale MA & Ahmad CS. (2008). The outcome of elbow ulnar collateral ligament reconstruction in overhead athletes. AJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -8027,7 +8013,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Night symptoms improving - better sleep quality",
           "Daytime numbness/tingling reducing with splint and modification",
           "No progression of thenar weakness"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -8050,7 +8037,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Huisstede BM et al. (2010). Carpal tunnel syndrome: effectiveness of physical therapy. Arch Phys Med Rehabil.",
           "Fernández-de-las-Peñas C et al. (2015). Nerve-conduction studies in carpal tunnel syndrome. Man Ther.",
           "Padua L et al. (2016). Carpal tunnel syndrome: updated evidence and new questions. Lancet Neurol."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -8077,7 +8065,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain ≤3/10 during isometrics",
           "Morning stiffness <15 min",
           "Finkelstein's sign reducing in intensity"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -8096,7 +8085,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Thumb abductor/extensor strength ≥80% symmetry",
           "Heavy loading tolerated without 24h spike",
           "Lifting everyday items (>1 kg) pain-free"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -8118,7 +8108,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Huisstede BM et al. (2010). Incidence and prevalence of upper-extremity musculoskeletal disorders. Occup Environ Med.",
           "Backstrom KM. (2002). Mobilization with movement as an adjunct intervention in a patient with complicated De Quervain's tenosynovitis. J Orthop Sports Phys Ther.",
           "Ilyas AM. (2009). Nonsurgical treatment for De Quervain's disease. J Hand Surg Am."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -8145,7 +8136,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "CT confirmation of union",
           "Wrist AROM >50% of contralateral side",
           "Grip beginning to improve"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -8164,7 +8156,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Wrist ROM ≥75% of contralateral",
           "Grip strength ≥70% symmetry",
           "Light ADLs pain-free"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -8187,7 +8180,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Dias JJ & Wildin CJ. (2001). Outcome of conservative treatment of acute scaphoid fractures. J Bone Joint Surg.",
           "Haisman JM et al. (2004). Acute central band scaphoid fractures. J Hand Surg Am.",
           "Forward DP et al. (2009). Cast immobilisation versus surgical fixation of acute scaphoid fractures. J Bone Joint Surg."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -8214,7 +8208,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Ulnar wrist pain ≤3/10 with daily activities",
           "AROM improving in pain-free range",
           "No clicking or clunking with gentle rotation"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -8234,7 +8229,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Forearm rotation pain-free with resistance",
           "Grip strength ≥75% symmetry",
           "Ulnar wrist pain ≤1/10 with all phase 2 tasks"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -8259,7 +8255,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Lindau T. (2016). Arthroscopic evaluation of associated bone and soft tissue injuries in distal radius fractures. Hand Clin.",
           "Upper Limb & Sports - Evidence-Based Phased Rehabilitation",
           "Table of Contents"
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -8287,13 +8284,13 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for progressive neural loading"
         ],
         "exercises": [
-          "conservative intervention Nerve Gliding - Ulnar Nerve Slider",
+          "Nerve Gliding - Ulnar Nerve Slider",
           "Cervical ROM & Neural Tension Check",
-          "ulnar symptoms Intrinsic Hand Strengthening (putty)"
+          "Intrinsic Hand Strengthening (putty)"
         ],
         "exercisePlans": [
           {
-            "label": "conservative intervention Nerve Gliding - Ulnar Nerve Slider",
+            "label": "Nerve Gliding - Ulnar Nerve Slider",
             "sets": "3 x 10 reps each arm Shoulder abduction + elbow extension with wrist flexion - gentle excursion, NOT if acute"
           },
           {
@@ -8301,7 +8298,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps each direction Rule out double crush - cervical C8/T1 contribution to"
           },
           {
-            "label": "ulnar symptoms Intrinsic Hand Strengthening (putty)",
+            "label": "Intrinsic Hand Strengthening (putty)",
             "sets": "3 x 20 reps, light resistance Maintain hand strength - finger abduction, adduction, pinch Posture Education & Ergonomic Modification Ongoing Avoid elbow flexion >90° at desk/phone - foam padding over medial elbow"
           }
         ]
@@ -8325,10 +8322,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Ulnar Nerve Slider (progression)",
-          "- progressive excursion Elbow Flexion/Extension AROM",
+          "Elbow Flexion/Extension AROM",
           "Wrist Flexor/Extensor Strengthening",
-          "compression secondary to tightness Grip Strengthening (dynamometer/putty)",
-          "between fingers)",
+          "Grip Strengthening (dynamometer/putty)",
           "Scapular Stabilisation"
         ],
         "exercisePlans": [
@@ -8337,7 +8333,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps each Wrist extension + elbow extension + shoulder abduction"
           },
           {
-            "label": "- progressive excursion Elbow Flexion/Extension AROM",
+            "label": "Elbow Flexion/Extension AROM",
             "sets": "3 x 20 reps full range Restore full elbow ROM - symptom-guided pace"
           },
           {
@@ -8345,12 +8341,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps, light resistance Restore forearm muscle balance - reduce nerve"
           },
           {
-            "label": "compression secondary to tightness Grip Strengthening (dynamometer/putty)",
+            "label": "Grip Strengthening (dynamometer/putty)",
             "sets": "3 x 20 reps Restore grip strength - monitor for fatigue asymmetry Finger Abduction Resistance (paper"
-          },
-          {
-            "label": "between fingers)",
-            "sets": "3 x 20 reps First dorsal interosseous - ulnar innervated key muscle"
           },
           {
             "label": "Scapular Stabilisation",
@@ -8380,16 +8372,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Dellon AL. (1989). Review of treatment results for ulnar nerve entrapment at the elbow. J Hand Surg Am."
         ],
         "exercises": [
-          "limb)",
-          "symptom recurrence Grip and Pinch Dynamometer Training"
+          "Grip and Pinch Dynamometer Training"
         ],
         "exercisePlans": [
           {
-            "label": "limb)",
-            "sets": "4 x 10 reps, progressive load Full upper limb strengthening - monitor for ulnar"
-          },
-          {
-            "label": "symptom recurrence Grip and Pinch Dynamometer Training",
+            "label": "Grip and Pinch Dynamometer Training",
             "sets": "4 x 20 reps Symmetry target >90% - document progress with objective measures Sport-Specific Upper Limb Loading Progressive sessions Throwing, racquet sport, manual work - graduated return Ergonomic Reassessment Ongoing Workstation height, phone use, elbow padding - permanent modification"
           }
         ]
@@ -8423,26 +8410,26 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for progressive loading"
         ],
         "exercises": [
-          "Rest from Provocative Activities Relative rest 2 -",
-          "temporarily Radial Nerve Slider",
-          "gentle nerve mobilisation Wrist Extensor Stretching (gentle)",
-          "symptoms Cryotherapy"
+          "Rest from Provocative Activities Relative rest",
+          "Radial Nerve Slider",
+          "Wrist Extensor Stretching (gentle)",
+          "Cryotherapy"
         ],
         "exercisePlans": [
           {
-            "label": "Rest from Provocative Activities Relative rest 2 -",
+            "label": "Rest from Provocative Activities Relative rest",
             "sets": "4 weeks Identify top 3 provocative tasks - modify or eliminate"
           },
           {
-            "label": "temporarily Radial Nerve Slider",
+            "label": "Radial Nerve Slider",
             "sets": "3 x 10 reps Elbow extension + wrist flexion + ulnar deviation -"
           },
           {
-            "label": "gentle nerve mobilisation Wrist Extensor Stretching (gentle)",
+            "label": "Wrist Extensor Stretching (gentle)",
             "sets": "3 x 30 sec each Reduce muscle belly compression on PIN - symptom-guided Cervical Screen (C5 - C6 contribution) Clinical assessment Rule out cervical radiculopathy contributing to lateral arm"
           },
           {
-            "label": "symptoms Cryotherapy",
+            "label": "Cryotherapy",
             "sets": "15 min x 3 - 4/day Reduce local nerve irritation - lateral proximal forearm"
           }
         ]
@@ -8465,17 +8452,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for sport/work-specific loading"
         ],
         "exercises": [
-          "exercise)",
           "hammer/dumbbell Wrist Extension (eccentric focus)",
           "Radial Nerve Slider (progression)",
-          "lateral flexion Forearm Pronation/Supination (dumbbell)",
+          "Forearm Pronation/Supination (dumbbell)",
           "Grip Strengthening"
         ],
         "exercisePlans": [
-          {
-            "label": "exercise)",
-            "sets": "3 x 15 reps, 3-sec eccentric Eccentric supinator loading - begin light, progress to"
-          },
           {
             "label": "hammer/dumbbell Wrist Extension (eccentric focus)",
             "sets": "3 x 15 reps, 4-sec eccentric ECRB/ECRL loading - progressive resistance band"
@@ -8485,7 +8467,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps Add shoulder depression and contralateral cervical"
           },
           {
-            "label": "lateral flexion Forearm Pronation/Supination (dumbbell)",
+            "label": "Forearm Pronation/Supination (dumbbell)",
             "sets": "3 x 20 reps, slow tempo Full ROM forearm rotation - restore normal mechanics"
           },
           {
@@ -8549,23 +8531,13 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for progressive loading"
         ],
         "exercises": [
-          "gliding)",
-          "Retrograde Massage Continuous +",
-          "extension)",
+          "Retrograde Massage Continuous",
           "Cryotherapy (palm, not wound)"
         ],
         "exercisePlans": [
           {
-            "label": "gliding)",
-            "sets": "5 x 10 reps, hourly Hook fist ® straight fist ® full fist ® tabletop position - 4-position glide protocol Oedema Management - Elevation +"
-          },
-          {
-            "label": "Retrograde Massage Continuous +",
+            "label": "Retrograde Massage Continuous",
             "sets": "5 min x 3/day Elevate hand above heart - retrograde massage from fingertip to palm Intrinsic Stretching (MCP flexion, IP"
-          },
-          {
-            "label": "extension)",
-            "sets": "3 x 20 reps Prevent intrinsic tightness - maintain full IP extension"
           },
           {
             "label": "Cryotherapy (palm, not wound)",
@@ -8593,7 +8565,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Tendon Gliding (progressive resistance)",
           "flexor tendon load capacity Putty Squeeze (cylindrical grip)",
           "strength Pinch Strengthening (lateral + pulp)",
-          "dynamometer to measure Scar Massage (post-op)",
+          "Scar Massage (post-op)",
           "healed - prevent scar tethering Dexterity Tasks (pegs, coins, writing)"
         ],
         "exercisePlans": [
@@ -8610,7 +8582,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Restore functional pinch for daily tasks - use pinch"
           },
           {
-            "label": "dynamometer to measure Scar Massage (post-op)",
+            "label": "Scar Massage (post-op)",
             "sets": "5 min x 3/day Silicone gel or massage - begin when wound fully"
           },
           {
@@ -8638,9 +8610,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Dierks R et al. (2012). Percutaneous trigger finger release. J Hand Surg Eur.",
           "Kolind-Sorensen V. (1970). Treatment of trigger fingers. Acta Orthop Scand."
         ],
-        "exercises": [
-          "grippers)"
-        ],
+        "exercises": [],
         "exercisePlans": [
           {
             "label": "grippers)",
@@ -8678,8 +8648,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "DIP Extension Splinting (continuous)",
           "PIP Joint AROM (uninvolved joints)",
-          "retrograde massage) Continuous +",
-          "comfort Skin & Splint Check Every 2 -"
+          "retrograde massage) Continuous",
+          "Skin & Splint Check Every"
         ],
         "exercisePlans": [
           {
@@ -8691,11 +8661,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Maintain PIP and MCP mobility while DIP immobilised Oedema Management (elevation,"
           },
           {
-            "label": "retrograde massage) Continuous +",
+            "label": "retrograde massage) Continuous",
             "sets": "5 min x 4/day Reduce swelling - facilitates splint compliance and"
           },
           {
-            "label": "comfort Skin & Splint Check Every 2 -",
+            "label": "Skin & Splint Check Every",
             "sets": "3 days Check for maceration, pressure necrosis - adjust splint as needed"
           }
         ]
@@ -8719,9 +8689,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Active DIP Flexion (protected range)",
-          "assessment Passive DIP Flexion (gentle)",
-          "re-education)",
-          "before each session Putty Grip (light)"
+          "Passive DIP Flexion (gentle)",
+          "Putty Grip (light)"
         ],
         "exercisePlans": [
           {
@@ -8729,15 +8698,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Begin 25° flexion - increase 10°/week guided by lag"
           },
           {
-            "label": "assessment Passive DIP Flexion (gentle)",
+            "label": "Passive DIP Flexion (gentle)",
             "sets": "3 x 20 reps Restore joint mobility - do NOT force beyond comfort Active DIP Extension (tendon"
           },
           {
-            "label": "re-education)",
-            "sets": "3 x 20 reps Terminal extensor re-activation - ensure lag absent"
-          },
-          {
-            "label": "before each session Putty Grip (light)",
+            "label": "Putty Grip (light)",
             "sets": "3 x 15 reps Begin light tendon loading when lag <10°"
           }
         ]
@@ -8806,14 +8771,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for graduated PIP mobilisation"
         ],
         "exercises": [
-          "PIP Extension Splinting (continuous) 0° -",
+          "PIP Extension Splinting (continuous) 0°",
           "approximation Active DIP Flexion (splint on)",
-          "component, not optional MCP and uninvolved finger AROM",
-          "retrograde massage Continuous +"
+          "MCP and uninvolved finger AROM",
+          "Continuous"
         ],
         "exercisePlans": [
           {
-            "label": "PIP Extension Splinting (continuous) 0° -",
+            "label": "PIP Extension Splinting (continuous) 0°",
             "sets": "24 hours/day x 6 weeks Cylinder or gutter splint - maintain central slip"
           },
           {
@@ -8821,11 +8786,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Passively glides lateral bands dorsally - essential"
           },
           {
-            "label": "component, not optional MCP and uninvolved finger AROM",
+            "label": "MCP and uninvolved finger AROM",
             "sets": "5 x 10 reps, hourly Prevent proximal joint stiffness during immobilisation Oedema control - elevation and"
           },
           {
-            "label": "retrograde massage Continuous +",
+            "label": "Continuous",
             "sets": "5 min x 4/day Reduce PIP joint swelling - facilitates splint compliance"
           }
         ]
@@ -8847,8 +8812,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Active PIP Flexion (graduated)",
-          "by deformity absence Active PIP Extension re-education",
-          "before flexion session DIP Active Flexion (continuation)",
+          "Active PIP Extension re-education",
+          "DIP Active Flexion (continuation)",
           "Tendon Gliding - Modified Protocol"
         ],
         "exercisePlans": [
@@ -8857,11 +8822,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Week 6: 30° flexion; week 7: 45°; week 8: 60° - guided"
           },
           {
-            "label": "by deformity absence Active PIP Extension re-education",
+            "label": "Active PIP Extension re-education",
             "sets": "3 x 20 reps Central slip activation - ensure full active extension"
           },
           {
-            "label": "before flexion session DIP Active Flexion (continuation)",
+            "label": "DIP Active Flexion (continuation)",
             "sets": "3 x 20 reps Continue lateral band mobilisation through phase 2"
           },
           {
@@ -8893,7 +8858,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Composite Fist Tendon Gliding",
-          "extensor balance Grip and Pinch Strengthening (putty)"
+          "Grip and Pinch Strengthening (putty)"
         ],
         "exercisePlans": [
           {
@@ -8901,7 +8866,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 15 reps Full tendon glide protocol - restore FDS, FDP, and"
           },
           {
-            "label": "extensor balance Grip and Pinch Strengthening (putty)",
+            "label": "Grip and Pinch Strengthening (putty)",
             "sets": "4 x 20 reps Progressive resistance - symmetry target ³90% Sport/Work-Specific Tasks Progressive sessions Sport return with buddy tape, keyboard, manual work"
           }
         ]
@@ -8935,10 +8900,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "(Kleinert)",
-          "extends within splint limits Place-and-Hold (modified Duran)",
-          "isometrically for",
+          "Place-and-Hold (modified Duran)",
           "Tendon Glide (passive - all joints)",
-          "retrograde massage) Continuous +"
+          "retrograde massage) Continuous"
         ],
         "exercisePlans": [
           {
@@ -8946,19 +8910,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, every 2 hours Rubber band traction flexes finger - patient actively"
           },
           {
-            "label": "extends within splint limits Place-and-Hold (modified Duran)",
+            "label": "Place-and-Hold (modified Duran)",
             "sets": "5 x 10 reps, every 2 hours Passively position finger in flexion - patient holds"
-          },
-          {
-            "label": "isometrically for",
-            "sets": "5 sec"
           },
           {
             "label": "Tendon Glide (passive - all joints)",
             "sets": "5 x 10 reps, every 2 hours Passive flexion through full composite fist - FDS and FDP differential glide Oedema Management (elevation +"
           },
           {
-            "label": "retrograde massage) Continuous +",
+            "label": "retrograde massage) Continuous",
             "sets": "5 min x 4/day Proximal to distal - reduce oedema to facilitate tendon excursion"
           }
         ]
@@ -8982,9 +8942,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Active Composite Fist",
-          "flexion Hook Fist (isolated FDP)",
-          "excursion Straight Fist (isolated FDS)",
-          "for Zone II Differential Tendon Gliding",
+          "Hook Fist (isolated FDP)",
+          "Straight Fist (isolated FDS)",
+          "Zone II Differential Tendon Gliding",
           "protocol Grip Strengthening (light putty)"
         ],
         "exercisePlans": [
@@ -8993,15 +8953,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly FDP and FDS active flexion - ensure full DIP and PIP"
           },
           {
-            "label": "flexion Hook Fist (isolated FDP)",
+            "label": "Hook Fist (isolated FDP)",
             "sets": "5 x 10 reps, hourly DIP flexion with PIP extended - maximise FDP"
           },
           {
-            "label": "excursion Straight Fist (isolated FDS)",
+            "label": "Straight Fist (isolated FDS)",
             "sets": "5 x 10 reps, hourly PIP flexion, DIP straight - maximise FDS excursion, key"
           },
           {
-            "label": "for Zone II Differential Tendon Gliding",
+            "label": "Zone II Differential Tendon Gliding",
             "sets": "4 x 15 reps, 4 positions Tabletop ® hook ® straight ® full fist - 4-position"
           },
           {
@@ -9033,7 +8993,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Progressive Putty Gripping",
           "Resisted Finger Curls (dumbbell)",
-          "loading Dexterity and Fine Motor Tasks"
+          "Dexterity and Fine Motor Tasks"
         ],
         "exercisePlans": [
           {
@@ -9045,7 +9005,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 12 reps Full ROM flexion against resistance - FDP and FDS"
           },
           {
-            "label": "loading Dexterity and Fine Motor Tasks",
+            "label": "Dexterity and Fine Motor Tasks",
             "sets": "10 min x 2/day Pegs, coins, typing, tools - functional TAM restoration Sport/Work-Specific Loading Progressive sessions Climbing, racquet sport, manual work - progressive grip demands"
           }
         ]
@@ -9077,7 +9037,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "flexion/active extension Passive MCP Flexion (within splint)",
-          "finger to extension Active MCP Extension (gentle)",
+          "Active MCP Extension (gentle)",
           "Oedema management Elevation + retrograde massage x"
         ],
         "exercisePlans": [
@@ -9086,7 +9046,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, every 2 hours Dynamic outrigger protocol - elastic traction returns"
           },
           {
-            "label": "finger to extension Active MCP Extension (gentle)",
+            "label": "Active MCP Extension (gentle)",
             "sets": "5 x 10 reps, every 2 hours Within splint boundary - prevents adhesion formation Intrinsic Plus Position Maintenance Positioning throughout MCP flexed, IPs extended - protects extensor repair length"
           },
           {
@@ -9116,10 +9076,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Active Composite Flexion/Extension",
-          "each session Isolated MCP Extension",
+          "Isolated MCP Extension",
           "Wrist Extension AROM",
-          "excursion Differential Tendon Gliding",
-          "extrinsic extensors Light Grip (putty)"
+          "Differential Tendon Gliding",
+          "Light Grip (putty)"
         ],
         "exercisePlans": [
           {
@@ -9127,7 +9087,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Full active ROM - monitor for lag at MCP, PIP, DIP at"
           },
           {
-            "label": "each session Isolated MCP Extension",
+            "label": "Isolated MCP Extension",
             "sets": "4 x 15 reps EDC re-activation - ensure MCP reaches full extension"
           },
           {
@@ -9135,11 +9095,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Zone VI - VIII repair - restore wrist extensor tendon"
           },
           {
-            "label": "excursion Differential Tendon Gliding",
+            "label": "Differential Tendon Gliding",
             "sets": "4 x 15 reps Tendon glide sequence - coordinate intrinsic and"
           },
           {
-            "label": "extrinsic extensors Light Grip (putty)",
+            "label": "Light Grip (putty)",
             "sets": "3 x 20 reps from week 6 Balanced flexor-extensor loading - monitor for lag"
           }
         ]
@@ -9210,15 +9170,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 PIP extension progressing"
         ],
         "exercises": [
-          "gain; wear every night for 6 -",
           "Active Finger Flexion/Extension",
           "Scar Massage (week 3+)"
         ],
         "exercisePlans": [
-          {
-            "label": "gain; wear every night for 6 -",
-            "sets": "12 months"
-          },
           {
             "label": "Active Finger Flexion/Extension",
             "sets": "5 x 10 reps, every 2 hours Begin day 1 - 2 post-op - prevent stiffness while respecting wound Intrinsic Plus Position Maintenance Positioning throughout day Avoid sustained MCP extension with PIP flexion - tension on repair Oedema Control - Elevation + Compression Glove Continuous elevation + glove during day Reduce dorsal hand oedema - direct effect on finger"
@@ -9249,7 +9204,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Tendon Gliding - 4 Position Protocol",
-          "flexor tendon excursion MCP and PIP Extension Stretch",
+          "MCP and PIP Extension Stretch",
           "goniometric progress Grip Strengthening (putty, progressive)",
           "stress Scar Management (massage + silicone)"
         ],
@@ -9259,7 +9214,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, every 2 hours Tabletop ® hook ® straight ® composite fist - full"
           },
           {
-            "label": "flexor tendon excursion MCP and PIP Extension Stretch",
+            "label": "MCP and PIP Extension Stretch",
             "sets": "3 x 60 sec holds Low-load prolonged stretch - most effective for connective tissue remodelling Serial Splinting - PIP (if contracture >30°) Progressive static progressive splint Advance extension 5 - 10° per week - document"
           },
           {
@@ -9340,23 +9295,13 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Grade I - II ligament - ready for active mobilisation"
         ],
         "exercises": [
-          "Thumb Spica Splinting (removable) 20 -",
-          "joints)",
-          "supervised)",
+          "Thumb Spica Splinting (removable)",
           "Continuous + retrograde massage"
         ],
         "exercisePlans": [
           {
-            "label": "Thumb Spica Splinting (removable) 20 -",
+            "label": "Thumb Spica Splinting (removable)",
             "sets": "22 hours/day x 4 - 6 weeks Custom thermoplastic - immobilise MCP; leave IP and wrist free IP Flexion/Extension AROM (uninvolved"
-          },
-          {
-            "label": "joints)",
-            "sets": "5 x 10 reps, hourly Maintain full IP mobility while MCP protected Wrist AROM (splint removed, therapist"
-          },
-          {
-            "label": "supervised)",
-            "sets": "3 x 20 reps each direction Prevent wrist stiffness during thumb immobilisation Oedema Control - Compression and Elevation"
           },
           {
             "label": "Continuous + retrograde massage",
@@ -9383,10 +9328,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Thumb MCP Active Flexion/Extension",
-          "valgus provocation Palmar Abduction / Opposition",
+          "Palmar Abduction / Opposition",
           "opponens loading Tip-to-tip Pinch (light resistance)",
           "resistance week 5 - 6 Key Pinch (lateral pinch)",
-          "protection Grip Strengthening (putty)"
+          "Grip Strengthening (putty)"
         ],
         "exercisePlans": [
           {
@@ -9394,7 +9339,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "5 x 10 reps, hourly Restore MCP ROM - symptom-guided; avoid end-range"
           },
           {
-            "label": "valgus provocation Palmar Abduction / Opposition",
+            "label": "Palmar Abduction / Opposition",
             "sets": "3 x 20 reps Restore full thumb mobility - abductor pollicis and"
           },
           {
@@ -9406,7 +9351,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Lateral pinch - adductor pollicis activation within UCL"
           },
           {
-            "label": "protection Grip Strengthening (putty)",
+            "label": "Grip Strengthening (putty)",
             "sets": "3 x 20 reps Restore composite grip - begin light week 5"
           }
         ]
@@ -9433,17 +9378,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Patel S et al. (2017). Skier's thumb - UCL repair outcomes. J Hand Surg Eur."
         ],
         "exercises": [
-          "Progressive Pinch and Grip Strengthening",
-          "band)"
+          "Progressive Pinch and Grip Strengthening"
         ],
         "exercisePlans": [
           {
             "label": "Progressive Pinch and Grip Strengthening",
             "sets": "4 x 20 reps Pinch dynamometer - symmetry target ³90% Sport-Specific Loading (ski poles, racquets, ball handling) Progressive sessions Graduated exposure - functional UCL stress in controlled environment Thumb Stability Exercises (resistance"
-          },
-          {
-            "label": "band)",
-            "sets": "3 x 20 reps Isometric adduction and abduction against resistance - UCL functional loading"
           }
         ]
       }
@@ -9474,10 +9414,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Pendular (Codman) Exercises",
-          "motion Elbow Flexion/Extension AROM",
+          "Elbow Flexion/Extension AROM",
           "Wrist and Hand AROM + Grip",
           "Cervical ROM",
-          "ipsilateral neck pain common Ice and Pain Management"
+          "Ice and Pain Management"
         ],
         "exercisePlans": [
           {
@@ -9485,7 +9425,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 5 min, 3 - 4 x /day Gravity-assisted - lean forward, arm hangs, small circles and pendular motion - passive glenohumeral"
           },
           {
-            "label": "motion Elbow Flexion/Extension AROM",
+            "label": "Elbow Flexion/Extension AROM",
             "sets": "3 x 20 reps Prevent elbow stiffness - remove sling, support arm"
           },
           {
@@ -9497,7 +9437,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 15 reps each direction Reduce secondary cervical muscle guarding -"
           },
           {
-            "label": "ipsilateral neck pain common Ice and Pain Management",
+            "label": "Ice and Pain Management",
             "sets": "15 min x 4 - 6/day Reduce regional pain and muscle spasm - facilitates pendular motion compliance"
           }
         ]
@@ -9520,27 +9460,17 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for progressive resistive strengthening"
         ],
         "exercises": [
-          "(active-assisted)",
-          "(active-assisted)",
           "Supine Active Shoulder Flexion",
-          "rotator cuff activation Scapular Retraction and Depression",
+          "Scapular Retraction and Depression",
           "Isometric Rotator Cuff (sub-maximal)"
         ],
         "exercisePlans": [
-          {
-            "label": "(active-assisted)",
-            "sets": "3 x 20 reps Supine - use uninvolved arm to assist - progress to standing External Rotation (ER) - Wand"
-          },
-          {
-            "label": "(active-assisted)",
-            "sets": "3 x 20 reps Elbow at side - lateral rotation to comfortable range - avoid ER past neutral in 2-part fracture"
-          },
           {
             "label": "Supine Active Shoulder Flexion",
             "sets": "3 x 15 reps Gravity-eliminated progression - build deltoid and"
           },
           {
-            "label": "rotator cuff activation Scapular Retraction and Depression",
+            "label": "Scapular Retraction and Depression",
             "sets": "3 x 20 reps Lower/middle trapezius - restore scapular motor control"
           },
           {
@@ -9572,9 +9502,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Rotator Cuff Strengthening (band)",
-          "weekly Shoulder Press (seated, DB)",
-          "and strength allow Lateral Raise and Scaption",
-          "plane preferred PNF Diagonal Patterns"
+          "Shoulder Press (seated, DB)",
+          "Lateral Raise and Scaption",
+          "PNF Diagonal Patterns"
         ],
         "exercisePlans": [
           {
@@ -9582,15 +9512,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 15 reps, progressive load IR, ER, scaption - begin sub-maximal and progress"
           },
           {
-            "label": "weekly Shoulder Press (seated, DB)",
+            "label": "Shoulder Press (seated, DB)",
             "sets": "4 x 12 reps Begin below 90° - progress to full overhead as ROM"
           },
           {
-            "label": "and strength allow Lateral Raise and Scaption",
+            "label": "Lateral Raise and Scaption",
             "sets": "3 x 15 reps Deltoid and supraspinatus strengthening - scapular"
           },
           {
-            "label": "plane preferred PNF Diagonal Patterns",
+            "label": "PNF Diagonal Patterns",
             "sets": "3 x 10 reps each Functional overhead movement patterns - sport and ADL preparation Sport/Work-Specific Training Progressive sessions Throwing, reaching, lifting - graduated with technique coaching"
           }
         ]
@@ -9623,8 +9553,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "PRICE Protocol Ice",
           "Isometric Quad Set (mid-range)",
-          "pain-free only Stationary Bike (low resistance) 15 -",
-          "pain-free range Hip Abductor and Glute Strengthening"
+          "pain-free only Stationary Bike (low resistance)",
+          "Hip Abductor and Glute Strengthening"
         ],
         "exercisePlans": [
           {
@@ -9636,11 +9566,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, sub-maximal Activate without stressing proximal attachment -"
           },
           {
-            "label": "pain-free only Stationary Bike (low resistance) 15 -",
+            "label": "pain-free only Stationary Bike (low resistance)",
             "sets": "20 min from day 3 - 5 Cardiovascular maintenance - hip flexion within"
           },
           {
-            "label": "pain-free range Hip Abductor and Glute Strengthening",
+            "label": "Hip Abductor and Glute Strengthening",
             "sets": "3 x 15 reps Maintain hip girdle strength without rectus loading"
           }
         ]
@@ -9662,26 +9592,26 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for sprint and kicking loads"
         ],
         "exercises": [
-          "Leg Press (bilateral ® unilateral)",
-          "provoking proximal attachment Nordic Curl Progression + Reverse Nordic",
-          "loads rectus femoris at length Prone Quad Stretch (pain-guided)",
-          "biarticular length Kneeling Hip Flexor Stretch"
+          "Leg Press (bilateral → unilateral)",
+          "Nordic Curl Progression + Reverse Nordic",
+          "Prone Quad Stretch (pain-guided)",
+          "Kneeling Hip Flexor Stretch"
         ],
         "exercisePlans": [
           {
-            "label": "Leg Press (bilateral ® unilateral)",
+            "label": "Leg Press (bilateral → unilateral)",
             "sets": "4 x 12 reps, progressive Closed chain loading - avoid posterior pelvic tilt"
           },
           {
-            "label": "provoking proximal attachment Nordic Curl Progression + Reverse Nordic",
+            "label": "Nordic Curl Progression + Reverse Nordic",
             "sets": "3 x 8 reps Eccentric quadriceps load - reverse Nordic specifically"
           },
           {
-            "label": "loads rectus femoris at length Prone Quad Stretch (pain-guided)",
+            "label": "Prone Quad Stretch (pain-guided)",
             "sets": "3 x 30 sec Combined hip extension and knee flexion - addresses"
           },
           {
-            "label": "biarticular length Kneeling Hip Flexor Stretch",
+            "label": "Kneeling Hip Flexor Stretch",
             "sets": "3 x 45 sec each Restore hip extension mobility - reduces proximal rectus tension Jogging (straight line) Progressive distance from week 3 - 4 Begin when hip flexion strength >75% and full ROM"
           }
         ]
@@ -9710,7 +9640,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "Reverse Nordic Curl (progressive)",
-          "monitoring Agility and Change-of-Direction 3 -"
+          "Agility and Change-of-Direction"
         ],
         "exercisePlans": [
           {
@@ -9718,7 +9648,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "4 x 10 reps Gold standard eccentric rectus femoris load - key prevention exercise Sprint Progression (60% ® 100%) Progressive sessions Week 5: 70% ® week 6: 85% ® week 7: full sprint Graduated Kicking Program Progressive velocity and distance Short passing ® long kick ® power kick - technical"
           },
           {
-            "label": "monitoring Agility and Change-of-Direction 3 -",
+            "label": "Agility and Change-of-Direction",
             "sets": "4 sets Reactive lower limb loading - sport-specific Eccentric Maintenance Program 2 - 3 x per week Reverse Nordic lifelong - prevent recurrence"
           }
         ]
@@ -9749,9 +9679,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "PRICE Protocol Ice",
-          "forefoot to knee Ankle Pumps (AROM)",
+          "Ankle Pumps (AROM)",
           "Sub-maximal Isometric Plantarflexion",
-          "pain-free only Stationary Bike (if tolerated) 15 -"
+          "pain-free only Stationary Bike (if tolerated)"
         ],
         "exercisePlans": [
           {
@@ -9759,7 +9689,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "15 min x 4 - 6/day, compression, elevation Reduce haematoma - compression bandage from"
           },
           {
-            "label": "forefoot to knee Ankle Pumps (AROM)",
+            "label": "Ankle Pumps (AROM)",
             "sets": "10 reps x every hour Maintain ankle mobility - DVT prophylaxis"
           },
           {
@@ -9767,7 +9697,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, minimal effort Prevent complete atrophy without stressing tear -"
           },
           {
-            "label": "pain-free only Stationary Bike (if tolerated) 15 -",
+            "label": "pain-free only Stationary Bike (if tolerated)",
             "sets": "20 min, day 3 - 5 Low resistance - minimal plantarflexion force"
           }
         ]
@@ -9792,23 +9722,13 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for plyometric and sprint loading"
         ],
         "exercises": [
-          "standing)",
           "Single-leg Calf Raise (progressive)",
-          "(pain-free)",
           "grade II until week 3 Knee Bent Calf Raises (soleus)"
         ],
         "exercisePlans": [
           {
-            "label": "standing)",
-            "sets": "4 x 20 reps, slow 4-sec eccentric Begin bilateral - progress to unilateral when pain-free"
-          },
-          {
             "label": "Single-leg Calf Raise (progressive)",
             "sets": "4 x 15 reps, slow eccentric Key exercise - grade by reps and added load; measure symmetry Standing Gastrocnemius Stretch"
-          },
-          {
-            "label": "(pain-free)",
-            "sets": "3 x 45 sec Begin when grade I - II pain-free; avoid aggressive stretch"
           },
           {
             "label": "grade II until week 3 Knee Bent Calf Raises (soleus)",
@@ -9838,21 +9758,16 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Green B et al. (2020). Gastrocnemius strain grading and return to sport. Br J Sports Med."
         ],
         "exercises": [
-          "(weighted)",
-          "maintenance Pogo Hops and Skipping",
-          "sprint Agility and Change-of-Direction Drills 3 -"
+          "Pogo Hops and Skipping",
+          "Agility and Change-of-Direction Drills"
         ],
         "exercisePlans": [
           {
-            "label": "(weighted)",
-            "sets": "4 x 12 reps, add load Add backpack weight - progress load weekly; lifelong"
-          },
-          {
-            "label": "maintenance Pogo Hops and Skipping",
+            "label": "Pogo Hops and Skipping",
             "sets": "3 x 20 reps bilateral ® unilateral Elastic energy storage - gastrocnemius plyometric loading Sprint Progression (60% ® 100%) Progressive sessions Straight ® curves ® acceleration/deceleration ® full"
           },
           {
-            "label": "sprint Agility and Change-of-Direction Drills 3 -",
+            "label": "Agility and Change-of-Direction Drills",
             "sets": "4 sets Reactive calf loading - sport-specific patterns Maintenance Eccentric Program 2 - 3 x per week Lifelong - eccentric calf strength is primary recurrence prevention strategy"
           }
         ]
@@ -9885,9 +9800,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "exercises": [
           "PRICE Protocol Ice",
-          "gluteal haematoma containment Isometric Gluteal Squeeze",
+          "Isometric Gluteal Squeeze",
           "Isometric Hip Abduction (side-lying)",
-          "Stationary Bike (seated, low resistance) 15 -"
+          "Stationary Bike (seated, low resistance)"
         ],
         "exercisePlans": [
           {
@@ -9895,7 +9810,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "15 min x 4 - 6/day, compression Reduce haematoma - compression shorts for deep"
           },
           {
-            "label": "gluteal haematoma containment Isometric Gluteal Squeeze",
+            "label": "Isometric Gluteal Squeeze",
             "sets": "3 x 20 reps, sub-maximal Low-intensity glute max activation - prevent atrophy"
           },
           {
@@ -9903,7 +9818,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps, sub-maximal Glute medius activation - pain-free only"
           },
           {
-            "label": "Stationary Bike (seated, low resistance) 15 -",
+            "label": "Stationary Bike (seated, low resistance)",
             "sets": "20 min from day 3 - 5 Cardiovascular maintenance - minimal gluteal eccentric load"
           }
         ]
@@ -9929,19 +9844,19 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "3 Ready for sport-specific loading"
         ],
         "exercises": [
-          "Glute Bridge (bilateral ® single-leg)",
-          "bridge then loaded Side-lying Hip Abduction (progressive)",
+          "Glute Bridge (bilateral → single-leg)",
+          "Side-lying Hip Abduction (progressive)",
           "pain-free Clamshell (resistance band)",
-          "component Romanian Deadlift (bilateral ® unilateral)",
-          "exercise Step-ups and Reverse Lunges"
+          "component Romanian Deadlift (bilateral → unilateral)",
+          "Step-ups and Reverse Lunges"
         ],
         "exercisePlans": [
           {
-            "label": "Glute Bridge (bilateral ® single-leg)",
+            "label": "Glute Bridge (bilateral → single-leg)",
             "sets": "4 x 15 reps Glute max loading in extension - progress to single-leg"
           },
           {
-            "label": "bridge then loaded Side-lying Hip Abduction (progressive)",
+            "label": "Side-lying Hip Abduction (progressive)",
             "sets": "4 x 20 reps Glute medius - add resistance band when bodyweight"
           },
           {
@@ -9949,11 +9864,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 20 reps Glute medius and minimus activation - external rotation"
           },
           {
-            "label": "component Romanian Deadlift (bilateral ® unilateral)",
+            "label": "component Romanian Deadlift (bilateral → unilateral)",
             "sets": "4 x 12 reps Hip hinge loading - glute max at length; key eccentric"
           },
           {
-            "label": "exercise Step-ups and Reverse Lunges",
+            "label": "Step-ups and Reverse Lunges",
             "sets": "3 x 12 reps each Functional gluteal loading - progress height and load Jogging (straight line) Progressive distance from week 3 - 4 Begin when hip extension strength >75% symmetry"
           }
         ]
@@ -9983,7 +9898,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "exercises": [
           "Hip Thrust (barbell, progressive load)",
           "Nordic Hamstring Curl",
-          "Sprint Progression (60% ® 100%) Progressive sessions Week 5: 70% ® full sprint by week 7 - 8 Lateral and Multidirectional Agility Drills 3 -"
+          "Sprint Progression (60% → 100%) Progressive sessions Week 5: 70% → full sprint by week 7 - 8 Lateral and Multidirectional Agility Drills"
         ],
         "exercisePlans": [
           {
@@ -9995,7 +9910,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
             "sets": "3 x 8 - 10 reps Posterior chain eccentric strengthening - recurrence prevention"
           },
           {
-            "label": "Sprint Progression (60% ® 100%) Progressive sessions Week 5: 70% ® full sprint by week 7 - 8 Lateral and Multidirectional Agility Drills 3 -",
+            "label": "Sprint Progression (60% → 100%) Progressive sessions Week 5: 70% → full sprint by week 7 - 8 Lateral and Multidirectional Agility Drills",
             "sets": "4 sets Glute medius reactive loading - change of direction demands Maintenance Strengthening Program 2 - 3 x per week Hip thrust and RDL program lifelong - injury prevention"
           }
         ]
@@ -10011,12 +9926,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 0 - 8",
         "progressionMarkers": [
           "No groin pain with gentle hip ROM"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Progressive Weight Bearing & Strengthening",
-        "duration": "Week 8 - 16"
+        "duration": "Week 8 - 16",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10028,7 +9945,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Mountjoy M et al. (2014). The IOC consensus statement: beyond the Female Athlete Triad - Relative Energy Deficiency in Sport (RED-S). BJSM.",
           "Robertson GA & Wood AM. (2017). Femoral neck stress fractures in sport: a current concepts review. Sports Med Int Open.",
           "Fredericson M & Jennings F. (2006). Femoral stress fractures. Clin J Sport Med."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10041,12 +9959,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 0 - 4",
         "progressionMarkers": [
           "Ready for graduated return-to-run protocol"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Graduated Return to Running",
-        "duration": "Week 4 - 12"
+        "duration": "Week 4 - 12",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10058,7 +9978,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Winters M et al. (2013). The diagnosis and treatment of medial tibial stress syndrome. J Orthop Sports Phys Ther.",
           "Reinking MF. (2016). Exercise-related leg pain in female collegiate athletes. J Athl Train.",
           "Hamstra-Wright KL et al. (2015). Risk factors for medial tibial stress syndrome in physically active individuals. BJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10068,12 +9989,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Protection & Pain Management",
-        "duration": "Week 0 - 6"
+        "duration": "Week 0 - 6",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Progressive Strengthening",
-        "duration": "Week 6 - 16"
+        "duration": "Week 6 - 16",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10087,7 +10010,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "ElMaraghy AW & Devereaux MW. (2012). A systematic review and comprehensive classification of pectoralis major tears. J Shoulder Elbow Surg.",
           "Schepsis AA et al. (2000). Rupture of the pectoralis major muscle. Outcome after repair of acute and chronic injuries. Am J Sports Med.",
           "Antosh IJ et al. (2017). Pectoralis major injuries: evaluation and treatment. JBJS Rev."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10097,12 +10021,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Protection & Wound Healing",
-        "duration": "Week 0 - 6"
+        "duration": "Week 0 - 6",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Progressive Loading",
-        "duration": "Week 6 - 16"
+        "duration": "Week 6 - 16",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10117,7 +10043,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Sarda P et al. (2013). Distal biceps tendon rupture. J Orthop Surg.",
           "Nesterenko S et al. (2010). Elbow strength and endurance in patients with a ruptured distal biceps tendon. J Shoulder Elbow Surg.",
           "Hetsroni I et al. (2010). Surgical repair of distal biceps tendon rupture in athletes. Knee Surg Sports Traumatol Arthrosc."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10127,7 +10054,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Isometric Loading & Load Management",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
@@ -10135,7 +10063,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 4 - 12",
         "goals": [
           "Triceps tendon structural adaptation via progressive loading • Elbow extension strength symmetry restoration • Restore full elbow ROM • Return to daily activities and general training"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10150,7 +10079,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM.",
           "Rio E et al. (2015). Isometric exercise induces analgesia and reduces inhibition in patellar tendinopathy. BJSM.",
           "Alfredson H & Cook J. (2007). A treatment algorithm for managing Achilles tendinopathy: new treatment options. BJSM."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10160,12 +10090,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Load Management & Pain Reduction",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Strengthening & Graduated Return",
-        "duration": "Week 4 - 10"
+        "duration": "Week 4 - 10",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10179,7 +10111,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Rachel JN et al. (2009). Is Sever disease the same as calcaneal apophysitis? Pediatr Orthop.",
           "James AM et al. (2013). Heel pain in children: a practical approach. Paediatrics.",
           "Perhamre S et al. (2013). Sever's injury: a clinical diagnosis and outcomes with Gibney ankle strapping. Scand J Med Sci Sports."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10189,12 +10122,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Rest & Physeal Protection",
-        "duration": "Week 0 - 8"
+        "duration": "Week 0 - 8",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Shoulder Strengthening & Mechanics",
-        "duration": "Week 8 - 16"
+        "duration": "Week 8 - 16",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10209,7 +10144,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Lyman S et al. (2001). Longitudinal study of elbow and shoulder pain in youth baseball pitchers. Med Sci Sports Exerc.",
           "Pitch Smart - USA Baseball / MLB. (2022). Official pitch count guidelines for youth baseball.",
           "Fleisig GS et al. (2011). Risk of serious injury for young baseball pitchers. Am J Sports Med."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10219,12 +10155,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Load Reduction & Protection",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Progressive Strengthening",
-        "duration": "Week 4 - 10"
+        "duration": "Week 4 - 10",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10238,7 +10176,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Johansson S. (1922). En förut icke beskriven sjukdom i patella. Hygiea.",
           "Gholve PA et al. (2007). Osgood Schlatter syndrome. Curr Opin Pediatr.",
           "Dupuis CS et al. (2009). Injuries and conditions of the extensor mechanism of the paediatric knee. Radiographics."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10248,12 +10187,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Acute Phase - Pain Management & Containment",
-        "duration": "Week 0 - 12"
+        "duration": "Week 0 - 12",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Revascularisation Phase - Strengthening",
-        "duration": "Month 3 - 12"
+        "duration": "Month 3 - 12",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10268,7 +10209,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Westhoff B et al. (2013). Perthes disease: conservative treatment. Orthopade.",
           "Price CT et al. (2012). Legg-Calvé-Perthes disease. J Am Acad Orthop Surg.",
           "Joseph B. (2015). Management of Perthes disease. Indian J Orthop."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10278,12 +10220,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Nerve Protection & Functional Maintenance",
-        "duration": "Week 0 - 6"
+        "duration": "Week 0 - 6",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Motor Re-education & Progressive Strengthening",
-        "duration": "Week 6 - 16"
+        "duration": "Week 6 - 16",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10294,7 +10238,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Thakkar RS et al. (2014). The foot drop. Semin Musculoskelet Radiol.",
           "Mont MA et al. (1996). Peroneal nerve palsy after total knee arthroplasty. Clin Orthop Relat Res.",
           "Katirji MB & Wilbourn AJ. (1994). Common peroneal mononeuropathy: a clinical and electrophysiologic study of 116 lesions. Neurology."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10307,12 +10252,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 0 - 8",
         "progressionMarkers": [
           "Engagement with psychological support • Ready for mirror therapy and movement exposure progression"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Progressive Movement Exposure",
-        "duration": "Week 8 - 20"
+        "duration": "Week 8 - 20",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10324,7 +10271,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Lagueux E et al. (2018). Pain neurophysiology education: systematic review. J Pain Res.",
           "Smart KM et al. (2016). Mechanisms-based classifications of musculoskeletal pain. Man Ther.",
           "O'Connell NE et al. (2013). Interventions for treating pain and disability in adults with complex regional pain syndrome. Cochrane."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10337,12 +10285,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Day 0 - Week 2",
         "progressionMarkers": [
           "Cervical spine injury excluded clinically"
-        ]
+        ],
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Cervical & Shoulder Strengthening",
-        "duration": "Week 2 - 6"
+        "duration": "Week 2 - 6",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10353,7 +10303,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Torg JS et al. (1996). Neuropraxia of the cervical spinal cord with transient quadriplegia. J Bone Joint Surg Am.",
           "Weinberg J et al. (1998). Burners: a preventable injury in contact sports. Am J Sports Med.",
           "Feinberg JH. (2000). Burners and stingers. Phys Med Rehabil Clin N Am."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10363,12 +10314,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Postural Education & Mobility",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Strengthening & Postural Control",
-        "duration": "Week 4 - 12"
+        "duration": "Week 4 - 12",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10379,7 +10332,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Diebo BG et al. (2015). Sagittal alignment of the spine: what do you need to know? Clin Neurol Neurosurg.",
           "Greendale GA et al. (2002). Exercise to reduce hyperkyphosis in older women. Am J Public Health.",
           "Murray PM et al. (1993). Postural correction for thoracic kyphosis in older adults. Arch Phys Med Rehabil."
-        ]
+        ],
+        "exercises": []
       }
     ]
   },
@@ -10389,12 +10343,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
       {
         "phaseNumber": 1,
         "label": "Pain Reduction & Joint Protection",
-        "duration": "Week 0 - 4"
+        "duration": "Week 0 - 4",
+        "exercises": []
       },
       {
         "phaseNumber": 2,
         "label": "Jaw Mobility & Muscle Re-education",
-        "duration": "Week 4 - 10"
+        "duration": "Week 4 - 10",
+        "exercises": []
       },
       {
         "phaseNumber": 3,
@@ -10406,7 +10362,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "List T & Axelsson S. (2010). Management of TMD: evidence from systematic reviews and meta-analyses. J Oral Rehabil.",
           "Armijo-Olivo S et al. (2016). Effectiveness of manual therapy and therapeutic exercise for temporomandibular disorders. Phys Ther.",
           "Fernández-de-las-Peñas C & Svensson P. (2016). Myofascial temporomandibular disorder. Curr Rheumatol Rev."
-        ]
+        ],
+        "exercises": []
       }
     ]
   }
