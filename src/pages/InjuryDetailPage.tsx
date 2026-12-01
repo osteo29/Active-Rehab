@@ -11,6 +11,7 @@ import {getNutritionGoalMatches} from '../services/injuryNutritionMatcher';
 import {getInjuryRehabLinks} from '../services/injuryRehabLinks';
 import {getRehabStagePlans} from '../services/injuryRehabProtocols';
 import {translateExerciseLabel, translatePhaseLabel} from '../services/injuryI18n/translateLabels';
+import {translateClinicalText} from '../services/injuryI18n/translateClinicalText';
 import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
@@ -889,7 +890,7 @@ export default function InjuryDetailPage() {
                           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                           <span>{isAr ? 'الأهداف' : 'Goals'}</span>
                         </div>
-                        {renderBulletList(currentPhase.goals.map(normalizeCopy), 'success')}
+                        {renderBulletList(currentPhase.goals.map((goal) => translateClinicalText(normalizeCopy(goal), 'goals', isAr ? 'ar' : 'en')), 'success')}
                       </div>
                       <div className={injuryPanelMuted}>
                         <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
@@ -897,7 +898,7 @@ export default function InjuryDetailPage() {
                           <span>{isAr ? 'المحاذير' : 'Precautions'}</span>
                         </div>
                         {renderBulletList(
-                          (currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map(normalizeCopy),
+                          (currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map((item) => translateClinicalText(normalizeCopy(item), 'cautions', isAr ? 'ar' : 'en')),
                           'warning',
                         )}
                       </div>
@@ -909,7 +910,7 @@ export default function InjuryDetailPage() {
                         {renderBulletList(
                           (currentPhase.progressionMarkers?.length
                             ? currentPhase.progressionMarkers
-                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map(normalizeCopy),
+                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map((item) => translateClinicalText(normalizeCopy(item), 'markers', isAr ? 'ar' : 'en')),
                           'accent',
                         )}
                       </div>

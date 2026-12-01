@@ -3,6 +3,7 @@ import {useEffect} from 'react';
 import type {InjuryProtocol} from '../../services/injuryDatabase';
 import type {RehabStagePlan} from '../../services/injuryRehabProtocols';
 import {translateExerciseLabel, translatePhaseLabel} from '../../services/injuryI18n/translateLabels';
+import {translateClinicalText} from '../../services/injuryI18n/translateClinicalText';
 
 type ProtocolPrintSheetProps = {
   injury: InjuryProtocol;
@@ -119,13 +120,13 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
               {plan.progressionMarkers.length > 0 ? (
                 <p className="mt-2 text-xs">
                   <span className="font-bold">{isAr ? 'معايير التقدم' : 'Progress when'}: </span>
-                  {plan.progressionMarkers.join(' · ')}
+                  {plan.progressionMarkers.map((marker) => translateClinicalText(marker, 'markers', isAr ? 'ar' : 'en')).join(' · ')}
                 </p>
               ) : null}
               {plan.cautions.length > 0 ? (
                 <p className="mt-1 text-xs">
                   <span className="font-bold">{isAr ? 'احتياطات' : 'Cautions'}: </span>
-                  {plan.cautions.join(' · ')}
+                  {plan.cautions.map((caution) => translateClinicalText(caution, 'cautions', isAr ? 'ar' : 'en')).join(' · ')}
                 </p>
               ) : null}
             </section>
