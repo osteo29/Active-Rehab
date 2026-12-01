@@ -147,6 +147,92 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
     relatedRegions: ['knee', 'ankle-foot'],
   },
   {
+    slug: 'kinematics-and-kinetics',
+    track: 'foundations',
+    title: {en: 'Kinematics and kinetics', ar: 'الحركة والقوى'},
+    summary: {
+      en: 'One side describes movement, the other explains it. Position, velocity and acceleration are measurements. Force and moment are the causes. A worked torque example shows how the two connect.',
+      ar: 'جانب يصف الحركة، وجانب يفسرها. الموقع والسرعة والتسارع قياسات، أما القوة والعزم فهما السبب. ومثال محسوب للعزم يوضح كيف يرتبط الاثنان.',
+    },
+    sections: [
+      {
+        heading: {en: 'Describing movement', ar: 'وصف الحركة'},
+        body: [
+          {
+            en: 'Kinematics answers what moved, how far, how fast and how quickly the speed changed. Displacement is measured in metres for a body moving through space and in degrees for a joint. Velocity is displacement divided by time, and acceleration is the change in velocity divided by time.',
+            ar: 'الحركة تصف ما الذي تحرك، وإلى أي مدى، وبأي سرعة، وبأي معدل تغيرت السرعة. تُقاس الإزاحة بالأمتار للجسم المتحرك في الفراغ وبالدرجات للمفصل. والسرعة هي الإزاحة مقسومة على الزمن، والتسارع هو تغير السرعة مقسومًا على الزمن.',
+          },
+          {
+            en: 'Worked example. The knee flexes from 0 to 90 degrees in 1.5 seconds. Average angular velocity is 90 divided by 1.5, which is 60 degrees per second. If the same 90 degrees took 3 seconds, the average would be 30 degrees per second. The angle is the same in both; only the time changed.',
+            ar: 'مثال محسوب. تثني الركبة من 0 إلى 90 درجة في 1.5 ثانية. متوسط السرعة الزاوية = 90 ÷ 1.5 = 60 درجة في الثانية. وإذا استغرق نفس المدى 3 ثوانٍ لكان المتوسط 30 درجة في الثانية. الزاوية نفسها في الحالتين، والذي تغيّر هو الزمن.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What causes movement', ar: 'ما الذي يسبب الحركة'},
+        body: [
+          {
+            en: 'Kinetics deals with forces and the moments they create. A force is a push or a pull in newtons. A moment, also called torque, is the turning effect of a force about an axis: force multiplied by the perpendicular distance from the axis to the line of the force. Its unit is the newton metre.',
+            ar: 'القوى تتعامل مع القوى والعزوم التي تنتج عنها. القوة دفع أو سحب وتُقاس بالنيوتن. والعزم هو أثر الدوران الذي تحدثه القوة حول محور: القوة مضروبة في المسافة العمودية من المحور إلى خط عمل القوة، ووحدته نيوتن·متر.',
+          },
+          {
+            en: 'Worked example. The quadriceps pulls with 500 N, and the perpendicular distance from the knee axis to the patellar tendon is 0.045 m. The internal moment is 500 times 0.045, which is 22.5 N·m. A shank weight creating 40 N at 0.15 m produces 6 N·m in the opposite direction. The internal moment is larger, so the knee extends. Change either distance and the balance changes with it.',
+            ar: 'مثال محسوب. تشد العضلة الرباعية بقوة 500 نيوتن، والمسافة العمودية من محور الركبة إلى وتر الرضفة 0.045 متر. إذن العزم الداخلي = 500 × 0.045 = 22.5 نيوتن·متر. ووزن الساق ينتج قوة 40 نيوتن على مسافة 0.15 متر، أي عزم خارجي 6 نيوتن·متر في الاتجاه المضاد. العزم الداخلي أكبر، لذلك تبسط الركبة. ولو تغيّرت أي من المسافتين تغيّر التوازن معها.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Reading a number in a paper', ar: 'كيف تقرأ رقمًا في دراسة'},
+        body: [
+          {
+            en: 'Check the unit first, then what was divided by what. Torque appears in N·m, sometimes normalised to body mass as N·m per kg so that people of different sizes can be compared. Moment arms appear in millimetres or centimetres. A larger moment arm means more torque from the same force, and nothing more: it says nothing about muscle length, tendon stress or how much load the joint surface carries.',
+            ar: 'تحقق من الوحدة أولًا، ثم من القيمة المقيسة نفسها. يظهر العزم بوحدة نيوتن·متر، وأحيانًا يُقسَّم على كتلة الجسم (نيوتن·متر لكل كجم) لمقارنة أشخاص مختلفي الحجم. وتظهر أذرع القوة بالمليمتر أو السنتيمتر. وذراع القوة الأكبر يعني عزمًا أكبر من القوة نفسها ولا شيء أكثر: لا يقول شيئًا عن طول العضلة ولا إجهاد الوتر ولا مقدار الحمل على سطح المفصل.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['knee', 'shoulder'],
+  },
+  {
+    slug: 'gait-cycle',
+    track: 'foundations',
+    title: {en: 'The gait cycle', ar: 'دورة المشي'},
+    summary: {
+      en: 'Walking is two phases repeating: one foot on the ground, then the other. The joints, the ground reaction force and the speed all follow from that rhythm.',
+      ar: 'المشي مرحلتان تتكرران: قدم على الأرض ثم الأخرى. حركة المفاصل وقوة رد فعل الأرض والسرعة كلها تتبع هذا الإيقاع.',
+    },
+    sections: [
+      {
+        heading: {en: 'Stance and swing', ar: 'الارتكاز والتأرجح'},
+        body: [
+          {
+            en: 'One gait cycle is from the heel strike of one foot to the next heel strike of the same foot. In normal walking, stance takes about 60 percent of the cycle and swing about 40 percent, so both feet are on the ground twice per cycle for a short time. That overlap is called double support, and it disappears when walking turns into running.',
+            ar: 'الدورة الكاملة للمشي تبدأ من ملامسة كعب قدم للأرض حتى ملامسة الكعب نفسه مرة أخرى. في المشي الطبيعي يستغرق الارتكاز نحو 60% من الدورة والتأرجح نحو 40%، لذا تكون القدمان على الأرض معًا مرتين في كل دورة لوقت قصير. هذا التداخل يسمى الارتكاز المزدوج، ويختفي عندما يتحول المشي إلى جري.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What the joints do', ar: 'ماذا تفعل المفاصل'},
+        body: [
+          {
+            en: 'The knee flexes a little after heel strike to absorb load, extends through mid-stance, and flexes again to about 60 degrees in swing so the foot clears the ground. The ankle dorsiflexes as the body moves over the foot, then plantarflexes to push off. The hip extends through stance and flexes to bring the limb forward. None of these patterns is fixed: speed, pain, footwear and strength all change them.',
+            ar: 'تثني الركبة قليلًا بعد ملامسة الكعب لامتصاص الحمل، ثم تبسط في منتصف الارتكاز، ثم تثني مرة أخرى إلى نحو 60 درجة في التأرجح حتى ترتفع القدم عن الأرض. ويثني الكاحل ثنيًا ظهريًا أثناء مرور الجسم فوق القدم، ثم ثنيًا أخمصيًا للدفع. ويمتد الورك خلال الارتكاز ويثني لإعادة الطرف للأمام. ولا شيء من هذه الأنماط ثابت: السرعة والألم والحذاء والقوة كلها تغيّرها.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Worked example: speed from two numbers', ar: 'مثال محسوب: السرعة من رقمين'},
+        body: [
+          {
+            en: 'Walking speed is step length multiplied by cadence. With a step length of 0.7 m and a cadence of 110 steps per minute, the speed is 0.7 times 110, which is 77 m per minute, or about 1.28 m per second. To walk faster you lengthen the step, raise the cadence, or both, and each choice loads the joints differently. That is why a person can walk at the same speed with a short quick gait or a long slow one and feel very different doing it.',
+            ar: 'سرعة المشي = طول الخطوة × عدد الخطوات في الدقيقة. بطول خطوة 0.7 متر وعدد خطوات 110 في الدقيقة، تكون السرعة 0.7 × 110 = 77 مترًا في الدقيقة، أي نحو 1.28 متر في الثانية. ولكي تمشي أسرع تُطيل الخطوة أو تزيد الإيقاع أو كليهما، وكل اختيار يحمّل المفاصل بشكل مختلف. لهذا قد يمشي شخصان بالسرعة نفسها، أحدهما بخطوات قصيرة سريعة والآخر بخطوات طويلة بطيئة، ويشعر كل منهما بشيء مختلف.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['knee', 'ankle-foot'],
+  },
+  {
     slug: 'interactive-joint-and-lever-model',
     track: 'foundations',
     title: {en: 'Try it: joint angle, moment arm and torque', ar: 'جرّبها: زاوية المفصل وذراع القوة والعزم'},
