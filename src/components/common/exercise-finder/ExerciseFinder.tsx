@@ -70,7 +70,9 @@ export function ExerciseFinder({
   enableSeo = true,
   lang = 'en',
   pathMuscle = null,
+  headingLevel = 'h1',
 }: ExerciseFinderProps) {
+  const HeadingTag = headingLevel;
 
 
   const isAr = lang === 'ar';
@@ -325,9 +327,9 @@ export function ExerciseFinder({
                     <SlidersHorizontal className="h-3.5 w-3.5" />
                     <span>{isAr ? 'دليل تمارين الجيم' : 'Gym Exercise Finder'}</span>
                   </div>
-                  <h1 id="exercise-finder-title" className="mt-4 text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
+                  <HeadingTag id="exercise-finder-title" className="mt-4 text-2xl font-black tracking-tight text-ink sm:text-3xl">
                     {headingLabel}
-                  </h1>
+                  </HeadingTag>
                   <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
                     {isAr
                       ? 'استعرض التمارين حسب العضلة الرئيسية أو الفرعية، ثم فلتر النتائج حسب المستوى والمعدات وهدف التمرين. الصفحة منظمة لتخدم الجيم بشكل واضح مع ملاحظات عملية تساعدك على الاختيار.'

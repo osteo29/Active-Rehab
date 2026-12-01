@@ -1,5 +1,4 @@
-import {lazy, Suspense, useEffect, useMemo, useState} from 'react';
-import {buildQuickSections} from './features/tools/app/config';
+import {lazy, Suspense, useEffect, useState} from 'react';
 import type {CalculatorType} from './features/tools/app/types';
 import {useAIDietPlan} from './hooks/useAIDietPlan';
 import {useAppDerivedContent} from './hooks/useAppDerivedContent';
@@ -10,7 +9,6 @@ import {translations, type Language} from './services/translations';
 import {usePublishedArticles} from './services/articleStudio';
 import {DeferredHomeSection, IconComponent} from './components/home/AppShellHelpers';
 import Hero from './components/home/Hero';
-import FeaturesShowcase from './components/home/FeaturesShowcase';
 import InjuryProtocolsHighlight from './components/home/InjuryProtocolsHighlight';
 import Footer from './components/layout/Footer';
 import Navigation from './components/layout/Navigation';
@@ -78,7 +76,6 @@ export default function App({
     t,
   });
 
-  const quickSections = useMemo(() => buildQuickSections(lang, t), [lang, t]);
   const {articles} = usePublishedArticles(lang);
   const {assessmentSnapshot, practicalGuide} = useAppDerivedContent({
     activeCalculator: calculator.activeCalculator,
@@ -94,7 +91,7 @@ export default function App({
   }, [lang]);
 
   return (
-    <div className="flex min-h-screen flex-col font-sans">
+    <div className="flex min-h-screen flex-col bg-paper font-sans dark:bg-[#0e0c09]">
       <Navigation
         t={t}
         lang={lang}
@@ -108,30 +105,22 @@ export default function App({
       />
 
       <main id="main-content" className="flex-1">
-        {/* Compact, action-focused Hero */}
         <Hero lang={lang} />
 
-        {/* Methodology & quick jump */}
-        <FeaturesShowcase lang={lang} quickSections={quickSections} />
+        {/* Browse the protocol library by body region */}
+        <InjuryProtocolsHighlight lang={lang} />
 
         {/* Interactive My Recovery Journey Card */}
-        <section id="my-recovery" className="bg-white py-10 dark:bg-slate-900 sm:py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Suspense
-              fallback={
-                <div className="h-44 animate-pulse rounded-[2rem] bg-slate-100 dark:bg-slate-800" />
-              }
-            >
+        <section id="my-recovery" className="border-b border-line py-12 sm:py-16">
+          <div className="shell-wide">
+            <Suspense fallback={<div className="h-44 animate-pulse rounded-xl bg-white/60 dark:bg-white/5" />}>
               <MyRecoveryJourney lang={lang} />
             </Suspense>
           </div>
         </section>
 
-        {/* Clinical Injury Protocols spotlight */}
-        <InjuryProtocolsHighlight lang={lang} />
-
-        {/* Health Profile & Architect Section */}
-        <DeferredHomeSection id="architect" className="bg-slate-50 py-16 dark:bg-slate-950 sm:py-20">
+        {/* Health profile & nutrition architect */}
+        <DeferredHomeSection id="architect" className="border-b border-line py-12 dark:bg-transparent sm:py-16">
           <HealthProfileSection
             aiDietPlan={aiDietPlan}
             architectDraft={architectDraft}
@@ -148,8 +137,8 @@ export default function App({
           />
         </DeferredHomeSection>
 
-        {/* Calculators Suite */}
-        <DeferredHomeSection id="calculators" className="bg-white py-16 dark:bg-slate-900 sm:py-20">
+        {/* Calculators suite */}
+        <DeferredHomeSection id="calculators" className="border-b border-line bg-paper-deep/40 py-12 dark:bg-[#0b0906] sm:py-16">
           <CalculatorSection
             assessmentSnapshot={assessmentSnapshot}
             controller={calculator}
@@ -159,8 +148,8 @@ export default function App({
           />
         </DeferredHomeSection>
 
-        {/* Practical Support Tools (Food DB & Drug Checker) */}
-        <DeferredHomeSection className="bg-slate-50 py-16 dark:bg-slate-950 sm:py-20">
+        {/* Food database & drug-nutrient checker */}
+        <DeferredHomeSection className="border-b border-line py-12 sm:py-16">
           <SupportToolsSection
             lang={lang}
             t={t}
@@ -176,18 +165,13 @@ export default function App({
           />
         </DeferredHomeSection>
 
-        {/* Insights & Articles */}
-        <DeferredHomeSection id="blog" className="bg-white py-16 dark:bg-slate-900 sm:py-20">
-          <BlogSection
-            t={t}
-            lang={lang}
-            articles={articles}
-            IconComponent={IconComponent}
-          />
+        {/* Insights & articles */}
+        <DeferredHomeSection id="blog" className="border-b border-line bg-paper-deep/40 py-12 dark:bg-[#0b0906] sm:py-16">
+          <BlogSection t={t} lang={lang} articles={articles} IconComponent={IconComponent} />
         </DeferredHomeSection>
 
-        {/* About Section */}
-        <DeferredHomeSection id="about" className="bg-slate-50 py-12 dark:bg-slate-950 sm:py-16">
+        {/* About */}
+        <DeferredHomeSection id="about" className="py-12 sm:py-16">
           <AboutSection lang={lang} />
         </DeferredHomeSection>
       </main>

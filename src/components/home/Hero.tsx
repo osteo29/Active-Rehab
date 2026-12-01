@@ -1,120 +1,141 @@
-import {memo} from 'react';
-import {Link} from 'react-router-dom';
-import {Activity, ArrowRight, BarChart3, Bot, Calculator, ClipboardList, Dumbbell, ShieldCheck, Sparkles} from 'lucide-react';
+import {type FormEvent, memo, useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
+import {ArrowRight, Search} from 'lucide-react';
 import type {Language} from '../../services/translations';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
-const Hero = memo(({lang}: {lang: Language}) => {
-  const isAr = lang === 'ar';
+type RegionChip = {label: string; value: string};
 
-  const quickPillars = [
-    {
-      title: isAr ? 'بروتوكولات الإصابات' : 'Injury Protocols',
-      desc: isAr ? 'دليل سريري لكل مرحلة وتأهيل متدرج' : 'Phased clinical rehabilitation pathways',
-      href: navigationPaths.injuries(lang),
-      icon: ClipboardList,
-      badge: isAr ? 'سريري' : 'Clinical',
-    },
-    {
-      title: isAr ? 'متابعة رحلة التعافي' : 'Recovery Journey',
-      desc: isAr ? 'سجل إصابتك وتابع انتقالك من مرحلة 1 إلى 3' : 'Track your active injury and phase milestones',
-      href: navigationPaths.dashboard(lang),
-      icon: BarChart3,
-      badge: isAr ? 'تفاعلي' : 'Interactive',
-    },
-    {
-      title: isAr ? 'دليل التمارين التخصصي' : 'Exercise Finder',
-      desc: isAr ? 'تمارين مصنفة حسب العضلة والمستوى والمعدات' : 'Filter by muscle, difficulty & equipment',
-      href: navigationPaths.exercises(lang),
-      icon: Dumbbell,
-      badge: isAr ? 'دليل شامل' : 'Library',
-    },
-  ];
+const REGIONS: {en: RegionChip; ar: RegionChip}[] = [
+  {en: {label: 'Knee', value: 'Knee'}, ar: {label: 'الركبة', value: 'Knee'}},
+  {en: {label: 'Shoulder', value: 'Shoulder'}, ar: {label: 'الكتف', value: 'Shoulder'}},
+  {en: {label: 'Lower back', value: 'Back'}, ar: {label: 'أسفل الظهر', value: 'Back'}},
+  {en: {label: 'Neck', value: 'Neck'}, ar: {label: 'الرقبة', value: 'Neck'}},
+  {en: {label: 'Ankle', value: 'Ankle'}, ar: {label: 'الكاحل', value: 'Ankle'}},
+  {en: {label: 'Hip', value: 'Hip'}, ar: {label: 'الورك', value: 'Hip'}},
+  {en: {label: 'Wrist', value: 'Wrist'}, ar: {label: 'الرسغ', value: 'Wrist'}},
+  {en: {label: 'Elbow', value: 'Elbow'}, ar: {label: 'الكوع', value: 'Elbow'}},
+];
+
+const Hero = memo(function Hero({lang}: {lang: Language}) {
+  const isAr = lang === 'ar';
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const term = query.trim();
+    navigate(`${navigationPaths.injuries(lang)}${term ? `?q=${encodeURIComponent(term)}` : ''}`);
+  };
+
+  const steps = isAr
+    ? [
+        {title: 'اختار إصابتك', body: 'ابحث بالاسم أو بالمنطقة، وافتح البروتوكول المناسب.'},
+        {title: 'شوف مرحلتك', body: 'كل بروتوكول مقسّم لمراحل: تمارين، أهداف، ومعايير تقدم.'},
+        {title: 'سجّل تقدمك', body: 'تابع الألم والتمارين المكتملة في لوحة المتابعة.'},
+      ]
+    : [
+        {title: 'Pick your injury', body: 'Search by name or body region and open the matching protocol.'},
+        {title: 'See your phase', body: 'Every protocol is split into phases with exercises, goals and criteria.'},
+        {title: 'Log your progress', body: 'Track pain and completed sessions in the recovery dashboard.'},
+      ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#0f0d0a] via-[#16130f] to-[#0f0d0a] pb-12 pt-8 text-white sm:pb-16 sm:pt-12">
-      {/* Subtle ambient light */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(196,154,66,0.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.05),transparent_25%)]" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Tagline */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-200/90 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-health-green" />
-            <span>{isAr ? 'منصة التأهيل الحركي والتغذية العلاجية' : 'Evidence-Based Rehabilitation & Nutrition'}</span>
-          </div>
-
-          <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-            {isAr ? 'تعافَ بذكاء وارجع للحركة' : 'Recover Smarter & Return to Movement'}{' '}
-            <span className="brand-metal-text">{isAr ? 'بخطوات سريرية واضحة' : 'With Clinical Clarity'}</span>
+    <section className="border-b border-line bg-paper">
+      <div className="shell-wide grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:py-16">
+        <div>
+          <p className="eyebrow">{isAr ? 'منصة تأهيل تعليمية' : 'Educational rehabilitation platform'}</p>
+          <h1 className="mt-3 text-[32px] font-black leading-[1.1] tracking-tight text-ink sm:text-[44px] lg:text-[52px]">
+            {isAr ? 'ارجع للحركة بخطة واضحة، مرحلة بمرحلة' : 'Get back to movement with a plan that makes sense'}
           </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="lede mt-4 max-w-xl">
             {isAr
-              ? 'اختر إصابتك، تابع تقدمك عبر مراحل التأهيل (1 إلى 2 إلى 3)، وافحص أمان أدويتك مع التغذية في منصة واحدة مبسطة وسهلة الاستخدام.'
-              : 'Select your injury, track recovery through phases 1 to 3, and ensure medication-food safety in one streamlined, intuitive platform.'}
+              ? 'اختار إصابتك، اعرف تمرين كل مرحلة، وتابع تقدمك. بروتوكولات مرتبة، مكتبة تمارين، وتشريح مربوط بكل تمرين.'
+              : 'Choose your injury, know what each phase asks of you, and track progress. Ordered protocols, an exercise library, and anatomy linked to every exercise.'}
           </p>
 
-          {/* Action CTAs */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to={navigationPaths.injuries(lang)}
-              className="inline-flex items-center gap-2 rounded-full bg-health-green px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_12px_24px_rgba(196,154,66,0.25)] transition hover:bg-[#d3aa54]"
-            >
-              <ClipboardList className="h-4 w-4" />
-              <span>{isAr ? 'استعراض بروتوكولات الإصابات' : 'Find Your Injury Protocol'}</span>
-            </Link>
+          <form onSubmit={submit} role="search" className="mt-7 flex max-w-xl gap-2">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                type="search"
+                aria-label={isAr ? 'ابحث عن إصابة' : 'Search an injury'}
+                placeholder={isAr ? 'ابحث عن إصابة… مثال: تمزق أربطة الكاحل' : 'Search an injury… e.g. ankle sprain'}
+                className="h-12 w-full rounded-xl border border-line bg-white ps-9 pe-3 text-sm text-ink outline-none transition focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-white"
+              />
+            </div>
+            <button type="submit" className="btn btn-primary h-12 shrink-0 px-5">
+              {isAr ? 'ابحث' : 'Search'}
+            </button>
+          </form>
 
-            <Link
-              to={navigationPaths.dashboard(lang)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15"
-            >
-              <Activity className="h-4 w-4 text-health-green" />
-              <span>{isAr ? 'لوحة متابعة رحلتي' : 'Open My Recovery'}</span>
-            </Link>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-ink-soft">{isAr ? 'المناطق:' : 'Regions:'}</span>
+            {REGIONS.map((region) => {
+              const chip = isAr ? region.ar : region.en;
+              return (
+                <Link
+                  key={chip.value}
+                  to={`${navigationPaths.injuries(lang)}?region=${encodeURIComponent(chip.value)}`}
+                  className="chip"
+                >
+                  {chip.label}
+                </Link>
+              );
+            })}
+          </div>
 
-            <Link
-              to={navigationPaths.assistant(lang)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-3.5 text-xs font-semibold text-amber-200/80 transition hover:bg-white/5 hover:text-white"
-            >
-              <Bot className="h-3.5 w-3.5 text-health-green" />
-              <span>{isAr ? 'استشر المساعد الطبي' : 'Ask AI Assistant'}</span>
+          <div className="mt-7 flex flex-wrap items-center gap-4 text-sm">
+            <Link to={navigationPaths.dashboard(lang)} className="link-arrow">
+              {isAr ? 'لوحة متابعة رحلتي' : 'Open my recovery dashboard'}
+              <ArrowRight className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`} />
+            </Link>
+            <span className="hidden h-4 w-px bg-line sm:block" />
+            <Link to={navigationPaths.assistant(lang)} className="link-arrow">
+              {isAr ? 'اسأل المساعد' : 'Ask the assistant'}
+              <ArrowRight className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`} />
             </Link>
           </div>
         </div>
 
-        {/* 3 Quick-access interactive feature cards */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {quickPillars.map((item) => (
-            <Link
-              key={item.title}
-              to={item.href}
-              className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition hover:-translate-y-1 hover:border-health-green/40 hover:bg-white/[0.08]"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-health-green transition group-hover:scale-105">
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <span className="rounded-full bg-white/8 px-2.5 py-0.5 text-[10px] font-bold text-amber-200/80">
-                  {item.badge}
+        <div className="card-flat p-5 sm:p-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-ink-soft">
+              {isAr ? 'ابدأ في ٣ خطوات' : 'Start in three steps'}
+            </h2>
+            <span className="text-xs font-semibold text-gold-ink">{isAr ? 'مجاني' : 'Free'}</span>
+          </div>
+
+          <ol className="mt-4 space-y-4">
+            {steps.map((step, index) => (
+              <li key={step.title} className="flex gap-3">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-xs font-black text-ink">
+                  {index + 1}
                 </span>
-              </div>
-
-              <div className="mt-4">
-                <div className="text-base font-bold text-white group-hover:text-amber-200">
-                  {item.title}
+                <div>
+                  <div className="text-sm font-bold text-ink">{step.title}</div>
+                  <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{step.body}</p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  {item.desc}
-                </p>
-              </div>
+              </li>
+            ))}
+          </ol>
 
-              <div className="mt-4 flex items-center gap-1 text-xs font-bold text-health-green">
-                <span>{isAr ? 'الدخول للقسم' : 'Explore'}</span>
-                <ArrowRight className={`h-3.5 w-3.5 transition group-hover:translate-x-1 ${isAr ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
-              </div>
-            </Link>
-          ))}
+          <div className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4 text-center">
+            <div>
+              <div className="text-lg font-black text-ink">100</div>
+              <div className="text-[11px] font-semibold text-ink-soft">{isAr ? 'بروتوكول' : 'protocols'}</div>
+            </div>
+            <div>
+              <div className="text-lg font-black text-ink">107</div>
+              <div className="text-[11px] font-semibold text-ink-soft">{isAr ? 'عضلة' : 'muscles'}</div>
+            </div>
+            <div>
+              <div className="text-lg font-black text-ink">11</div>
+              <div className="text-[11px] font-semibold text-ink-soft">{isAr ? 'حاسبة' : 'calculators'}</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
