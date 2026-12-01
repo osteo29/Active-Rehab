@@ -2,6 +2,7 @@ export type BiomechanicsSection = {
   heading: {en: string; ar: string};
   body: {en: string; ar: string}[];
   diagram?: 'planes' | 'lever' | 'rollGlide';
+  interactive?: 'joint' | 'leverLab';
 };
 
 export type BiomechanicsTopic = {
@@ -142,6 +143,47 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
       },
     ],
     relatedRegions: ['knee', 'ankle-foot'],
+  },
+  {
+    slug: 'interactive-joint-and-lever-model',
+    track: 'foundations',
+    title: {en: 'Try it: joint angle, moment arm and torque', ar: 'جرّبها: زاوية المفصل وذراع القوة والعزم'},
+    summary: {
+      en: 'Move a joint angle and a hypothetical force, and watch the perpendicular moment arm and the torque it produces. Then move a load along a beam and see what the muscle has to match.',
+      ar: 'حرّك زاوية المفصل وقوة افتراضية، وشاهد ذراع القوة العمودي والعزم الناتج. ثم حرّك الحمل على عارضة لترى ما يجب أن تقابله العضلة.',
+    },
+    sections: [
+      {
+        heading: {en: 'Angle changes the lever', ar: 'الزاوية تغيّر الرافعة'},
+        body: [
+          {
+            en: 'The muscle pulls with roughly the same force at every angle, but the distance from the joint centre to its line of pull changes as the joint moves. That distance is the perpendicular moment arm, and torque is force multiplied by it. Slide the angle and watch the torque fall away even though the force has not changed.',
+            ar: 'تشد العضلة بقوة شبه ثابتة في كل زاوية، لكن المسافة من مركز المفصل إلى خط شدها تتغير مع حركة المفصل. هذه المسافة هي ذراع القوة العمودي، والعزم هو القوة مضروبة فيها. حرّك الزاوية وشاهد العزم يقل رغم أن القوة لم تتغير.',
+          },
+        ],
+        interactive: 'joint',
+      },
+      {
+        heading: {en: 'What the numbers here are, and what they are not', ar: 'ما الذي تمثله هذه الأرقام وما لا تمثله'},
+        body: [
+          {
+            en: 'The curve in this demo comes from an assumed lever length and a force you set yourself: it is a teaching model, not a measurement of your joint. Measured moment arms are shown separately in the panel above, quoted as their studies report them. A moment arm tells you about leverage, not about muscle length, tendon load or joint contact force, and it does not transfer between people or between planes of motion.',
+            ar: 'المنحنى في هذا العرض مبني على طول ذراع مفترض وقوة تختارها أنت: إنه نموذج تعليمي وليس قياسًا لمفصلك. أما أذرع القوة المقاسة فتُعرض منفصلة في اللوحة أعلاه كما وردت في دراساتها. وذراع القوة يخبرك عن الرافعة، لا عن طول العضلة ولا حمل الوتر ولا قوة التلامس في المفصل، ولا ينتقل بين الأشخاص ولا بين مستويات الحركة.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'The lever lab', ar: 'مختبر الروافع'},
+        body: [
+          {
+            en: 'Move the load further from the axis and the torque it creates grows in proportion. Move the effort closer to the axis and the force needed to match it grows just as fast. Most muscles work on the short end of that trade, which is why they gain range and speed but pay for it in force.',
+            ar: 'كلما أبعدت الحمل عن المحور زاد العزم الذي ينتجه بنسبة طردية. وكلما قرّبت الجهد من المحور زادت القوة المطلوبة لمقابلته بالقدر نفسه. ومعظم عضلات الجسم تعمل على الطرف الأقصر من هذه المقايضة، فتكسب مدى وسرعة وتدفع الثمن قوةً.',
+          },
+        ],
+        interactive: 'leverLab',
+      },
+    ],
+    relatedRegions: ['knee', 'shoulder'],
   },
 ];
 

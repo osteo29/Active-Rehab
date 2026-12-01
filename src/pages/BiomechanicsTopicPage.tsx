@@ -4,6 +4,8 @@ import Seo from '../components/seo/Seo';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 import {LeverDiagram, PlanesDiagram, RollGlideDiagram} from '../components/biomechanics/Diagrams';
+import JointModel from '../components/biomechanics/JointModel';
+import LeverLab from '../components/biomechanics/LeverLab';
 import {biomechanicsTopics, getBiomechanicsTopic} from '../services/biomechanics/topics';
 import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs} from '../utils/langUrlHelper';
@@ -60,6 +62,8 @@ export default function BiomechanicsTopicPage() {
                     <p key={paragraph.en} className="text-base leading-9 text-ink/85">{paragraph[lang]}</p>
                   ))}
                   {Diagram ? <Diagram isAr={isAr} /> : null}
+                  {section.interactive === 'joint' ? <JointModel isAr={isAr} /> : null}
+                  {section.interactive === 'leverLab' ? <LeverLab isAr={isAr} /> : null}
                 </section>
               );
             })}
