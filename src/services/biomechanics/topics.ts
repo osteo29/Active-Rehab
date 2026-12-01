@@ -233,6 +233,63 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
     relatedRegions: ['knee', 'ankle-foot'],
   },
   {
+    slug: 'shoulder-glenohumeral-biomechanics',
+    track: 'regional',
+    title: {en: 'Shoulder: the glenohumeral joint', ar: 'الكتف: المفصل الحقاني العضدي'},
+    summary: {
+      en: 'A shallow socket that buys range with stability, and the deltoid and cuff muscles that make the trade work. Where the leverage sits, and what a moment arm does and does not tell you about shoulder load.',
+      ar: 'تجويف ضحل يشتري المدى على حساب الثبات، والعضلة الدالية والكفة المدورة تديران هذه المقايضة. أين تقع الرافعة، وما الذي يخبرك به ذراع القوة وما لا يخبرك به عن حمل الكتف.',
+    },
+    sections: [
+      {
+        heading: {en: 'Range bought with stability', ar: 'مدى مشترى بالثبات'},
+        body: [
+          {
+            en: 'The glenoid is much smaller than the humeral head, so only part of the head is in contact at any moment. That mismatch is why the shoulder moves through more range than any other joint in the body, and why it depends on soft tissue for the rest: the labrum deepens the rim a little, the capsule and ligaments set the end of range, and the rotator cuff pulls the head into the socket while the larger muscles move the arm.',
+            ar: 'التجويف الحقاني أصغر بكثير من رأس العضد، لذا لا يكون إلا جزء من الرأس على تماس في أي لحظة. هذا التفاوت هو سبب مدى الكتف الأوسع من أي مفصل آخر، وسبب اعتماده على الأنسجة الرخوة في الباقي: الحلقة الليفية تعمّق الحافة قليلًا، والمحفظة والأربطة تحدد نهاية المدى، والكفة المدورة تسحب الرأس إلى التجويف بينما تحرك العضلات الكبيرة الذراع.',
+          },
+          {
+            en: 'This is why a shoulder can look normal on a still image and still fail in motion: the alignment that matters is the one the cuff and scapula create while the arm is moving, not the one visible at rest.',
+            ar: 'لهذا قد يبدو الكتف طبيعيًا في صورة ثابتة ومع ذلك يفشل أثناء الحركة: التراصف المهم هو ما تصنعه الكفة ولوح الكتف أثناء حركة الذراع، لا ما يظهر في الراحة.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Where the leverage sits in abduction', ar: 'أين تقع الرافعة في البسط الجانبي'},
+        body: [
+          {
+            en: 'Raising the arm sideways is the clearest example. The middle deltoid pulls almost along the bone near the start of the movement, so its perpendicular moment arm is short. As the arm rises, the angle between the muscle and the bone opens up, the moment arm grows, and the same muscle force produces more torque.',
+            ar: 'رفع الذراع جانبيًا أوضح مثال. تسحب الدالية الوسطى بمحاذاة العظم تقريبًا في بداية الحركة، لذا يكون ذراع قوتها العمودي قصيرًا. ومع ارتفاع الذراع تتسع الزاوية بين العضلة والعظم فيطول ذراع القوة، وتنتج القوة نفسها عزمًا أكبر.',
+          },
+          {
+            en: 'Measured data put the peak of that middle-deltoid abductor moment arm close to the middle of the range, with a mean of 26.8 ± 1.7 mm across three studies, and at least one study reporting a continuously increasing moment arm instead of a peak. Both are in the sources below, quoted as they were reported. The practical point is not the exact millimetres: it is that the shoulder does not produce torque evenly through range, and that the weakest point of the lever is near the start.',
+            ar: 'تُظهر البيانات المقاسة أن ذروة ذراع عزم الدالية الوسطى كمُبعِد تقع قرب منتصف المدى، بمتوسط 26.8 ± 1.7 مم في ثلاث دراسات، مع دراسة واحدة على الأقل أبلغت عن زيادة مستمرة بدلًا من ذروة. الاثنان مذكوران في المصادر أدناه كما وردا. والفكرة العملية ليست المليمترات الدقيقة: بل أن الكتف لا ينتج العزم بالتساوي خلال المدى، وأن أضعف نقطة في الرافعة قريبة من البداية.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'The plane changes the answer', ar: 'المستوى يغيّر الإجابة'},
+        body: [
+          {
+            en: 'The same muscle can be an abductor in one plane and an adductor in another. Scaption is defined parallel to the scapular plane, roughly 30 degrees anterior to the coronal plane, and moment arms measured in scaption are not interchangeable with those measured in coronal abduction. Reading a shoulder study means checking which plane was tested before comparing its numbers with anything else.',
+            ar: 'قد تكون العضلة نفسها مُبعِدة في مستوى ومُقرِّبة في مستوى آخر. ويُعرَّف مستوى لوح الكتف بأنه موازٍ لمستوى اللوح، أي أمام المستوى الإكليلي بنحو 30 درجة، وأذرع القوة المقاسة في هذا المستوى لا تُبدَّل بأذرع القوة المقاسة في البسط الإكليلي. وقراءة دراسة عن الكتف تعني التحقق من المستوى الذي اختُبر قبل مقارنة أرقامه بأي شيء آخر.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What this does not tell you', ar: 'ما لا تخبرك به هذه الأرقام'},
+        body: [
+          {
+            en: 'A moment arm is leverage. It does not measure tendon load, muscle length, or how much force crosses the joint surface, and it does not transfer from one person to another or from one task to another. The interactive model in the foundations track is an illustrative geometry with a force you set yourself; the measured values are shown separately for exactly that reason.',
+            ar: 'ذراع القوة رافعة. لا يقيس حمل الوتر ولا طول العضلة ولا مقدار القوة العابرة لسطح المفصل، ولا ينتقل من شخص لآخر ولا من مهمة لأخرى. والنموذج التفاعلي في المسار التأسيسي هندسة توضيحية بقوة تختارها أنت، والأرقام المقاسة تُعرض منفصلة لهذا السبب تحديدًا.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['shoulder'],
+    referenceIds: ['hik-ackland-2018-shoulder-moment-arms', 'ackland-2008-shoulder-moment-arms'],
+  },
+  {
     slug: 'interactive-joint-and-lever-model',
     track: 'foundations',
     title: {en: 'Try it: joint angle, moment arm and torque', ar: 'جرّبها: زاوية المفصل وذراع القوة والعزم'},
