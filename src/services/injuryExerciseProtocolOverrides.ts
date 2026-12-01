@@ -1541,10 +1541,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -1676,10 +1673,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -1811,10 +1805,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -1926,12 +1917,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Prevention of recurrence during subsequent growth spurts"
         ],
-        "progressionMarkers": [
-          "Gholve PA et al. (2007). Osgood-Schlatter syndrome. Curr Opin Pediatr.",
-          "Hirano A et al. (2002). Magnetic resonance imaging of Osgood-Schlatter disease. Skeletal Radiol.",
-          "Ladenhauf HN et al. (2020). Osgood-Schlatter disease: a 2020 update of a common knee condition in children. Curr Opin Pediatr.",
-          "Smith JM & Bhimji SS. (2021). Osgood-Schlatter disease. StatPearls."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -2049,10 +2035,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -2376,10 +2359,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -2640,10 +2620,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -2879,10 +2856,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -3014,10 +2988,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -3149,10 +3120,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Functional tests ≥90% symmetry",
           "Psychological readiness confirmed",
-          "Return to full unrestricted activity",
-          "JOSPT Clinical Practice Guidelines - relevant condition-specific edition.",
-          "Brukner & Khan Clinical Sports Medicine - 5th Ed (2017). McGraw-Hill.",
-          "Magee DJ. Orthopedic Physical Assessment - 6th Ed (2014). Elsevier."
+          "Return to full unrestricted activity"
         ],
         "exercises": [
           "Plyometrics / Power Training",
@@ -3730,7 +3698,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Monitor for subluxation (snap over fibula)"
         ],
         "progressionMarkers": [
-          "Pain £3/10 during isometrics",
+          "Pain ≤3/10 during isometrics",
           "Morning stiffness <15 min",
           "VISA-P (adapted) score improving"
         ],
@@ -3816,7 +3784,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Full plyometric and cutting tolerance",
           "Sport-specific ankle loading",
-          "Eversion strength symmetry ³90%",
+          "Eversion strength symmetry ≥90%",
           "Full return to running and sport"
         ],
         "cautions": [
@@ -3826,13 +3794,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Monitor for recurrence of snap/subluxation"
         ],
         "progressionMarkers": [
-          "Hop test LSI ³90%",
+          "Hop test LSI ≥90%",
           "Running 30 min pain-free",
-          "Sport-specific demands met without pain",
-          "Dombek MF et al. (2003). Peroneal tendon tears: a retrospective review. J Foot Ankle Surg.",
-          "Roster B et al. (2016). Peroneal tendon tears with and without ankle instability. Foot Ankle Int.",
-          "Raikin SM et al. (2013). Peroneal tendon injuries. J Bone Joint Surg Am.",
-          "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
+          "Sport-specific demands met without pain"
         ],
         "exercises": [
           "Lateral Bounds (bilateral → unilateral)",
@@ -3875,7 +3839,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "lateral heel)"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with weight bearing",
+          "Pain ≤3/10 with weight bearing",
           "Swelling resolving",
           "Ready for progressive loading"
         ],
@@ -3964,7 +3928,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "label": "Return to Full Activity",
         "duration": "Week 12 - 24",
         "goals": [
-          "Full single-leg calf raise symmetry (³25 reps)",
+          "Full single-leg calf raise symmetry (≥25 reps)",
           "Return to running and sport",
           "Long-term arch support and self-management"
         ],
@@ -3976,13 +3940,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "(rigid flatfoot)"
         ],
         "progressionMarkers": [
-          "Single-leg heel raise ³25 reps without pain",
+          "Single-leg heel raise ≥25 reps without pain",
           "Running 30 min pain-free",
-          "Full sport participation without arch pain",
-          "Myerson MS. (1997). Adult acquired flatfoot deformity. J Bone Joint Surg.",
-          "Kulig K et al. (2009). Effect of orthotics and midsole hardness on pain and function in PTTD. Foot Ankle Int.",
-          "Alvarez RG et al. (2006). Conservative management in posterior tibial tendon dysfunction. Foot Ankle Int.",
-          "Ross MH et al. (2017). Exercise for posterior tibial tendon dysfunction: a systematic review. BMC Musculoskelet Disord."
+          "Full sport participation without arch pain"
         ],
         "exercises": [
           "Single-leg Calf Raises (progressive load)",
@@ -4019,12 +3979,12 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Avoid inversion loading and uneven terrain",
           "Lateral wedge orthosis or taping to reduce",
           "subtalar stress",
-          "No running until pain £3/10 with walking",
+          "No running until pain ≤3/10 with walking",
           "Consider corticosteroid injection if conservative",
           "measures fail at 6 weeks"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with walking on flat surface",
+          "Pain ≤3/10 with walking on flat surface",
           "Swelling in sinus tarsi region reducing",
           "Ready for progressive loading"
         ],
@@ -4071,7 +4031,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Walking 30 min pain-free",
-          "Single-leg balance ³45 sec on foam",
+          "Single-leg balance ≥45 sec on foam",
           "Normal gait without pain on stairs"
         ],
         "exercises": [
@@ -4125,12 +4085,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Running 30 min on flat, pain-free",
-          "Hop test LSI ³90%",
-          "Return to full sport without lateral hindfoot pain",
-          "Pisani G. (1994). Peritalar instability. Chir Organi Mov.",
-          "Kuwada GT. (1994). Sinus tarsi syndrome: a review of the literature. J Foot Ankle Surg.",
-          "Klein MA & Spreitzer AM. (1993). MR imaging of the tarsal sinus and canal. Radiology.",
-          "Lee KB et al. (2008). Subtalar arthroscopy for sinus tarsi syndrome. Arthroscopy."
+          "Hop test LSI ≥90%",
+          "Return to full sport without lateral hindfoot pain"
         ],
         "exercises": [
           "Lateral Agility Drills",
@@ -4179,7 +4135,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Radiographic evidence of healing (week 6 - 8 X-ray)",
           "Surgeon clearance for weight bearing",
-          "Pain £3/10 at rest"
+          "Pain ≤3/10 at rest"
         ],
         "exercises": [
           "upper body weights Stationary Bike (unaffected leg)",
@@ -4255,7 +4211,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Return to running and sport",
           "Full foot strength symmetry",
-          "Hop test symmetry ³90%"
+          "Hop test symmetry ≥90%"
         ],
         "cautions": [
           "No sprint or plyometric loading until 12 weeks",
@@ -4265,13 +4221,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "post-return"
         ],
         "progressionMarkers": [
-          "Hop test LSI ³90%",
+          "Hop test LSI ≥90%",
           "Running 30 min pain-free",
-          "Radiographic union confirmed",
-          "Jones R. (1902). Fracture of the base of the fifth metatarsal bone by indirect violence. Ann Surg.",
-          "Porter DA et al. (2005). Fifth metatarsal Jones fractures in the athlete. Foot Ankle Int.",
-          "Japjec M et al. (2015). Treatment of proximal fifth metatarsal fractures. Injury.",
-          "Lareau CR & Hsu AR. (2015). Return to sport after Jones fracture fixation in NFL players. Foot Ankle Int."
+          "Radiographic union confirmed"
         ],
         "exercises": [
           "Single-leg Calf Raises",
@@ -4320,7 +4272,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Wound healed, sutures removed",
           "Surgeon clearance for PWB/FWB at 6-week review",
-          "Pain £3/10 at rest"
+          "Pain ≤3/10 at rest"
         ],
         "exercises": [
           "Ankle Pumps (within boot)",
@@ -4360,7 +4312,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "FWB without device",
-          "Dorsiflexion ³10° (goal ³15°)",
+          "Dorsiflexion ≥10° (goal ≥15°)",
           "Normal gait on flat surface"
         ],
         "exercises": [
@@ -4405,7 +4357,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Full ankle ROM and strength symmetry",
           "Return to running and sport",
-          "Single-leg hop tests ³90% LSI"
+          "Single-leg hop tests ≥90% LSI"
         ],
         "cautions": [
           "No running until FWB, full ROM, and strength",
@@ -4415,13 +4367,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "symptomatic - discuss with surgeon"
         ],
         "progressionMarkers": [
-          "Hop test LSI ³90%",
+          "Hop test LSI ≥90%",
           "Running 30 min pain-free",
-          "Surgeon clearance at 4 - 6 month review",
-          "Lin CW et al. (2012). Rehabilitation for ankle fractures in adults. Cochrane Database Syst Rev.",
-          "Moseley AM et al. (2009). Exercise for ankle fractures: a systematic review. Physiotherapy.",
-          "Dehghan N et al. (2016). Early weightbearing and range of motion vs. delayed in unstable ankle fractures. J Orthop Trauma.",
-          "Nilsson G et al. (2013). Functional outcomes after ankle fracture fixation. Injury."
+          "Surgeon clearance at 4 - 6 month review"
         ],
         "exercises": [
           "Single-leg Calf Raises",
@@ -4515,7 +4463,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "footwear, muscle weakness)"
         ],
         "progressionMarkers": [
-          "Hallux MTP DF ³60°",
+          "Hallux MTP DF ≥60°",
           "FWB in normal footwear without pain",
           "Normal gait pattern on flat surface"
         ],
@@ -4566,13 +4514,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "lifelong"
         ],
         "progressionMarkers": [
-          "Hallux MTP DF ³60° full active ROM",
+          "Hallux MTP DF ≥60° full active ROM",
           "20 single-leg calf raises pain-free",
-          "Running and sport pain-free",
-          "Ferrari J et al. (2004). Interventions for treating hallux valgus. Cochrane Database Syst Rev.",
-          "Torkki M et al. (2001). Surgery vs orthosis vs watchful waiting for hallux valgus. JAMA.",
-          "Barg A et al. (2018). Hallux valgus correction: a systematic literature review. Foot Ankle Int.",
-          "Glasoe WM et al. (2010). First ray hypermobility and hallux valgus deformity. Foot Ankle Int."
+          "Running and sport pain-free"
         ],
         "exercises": [
           "Single-leg Calf Raises (full ROM through hallux)",
@@ -4620,7 +4564,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "acute onset with swelling"
         ],
         "progressionMarkers": [
-          "Pain £3/10 during isometrics",
+          "Pain ≤3/10 during isometrics",
           "Morning stiffness <15 min",
           "Footwear modification implemented"
         ],
@@ -4706,7 +4650,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 10 - 18",
         "goals": [
           "Full plyometric and running tolerance",
-          "Dorsiflexion strength symmetry ³90%",
+          "Dorsiflexion strength symmetry ≥90%",
           "Return to full sport and running"
         ],
         "cautions": [
@@ -4717,12 +4661,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Running 30 min pain-free",
-          "Dorsiflexion strength LSI ³90%",
-          "Full sport participation without anterior ankle pain",
-          "Mengiardi B et al. (2005). Tibialis anterior tendon abnormalities: MR imaging findings. Radiology.",
-          "Dowling LB. (2004). Tibialis anterior tendon rupture. J Am Podiatr Med Assoc.",
-          "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM.",
-          "Rio E et al. (2015). Isometric exercise induces analgesia in tendinopathy. BJSM."
+          "Dorsiflexion strength LSI ≥90%",
+          "Full sport participation without anterior ankle pain"
         ],
         "exercises": [
           "Pogo Hops (bilateral)",
@@ -4766,7 +4706,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "movement"
         ],
         "progressionMarkers": [
-          "Pain £4/10 with daily activities",
+          "Pain ≤4/10 with daily activities",
           "Able to walk 20 min without significant pain increase",
           "Red flags excluded",
           "Ready for progressive strengthening"
@@ -4819,7 +4759,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "manageable"
         ],
         "progressionMarkers": [
-          "Pain £2/10 with all ADLs",
+          "Pain ≤2/10 with all ADLs",
           "Motor control restored - consistent neutral spine in functional tasks",
           "Full daily activities independent",
           "Ready for return to work / sport loading"
@@ -4883,12 +4823,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Pain-free with full work and recreational demands",
           "Independent home exercise program",
-          "Psychological readiness and confidence",
-          "Koes BW et al. (2006). Diagnosis and treatment of low back pain. BMJ.",
-          "Maher C et al. (2017). Non-specific low back pain. Lancet.",
-          "Foster NE et al. (2018). Prevention and treatment of low back pain: evidence, challenges, and promising directions. Lancet.",
-          "Airaksinen O et al. (2006). European guidelines for the management of chronic non-specific low back pain. Eur Spine J.",
-          "Hayden JA et al. (2005). Exercise therapy for treatment of non-specific low back pain. Cochrane."
+          "Psychological readiness and confidence"
         ],
         "exercises": [
           "Romanian Deadlift (hip hinge)",
@@ -4944,7 +4879,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Symptoms centralising (leg pain reducing, back pain may increase - acceptable)",
-          "Pain £4/10 with walking",
+          "Pain ≤4/10 with walking",
           "No progressive neurological deficit"
         ],
         "exercises": [
@@ -4985,7 +4920,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Monitor for symptom recurrence with loading"
         ],
         "progressionMarkers": [
-          "Radicular pain £2/10",
+          "Radicular pain ≤2/10",
           "Full lumbar ROM pain-free",
           "Motor control restored with functional tasks"
         ],
@@ -5051,12 +4986,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all functional demands",
           "Neurological symptoms fully resolved",
           "Self-managed home program in place",
-          "Koes BW et al. (2007). Diagnosis and treatment of sciatica. BMJ.",
-          "Kreiner DS et al. (2014). Evidence-based clinical guidelines for the diagnosis and treatment of lumbar disc herniation with",
-          "radiculopathy. Spine J.",
-          "Lewis RA et al. (2011). Comparative clinical effectiveness of management strategies for sciatica. Health Technol Assess.",
-          "Jacobs WC et al. (2011). Surgery versus conservative management of sciatica due to lumbar herniated disc. Eur Spine J.",
-          "Deyo RA & Mirza SK. (2016). Herniated lumbar intervertebral disk. NEJM."
+          "radiculopathy. Spine J."
         ],
         "exercises": [
           "Romanian Deadlift (progressive load)",
@@ -5111,7 +5041,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Arm pain centralising (reduced distal symptoms)",
-          "Pain £4/10 with daily activities",
+          "Pain ≤4/10 with daily activities",
           "No progressive neurological deficit"
         ],
         "exercises": [
@@ -5158,7 +5088,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "setup"
         ],
         "progressionMarkers": [
-          "Arm pain £2/10",
+          "Arm pain ≤2/10",
           "Full cervical ROM pain-free",
           "Deep cervical flexor endurance improving"
         ],
@@ -5217,13 +5147,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Arm pain fully resolved",
           "Neurological signs cleared",
           "Full return to sport/work without restriction",
-          "Eubanks JD. (2010). Cervical radiculopathy: nonoperative management of neck pain and radicular symptoms. Am Fam",
           "Physician.",
-          "Rhee JM et al. (2007). Nonoperative management of cervical myelopathy and radiculopathy. Instr Course Lect.",
-          "Bono CM et al. (2011). An evidence-based clinical guideline for the diagnosis and treatment of cervical radiculopathy. Spine",
-          "J.",
-          "Gross A et al. (2015). Manipulation and mobilisation for neck pain contrasted against an inactive control. Cochrane.",
-          "Ylinen J et al. (2003). Active neck muscle training in the treatment of chronic neck pain among women. JAMA."
+          "J."
         ],
         "exercises": [
           "Deep Neck Flexor Training (progressive load)",
@@ -5277,7 +5202,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "(6 - 8 weeks)"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with daily activities",
+          "Pain ≤3/10 with daily activities",
           "Neutral spine position achieved in lying and sitting",
           "No worsening neurological symptoms"
         ],
@@ -5331,8 +5256,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Monitor for increase in slip with heavy loading"
         ],
         "progressionMarkers": [
-          "Pain £1/10 with all ADLs",
-          "Core endurance: plank ³60 sec, side plank ³45 sec",
+          "Pain ≤1/10 with all ADLs",
+          "Core endurance: plank ≥60 sec, side plank ≥45 sec",
           "Full daily function independent"
         ],
         "exercises": [
@@ -5396,13 +5321,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all sport demands",
           "No neurological symptoms with loading",
           "Clinician and surgeon clearance for full return",
-          "Weinstein JN et al. (2009). Surgical vs non-operative treatment for lumbar spinal stenosis. NEJM.",
-          "Kalichman L & Hunter DJ. (2008). Diagnosis and conservative management of degenerative lumbar spondylolisthesis. Eur",
           "Spine J.",
-          "Kreiner DS et al. (2016). An evidence-based clinical guideline for the diagnosis and treatment of adult isthmic",
           "spondylolisthesis. Spine J.",
-          "O'Sullivan PB et al. (2003). Specific stabilising exercise for spinal and pelvic pain. A randomised controlled trial. Spine.",
-          "Beutler WJ et al. (2003). The natural history of spondylolysis and spondylolisthesis. Spine.",
           "Spine & Upper Limb - Evidence-Based Phased Rehabilitation",
           "Table of Contents"
         ],
@@ -5574,11 +5494,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full overhead sport/work demands met without provocation",
           "No arm paraesthesia or vascular symptoms",
-          "Self-management program independent",
-          "Hooper TL et al. (2010). Thoracic outlet syndrome: a controversial clinical condition. J Man Manip Ther.",
-          "Povlsen B et al. (2014). Treatment for thoracic outlet syndrome. Cochrane Database Syst Rev.",
-          "Kuhn JE et al. (2015). Thoracic outlet syndrome. J Am Acad Orthop Surg.",
-          "Vanti C et al. (2007). Conservative treatment of thoracic outlet syndrome. Eur Med Phys."
+          "Self-management program independent"
         ],
         "exercises": [
           "Overhead Press (progressive)",
@@ -5625,7 +5541,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Walking tolerance improving (>10 min without stopping)",
-          "Pain £4/10 with daily activities",
+          "Pain ≤4/10 with daily activities",
           "Understanding of symptom-relief positions"
         ],
         "exercises": [
@@ -5683,9 +5599,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "deficits common"
         ],
         "progressionMarkers": [
-          "Walking ³20 min with adequate rest breaks",
+          "Walking ≥20 min with adequate rest breaks",
           "Sit-to-stand independent without upper limb assist",
-          "Lower limb strength ³75% symmetry"
+          "Lower limb strength ≥75% symmetry"
         ],
         "exercises": [
           "Dead Bug (neutral pelvis)",
@@ -5746,13 +5662,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "deficits present"
         ],
         "progressionMarkers": [
-          "Community ambulation ³30 min with manageable symptoms",
+          "Community ambulation ≥30 min with manageable symptoms",
           "Quality of life scores improving (ODI, ZCQ)",
           "Self-managed home program established",
-          "Weinstein JN et al. (2008). Surgical vs nonsurgical therapy for lumbar spinal stenosis. NEJM.",
-          "Ammendolia C et al. (2013). Nonoperative treatment for lumbar spinal stenosis with neurogenic claudication. Cochrane.",
-          "Delitto A et al. (2015). Low back disorders. JOSPT Clinical Practice Guidelines.",
-          "Fritz JM et al. (2007). Lumbar spinal stenosis: a review of current concepts in evaluation, management, and outcome",
           "measurements. Arch Phys Med Rehabil."
         ],
         "exercises": [
@@ -5798,7 +5710,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "warms up joint"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with daily activities",
+          "Pain ≤3/10 with daily activities",
           "Lumbar ROM improving - especially flexion",
           "Morning stiffness under 30 min"
         ],
@@ -5851,7 +5763,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "compression"
         ],
         "progressionMarkers": [
-          "Pain £1/10 with all ADLs",
+          "Pain ≤1/10 with all ADLs",
           "Full lumbar ROM - especially extension improving",
           "Return to full work duties"
         ],
@@ -5915,12 +5827,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all sport and work demands",
           "Independent maintenance program",
           "No recurrence for 4 weeks",
-          "Manchikanti L et al. (2008). Prevalence of facet joint pain in chronic spinal pain of cervical, thoracic, and lumbar regions.",
           "BMC Musculoskelet Disord.",
-          "Cohen SP & Raja SN. (2007). Pathogenesis, diagnosis, and treatment of lumbar zygapophysial (facet) joint pain.",
-          "Anesthesiology.",
-          "van Kleef M et al. (2010). Radiofrequency treatment of facet-related pain. Pain Pract.",
-          "Seffinger MA et al. (2004). Reliability of spinal palpation for diagnosis of back and neck pain. Spine."
+          "Anesthesiology."
         ],
         "exercises": [
           "Romanian Deadlift",
@@ -5970,7 +5878,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "SIJ belt worn 24h initially - including sleeping"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with daily activities",
+          "Pain ≤3/10 with daily activities",
           "SIJ provocation tests reducing in severity",
           "Able to stand single-leg 10 sec without SIJ pain"
         ],
@@ -6022,7 +5930,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "strength improves"
         ],
         "progressionMarkers": [
-          "Single-leg stance ³30 sec without SIJ pain",
+          "Single-leg stance ≥30 sec without SIJ pain",
           "Trendelenburg sign negative",
           "Full return to daily activities"
         ],
@@ -6081,11 +5989,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "SIJ belt-free for all activities",
           "Running 20 min pain-free",
           "Full sport/work demands tolerated",
-          "Vleeming A et al. (2012). European guidelines for the diagnosis and treatment of pelvic girdle pain. Eur Spine J.",
-          "Laslett M. (2008). Evidence-based diagnosis and treatment of the painful sacroiliac joint. J Man Manip Ther.",
-          "Simopoulos TT et al. (2012). A systematic evaluation of prevalence and diagnostic accuracy of sacroiliac joint interventions.",
-          "Pain Physician.",
-          "Prather H. (2003). Sacroiliac joint pain: practical management. Clin J Sport Med."
+          "Pain Physician."
         ],
         "exercises": [
           "Single-leg Romanian Deadlift",
@@ -6165,10 +6069,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Running 30 min on flat without deep gluteal pain",
-          "No sciatic symptoms with sport-specific demands",
-          "Hopayian K et al. (2010). The clinical features of the piriformis syndrome: a systematic review. Eur Spine J.",
-          "Boyajian-O'Neill LA et al. (2008). Diagnosis and management of piriformis syndrome. J Am Osteopath Assoc.",
-          "Fishman LM et al. (2002). Piriformis syndrome: diagnosis, treatment, and outcome - a 10-year study. Arch Phys Med Rehabil."
+          "No sciatic symptoms with sport-specific demands"
         ],
         "exercises": []
       }
@@ -6201,8 +6102,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "cervical manipulation"
         ],
         "progressionMarkers": [
-          "Pain £3/10 with daily activities",
-          "Cervical rotation ³60° bilaterally",
+          "Pain ≤3/10 with daily activities",
+          "Cervical rotation ≥60° bilaterally",
           "Morning stiffness under 20 min"
         ],
         "exercises": [
@@ -6310,11 +6211,6 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all sport demands",
           "Full cervical ROM and strength",
           "Self-managed exercise program in place",
-          "Manchikanti L et al. (2002). Prevalence of cervical facet joint pain in chronic neck pain. Pain Physician.",
-          "Bogduk N & Marsland A. (1988). The cervical zygapophysial joints as a source of neck pain. Spine.",
-          "Gross AR et al. (2015). Manipulation and mobilisation for neck pain. Cochrane.",
-          "Ylinen J et al. (2003). Active neck muscle training in the treatment of chronic neck pain. JAMA.",
-          "Cleland JA et al. (2005). Examination of a clinical prediction rule to identify patients with neck pain likely to benefit from",
           "thoracic spine thrust manipulation. Phys Ther."
         ],
         "exercises": [
@@ -6358,7 +6254,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "improves prognosis"
         ],
         "progressionMarkers": [
-          "Pain £4/10 with daily activities",
+          "Pain ≤4/10 with daily activities",
           "Cervical ROM recovering - especially rotation",
           "Yellow flags screened and addressed"
         ],
@@ -6408,7 +6304,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full cervical ROM pain-free",
           "Return to full work duties",
-          "Pain £2/10 with all daily demands"
+          "Pain ≤2/10 with all daily demands"
         ],
         "exercises": [
           "Deep Cervical Flexor Training (CCFT)",
@@ -6460,12 +6356,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Pain-free with all activity demands",
           "Psychological readiness and confidence",
-          "Self-managed without ongoing therapy",
-          "Spitzer WO et al. (1995). Scientific monograph of the Quebec Task Force on Whiplash-Associated Disorders. Spine.",
-          "Michaleff ZA et al. (2014). Comprehensive physiotherapy exercise programme or advice for chronic whiplash. Lancet.",
-          "Lamb SE et al. (2013). Managing Injuries of the Neck Trial (MINT). BMJ.",
-          "Sterling M et al. (2011). Cervical musculoskeletal impairment is common in chronic whiplash associated disorder. Man Ther.",
-          "Jull G et al. (2007). Retraining cervical joint position sense: the effect of two exercise regimes. J Orthop Res."
+          "Self-managed without ongoing therapy"
         ],
         "exercises": [
           "Strengthening"
@@ -6504,7 +6395,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "rare but urgent if present"
         ],
         "progressionMarkers": [
-          "Pain £4/10 with walking",
+          "Pain ≤4/10 with walking",
           "Fracture clinically stable at 6-week review",
           "Neurological status intact"
         ],
@@ -6560,7 +6451,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "hazard assessment"
         ],
         "progressionMarkers": [
-          "Pain £2/10 with walking and daily activities",
+          "Pain ≤2/10 with walking and daily activities",
           "Spinal extensor strength improving",
           "Balance test improving - Timed Up and Go under 12 sec"
         ],
@@ -6621,12 +6512,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Full independence with all activities of daily living",
           "No further fractures",
           "DEXA scan monitoring established",
-          "Kanis JA et al. (2013). European guidance for the diagnosis and management of osteoporosis in postmenopausal women.",
           "Osteoporos Int.",
-          "Sinaki M et al. (2002). Stronger back muscles reduce the incidence of vertebral fractures. Bone.",
-          "Giangregorio LM et al. (2015). Too fit to fracture: exercise recommendations for individuals with osteoporosis or osteoporotic",
-          "vertebral fracture. Osteoporos Int.",
-          "Sherrington C et al. (2019). Exercise for preventing falls in older people living in the community. Cochrane."
+          "vertebral fracture. Osteoporos Int."
         ],
         "exercises": []
       }
@@ -6662,7 +6549,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Thoracic extension mobility improving",
           "Postural awareness in standing and sitting",
-          "Pain £2/10 with daily activities"
+          "Pain ≤2/10 with daily activities"
         ],
         "exercises": [
           "Thoracic Extension (foam roller / towel roll)",
@@ -6768,11 +6655,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "No pain with daily or sporting activities",
           "Maintenance program independently performed",
-          "Orthopaedic review if curve progressing despite compliance",
-          "Lowe TG. (1990). Scheuermann disease. J Bone Joint Surg Am.",
-          "Palazzo C et al. (2016). Scheuermann's kyphosis: a review of the literature and a current treatment algorithm. Eur Spine J.",
-          "Murray PM et al. (1993). The natural history and long-term follow-up of Scheuermann kyphosis. J Bone Joint Surg.",
-          "Weiss HR & Turnbull D. (2011). Kyphosis: Physiotherapy and surgical management. Scoliosis."
+          "Orthopaedic review if curve progressing despite compliance"
         ],
         "exercises": [
           "Thoracic Extension Daily Program"
@@ -6814,7 +6697,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "MRI contraindicated"
         ],
         "progressionMarkers": [
-          "Pain £4/10 with daily activities",
+          "Pain ≤4/10 with daily activities",
           "No progressive neurological symptoms",
           "Directional preference identified"
         ],
@@ -6860,7 +6743,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Monitor for symptom recurrence with loading"
         ],
         "progressionMarkers": [
-          "Pain £1/10 with all activities",
+          "Pain ≤1/10 with all activities",
           "Full thoracic ROM restored",
           "Return to full work duties"
         ],
@@ -6920,11 +6803,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all functional demands",
           "No myelopathic signs",
           "Surgeon clearance for full activity",
-          "Stillerman CB et al. (1998). Patient management and clinical outcome after thoracoscopic thoracic discectomy.",
-          "Neurosurgery.",
-          "Wood KB et al. (1997). Magnetic resonance imaging of the thoracic spine. J Bone Joint Surg.",
-          "Arce CA & Dohrmann GJ. (1985). Herniated thoracic disks. Neurol Clin.",
-          "Bouthors C et al. (2018). Surgical treatment of thoracic disc herniations: a systematic review. Eur Spine J."
+          "Neurosurgery."
         ],
         "exercises": [
           "Overhead Press",
@@ -6969,7 +6848,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Independent ambulation on flat with or without device",
           "Wound healed - sutures/staples removed at 10 - 14 days",
-          "Pain £4/10 with walking"
+          "Pain ≤4/10 with walking"
         ],
         "exercises": [
           "Ankle Pumps (immediate post-op) 10 x every hour DVT prevention - begin in recovery room Walking (hospital corridors - same day)",
@@ -7071,13 +6950,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Pain-free with all work and recreational demands",
           "Neurological function fully restored",
-          "Core endurance - plank ³60 sec, dead bug full 3 x 10",
+          "Core endurance - plank ≥60 sec, dead bug full 3 x 10",
           "Surgeon clearance at 3 - 6 month review",
-          "Ostelo RW et al. (2003). Rehabilitation after lumbar disc surgery. Cochrane Database Syst Rev.",
-          "Kjellby-Wendt G et al. (1998). Early active rehabilitation after surgery for lumbar disc herniation. Spine.",
-          "Danielsen JM et al. (2000). Early aggressive exercise for postoperative rehabilitation after discectomy. Spine.",
-          "Mannion AF et al. (2007). Active therapy for chronic low back pain. Eur Spine J.",
-          "Carragee EJ & Kim DH. (1997). A prospective analysis of magnetic resonance imaging findings in patients with sciatica and",
           "lumbar disc herniation. Spine.",
           "Hip • Elbow & Wrist",
           "Evidence-Based Phased Rehabilitation"
@@ -7179,11 +7053,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Hop test LSI ≥90%",
           "Running 30 min pain-free",
-          "Full sport participation without pain or locking",
-          "Groh MM & Herrera J. (2009). A comprehensive review of hip labral tears. Curr Rev Musculoskelet Med.",
-          "Enseki KR et al. (2006). The hip joint: arthroscopic procedures and postoperative rehabilitation. J Orthop Sports Phys Ther.",
-          "Lewis CL & Sahrmann SA. (2006). Acetabular labral tears. Phys Ther.",
-          "Reiman MP & Thorborg K. (2014). Clinical examination and physical assessment of hip joint-related pain in athletes. Int J Sports Phys Ther."
+          "Full sport participation without pain or locking"
         ],
         "exercises": []
       }
@@ -7255,11 +7125,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Walking 30 min without pain or assistive device",
           "Lower limb strength ≥80% symmetry",
-          "Surgeon clearance for recreational activity at 6-month review",
-          "Bandholm T & Kehlet H. (2012). Physiotherapy exercise after fast-track total hip and knee arthroplasty. Acta Orthop.",
-          "Minns Lowe CJ et al. (2009). Effectiveness of physiotherapy exercise following hip arthroplasty. BMC Musculoskelet Disord.",
-          "Westby MD & Backman CL. (2010). Patient and health professional views on rehabilitation practices and outcomes following THA and TKA. Physiother Can.",
-          "Artz N et al. (2015). Effectiveness of physiotherapy exercise following THA: systematic review. BMC Musculoskelet Disord."
+          "Surgeon clearance for recreational activity at 6-month review"
         ],
         "exercises": []
       }
@@ -7330,11 +7196,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Sprint at 100% of maximal velocity without pain or apprehension",
           "Hop test LSI ≥90%",
-          "Hamstring strength LSI ≥90% at 60°/sec and 300°/sec isokinetic speeds",
-          "Askling CM et al. (2013). Proximal hamstring strains of stretching type in different sports. AJSM.",
-          "Petersen J et al. (2011). Preventive effect of eccentric training on acute hamstring injuries in men's soccer. AJSM.",
-          "Ekstrand J et al. (2012). Hamstring muscle injuries in professional football: the correlation of MRI findings with return to play. BJSM.",
-          "Docking SI et al. (2016). Rehabilitation of hamstring muscle injuries: a literature review. Curr Sports Med Rep."
+          "Hamstring strength LSI ≥90% at 60°/sec and 300°/sec isokinetic speeds"
         ],
         "exercises": []
       }
@@ -7404,11 +7266,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Running 30 min pain-free on flat surface",
           "Hop test LSI ≥90%",
-          "Full sport return without lateral hip pain",
-          "Mellor R et al. (2018). Education plus exercise versus corticosteroid injection for greater trochanteric pain syndrome. BMJ.",
-          "Fearon AM et al. (2014). Hip abductor muscle volumes in women with greater trochanteric pain syndrome. J Sci Med Sport.",
-          "Grimaldi A & Fearon A. (2015). Gluteal tendinopathy: integrating pathomechanics and clinical features in its management. J Orthop Sports Phys Ther.",
-          "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
+          "Full sport return without lateral hip pain"
         ],
         "exercises": []
       }
@@ -7478,11 +7336,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Hop test LSI ≥90%",
           "Running and cutting pain-free",
-          "Full sport return without groin or anterior hip pain",
-          "Ganz R et al. (2003). Femoroacetabular impingement: a cause for osteoarthritis of the hip. Clin Orthop.",
-          "Wall PD et al. (2016). Nonoperative treatment for femoroacetabular impingement: a systematic review. AJSM.",
-          "Freke MD et al. (2016). Physical impairments in symptomatic femoroacetabular impingement. J Orthop Sports Phys Ther.",
-          "Kemp JL et al. (2016). Physiotherapy for people with hip-related pain. BJSM."
+          "Full sport return without groin or anterior hip pain"
         ],
         "exercises": []
       }
@@ -7551,10 +7405,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full sprint at 100% effort without pain or apprehension",
           "Full kicking power without anterior hip pain",
-          "Hop test LSI ≥90%",
-          "Philippon MJ et al. (2009). Rehabilitation after arthroscopic repair of intra-articular disorders. Clin Sports Med.",
-          "Morelli V & Smith V. (2001). Groin injuries in athletes. Am Fam Physician.",
-          "Tyler TF et al. (2010). The association of hip strength and flexibility with the incidence of adductor muscle strains in professional ice hockey players. AJSM."
+          "Hop test LSI ≥90%"
         ],
         "exercises": []
       }
@@ -7622,11 +7473,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full sprint at 100% without groin pain",
           "Full kicking power and cutting tolerance",
-          "Hop test LSI ≥90%",
-          "Holmich P et al. (1999). Effectiveness of active physical training as treatment for long-standing adductor-related groin pain. Lancet.",
-          "Esteve E et al. (2015). Groin injuries in football. Br J Sports Med.",
-          "Serner A et al. (2014). Management of acute adductor longus injuries in male football players. BJSM.",
-          "Tyler TF et al. (2002). The effectiveness of a preseason exercise program to prevent adductor muscle strains in professional ice hockey players. AJSM."
+          "Hop test LSI ≥90%"
         ],
         "exercises": []
       }
@@ -7691,10 +7538,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "Running 30 min pain-free (snap may persist - this is acceptable if pain-free)",
-          "Full sport and dance tolerance without pain",
-          "Polesello GC et al. (2013). Surgical treatment of iliopsoas-related snapping hip. Hip Int.",
-          "Winston P et al. (2007). Etiology, diagnosis, and treatment of runners' snapping hip syndrome. Phys Sportsmed.",
-          "Provencher MT et al. (2004). Arthroscopic treatment of the snapping iliopsoas tendon. AJSM."
+          "Full sport and dance tolerance without pain"
         ],
         "exercises": []
       }
@@ -7764,11 +7608,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full sport or work duration without pain",
           "Wrist extensor strength LSI ≥90%",
-          "Patient Pain-free Patient-Rated Tennis Elbow Evaluation (PRTEE) score ≤10",
-          "Coombes BK et al. (2015). Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in lateral epicondylalgia. JAMA.",
-          "Raman J et al. (2012). A systematic review comparing the effects of nonoperative treatment options for tennis elbow. Orthop J Sports Med.",
-          "Tyler TF et al. (2010). Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis. J Shoulder Elbow Surg.",
-          "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM."
+          "Patient Pain-free Patient-Rated Tennis Elbow Evaluation (PRTEE) score ≤10"
         ],
         "exercises": []
       }
@@ -7836,11 +7676,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Wrist ROM ≥90% of contralateral side",
           "Grip strength ≥90% symmetry",
-          "Pain-free with all sport and occupational demands",
-          "Bruder AM et al. (2017). Effect of early versus delayed mobilisation after distal radius fractures. Cochrane Database Syst Rev.",
-          "Valdes K & Marik T. (2010). A systematic review of conservative interventions for osteoarthritis of the hand joint. J Hand Ther.",
-          "Smock E et al. (2011). Physiotherapy for distal radius fractures. Physiotherapy.",
-          "Wakefield AE & McQueen MM. (2000). The role of physiotherapy and clinical predictors of outcome after fracture of the distal radius. J Bone Joint Surg."
+          "Pain-free with all sport and occupational demands"
         ],
         "exercises": []
       }
@@ -7909,10 +7745,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full sport or work duration without medial elbow pain",
           "Wrist flexor strength LSI ≥90%",
-          "PRTEE medial equivalent (PRIME) score ≤10",
-          "Steunebrink M et al. (2013). Extracorporeal shockwave therapy for medial epicondylalgia in recreational athletes. J Orthop Sports Phys Ther.",
-          "Sims SE et al. (2014). Nonoperative treatment of medial epicondyle tendinopathy. Hand Clin.",
-          "Vaquero-Picado A et al. (2016). Lateral epicondylitis of the elbow. EFORT Open Rev."
+          "PRTEE medial equivalent (PRIME) score ≤10"
         ],
         "exercises": []
       }
@@ -7981,10 +7814,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full-intensity throwing without medial elbow pain",
           "ITP completed without symptoms at each stage",
-          "Valgus stress test pain-free at full velocity",
-          "Wilk KE et al. (2009). Rehabilitation after ulnar collateral ligament reconstruction of the elbow in overhead throwing athletes. J Orthop Sports Phys Ther.",
-          "Dines JS et al. (2009). Treatment of grade III elbow medial UCL injuries in throwers with and without ulnar nerve rerouting. J Sports Med.",
-          "Vitale MA & Ahmad CS. (2008). The outcome of elbow ulnar collateral ligament reconstruction in overhead athletes. AJSM."
+          "Valgus stress test pain-free at full velocity"
         ],
         "exercises": []
       }
@@ -8032,11 +7862,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Grip strength ≥85% of contralateral side",
           "Symptom-free at 3 - 6 months with splint weaning",
-          "Full return to occupational and recreational hand demands",
-          "Page MJ et al. (2012). Splinting for carpal tunnel syndrome. Cochrane Database Syst Rev.",
-          "Huisstede BM et al. (2010). Carpal tunnel syndrome: effectiveness of physical therapy. Arch Phys Med Rehabil.",
-          "Fernández-de-las-Peñas C et al. (2015). Nerve-conduction studies in carpal tunnel syndrome. Man Ther.",
-          "Padua L et al. (2016). Carpal tunnel syndrome: updated evidence and new questions. Lancet Neurol."
+          "Full return to occupational and recreational hand demands"
         ],
         "exercises": []
       }
@@ -8104,10 +7930,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Full functional demands without pain",
           "Finkelstein's test pain-free",
-          "LSI ≥90% for thumb strength",
-          "Huisstede BM et al. (2010). Incidence and prevalence of upper-extremity musculoskeletal disorders. Occup Environ Med.",
-          "Backstrom KM. (2002). Mobilization with movement as an adjunct intervention in a patient with complicated De Quervain's tenosynovitis. J Orthop Sports Phys Ther.",
-          "Ilyas AM. (2009). Nonsurgical treatment for De Quervain's disease. J Hand Surg Am."
+          "LSI ≥90% for thumb strength"
         ],
         "exercises": []
       }
@@ -8175,11 +7998,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "Wrist ROM ≥90% of contralateral side",
           "Grip strength ≥90% symmetry",
-          "Pain-free sport and occupational demands",
-          "Suh N et al. (2010). Scaphoid fractures. Plast Reconstr Surg.",
-          "Dias JJ & Wildin CJ. (2001). Outcome of conservative treatment of acute scaphoid fractures. J Bone Joint Surg.",
-          "Haisman JM et al. (2004). Acute central band scaphoid fractures. J Hand Surg Am.",
-          "Forward DP et al. (2009). Cast immobilisation versus surgical fixation of acute scaphoid fractures. J Bone Joint Surg."
+          "Pain-free sport and occupational demands"
         ],
         "exercises": []
       }
@@ -8249,10 +8068,6 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all sport and occupational demands",
           "Forearm rotation LSI ≥90%",
           "Grip strength ≥90% symmetry",
-          "Atzei A & Luchetti R. (2011). Foveal TFCC tear as a cause of distal radioulnar joint instability. Tech Hand Up Extrem Surg.",
-          "Tsai PC et al. (2009). A meta-analysis of suggestions for the treatment of triangular fibrocartilage complex injury. Hand.",
-          "Nakamura R et al. (2000). The ulnocarpal and distal radioulnar joint. J Bone Joint Surg.",
-          "Lindau T. (2016). Arthroscopic evaluation of associated bone and soft tissue injuries in distal radius fractures. Hand Clin.",
           "Upper Limb & Sports - Evidence-Based Phased Rehabilitation",
           "Table of Contents"
         ],
@@ -8315,7 +8130,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Return to full daily activities"
         ],
         "progressionMarkers": [
-          "3 Paresthesia £ mild with full daily activity",
+          "3 Paresthesia ≤ mild with full daily activity",
           "3 Elbow flexion test negative at 60 seconds",
           "3 Grip strength >75% of uninvolved side",
           "3 Ready for return to full upper limb loading"
@@ -8363,13 +8178,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Prevent recurrence"
         ],
         "progressionMarkers": [
-          "3 Grip strength ³90% of uninvolved side",
+          "3 Grip strength ≥90% of uninvolved side",
           "3 No provoked paresthesia with full upper limb loading",
-          "3 Return to sport and work without restriction",
-          "Bartels RH et al. (2009). Surgical treatment of ulnar nerve compression at the elbow. Cochrane Database Syst Rev.",
-          "Caliandro P et al. (2012). Conservative interventions for treating ulnar neuropathy at the elbow. Cochrane.",
-          "Svernlov B et al. (2009). Conservative treatment of the cubital tunnel syndrome. J Hand Surg Eur.",
-          "Dellon AL. (1989). Review of treatment results for ulnar nerve entrapment at the elbow. J Hand Surg Am."
+          "3 Return to sport and work without restriction"
         ],
         "exercises": [
           "Grip and Pinch Dynamometer Training"
@@ -8404,7 +8215,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Patient education on nerve vs tendon pathology • NSAIDs may assist in acute nerve irritation phase"
         ],
         "progressionMarkers": [
-          "3 Pain £3/10 with resisted supination",
+          "3 Pain ≤3/10 with resisted supination",
           "3 Provocative activities modified",
           "3 No signs of PIN palsy",
           "3 Ready for progressive loading"
@@ -8446,7 +8257,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Return to full daily activities"
         ],
         "progressionMarkers": [
-          "3 Resisted supination pain-free or £2/10",
+          "3 Resisted supination pain-free or ≤2/10",
           "3 Wrist extension strength >75% symmetry",
           "3 No forearm radiation with loading",
           "3 Ready for sport/work-specific loading"
@@ -8489,13 +8300,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Long-term recurrence prevention • Gradual return to repetitive upper limb sports (tennis, golf)"
         ],
         "progressionMarkers": [
-          "3 Strength symmetry ³90% supination and wrist extension",
+          "3 Strength symmetry ≥90% supination and wrist extension",
           "3 Return to full sport and work without lateral forearm pain",
-          "3 No radial nerve provocation with functional tasks",
-          "Lister GD et al. (1979). The radial tunnel syndrome. J Hand Surg Am.",
-          "Naam NH & Nemani S. (2012). Radial tunnel syndrome. Orthop Clin North Am.",
-          "Huisstede BM et al. (2008). Incidence and prevalence of upper extremity musculoskeletal disorders. BMC Musculoskelet Disord.",
-          "Rinker B. (2004). The posterior interosseous nerve compression test. J Hand Surg Am."
+          "3 No radial nerve provocation with functional tasks"
         ],
         "exercises": [
           "Progressive Forearm Strengthening"
@@ -8602,13 +8409,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Long-term recurrence prevention • Surgical referral if triggering recurs despite injection x 2"
         ],
         "progressionMarkers": [
-          "3 Grip strength ³90% of uninvolved hand",
+          "3 Grip strength ≥90% of uninvolved hand",
           "3 Full active ROM - no triggering",
-          "3 Return to full occupational and recreational function",
-          "Nimigan AS et al. (2006). Steroid injections in the management of trigger fingers. Am J Phys Med Rehabil.",
-          "Sato ES et al. (2012). Treatment of trigger finger: randomised clinical trial comparing corticosteroid injection and NSAID. J Hand Surg Eur.",
-          "Dierks R et al. (2012). Percutaneous trigger finger release. J Hand Surg Eur.",
-          "Kolind-Sorensen V. (1970). Treatment of trigger fingers. Acta Orthop Scand."
+          "3 Return to full occupational and recreational function"
         ],
         "exercises": [],
         "exercisePlans": [
@@ -8683,7 +8486,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 Full active DIP extension - zero lag",
-          "3 DIP flexion ³60°",
+          "3 DIP flexion ≥60°",
           "3 No tendon re-rupture signs",
           "3 Ready for progressive strengthening"
         ],
@@ -8712,7 +8515,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "label": "Return to Full Function",
         "duration": "Week 12 - 20",
         "cautions": [
-          "Full DIP ROM - extension 0° and flexion ³80° • Sport return: buddy tape DIP for contact sport 6 months",
+          "Full DIP ROM - extension 0° and flexion ≥80° • Sport return: buddy tape DIP for contact sport 6 months",
           "Restore grip and pinch strength symmetry • Residual lag <10° is functionally acceptable in non-manual",
           "workers",
           "Return to sport and work • Monitor for swan-neck deformity - PIP hyperextension",
@@ -8720,13 +8523,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 DIP extension 0° - no lag",
-          "3 DIP flexion ³80°",
-          "3 Grip strength ³90% of uninvolved hand",
-          "3 Return to full sport and work",
-          "Smit JM et al. (2010). Mallet finger: conservative versus operative treatment. J Hand Surg Eur.",
-          "Handoll HH & Vaghela MV. (2004). Interventions for treating mallet finger injuries. Cochrane Database Syst Rev.",
-          "Stack HG. (1969). A modified splint for mallet finger. J Hand Surg.",
-          "Alla SR et al. (2014). Current practice in the management of acute mallet finger injuries. Hand."
+          "3 DIP flexion ≥80°",
+          "3 Grip strength ≥90% of uninvolved hand",
+          "3 Return to full sport and work"
         ],
         "exercises": [
           "Composite Fist and Tendon Gliding",
@@ -8758,7 +8557,6 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Allow lateral bands to migrate dorsally • DIP joint must be left FREE and actively flexed - critical",
           "to treatment",
           "Prevent fixed boutonniere deformity • Acute traumatic boutonniere: 6 weeks continuous PIP",
-          "splinting",
           "DIP flexion exercises to passively stretch retinacular",
           "ligament",
           "Surgical referral if fixed deformity >30° or failed",
@@ -8806,7 +8604,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 PIP extension 0° - no lag",
-          "3 PIP flexion ³90°",
+          "3 PIP flexion ≥90°",
           "3 No boutonniere pattern during active motion",
           "3 Ready for progressive strengthening"
         ],
@@ -8848,13 +8646,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Prevent deformity recurrence"
         ],
         "progressionMarkers": [
-          "3 PIP extension 0°, flexion ³100°",
-          "3 Grip strength ³90% of uninvolved hand",
-          "3 No deformity recurrence with full loading",
-          "Wehbe MA & Schneider LH. (1984). Mallet and boutonniere deformities. Clin Orthop Relat Res.",
-          "Svens B & Lee T. (2003). Conservative management of boutonniere deformity. J Hand Ther.",
-          "Elson RA. (1986). Rupture of the central slip of the extensor hood of the finger. J Bone Joint Surg Br.",
-          "Souter WA. (1967). The boutonniere deformity. J Bone Joint Surg Br."
+          "3 PIP extension 0°, flexion ≥100°",
+          "3 Grip strength ≥90% of uninvolved hand",
+          "3 No deformity recurrence with full loading"
         ],
         "exercises": [
           "Composite Fist Tendon Gliding",
@@ -8935,7 +8729,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Buddy tape if adjacent digit at risk"
         ],
         "progressionMarkers": [
-          "3 Active composite fist ³75% total active motion (TAM)",
+          "3 Active composite fist ≥75% total active motion (TAM)",
           "3 No extensor lag",
           "3 Grip strength >50% of uninvolved hand",
           "3 Ready for progressive resistance"
@@ -8976,19 +8770,15 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "duration": "Week 8 - 16",
         "cautions": [
           "Full TAM - total active motion symmetry • Avoid full power grip before week 10 - 12",
-          "Restore grip and pinch strength ³90% • Tenolysis may be required if significant adhesions limit",
+          "Restore grip and pinch strength ≥90% • Tenolysis may be required if significant adhesions limit",
           "TAM at 3 months",
           "Return to sport, manual work, and high-demand tasks • Contact sport: buddy tape for 6 months post-repair"
         ],
         "progressionMarkers": [
-          "3 TAM ³90% of uninvolved hand",
-          "3 Grip strength ³90% of uninvolved hand",
+          "3 TAM ≥90% of uninvolved hand",
+          "3 Grip strength ≥90% of uninvolved hand",
           "3 Return to full occupational and sport demands",
-          "Strickland JW. (2005). Development of flexor tendon surgery. J Hand Surg Am.",
-          "Chesney A et al. (2011). Systematic review of flexor tendon rehabilitation protocols in zone II. Plast Reconstr Surg.",
-          "Tang JB. (2007). Indications, methods, postoperative motion and outcome evaluation of primary flexor tendon repairs in Zone 2. J Hand",
-          "Surg Eur.",
-          "Starr HM et al. (2013). Flexor tendon repair rehabilitation protocols. J Hand Surg Am."
+          "Surg Eur."
         ],
         "exercises": [
           "Progressive Putty Gripping",
@@ -9070,8 +8860,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 No extensor lag at any joint",
-          "3 Composite fist ³70% total active motion",
-          "3 Wrist extension ³45°",
+          "3 Composite fist ≥70% total active motion",
+          "3 Wrist extension ≥45°",
           "3 Ready for progressive resistance"
         ],
         "exercises": [
@@ -9111,17 +8901,13 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "cautions": [
           "Full active ROM symmetry • Tenolysis if significant adhesion-limited ROM at 3 - 4",
           "months",
-          "Restore grip and extension strength ³90% • Buddy tape for contact sport 6 months post-repair",
+          "Restore grip and extension strength ≥90% • Buddy tape for contact sport 6 months post-repair",
           "Return to sport and occupational demands • Monitor for late extensor lag in first 6 months"
         ],
         "progressionMarkers": [
           "3 Full active ROM - lag-free",
-          "3 Grip strength ³90% of uninvolved hand",
+          "3 Grip strength ≥90% of uninvolved hand",
           "3 Return to full sport and work without restriction",
-          "Hooper G & McMahon J. (2009). Management of extensor tendon injuries in the hand. Curr Orthop.",
-          "Rockwell WB et al. (2000). Extensor tendon: anatomy, injury, and reconstruction. Plast Reconstr Surg.",
-          "Newport ML & Williams CD. (1992). Biomechanical characteristics of extensor tendons. J Hand Surg Am.",
-          "Sameem M et al. (2011). A systematic review of rehabilitation protocols after surgical repair of the extensor tendons in zones V - VIII of the",
           "hand. J Hand Ther."
         ],
         "exercises": [
@@ -9166,7 +8952,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "progressionMarkers": [
           "3 Wound healed and sutures/clips removed",
           "3 Oedema significantly reduced",
-          "3 MCP extension deficit £10° maintained",
+          "3 MCP extension deficit ≤10° maintained",
           "3 PIP extension progressing"
         ],
         "exercises": [
@@ -9197,8 +8983,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Scar maturation and softening"
         ],
         "progressionMarkers": [
-          "3 MCP extension deficit £5°",
-          "3 PIP extension deficit £20° (goal £10°)",
+          "3 MCP extension deficit ≤5°",
+          "3 PIP extension deficit ≤20° (goal ≤10°)",
           "3 Grip strength >70% of uninvolved hand",
           "3 Scar softening and flattening"
         ],
@@ -9243,13 +9029,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 Maximum extension achieved (biological limit respected)",
-          "3 Grip strength ³90% of uninvolved hand",
+          "3 Grip strength ≥90% of uninvolved hand",
           "3 Return to full occupational and sport function",
-          "3 Night splinting compliance established as habit",
-          "Dias J et al. (2013). The outcome of surgery for dupuytren's disease. J Hand Surg Eur.",
-          "Becker GW et al. (2012). A systematic review of dynamic splinting in the postoperative management of dupuytren's disease. J Hand Ther.",
-          "Huisstede BM et al. (2010). Dupuytren disease: an overview of evidence-based treatment. Arch Phys Med Rehabil.",
-          "Kan HJ et al. (2016). Recurrence of Dupuytren's contracture: a consensus-based definition. Plast Reconstr Surg."
+          "3 Night splinting compliance established as habit"
         ],
         "exercises": [
           "Progressive Grip and Pinch Strengthening",
@@ -9279,8 +9061,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Protect UCL healing - prevent Stener lesion from",
           "displacement",
           "Complete rupture (>30° valgus instability under stress",
-          "X-ray) ® surgical repair",
-          "Reduce MCP joint pain and oedema • Stener lesion (adductor aponeurosis interposed) ®",
+          "X-ray) → surgical repair",
+          "Reduce MCP joint pain and oedema • Stener lesion (adductor aponeurosis interposed) →",
           "surgical - do NOT attempt conservative management",
           "Maintain IP and digital ROM • Thumb spica splint: MCP in 0 - 20° flexion, wrist neutral, IP",
           "free",
@@ -9289,7 +9071,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "No radial deviation or valgus stress at MCP"
         ],
         "progressionMarkers": [
-          "3 Pain £3/10 with daily splinted activities",
+          "3 Pain ≤3/10 with daily splinted activities",
           "3 Oedema resolving at MCP joint",
           "3 Radiographic confirmation - no avulsion fracture displacement",
           "3 Grade I - II ligament - ready for active mobilisation"
@@ -9321,7 +9103,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Functional hand use for daily tasks • No full power pinch until week 8 - 10"
         ],
         "progressionMarkers": [
-          "3 MCP flexion ³ 50° and full extension",
+          "3 MCP flexion ≥ 50° and full extension",
           "3 Pinch strength >75% of uninvolved hand",
           "3 No valgus instability on clinical testing",
           "3 Ready for sport-specific loading"
@@ -9369,13 +9151,9 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "recovering"
         ],
         "progressionMarkers": [
-          "3 Pinch strength ³90% of uninvolved hand",
+          "3 Pinch strength ≥90% of uninvolved hand",
           "3 Valgus stress test negative",
-          "3 Full return to sport with protective thumb guard",
-          "Stener B. (1962). Displacement of the ruptured ulnar collateral ligament of the MCP joint of the thumb. J Bone Joint Surg Br.",
-          "Heyman P. (1997). Injuries to the ulnar collateral ligament of the thumb. J Am Acad Orthop Surg.",
-          "Edelstein DM et al. (2008). Ligamentous injuries to the thumb MCP joint. J Hand Surg Am.",
-          "Patel S et al. (2017). Skier's thumb - UCL repair outcomes. J Hand Surg Eur."
+          "3 Full return to sport with protective thumb guard"
         ],
         "exercises": [
           "Progressive Pinch and Grip Strengthening"
@@ -9407,7 +9185,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "shoulder sensation"
         ],
         "progressionMarkers": [
-          "3 Pain £4/10 at rest",
+          "3 Pain ≤4/10 at rest",
           "3 Fracture site not tender to direct palpation (clinical healing signs)",
           "3 Radiographic evidence of early callus or fracture stability at 4 - 6 week X-ray",
           "3 Ready for active-assisted shoulder motion"
@@ -9454,8 +9232,8 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Progress from gravity-eliminated to gravity-resisted motion • AROM to pain-free range only - not into impingement arc"
         ],
         "progressionMarkers": [
-          "3 Shoulder flexion ³120° active",
-          "3 ER ³ 30° active (fracture pattern dependent)",
+          "3 Shoulder flexion ≥120° active",
+          "3 ER ≥ 30° active (fracture pattern dependent)",
           "3 Radiographic union confirmed",
           "3 Ready for progressive resistive strengthening"
         ],
@@ -9487,18 +9265,14 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Full glenohumeral ROM restoration • Avascular necrosis (AVN) of humeral head - risk",
           "increases with 4-part fractures or displaced 3-part: monitor",
           "for pain on loading and refer for imaging",
-          "Rotator cuff and deltoid strength ³90% symmetry • Elderly population: realistic ROM goals - 90° functional",
+          "Rotator cuff and deltoid strength ≥90% symmetry • Elderly population: realistic ROM goals - 90° functional",
           "ROM acceptable for ADL independence",
           "Return to overhead activities, sport, and work • No ballistic or overhead sport until 16 - 20 weeks minimum"
         ],
         "progressionMarkers": [
-          "3 Shoulder flexion ³160°, ER ³60°",
-          "3 Strength ³90% symmetry - rotator cuff and deltoid",
-          "3 Return to full overhead sport and occupational demands",
-          "Neer CS 2nd. (1970). Displaced proximal humeral fractures. J Bone Joint Surg Am.",
-          "Handoll HH et al. (2015). Interventions for treating proximal humeral fractures in adults. Cochrane Database Syst Rev.",
-          "Slobogean GP et al. (2015). Surgical fixation vs non-operative management of displaced proximal humerus fractures. J Bone Joint Surg Am.",
-          "Hodgson SA et al. (2003). The natural history of the proximal humerus fracture. J Bone Joint Surg Br."
+          "3 Shoulder flexion ≥160°, ER ≥60°",
+          "3 Strength ≥90% symmetry - rotator cuff and deltoid",
+          "3 Return to full overhead sport and occupational demands"
         ],
         "exercises": [
           "Rotator Cuff Strengthening (band)",
@@ -9547,7 +9321,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         ],
         "progressionMarkers": [
           "3 Walking pain-free without hip flexor guarding",
-          "3 Hip flexion ³90° without pain",
+          "3 Hip flexion ≥90° without pain",
           "3 Ready for progressive quadriceps loading"
         ],
         "exercises": [
@@ -9628,15 +9402,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Full return to training and match play • Graduated sprint return before contact return"
         ],
         "progressionMarkers": [
-          "3 Quadriceps strength LSI ³90%",
-          "3 Single-leg hop test LSI ³90%",
+          "3 Quadriceps strength LSI ≥90%",
+          "3 Single-leg hop test LSI ≥90%",
           "3 Full sprint and kicking without pain",
           "3 Return to full training cleared by sports physician",
-          "Heiderscheit BC et al. (2010). Hamstring strain injuries: recommendations for diagnosis, rehabilitation, and injury prevention. J Orthop",
-          "Sports Phys Ther.",
-          "Mendiguchia J et al. (2013). Rectus femoris muscle injuries in football. J Orthop Sports Phys Ther.",
-          "Valle X et al. (2017). Muscle injuries in sports - new insights on diagnosis and management. Muscles Ligaments Tendons J.",
-          "Kassarjian A et al. (2008). Injury patterns in professional soccer players. AJR Am J Roentgenol."
+          "Sports Phys Ther."
         ],
         "exercises": [
           "Reverse Nordic Curl (progressive)",
@@ -9748,14 +9518,10 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Full return to training and competition • Hill running and plyometrics - introduce last"
         ],
         "progressionMarkers": [
-          "3 Single-leg heel raise ³25 reps and strength LSI ³90%",
-          "3 Hop test LSI ³90%",
+          "3 Single-leg heel raise ≥25 reps and strength LSI ≥90%",
+          "3 Hop test LSI ≥90%",
           "3 Full sprint and sport without pain",
-          "3 Psychological readiness for competition",
-          "Orchard J & Best TM. (2002). The management of muscle strain injuries. Clin J Sport Med.",
-          "Alfredson H et al. (1998). Heavy-load eccentric calf muscle training for the treatment of chronic Achilles tendinosis. Am J Sports Med.",
-          "Bayer ML et al. (2017). Calf muscle strain injuries in sport. Scand J Med Sci Sports.",
-          "Green B et al. (2020). Gastrocnemius strain grading and return to sport. Br J Sports Med."
+          "3 Psychological readiness for competition"
         ],
         "exercises": [
           "Pogo Hops and Skipping",
@@ -9793,7 +9559,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Maintain cardiovascular fitness • PRICE protocol x 48 - 72 hours"
         ],
         "progressionMarkers": [
-          "3 Pain £3/10 with walking",
+          "3 Pain ≤3/10 with walking",
           "3 Gluteal palpation tenderness reducing",
           "3 Hip extension and abduction pain-free at sub-maximal",
           "3 Ready for progressive strengthening"
@@ -9885,15 +9651,11 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "sequela"
         ],
         "progressionMarkers": [
-          "3 Hip extension and abduction strength LSI ³90%",
-          "3 Single-leg hop test LSI ³90%",
+          "3 Hip extension and abduction strength LSI ≥90%",
+          "3 Single-leg hop test LSI ≥90%",
           "3 Full sprint and sport demands without pain",
           "3 Return to full training cleared by team physician",
-          "Lempainen L et al. (2009). Proximal hamstring tendinopathy: results of surgical management and histopathological findings. Am J Sports",
-          "Med.",
-          "Domb BG et al. (2010). Gluteal muscle injuries in athletes. J Am Acad Orthop Surg.",
-          "Philippon MJ et al. (2012). Hip pathology in the athletic population. J Bone Joint Surg Am.",
-          "Crow JF et al. (2012). Low load exercises targeting the gluteal muscle group. J Strength Cond Res."
+          "Med."
         ],
         "exercises": [
           "Hip Thrust (barbell, progressive load)",
@@ -9939,13 +9701,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Return to Running & Sport",
         "duration": "Week 16 - 26",
-        "progressionMarkers": [
-          "Behrens SB et al. (2013). Stress fractures of the pelvis and legs in athletes. Sports Health.",
-          "Nattiv A et al. (2008). American College of Sports Medicine position stand: the female athlete triad. Med Sci Sports Exerc.",
-          "Mountjoy M et al. (2014). The IOC consensus statement: beyond the Female Athlete Triad - Relative Energy Deficiency in Sport (RED-S). BJSM.",
-          "Robertson GA & Wood AM. (2017). Femoral neck stress fractures in sport: a current concepts review. Sports Med Int Open.",
-          "Fredericson M & Jennings F. (2006). Femoral stress fractures. Clin J Sport Med."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -9972,13 +9728,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Return to Full Sport & Recurrence Prevention",
         "duration": "Week 12 - 20",
-        "progressionMarkers": [
-          "Galbraith RM & Lavallee ME. (2009). Medial tibial stress syndrome: conservative treatment options. Curr Rev Musculoskelet Med.",
-          "Moen MH et al. (2012). Medial tibial stress syndrome: a systematic review. Sports Med.",
-          "Winters M et al. (2013). The diagnosis and treatment of medial tibial stress syndrome. J Orthop Sports Phys Ther.",
-          "Reinking MF. (2016). Exercise-related leg pain in female collegiate athletes. J Athl Train.",
-          "Hamstra-Wright KL et al. (2015). Risk factors for medial tibial stress syndrome in physically active individuals. BJSM."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10005,12 +9755,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Full bench press and pressing movements tolerated • Sport-specific upper limb loading capacity • Long-term strength maintenance to prevent re-tear"
         ],
-        "progressionMarkers": [
-          "Bak K et al. (2000). Results of surgical treatment of acute and chronic ruptures of the pectoralis major muscle. Scand J Med Sci Sports.",
-          "ElMaraghy AW & Devereaux MW. (2012). A systematic review and comprehensive classification of pectoralis major tears. J Shoulder Elbow Surg.",
-          "Schepsis AA et al. (2000). Rupture of the pectoralis major muscle. Outcome after repair of acute and chronic injuries. Am J Sports Med.",
-          "Antosh IJ et al. (2017). Pectoralis major injuries: evaluation and treatment. JBJS Rev."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10037,13 +9782,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Long-term recurrence prevention through strength maintenance"
         ],
-        "progressionMarkers": [
-          "Chavan PR et al. (2008). Reattachment of the distal biceps tendon. Am J Sports Med.",
-          "Greenberg JA. (2012). Endobutton repair of distal biceps tendon ruptures. J Shoulder Elbow Surg.",
-          "Sarda P et al. (2013). Distal biceps tendon rupture. J Orthop Surg.",
-          "Nesterenko S et al. (2010). Elbow strength and endurance in patients with a ruptured distal biceps tendon. J Shoulder Elbow Surg.",
-          "Hetsroni I et al. (2010). Surgical repair of distal biceps tendon rupture in athletes. Knee Surg Sports Traumatol Arthrosc."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10073,13 +9812,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "cautions": [
           "10% weekly volume increase for throwing athletes • Monitor posterior elbow pain with maximal effort activities • Maintain strength training 2 - 3 x per week throughout season • Biomechanical assessment for throwers - elbow valgus load assessment"
         ],
-        "progressionMarkers": [
-          "Childress MA & Beutler A. (2013). Management of chronic tendon injuries. Am Fam Physician.",
-          "Vidal AF et al. (2006). Triceps tendon ruptures. Am J Sports Med.",
-          "Cook JL & Purdam CR. (2009). Is tendon pathology a continuum? BJSM.",
-          "Rio E et al. (2015). Isometric exercise induces analgesia and reduces inhibition in patellar tendinopathy. BJSM.",
-          "Alfredson H & Cook J. (2007). A treatment algorithm for managing Achilles tendinopathy: new treatment options. BJSM."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10106,12 +9839,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Long-term self-management skills for patient and family • Recurrence prevention through load awareness"
         ],
-        "progressionMarkers": [
-          "Scharfbillig RW et al. (2008). Sever's disease: a systematic review. J Am Podiatr Med Assoc.",
-          "Rachel JN et al. (2009). Is Sever disease the same as calcaneal apophysitis? Pediatr Orthop.",
-          "James AM et al. (2013). Heel pain in children: a practical approach. Paediatrics.",
-          "Perhamre S et al. (2013). Sever's injury: a clinical diagnosis and outcomes with Gibney ankle strapping. Scand J Med Sci Sports."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10138,13 +9866,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Mechanics-based prevention program implemented"
         ],
-        "progressionMarkers": [
-          "Dotter WE. (1953). Little Leaguer's shoulder. Guthrie Clin Bull.",
-          "Kocher MS & Waters PM. (2002). Physeal injuries of the proximal humerus. J Pediatr Orthop.",
-          "Lyman S et al. (2001). Longitudinal study of elbow and shoulder pain in youth baseball pitchers. Med Sci Sports Exerc.",
-          "Pitch Smart - USA Baseball / MLB. (2022). Official pitch count guidelines for youth baseball.",
-          "Fleisig GS et al. (2011). Risk of serious injury for young baseball pitchers. Am J Sports Med."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10171,12 +9893,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "cautions": [
           "Maintain daily quadriceps stretching as standard in-season practice • Educate coach regarding appropriate training load for skeletally immature athletes"
         ],
-        "progressionMarkers": [
-          "Sinding-Larsen C. (1921). A hitherto unknown affection of the patella in children. Acta Radiol.",
-          "Johansson S. (1922). En förut icke beskriven sjukdom i patella. Hygiea.",
-          "Gholve PA et al. (2007). Osgood Schlatter syndrome. Curr Opin Pediatr.",
-          "Dupuis CS et al. (2009). Injuries and conditions of the extensor mechanism of the paediatric knee. Radiographics."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10203,13 +9920,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "goals": [
           "Lifetime monitoring for residual deformity and hip OA"
         ],
-        "progressionMarkers": [
-          "Herring JA et al. (2004). Legg-Calvé-Perthes disease: a comprehensive classification. J Bone Joint Surg Am.",
-          "Kim HK. (2012). Legg-Calvé-Perthes disease. J Am Acad Orthop Surg.",
-          "Westhoff B et al. (2013). Perthes disease: conservative treatment. Orthopade.",
-          "Price CT et al. (2012). Legg-Calvé-Perthes disease. J Am Acad Orthop Surg.",
-          "Joseph B. (2015). Management of Perthes disease. Indian J Orthop."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10233,12 +9944,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Functional Recovery & Return to Activity",
         "duration": "Week 16 - 52",
-        "progressionMarkers": [
-          "Aprile I et al. (2005). Peroneal mononeuropathy: predisposing factors, and clinical and neurophysiological relationships. Neurol Sci.",
-          "Thakkar RS et al. (2014). The foot drop. Semin Musculoskelet Radiol.",
-          "Mont MA et al. (1996). Peroneal nerve palsy after total knee arthroplasty. Clin Orthop Relat Res.",
-          "Katirji MB & Wilbourn AJ. (1994). Common peroneal mononeuropathy: a clinical and electrophysiologic study of 116 lesions. Neurology."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10265,13 +9971,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Functional Restoration & Self-Management",
         "duration": "Week 20+",
-        "progressionMarkers": [
-          "Harden RN et al. (2010). Validation of proposed diagnostic criteria (the Budapest Criteria) for complex regional pain syndrome. Pain.",
-          "Moseley GL. (2004). Graded motor imagery is effective for long-standing complex regional pain syndrome. Pain.",
-          "Lagueux E et al. (2018). Pain neurophysiology education: systematic review. J Pain Res.",
-          "Smart KM et al. (2016). Mechanisms-based classifications of musculoskeletal pain. Man Ther.",
-          "O'Connell NE et al. (2013). Interventions for treating pain and disability in adults with complex regional pain syndrome. Cochrane."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10298,12 +9998,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Return to Full Contact Sport",
         "duration": "Week 6 - 12",
-        "progressionMarkers": [
-          "Charbonneau RM et al. (2012). Cervical and brachial plexus injuries in athletes. Phys Med Rehabil Clin N Am.",
-          "Torg JS et al. (1996). Neuropraxia of the cervical spinal cord with transient quadriplegia. J Bone Joint Surg Am.",
-          "Weinberg J et al. (1998). Burners: a preventable injury in contact sports. Am J Sports Med.",
-          "Feinberg JH. (2000). Burners and stingers. Phys Med Rehabil Clin N Am."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10327,12 +10022,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Long-Term Maintenance & Prevention",
         "duration": "Week 12 - 24+",
-        "progressionMarkers": [
-          "Sinaki M et al. (2002). Significant reduction in risk of falls and back pain in osteoporotic-kyphotic women through a spinal proprioceptive extension exercise dynamic program. Mayo Clin Proc.",
-          "Diebo BG et al. (2015). Sagittal alignment of the spine: what do you need to know? Clin Neurol Neurosurg.",
-          "Greendale GA et al. (2002). Exercise to reduce hyperkyphosis in older women. Am J Public Health.",
-          "Murray PM et al. (1993). Postural correction for thoracic kyphosis in older adults. Arch Phys Med Rehabil."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
@@ -10356,13 +10046,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
         "phaseNumber": 3,
         "label": "Long-Term Self-Management & Prevention",
         "duration": "Week 10 - 24",
-        "progressionMarkers": [
-          "Dworkin SF & LeResche L. (1992). Research diagnostic criteria for temporomandibular disorders. J Craniomandib Disord.",
-          "Gauer RL & Semidey MJ. (2015). Diagnosis and treatment of temporomandibular disorders. Am Fam Physician.",
-          "List T & Axelsson S. (2010). Management of TMD: evidence from systematic reviews and meta-analyses. J Oral Rehabil.",
-          "Armijo-Olivo S et al. (2016). Effectiveness of manual therapy and therapeutic exercise for temporomandibular disorders. Phys Ther.",
-          "Fernández-de-las-Peñas C & Svensson P. (2016). Myofascial temporomandibular disorder. Curr Rheumatol Rev."
-        ],
+        "progressionMarkers": [],
         "exercises": []
       }
     ]
