@@ -2,6 +2,7 @@ import {type ReactNode} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {Link, useLocation} from 'react-router-dom';
 import SiteHeader from '../components/layout/SiteHeader';
+import OfflineNotice from '../components/layout/OfflineNotice';
 import LibraryNav from '../components/library/LibraryNav';
 import {useStoredTheme} from '../hooks/useStoredTheme';
 import {navigationPaths} from '../utils/langUrlHelper';
@@ -52,6 +53,7 @@ export default function PageLayout({
         {isAr ? 'انتقل إلى المحتوى' : 'Skip to content'}
       </a>
 
+      <OfflineNotice />
       <SiteHeader lang={lang} theme={theme} onToggleTheme={toggleTheme} menuLabel={isAr ? 'فتح القائمة' : 'Open menu'} />
 
       <main

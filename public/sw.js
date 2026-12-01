@@ -1,5 +1,19 @@
-const CACHE_NAME = 'activerehab-v7';
-const APP_SHELL = ['/', '/manifest.json', '/favicon.png', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+const CACHE_NAME = 'activerehab-v8';
+const APP_SHELL = [
+  '/',
+  '/manifest.json',
+  '/favicon.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png',
+  // Entry points worth having offline: home, protocol list and exercise library, both languages.
+  '/en',
+  '/ar',
+  '/en/injuries',
+  '/ar/injuries',
+  '/en/exercises',
+  '/ar/exercises',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined));
