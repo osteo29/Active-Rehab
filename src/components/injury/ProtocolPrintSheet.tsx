@@ -72,33 +72,39 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
         {plans.map((plan, index) => {
           const phase = injury.phases[index];
           const exercisePlans = phase?.exercisePlans ?? [];
+          const hasNotes = exercisePlans.some((item) => item.equipment || item.rest);
+          const showFocus = Boolean(plan.focus) && plan.focus.trim().toLowerCase() !== (injury.overview || '').trim().toLowerCase();
           return (
             <section key={plan.phaseId} className="break-inside-avoid border-b border-ink/10 pb-5 last:border-0">
               <h2 className="text-base font-black">
                 {index + 1}. {plan.phaseLabel}
                 {plan.duration ? <span className="font-normal text-ink-soft"> · {plan.duration}</span> : null}
               </h2>
-              {plan.focus ? <p className="mt-1 text-sm leading-6 text-ink-soft">{plan.focus}</p> : null}
+              {showFocus ? <p className="mt-1 text-sm leading-6 text-ink-soft">{plan.focus}</p> : null}
 
               {exercisePlans.length > 0 ? (
                 <table className="mt-3 w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-ink/20 text-[10px] uppercase tracking-wider text-ink-soft">
                       <th className="py-1 pr-2 font-bold">{isAr ? 'التمرين' : 'Exercise'}</th>
-                      <th className="py-1 pr-2 font-bold">{isAr ? 'المجموعات' : 'Sets'}</th>
-                      <th className="py-1 pr-2 font-bold">{isAr ? 'التكرارات' : 'Reps'}</th>
-                      <th className="py-1 font-bold">{isAr ? 'ملاحظات' : 'Notes'}</th>
+                      <th className="py-1 pr-2 font-bold">{isAr ? 'الجرعة' : 'Dose'}</th>
+                      {hasNotes ? <th className="py-1 font-bold">{isAr ? 'ملاحظات' : 'Notes'}</th> : null}
                     </tr>
                   </thead>
                   <tbody>
-                    {exercisePlans.map((item, itemIndex) => (
-                      <tr key={`${plan.phaseId}-${item.label}-${itemIndex}`} className="border-b border-ink/10 align-top">
-                        <td className="py-1.5 pr-2 font-bold">{item.label}</td>
-                        <td className="py-1.5 pr-2">{item.sets || '-'}</td>
-                        <td className="py-1.5 pr-2">{item.reps || '-'}</td>
-                        <td className="py-1.5">{[item.equipment, item.rest ? `${item.rest} rest` : ''].filter(Boolean).join(' · ') || '-'}</td>
-                      </tr>
-                    ))}
+                    {exercisePlans.map((item, itemIndex) => {
+                      const dose = [item.sets, item.reps].filter(Boolean).join(' · ') || '-';
+                      const notes = [item.equipment, item.rest ? `${item.rest} ${isAr ? 'راحة' : 'rest'}` : '']
+                        .filter(Boolean)
+                        .join(' · ');
+                      return (
+                        <tr key={`${plan.phaseId}-${item.label}-${itemIndex}`} className="border-b border-ink/10 align-top">
+                          <td className="py-1.5 pr-2 font-bold" dir="ltr">{item.label}</td>
+                          <td className="py-1.5 pr-2" dir="ltr">{dose}</td>
+                          {hasNotes ? <td className="py-1.5">{notes || '-'}</td> : null}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               ) : (
