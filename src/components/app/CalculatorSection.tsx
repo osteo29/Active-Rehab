@@ -21,6 +21,8 @@ type Props = {
   lang: Language;
   practicalGuide: {title: string; items: string[]} | null;
   t: AppTranslations;
+  /** Rendered inside a page that already supplies its own container and padding. */
+  embedded?: boolean;
 };
 
 const decimalInputProps = {
@@ -35,7 +37,7 @@ const integerInputProps = {
   dir: 'ltr' as const,
 };
 
-export default function CalculatorSection({assessmentSnapshot, controller, lang, practicalGuide, t}: Props) {
+export default function CalculatorSection({assessmentSnapshot, controller, lang, practicalGuide, t, embedded = false}: Props) {
   const {
     activeCalculator,
     activeCalculatorMeta,
@@ -106,8 +108,8 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
 
   return (
     <>
-      <section className="bg-transparent py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className={`bg-transparent ${embedded ? '' : 'py-12 sm:py-16'}`}>
+        <div className={embedded ? '' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
           <div className="mb-10 flex flex-col gap-6 sm:mb-12">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>

@@ -16,6 +16,8 @@ type Props = {
   filteredFoods: FoodItem[];
   addFoodToMeal: (food: FoodItem) => void;
   setIsCustomModalOpen: (value: boolean) => void;
+  /** Rendered inside a page that already supplies its own container and padding. */
+  embedded?: boolean;
 };
 
 const categories = ['all', 'protein', 'fruit', 'grain', 'cooked', 'dairy', 'vegetable', 'fat'] as const;
@@ -32,12 +34,13 @@ export default function SupportToolsSection({
   filteredFoods,
   addFoodToMeal,
   setIsCustomModalOpen,
+  embedded = false,
 }: Props) {
   const isAr = lang === 'ar';
 
   return (
-    <section id="nutrition-tools" className="bg-transparent py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="nutrition-tools" className={`bg-transparent ${embedded ? '' : 'py-12 sm:py-16'}`}>
+      <div className={embedded ? '' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
         <div className="mb-12 flex flex-col gap-6">
           <div className="inline-flex w-fit items-center gap-2 rounded-full bg-health-green/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green">
             <Sparkles className="h-3.5 w-3.5" />

@@ -23,6 +23,8 @@ type Props = {
     value: string,
     sync?: {profileKey: keyof HealthProfile; min?: number},
   ) => void;
+  /** Rendered inside a page that already supplies its own container and padding. */
+  embedded?: boolean;
 };
 
 export default function HealthProfileSection({
@@ -38,6 +40,7 @@ export default function HealthProfileSection({
   setArchitectProfile,
   t,
   updateArchitectDraft,
+  embedded = false,
 }: Props) {
   const isAr = lang === 'ar';
 
@@ -78,8 +81,8 @@ export default function HealthProfileSection({
   };
 
   return (
-    <section className="bg-transparent py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className={`bg-transparent ${embedded ? '' : 'py-12 sm:py-16'}`}>
+      <div className={embedded ? '' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
         <div className="mb-12 text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-health-green/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-health-green">
             <Brain className="h-4 w-4" />

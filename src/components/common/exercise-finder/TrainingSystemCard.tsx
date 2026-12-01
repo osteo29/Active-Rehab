@@ -11,7 +11,7 @@ function TrainingSystemCard({
   isAr: boolean;
 }) {
   return (
-    <article className={`overflow-hidden rounded-[1.75rem] border p-5 sm:p-6 ${system.accent}`}>
+    <article className={`overflow-hidden rounded-2xl border p-5 sm:p-6 ${system.accent}`}>
       <div className="flex h-full flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

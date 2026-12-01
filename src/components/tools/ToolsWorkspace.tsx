@@ -65,6 +65,7 @@ export default function ToolsWorkspace({
     return (
       <Suspense fallback={fallback}>
         <SupportToolsSection
+          embedded
           lang={lang}
           t={t}
           foodCategory={calculator.foodCategory}
@@ -85,6 +86,7 @@ export default function ToolsWorkspace({
     <div className="space-y-12">
       <Suspense fallback={fallback}>
         <CalculatorSection
+          embedded
           assessmentSnapshot={assessmentSnapshot}
           controller={calculator}
           lang={lang}
@@ -95,6 +97,7 @@ export default function ToolsWorkspace({
 
       <Suspense fallback={fallback}>
         <HealthProfileSection
+          embedded
           aiDietPlan={aiDietPlan}
           architectDraft={architectDraft}
           architectMetrics={architectMetrics}

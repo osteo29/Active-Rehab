@@ -77,12 +77,16 @@ export default function App({
 
         {/* Insights & articles */}
         <DeferredHomeSection id="blog" className="border-b border-line bg-paper-deep/40 py-12 dark:bg-[#0b0906] sm:py-16">
-          <BlogSection t={t} lang={lang} articles={articles} IconComponent={IconComponent} />
+          <div className="shell-wide">
+            <BlogSection t={t} lang={lang} articles={articles} IconComponent={IconComponent} />
+          </div>
         </DeferredHomeSection>
 
         {/* About */}
         <DeferredHomeSection id="about" className="py-12 sm:py-16">
-          <AboutSection lang={lang} />
+          <div className="shell-wide">
+            <AboutSection lang={lang} />
+          </div>
         </DeferredHomeSection>
       </main>
 
