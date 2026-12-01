@@ -39,7 +39,7 @@ function highlightText(text: string, query: string): ReactNode {
 
   return parts.map((part, i) =>
     regex.test(part) ? (
-      <mark key={i} className="rounded px-0.5 not-italic bg-health-green/20 text-health-green-dark">
+      <mark key={i} className="rounded px-0.5 not-italic bg-ink/20 text-gold-ink">
         {part}
       </mark>
     ) : (
@@ -76,12 +76,12 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
         </div>
 
         {isExpanded && (muscleLinks.length > 0 || protocolLinks.length > 0) ? (
-          <div className="flex flex-col gap-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3 text-xs">
+          <div className="flex flex-col gap-2 rounded-2xl border border-line bg-paper-deep/40 dark:bg-white/5/40 px-4 py-3 text-xs">
             {muscleLinks.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-slate-500 dark:text-slate-400">{isAr ? 'العضلات في المكتبة التشريحية:' : 'Muscles in the anatomy library:'}</span>
+                <span className="font-bold text-ink-soft dark:text-ink-soft/80">{isAr ? 'العضلات في المكتبة التشريحية:' : 'Muscles in the anatomy library:'}</span>
                 {muscleLinks.map((link) => (
-                  <Link key={link.href} to={link.href} className="font-semibold text-health-green underline-offset-2 hover:underline">
+                  <Link key={link.href} to={link.href} className="font-semibold text-gold-ink underline-offset-2 hover:underline">
                     {link.label}
                   </Link>
                 ))}
@@ -89,9 +89,9 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
             ) : null}
             {protocolLinks.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-slate-500 dark:text-slate-400">{isAr ? 'بروتوكولات تأهيل مرتبطة:' : 'Related rehab protocols:'}</span>
+                <span className="font-bold text-ink-soft dark:text-ink-soft/80">{isAr ? 'بروتوكولات تأهيل مرتبطة:' : 'Related rehab protocols:'}</span>
                 {protocolLinks.map((link) => (
-                  <Link key={link.href} to={link.href} className="font-semibold text-health-green underline-offset-2 hover:underline">
+                  <Link key={link.href} to={link.href} className="font-semibold text-gold-ink underline-offset-2 hover:underline">
                     {link.label}
                   </Link>
                 ))}
@@ -101,7 +101,7 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
         ) : null}
 
         {isExpanded && exercise.videoUrl ? (
-          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-black">
+          <div className="overflow-hidden rounded-2xl border border-line bg-black">
             <div className="relative aspect-[16/10]">
               <iframe
                 src={exercise.videoUrl.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/').replace('www.youtube.com/embed/', 'www.youtube-nocookie.com/embed/')}
@@ -117,16 +117,16 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
         ) : null}
 
         <div className="flex flex-wrap items-start justify-between gap-3">
-          {onToggleSaved && <button type="button" onClick={onToggleSaved} aria-pressed={saved} aria-label={`${saved ? (isAr ? 'إلغاء حفظ' : 'Unsave') : (isAr ? 'حفظ' : 'Save')} ${isAr ? (exercise.nameAr || exercise.name) : exercise.name}`} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-health-green">
+          {onToggleSaved && <button type="button" onClick={onToggleSaved} aria-pressed={saved} aria-label={`${saved ? (isAr ? 'إلغاء حفظ' : 'Unsave') : (isAr ? 'حفظ' : 'Save')} ${isAr ? (exercise.nameAr || exercise.name) : exercise.name}`} className="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-xs font-bold text-gold-ink">
             <Bookmark className="h-4 w-4" fill={saved ? 'currentColor' : 'none'}/>{saved ? (isAr ? 'محفوظ' : 'Saved') : (isAr ? 'حفظ' : 'Save')}
           </button>}
 
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-ink">
               {highlightText(isAr ? (exercise.nameAr || EXERCISE_NAMES_AR[exercise.name] || exercise.name) : exercise.name, searchQuery)}
             </h3>
             {isAr && (exercise.nameAr || EXERCISE_NAMES_AR[exercise.name]) ? (
-              <div className="text-xs font-medium text-slate-400 mt-0.5">{exercise.name}</div>
+              <div className="text-xs font-medium text-ink-soft/80 mt-0.5">{exercise.name}</div>
             ) : null}
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge tone="blue">
@@ -140,20 +140,20 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
           </div>
         </div>
 
-        <p className={`text-sm leading-7 text-slate-600 ${isExpanded ? '' : 'line-clamp-3'}`}>
+        <p className={`text-sm leading-7 text-ink-soft ${isExpanded ? '' : 'line-clamp-3'}`}>
           {highlightText(isAr ? (exercise.descriptionAr || exercise.description) : exercise.description, searchQuery)}
         </p>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3">
-          <div className="text-sm text-slate-600 dark:text-slate-300">
-            <span className="font-bold text-slate-900 dark:text-white">{exercise.muscles.length}</span>{' '}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-paper-deep/40 dark:bg-white/5 px-4 py-3">
+          <div className="text-sm text-ink-soft">
+            <span className="font-bold text-ink">{exercise.muscles.length}</span>{' '}
             {isAr ? 'عضلات مستهدفة' : 'target zones'}
           </div>
           <button
             type="button"
             onClick={() => setIsExpanded((current) => !current)}
             aria-expanded={isExpanded}
-            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 transition hover:border-health-green/30 hover:text-health-green"
+            className="rounded-xl border border-line bg-white dark:bg-[#17140f] px-3 py-2 text-xs font-bold text-ink-soft transition hover:border-line hover:text-gold-ink"
           >
             {isExpanded ? (isAr ? 'إخفاء التفاصيل' : 'Hide details') : (isAr ? 'عرض التفاصيل' : 'View details')}
           </button>
@@ -162,12 +162,12 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
         {isExpanded ? (
           <div className="space-y-3">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft/80">
                 {isAr ? 'العضلات المستهدفة' : 'Targets'}
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {exercise.muscles.map((muscle) => (
-                  <span key={muscle} className="rounded-full bg-soft-blue px-3 py-1 text-xs font-semibold text-health-green-dark">
+                  <span key={muscle} className="rounded-full bg-soft-blue px-3 py-1 text-xs font-semibold text-gold-ink">
                     {isAr ? (SUB_MUSCLE_AR_LABELS[muscle] || toTitle(muscle)) : toTitle(muscle)}
                   </span>
                 ))}
@@ -175,18 +175,18 @@ function ExerciseCard({exercise, isAr, searchQuery = '', saved = false, onToggle
             </div>
 
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft/80">
                 {isAr ? 'تلميح تقني' : 'Coaching cue'}
               </div>
-              <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{isAr ? (exercise.tipsAr || exercise.tips) : exercise.tips}</p>
+              <p className="mt-1 text-sm text-ink-soft">{isAr ? (exercise.tipsAr || exercise.tips) : exercise.tips}</p>
             </div>
 
             {exercise.rehabTip ? (
-              <div className="rounded-2xl border border-health-green/15 bg-health-green/5 px-4 py-3">
-                <div className="text-xs font-bold uppercase tracking-[0.14em] text-health-green-dark">
+              <div className="rounded-2xl border border-line bg-paper-deep/50 px-4 py-3">
+                <div className="text-xs font-bold uppercase tracking-[0.14em] text-gold-ink">
                   {isAr ? 'ملاحظة تأهيل مناسبة للجيم' : 'Gym-friendly rehab note'}
                 </div>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{isAr ? (exercise.rehabTipAr || exercise.rehabTip) : exercise.rehabTip}</p>
+                <p className="mt-1 text-sm text-ink-soft">{isAr ? (exercise.rehabTipAr || exercise.rehabTip) : exercise.rehabTip}</p>
               </div>
             ) : null}
           </div>

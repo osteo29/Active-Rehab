@@ -56,7 +56,7 @@ export default function InsightsPage() {
       <PageLayout title={lang === 'en' ? 'Insights' : 'المقالات'} hideTitle wide flat>
         <section className="rounded-2xl border border-line bg-paper-deep/40 p-6 sm:p-8">
           <div className="max-w-3xl">
-            <div className="mb-3 inline-flex items-center rounded-full border border-health-green/15 bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-health-green-dark">
+            <div className="mb-3 inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-gold-ink">
               {lang === 'en' ? 'Growth content hub' : 'مركز محتوى للنمو'}
             </div>
             <h1 className="text-3xl font-black leading-tight text-ink sm:text-4xl">
@@ -104,8 +104,8 @@ export default function InsightsPage() {
                   onClick={() => setCategory(entry)}
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                     isActive
-                      ? 'bg-health-green text-white shadow-sm'
-                      : 'border border-line bg-white text-ink-soft hover:border-health-green/30 hover:text-health-green-dark'
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'border border-line bg-white text-ink-soft hover:border-line hover:text-gold-ink'
                   }`}
                 >
                   {label}
@@ -151,7 +151,7 @@ export default function InsightsPage() {
               <div className="mt-5 space-y-3">
                 <Link
                   to={`/${lang}/injuries`}
-                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
+                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-line hover:bg-paper-deep/50"
                 >
                   <div className="text-sm font-bold text-ink">
                     {lang === 'en' ? 'From article to injury journey' : 'من المقال إلى مسار إصابة'}
@@ -164,7 +164,7 @@ export default function InsightsPage() {
                 </Link>
                 <Link
                   to={`/${lang}/calculators`}
-                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-health-green/30 hover:bg-health-green/5"
+                  className="block rounded-2xl border border-line bg-paper-deep/40 p-4 transition hover:border-line hover:bg-paper-deep/50"
                 >
                   <div className="text-sm font-bold text-ink">
                     {lang === 'en' ? 'Turn education into targets' : 'حوّل المعرفة إلى أهداف'}
@@ -186,7 +186,7 @@ export default function InsightsPage() {
               <Link
                 key={article.slug}
                 to={`/${lang}/insights/${article.slug}`}
-                className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-health-green/30 hover:shadow-md"
+                className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-line hover:shadow-md"
               >
                 <div className="mb-3 flex flex-wrap gap-3 text-sm text-ink-soft/80">
                   <span>{articleCategoryLabel(article.category, lang)}</span>
@@ -197,7 +197,7 @@ export default function InsightsPage() {
                 </div>
                 <h2 className="text-2xl font-bold leading-tight text-ink">{article.title}</h2>
                 <p className="mt-3 text-ink-soft">{article.excerpt}</p>
-                <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-health-green-dark">
+                <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-ink">
                   <span>{lang === 'en' ? 'Open article' : 'افتح المقال'}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100" />
                 </div>
@@ -207,7 +207,7 @@ export default function InsightsPage() {
         ) : null}
 
         {!filteredArticles.length ? (
-          <section className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-paper-deep/40 p-10 text-center">
+          <section className="mt-8 rounded-2xl border border-dashed border-line bg-paper-deep/40 p-10 text-center">
             <h2 className="text-2xl font-black text-ink">
               {lang === 'en' ? 'No matching articles yet' : 'لا توجد مقالات مطابقة الآن'}
             </h2>

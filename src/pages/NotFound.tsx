@@ -36,7 +36,7 @@ export default function NotFound() {
       <PageLayout title={isAr ? 'الصفحة غير موجودة' : 'Page not found'} relatedLinks={relatedLinks}>
         <p>{isAr ? 'الصفحة التي تبحث عنها غير موجودة.' : "The page you're looking for doesn't exist."}</p>
         <p>
-          <Link className="font-bold text-health-green" to={navigationPaths.home(lang)}>
+          <Link className="font-bold text-gold-ink" to={navigationPaths.home(lang)}>
             {isAr ? 'العودة إلى الرئيسية' : 'Go back home'}
           </Link>
           .

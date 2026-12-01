@@ -138,31 +138,31 @@ export default function ChatPanel({
 
   return (
     <div className={className || ''}>
-      <div className="overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-700 bg-soft-blue px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="overflow-hidden rounded-[2rem] border border-line bg-white dark:bg-[#17140f] shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-line bg-soft-blue px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
-            <div className="font-black text-slate-900 dark:text-white">{title}</div>
-            <div className="mt-1 text-xs text-slate-500">
+            <div className="font-black text-ink">{title}</div>
+            <div className="mt-1 text-xs text-ink-soft">
               {isAr
                 ? 'إجابات مخصصة حسب بياناتك الحالية وسياق حالتك'
                 : 'Answers are personalized using your current profile and context'}
             </div>
           </div>
-          <div className="rounded-full border border-white/70 bg-white/70 dark:bg-slate-900/70 px-3 py-1 text-xs font-bold text-slate-500">
+          <div className="rounded-full border border-white/70 bg-white/70 dark:bg-[#17140f]/70 px-3 py-1 text-xs font-bold text-ink-soft">
             {isLoading ? (isAr ? 'جارٍ التفكير...' : 'Thinking...') : isAr ? 'جاهز' : 'Ready'}
           </div>
         </div>
 
         <div className="max-h-[430px] space-y-3 overflow-y-auto bg-[linear-gradient(180deg,rgba(244,239,231,0.7),rgba(255,255,255,0))] p-4 sm:p-5">
           {messages.length === 0 ? (
-            <div className="rounded-[1.75rem] border border-dashed border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 p-5">
-              <div className="mb-2 flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-                <Sparkles className="h-4 w-4 text-health-green" />
+            <div className="rounded-[1.75rem] border border-dashed border-line bg-white/90 dark:bg-[#17140f]/90 p-5">
+              <div className="mb-2 flex items-center gap-2 font-bold text-ink">
+                <Sparkles className="h-4 w-4 text-gold-ink" />
                 {isAr
                   ? 'ابدأ بسؤال واضح لتحصل على توصية عملية'
                   : 'Start with a clear question for a practical answer'}
               </div>
-              <p className="text-sm leading-6 text-slate-500">
+              <p className="text-sm leading-6 text-ink-soft">
                 {isAr
                   ? 'كلما كان السؤال أدق، كانت الإجابة أوضح وأكثر ارتباطًا ببياناتك.'
                   : 'The more specific the question, the more useful and tailored the answer will be.'}
@@ -179,8 +179,8 @@ export default function ChatPanel({
                 <div
                   className={`max-w-[94%] rounded-2xl px-4 py-3 text-sm leading-7 sm:max-w-[88%] ${
                     message.role === 'user'
-                      ? 'bg-health-green text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-800'
+                      ? 'bg-ink text-white'
+                      : 'border border-line bg-paper-deep/40 text-ink'
                   }`}
                 >
                   {message.role === 'assistant' ? (
@@ -189,7 +189,7 @@ export default function ChatPanel({
                     <div className="whitespace-pre-wrap">{message.text}</div>
                   )}
                   {message.role === 'assistant' && message.cached ? (
-                    <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
+                    <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-ink-soft/80">
                       <Clock3 className="h-3 w-3" />
                       {isAr ? 'من الردود المحفوظة لحالتك' : 'Loaded from your personalized cache'}
                     </div>
@@ -201,7 +201,7 @@ export default function ChatPanel({
 
           {isLoading ? (
             <div className="flex w-full justify-start">
-              <div className="max-w-[90%] rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
+              <div className="max-w-[90%] rounded-2xl border border-line bg-paper-deep/40 dark:bg-white/5 px-4 py-3 text-sm text-ink-soft">
                 <LoadingDots />
               </div>
             </div>
@@ -211,8 +211,8 @@ export default function ChatPanel({
         </div>
 
         {quickActions && quickActions.length > 0 ? (
-          <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3 sm:px-5">
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+          <div className="border-t border-line dark:border-line px-4 py-3 sm:px-5">
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft/80">
               {isAr ? 'اقتراحات سريعة' : 'Quick prompts'}
             </div>
             <div className="flex snap-x gap-2 overflow-x-auto pb-1">
@@ -220,7 +220,7 @@ export default function ChatPanel({
                 <button
                   key={`${action.label}-${index}`}
                   onClick={() => setInput(action.prompt)}
-                  className="min-w-[150px] snap-start rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-3 text-start text-xs font-black text-slate-700 dark:text-slate-200 transition-all hover:bg-soft-blue sm:min-w-0"
+                  className="min-w-[150px] snap-start rounded-2xl border border-line bg-white dark:bg-[#17140f] px-3 py-3 text-start text-xs font-black text-ink-soft transition-all hover:bg-soft-blue sm:min-w-0"
                 >
                   {action.label}
                 </button>
@@ -231,7 +231,7 @@ export default function ChatPanel({
 
         {error ? <div role="alert" className="px-4 pb-0 text-sm font-semibold text-rose-600 sm:px-5">{error}</div> : null}
 
-        <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5">
+        <div className="border-t border-line bg-white dark:bg-[#17140f] p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <textarea
               aria-label={isAr ? 'سؤالك للمساعد' : 'Your question for the assistant'}
@@ -240,15 +240,15 @@ export default function ChatPanel({
               onKeyDown={handleKeyDown}
               rows={2}
               placeholder={isAr ? 'اكتب سؤالك هنا...' : 'Type your question here...'}
-              className="min-h-[96px] flex-1 resize-none rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-health-green/30 sm:min-h-[88px]"
+              className="min-h-[96px] flex-1 resize-none rounded-2xl border border-line bg-white dark:bg-[#17140f] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ink/30 sm:min-h-[88px]"
             />
             <button
               onClick={onSend}
               disabled={!canSend}
               className={`flex h-12 w-full items-center justify-center gap-2 rounded-2xl border transition-all sm:w-12 ${
                 canSend
-                  ? 'border-health-green bg-health-green text-white hover:bg-health-green-dark'
-                  : 'border-slate-200 bg-slate-100 text-slate-400'
+                  ? 'border-ink bg-ink text-white hover:opacity-90'
+                  : 'border-line bg-paper-deep/60 text-ink-soft/80'
               }`}
               aria-label={isAr ? 'إرسال' : 'Send'}
             >
@@ -257,7 +257,7 @@ export default function ChatPanel({
             </button>
           </div>
 
-          <div className="mt-3 flex flex-col gap-2 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-3 flex flex-col gap-2 text-[11px] text-ink-soft sm:flex-row sm:items-center sm:justify-between">
             <span className="inline-flex items-center gap-1">
               <CornerDownLeft className="h-3 w-3" />
               {isAr

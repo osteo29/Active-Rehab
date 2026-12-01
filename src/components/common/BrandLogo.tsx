@@ -16,8 +16,8 @@ export default function BrandLogo({
   subtitle = 'MOVE BETTER • FEEL BETTER',
 }: BrandLogoProps) {
   const isLight = textTone === 'light';
-  const titleClassName = isLight ? 'brand-metal-text' : 'text-slate-900';
-  const subtitleClassName = isLight ? 'text-amber-100/90' : 'text-health-green';
+  const titleClassName = isLight ? 'brand-metal-text' : 'text-ink';
+  const subtitleClassName = isLight ? 'text-amber-100/90' : 'text-gold-ink';
 
   return (
     <div className={`flex items-center gap-3 ${className}`.trim()}>

@@ -266,7 +266,7 @@ const SiteHeader = memo(function SiteHeader({
               height={36}
             />
             <span className="flex flex-col leading-none">
-              <span className="text-[15px] font-black tracking-tight text-ink dark:text-white">ACTIVE REHAB</span>
+              <span className="text-[15px] font-black tracking-tight text-ink dark:text-ink">ACTIVE REHAB</span>
               <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.16em] text-gold-ink dark:text-[#e3b65f] sm:block">
                 {isAr ? 'تعافَ بذكاء' : 'Move better, feel better'}
               </span>
@@ -281,8 +281,8 @@ const SiteHeader = memo(function SiteHeader({
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                   isActive(item.href)
-                    ? 'bg-ink/5 text-ink dark:bg-white/10 dark:text-white'
-                    : 'text-ink-soft hover:bg-ink/5 hover:text-ink dark:text-slate-300 dark:hover:text-white'
+                    ? 'bg-ink/5 text-ink dark:bg-white/10 dark:text-ink'
+                    : 'text-ink-soft hover:bg-ink/5 hover:text-ink dark:text-ink-soft dark:hover:text-white'
                 }`}
               >
                 {item.label}
@@ -295,7 +295,7 @@ const SiteHeader = memo(function SiteHeader({
                 onClick={() => setMoreOpen((open) => !open)}
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-slate-300 dark:hover:text-white"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-ink-soft dark:hover:text-white"
               >
                 {isAr ? 'المزيد' : 'More'}
                 <ChevronDown className={`h-3.5 w-3.5 transition ${moreOpen ? 'rotate-180' : ''}`} />
@@ -311,7 +311,7 @@ const SiteHeader = memo(function SiteHeader({
                       to={item.href}
                       role="menuitem"
                       onClick={() => setMoreOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-ink-soft dark:hover:bg-white/5 dark:hover:text-white"
                     >
                       <span className="text-gold-ink dark:text-[#e3b65f]">{item.icon}</span>
                       {item.label}
@@ -328,7 +328,7 @@ const SiteHeader = memo(function SiteHeader({
               onClick={() => setSearchOpen((open) => !open)}
               aria-expanded={searchOpen}
               aria-label={isAr ? 'بحث' : 'Search'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink dark:text-ink-soft dark:hover:bg-white/10 dark:hover:text-white"
             >
               <Search className="h-4.5 w-4.5" />
             </button>
@@ -361,7 +361,7 @@ const SiteHeader = memo(function SiteHeader({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={theme === 'dark' ? (isAr ? 'الوضع الفاتح' : 'Light mode') : isAr ? 'الوضع الداكن' : 'Dark mode'}
-                className="hidden h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink sm:inline-flex dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                className="hidden h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink sm:inline-flex dark:text-ink-soft dark:hover:bg-white/10 dark:hover:text-white"
               >
                 {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
               </button>
@@ -370,7 +370,7 @@ const SiteHeader = memo(function SiteHeader({
             {user ? (
               <Link
                 to={navigationPaths.dashboard(lang)}
-                className="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs font-bold text-ink transition hover:border-ink sm:inline-flex dark:border-line dark:text-white"
+                className="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs font-bold text-ink transition hover:border-ink sm:inline-flex dark:border-line dark:text-ink"
               >
                 <UserRound className="h-3.5 w-3.5" />
                 <span className="max-w-[90px] truncate">{accountLabel}</span>
@@ -391,7 +391,7 @@ const SiteHeader = memo(function SiteHeader({
               aria-label={menuLabel}
               aria-controls="site-navigation-drawer"
               aria-expanded={menuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink lg:hidden dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 hover:text-ink lg:hidden dark:text-ink-soft dark:hover:bg-white/10 dark:hover:text-white"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -409,7 +409,7 @@ const SiteHeader = memo(function SiteHeader({
                 type="search"
                 placeholder={isAr ? 'ابحث عن إصابة أو بروتوكول…' : 'Search an injury or protocol…'}
                 aria-label={isAr ? 'بحث في البروتوكولات' : 'Search protocols'}
-                className="h-11 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-white"
+                className="h-11 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-ink"
               />
               <button type="submit" className="btn btn-primary h-11 shrink-0">
                 {isAr ? 'بحث' : 'Search'}
@@ -436,14 +436,14 @@ const SiteHeader = memo(function SiteHeader({
             }`}
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <span className="text-sm font-black uppercase tracking-wider text-ink dark:text-white">
+              <span className="text-sm font-black uppercase tracking-wider text-ink dark:text-ink">
                 {isAr ? 'القائمة' : 'Menu'}
               </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 dark:text-slate-300 dark:hover:bg-white/10"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-ink/5 dark:text-ink-soft dark:hover:bg-white/10"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -460,7 +460,7 @@ const SiteHeader = memo(function SiteHeader({
                     className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold transition ${
                       isActive(item.href)
                         ? 'bg-ink text-paper dark:bg-[#e3b65f] dark:text-[#16130e]'
-                        : 'text-ink-soft hover:bg-ink/5 hover:text-ink dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white'
+                        : 'text-ink-soft hover:bg-ink/5 hover:text-ink dark:text-ink-soft dark:hover:bg-white/5 dark:hover:text-white'
                     }`}
                   >
                     <span className={isActive(item.href) ? '' : 'text-gold-ink dark:text-[#e3b65f]'}>{item.icon}</span>
@@ -477,7 +477,7 @@ const SiteHeader = memo(function SiteHeader({
                     <Link
                       to={navigationPaths.dashboard(lang)}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-ink-soft hover:bg-ink/5 dark:text-slate-300 dark:hover:bg-white/5"
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-ink-soft hover:bg-ink/5 dark:text-ink-soft dark:hover:bg-white/5"
                     >
                       <UserRound className="h-4 w-4 text-gold-ink dark:text-[#e3b65f]" />
                       {accountLabel}
@@ -535,7 +535,7 @@ const SiteHeader = memo(function SiteHeader({
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-bold text-ink-soft dark:border-line dark:text-slate-300"
+                  className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-bold text-ink-soft dark:border-line dark:text-ink-soft"
                 >
                   {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                   {theme === 'dark' ? (isAr ? 'فاتح' : 'Light') : isAr ? 'داكن' : 'Dark'}
@@ -561,7 +561,7 @@ const SiteHeader = memo(function SiteHeader({
                   to={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`flex flex-col items-center gap-1 py-2.5 text-[10px] font-bold transition ${
-                    active ? 'text-ink dark:text-[#e3b65f]' : 'text-ink-soft/80 dark:text-slate-400'
+                    active ? 'text-ink dark:text-[#e3b65f]' : 'text-ink-soft/80 dark:text-ink-soft/80'
                   }`}
                 >
                   <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : ''}`} />

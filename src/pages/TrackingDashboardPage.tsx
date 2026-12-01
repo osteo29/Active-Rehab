@@ -310,7 +310,7 @@ export default function TrackingDashboardPage() {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="min-h-screen bg-paper-deep/40 dark:bg-slate-950 px-4 py-20 text-center text-ink-soft dark:text-slate-300">
+      <div className="min-h-screen bg-paper-deep/40 dark:bg-white/5 px-4 py-20 text-center text-ink-soft dark:text-ink-soft">
         {message || getSupabaseConfigurationMessage(lang)}
       </div>
     );
@@ -318,8 +318,8 @@ export default function TrackingDashboardPage() {
 
   if (status === 'checking') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper-deep/40 dark:bg-slate-950">
-        <div className="inline-flex items-center gap-2 rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-4 text-ink-soft dark:text-slate-300 shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-paper-deep/40 dark:bg-white/5">
+        <div className="inline-flex items-center gap-2 rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] px-5 py-4 text-ink-soft dark:text-ink-soft shadow-sm">
           <LoaderCircle className="h-4 w-4 animate-spin" />
           <span>{isAr ? 'جارٍ التحقق من الجلسة' : 'Checking session'}</span>
         </div>
@@ -348,10 +348,10 @@ export default function TrackingDashboardPage() {
       <div className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-8 sm:px-6 md:pb-16 lg:px-8">
         <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
               {isAr ? 'لوحة المتابعة الآمنة' : 'Secure tracking dashboard'}
             </div>
-            <h1 className="text-2xl font-bold text-ink dark:text-white sm:text-[1.9rem]">
+            <h1 className="text-2xl font-bold text-ink dark:text-ink sm:text-[1.9rem]">
               {isAr ? 'سجل القياسات المرتبط بحسابك' : 'Assessment history linked to your account'}
             </h1>
             <p className="mt-1.5 text-sm text-ink-soft">{user.email}</p>
@@ -373,7 +373,7 @@ export default function TrackingDashboardPage() {
             </button>
             <Link
               to={navigationPaths.home(lang)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-bold text-ink-soft dark:text-slate-200"
+              className="inline-flex items-center gap-2 rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] px-4 py-2.5 text-sm font-bold text-ink-soft dark:text-ink-soft"
             >
               <ArrowLeft className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
               <span>{isAr ? 'العودة للرئيسية' : 'Back home'}</span>
@@ -391,7 +391,7 @@ export default function TrackingDashboardPage() {
         </div>
 
         {message ? (
-          <div className="mb-6 rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm text-ink-soft dark:text-slate-300 shadow-sm">
+          <div className="mb-6 rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] px-4 py-3 text-sm text-ink-soft dark:text-ink-soft shadow-sm">
             {message}
           </div>
         ) : null}
@@ -399,8 +399,8 @@ export default function TrackingDashboardPage() {
         <div className="mb-8">
           <Suspense
             fallback={
-              <div className="flex h-48 items-center justify-center rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm">
-                <LoaderCircle className="h-6 w-6 animate-spin text-health-green" />
+              <div className="flex h-48 items-center justify-center rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] p-6 shadow-sm">
+                <LoaderCircle className="h-6 w-6 animate-spin text-gold-ink" />
               </div>
             }
           >
@@ -408,13 +408,13 @@ export default function TrackingDashboardPage() {
           </Suspense>
         </div>
 
-        <div className="mb-5 rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5">
+        <div className="mb-5 rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
                 {isAr ? 'عدسة المتابعة' : 'Recovery lens'}
               </div>
-              <p className="mt-1.5 max-w-2xl text-sm leading-6 text-ink-soft dark:text-slate-300">
+              <p className="mt-1.5 max-w-2xl text-sm leading-6 text-ink-soft dark:text-ink-soft">
                 {isAr
                   ? 'اعرض بياناتك حسب الفترة الزمنية التي تريد مراجعتها، ثم راقب المؤشر نفسه بصورة متسقة حتى تكون المقارنة مفيدة سريريًا.'
                   : 'Review one time window at a time, then keep tracking the same metric consistently so the comparisons stay clinically useful.'}
@@ -431,8 +431,8 @@ export default function TrackingDashboardPage() {
                     onClick={() => setTimeRange(option.key)}
                     className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
                       isActive
-                        ? 'bg-slate-900 text-white'
-                        : 'border border-line bg-white text-ink-soft hover:border-health-green/30 hover:text-ink'
+                        ? 'bg-[#12100b] text-white'
+                        : 'border border-line bg-white text-ink-soft hover:border-line hover:text-ink'
                     }`}
                   >
                     {isAr ? option.label.ar : option.label.en}
@@ -443,13 +443,13 @@ export default function TrackingDashboardPage() {
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+            <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
               <div className="mb-2 text-xs text-ink-soft">{isAr ? 'السجلات في آخر 14 يومًا' : 'Records in the last 14 days'}</div>
-              <div className="text-2xl font-bold text-ink dark:text-white">{dashboardSnapshot.recentRecordCount}</div>
+              <div className="text-2xl font-bold text-ink dark:text-ink">{dashboardSnapshot.recentRecordCount}</div>
             </div>
-            <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+            <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
               <div className="mb-2 text-xs text-ink-soft">{isAr ? 'أكثر مؤشر تمت متابعته' : 'Most tracked metric'}</div>
-              <div className="text-lg font-bold text-ink dark:text-white">
+              <div className="text-lg font-bold text-ink dark:text-ink">
                 {dashboardSnapshot.mostTrackedLabel || (isAr ? 'لا يوجد بعد' : 'Not available yet')}
               </div>
               {dashboardSnapshot.mostTrackedCount > 0 ? (
@@ -460,9 +460,9 @@ export default function TrackingDashboardPage() {
                 </div>
               ) : null}
             </div>
-            <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+            <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
               <div className="mb-2 text-xs text-ink-soft">{isAr ? 'أحدث نتيجة في هذه الفترة' : 'Latest result in this window'}</div>
-              <div className="text-lg font-bold text-ink dark:text-white">
+              <div className="text-lg font-bold text-ink dark:text-ink">
                 {dashboardSnapshot.latestRecordLabel || (isAr ? 'لا توجد نتائج' : 'No results')}
               </div>
             </div>
@@ -470,8 +470,8 @@ export default function TrackingDashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.24fr_0.76fr]">
-          <div className="rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
-            <div className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+          <div className="rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] p-5 shadow-sm sm:p-6">
+            <div className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
               <LineChart className="h-3.5 w-3.5" />
               <span>{isAr ? 'الرسم البياني' : 'Trend chart'}</span>
             </div>
@@ -485,7 +485,7 @@ export default function TrackingDashboardPage() {
                   aria-label={isAr ? 'اختر المؤشر الذي تريد متابعته' : 'Choose the metric to analyze'}
                   value={selectedMetricKey}
                   onChange={(event) => setSelectedMetricKey(event.target.value)}
-                  className="w-full rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                  className="w-full rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] px-4 py-3 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-ink/20"
                 >
                   {metricGroups.map((item) => (
                     <option key={item.key} value={item.key}>
@@ -498,23 +498,23 @@ export default function TrackingDashboardPage() {
 
             {selectedMetricSummary ? (
               <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-4">
+                <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-4">
                   <div className="text-xs text-ink-soft">{isAr ? 'أحدث قيمة' : 'Latest value'}</div>
-                  <div className="mt-2 text-2xl font-black text-ink dark:text-white">
+                  <div className="mt-2 text-2xl font-black text-ink dark:text-ink">
                     {formatNumericValue(selectedMetricSummary.latest)}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-4">
+                <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-4">
                   <div className="text-xs text-ink-soft">{isAr ? 'التغيّر الأخير' : 'Latest change'}</div>
-                  <div className="mt-2 text-2xl font-black text-ink dark:text-white">
+                  <div className="mt-2 text-2xl font-black text-ink dark:text-ink">
                     {selectedMetricSummary.delta === null
                       ? '...'
                       : `${selectedMetricSummary.delta > 0 ? '+' : ''}${formatNumericValue(selectedMetricSummary.delta)}`}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-4">
+                <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-4">
                   <div className="text-xs text-ink-soft">{isAr ? 'المدى المسجل' : 'Recorded range'}</div>
-                  <div className="mt-2 text-lg font-black text-ink dark:text-white">
+                  <div className="mt-2 text-lg font-black text-ink dark:text-ink">
                     {formatNumericValue(selectedMetricSummary.min)} - {formatNumericValue(selectedMetricSummary.max)}
                   </div>
                 </div>
@@ -523,13 +523,13 @@ export default function TrackingDashboardPage() {
 
             {status === 'loading' ? (
               <div className="flex h-[320px] items-center justify-center">
-                <LoaderCircle className="h-5 w-5 animate-spin text-health-green" />
+                <LoaderCircle className="h-5 w-5 animate-spin text-gold-ink" />
               </div>
             ) : selectedMetric ? (
               <Suspense
                 fallback={
-                  <div className="flex h-[320px] items-center justify-center rounded-[1.5rem] border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950">
-                    <LoaderCircle className="h-5 w-5 animate-spin text-health-green" />
+                  <div className="flex h-[320px] items-center justify-center rounded-[1.5rem] border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5">
+                    <LoaderCircle className="h-5 w-5 animate-spin text-gold-ink" />
                   </div>
                 }
               >
@@ -541,7 +541,7 @@ export default function TrackingDashboardPage() {
                 />
               </Suspense>
             ) : (
-              <div className="flex h-[320px] items-center justify-center rounded-[1.5rem] border border-dashed border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 px-8 text-center text-ink-soft">
+              <div className="flex h-[320px] items-center justify-center rounded-[1.5rem] border border-dashed border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 px-8 text-center text-ink-soft">
                 {records.length === 0
                   ? isAr
                     ? 'احفظ قياسات تحتوي على قيمة رقمية لتظهر هنا في الرسم البياني.'
@@ -553,33 +553,33 @@ export default function TrackingDashboardPage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5">
-            <div className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+          <div className="rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] p-4 shadow-sm sm:p-5">
+            <div className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
               <BarChart3 className="h-3.5 w-3.5" />
               <span>{isAr ? 'ملخص سريع' : 'Quick summary'}</span>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+              <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
                 <div className="mb-2 text-xs text-ink-soft">{isAr ? 'السجلات في العرض الحالي' : 'Records in current view'}</div>
-                <div className="text-2xl font-bold text-ink dark:text-white">
+                <div className="text-2xl font-bold text-ink dark:text-ink">
                   {filteredRecords.length}
                   <span className="ml-2 text-sm font-medium text-ink-soft">/ {records.length}</span>
                 </div>
               </div>
-              <div className="rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+              <div className="rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
                 <div className="mb-2 text-xs text-ink-soft">{isAr ? 'المؤشرات الرقمية المتاحة' : 'Tracked numeric metrics'}</div>
-                <div className="text-2xl font-bold text-ink dark:text-white">{dashboardSnapshot.trackedMetricCount}</div>
+                <div className="text-2xl font-bold text-ink dark:text-ink">{dashboardSnapshot.trackedMetricCount}</div>
               </div>
             </div>
 
             {selectedMetric ? (
-              <div className="mt-3 rounded-[1.35rem] border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 p-3.5">
+              <div className="mt-3 rounded-[1.35rem] border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 p-3.5">
                 <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
                   {isAr ? 'المؤشر النشط' : 'Active metric'}
                 </div>
-                <div className="mt-2 text-lg font-black text-ink dark:text-white">{selectedMetric.label}</div>
-                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-slate-300">
+                <div className="mt-2 text-lg font-black text-ink dark:text-ink">{selectedMetric.label}</div>
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-ink-soft">
                   {isAr
                     ? `يظهر الرسم لهذا المؤشر فقط عبر ${selectedMetric.records.length} قراءة في الفترة الحالية، حتى لا تختلط المقاييس المختلفة في منحنى واحد.`
                     : `The chart focuses on this metric only across ${selectedMetric.records.length} readings in the current window, so different measurements do not get mixed together.`}
@@ -602,45 +602,45 @@ export default function TrackingDashboardPage() {
 
             <Link
               to={navigationPaths.injuries(lang)}
-              className="mt-3 flex items-center justify-between gap-3 rounded-[1.35rem] border border-health-green/20 bg-health-green/5 px-4 py-3.5 transition-all hover:border-health-green/40 hover:bg-health-green/10"
+              className="mt-3 flex items-center justify-between gap-3 rounded-[1.35rem] border border-line bg-paper-deep/50 px-4 py-3.5 transition-all hover:border-line hover:bg-paper-deep/60"
             >
               <div>
-                <div className="flex items-center gap-2 text-sm font-bold text-health-green-dark">
+                <div className="flex items-center gap-2 text-sm font-bold text-gold-ink">
                   <ClipboardList className="h-4 w-4" />
                   <span>{isAr ? 'بروتوكولات الإصابات' : 'Injury protocols'}</span>
                 </div>
-                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-slate-300">
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-ink-soft">
                   {isAr
                     ? 'افتح مكتبة التعافي وخطط التغذية العلاجية مباشرة من لوحة المتابعة.'
                     : 'Open the rehab library and recovery nutrition plans directly from your dashboard.'}
                 </p>
               </div>
-              <ArrowLeft className={`h-4 w-4 shrink-0 text-health-green ${isAr ? '' : 'rotate-180'}`} />
+              <ArrowLeft className={`h-4 w-4 shrink-0 text-gold-ink ${isAr ? '' : 'rotate-180'}`} />
             </Link>
 
             <Link
               to={navigationPaths.exercises(lang)}
-              className="mt-3 flex items-center justify-between gap-3 rounded-[1.35rem] border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950 px-4 py-3.5 transition-all hover:border-health-green/30 hover:bg-soft-blue"
+              className="mt-3 flex items-center justify-between gap-3 rounded-[1.35rem] border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5 px-4 py-3.5 transition-all hover:border-line hover:bg-soft-blue"
             >
               <div>
-                <div className="flex items-center gap-2 text-sm font-bold text-ink dark:text-white">
-                  <Dumbbell className="h-4 w-4 text-health-green" />
+                <div className="flex items-center gap-2 text-sm font-bold text-ink dark:text-ink">
+                  <Dumbbell className="h-4 w-4 text-gold-ink" />
                   <span>{isAr ? 'دليل التمارين' : 'Exercise finder'}</span>
                 </div>
-                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-slate-300">
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft dark:text-ink-soft">
                   {isAr
                     ? 'ارجع إلى صفحة التمارين لاختيار تمارين مناسبة ثم تابع تأثيرها هنا في السجل.'
                     : 'Go back to the exercise page to choose movements, then track how they affect your log here.'}
                 </p>
               </div>
-              <ArrowLeft className={`h-4 w-4 shrink-0 text-health-green ${isAr ? '' : 'rotate-180'}`} />
+              <ArrowLeft className={`h-4 w-4 shrink-0 text-gold-ink ${isAr ? '' : 'rotate-180'}`} />
             </Link>
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-line dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
+        <div className="mt-6 rounded-2xl border border-line dark:border-line bg-white dark:bg-[#17140f] p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
               <Calendar className="h-3.5 w-3.5" />
               <span>{isAr ? 'السجل الزمني' : 'Timeline log'}</span>
             </div>
@@ -654,8 +654,8 @@ export default function TrackingDashboardPage() {
 
           <Suspense
             fallback={
-              <div className="flex min-h-[180px] items-center justify-center rounded-2xl border border-line dark:border-slate-700 bg-paper-deep/40 dark:bg-slate-950">
-                <LoaderCircle className="h-5 w-5 animate-spin text-health-green" />
+              <div className="flex min-h-[180px] items-center justify-center rounded-2xl border border-line dark:border-line bg-paper-deep/40 dark:bg-white/5">
+                <LoaderCircle className="h-5 w-5 animate-spin text-gold-ink" />
               </div>
             }
           >

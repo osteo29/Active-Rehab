@@ -42,7 +42,7 @@ export default function SupportToolsSection({
     <section id="nutrition-tools" className={`bg-transparent ${embedded ? '' : 'py-12 sm:py-16'}`}>
       <div className={embedded ? '' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
         <div className="mb-12 flex flex-col gap-6">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-health-green/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-paper-deep/60 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-ink">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{isAr ? 'أدوات عملية إضافية' : 'Practical support tools'}</span>
           </div>
@@ -62,7 +62,7 @@ export default function SupportToolsSection({
 
         <div className="mb-10 grid gap-5 lg:grid-cols-2">
           <div className="panel-soft rounded-2xl p-6 transition-[box-shadow,border-color] duration-200 hover:shadow-lg">
-            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-health-green shadow-sm">
+            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gold-ink shadow-sm">
               <Search className="h-5 w-5" />
             </div>
             <h3 className="mb-2 text-xl font-bold text-ink">
@@ -75,7 +75,7 @@ export default function SupportToolsSection({
             </p>
             <a
               href="#food-db"
-              className="inline-flex items-center gap-2 rounded-2xl bg-health-green px-4 py-3 text-sm font-bold text-white"
+              className="inline-flex items-center gap-2 rounded-2xl bg-ink px-4 py-3 text-sm font-bold text-white"
             >
               {isAr ? 'افتح مكتبة الأغذية' : 'Open food library'}
             </a>
@@ -121,7 +121,7 @@ export default function SupportToolsSection({
             </div>
             <Link
               to={navigationPaths.exercises(lang)}
-              className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-health-green shadow-sm"
+              className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-gold-ink shadow-sm"
             >
               {isAr ? 'افتح دليل التمارين' : 'Open exercise finder'}
             </Link>
@@ -142,7 +142,7 @@ export default function SupportToolsSection({
             </div>
             <Link
               to={navigationPaths.injuries(lang)}
-              className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-health-green shadow-sm"
+              className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-gold-ink shadow-sm"
             >
               {isAr ? 'افتح بروتوكولات الإصابات' : 'Open injury protocols'}
             </Link>
@@ -153,7 +153,7 @@ export default function SupportToolsSection({
           <div className="mb-8 flex flex-col gap-6">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-soft/80">
                   {isAr ? 'مكتبة عملية' : 'Practical library'}
                 </div>
                 <h3 className="text-2xl font-bold text-ink">{t.foodDb.title}</h3>
@@ -185,7 +185,7 @@ export default function SupportToolsSection({
                 <button
                   type="button"
                   onClick={() => setIsCustomModalOpen(true)}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-health-green shadow-sm"
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-gold-ink shadow-sm"
                 >
                   <Plus className="h-4 w-4" />
                   {isAr ? 'أضف طعامك بنفسك' : 'Add your own food'}
@@ -201,7 +201,7 @@ export default function SupportToolsSection({
                     onClick={() => setFoodCategory(cat)}
                     className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${
                       foodCategory === cat
-                        ? 'bg-health-green text-white shadow-lg shadow-health-green/20'
+                        ? 'bg-ink text-white shadow-lg shadow-health-green/20'
                         : 'bg-white text-ink-soft hover:bg-paper-deep/60'
                     }`}
                   >
@@ -225,7 +225,7 @@ export default function SupportToolsSection({
               </div>
 
               <div className="relative w-full max-w-xl">
-                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 rtl:left-auto rtl:right-4" />
+                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-soft/80 rtl:left-auto rtl:right-4" />
                 <input
                   type="text"
                   aria-label={t.foodDb.searchPlaceholder}
@@ -235,7 +235,7 @@ export default function SupportToolsSection({
                     setFoodSearch(event.target.value);
                     if (event.target.value.length > 0) setShowFoodTable(true);
                   }}
-                  className="w-full rounded-2xl border border-line py-4 pl-12 pr-4 outline-none focus:ring-2 focus:ring-health-green rtl:pl-4 rtl:pr-12"
+                  className="w-full rounded-2xl border border-line py-4 pl-12 pr-4 outline-none focus:ring-2 focus:ring-gold-ink rtl:pl-4 rtl:pr-12"
                 />
               </div>
             </div>
@@ -272,16 +272,16 @@ export default function SupportToolsSection({
                       <tr key={food.id} className="transition-colors hover:bg-paper-deep/40">
                         <td className="px-6 py-4">
                           <div className="font-bold text-ink">{food.name[lang]}</div>
-                          <div className="text-xs capitalize text-slate-400">{food.category}</div>
+                          <div className="text-xs capitalize text-ink-soft/80">{food.category}</div>
                         </td>
                         <td className="px-6 py-4 font-medium text-ink-soft">{food.calories}</td>
-                        <td className="px-6 py-4 font-bold text-health-green">{food.protein}g</td>
+                        <td className="px-6 py-4 font-bold text-gold-ink">{food.protein}g</td>
                         <td className="px-6 py-4 font-bold text-medical-blue">{food.carbs}g</td>
                         <td className="px-6 py-4 font-bold text-orange-500">{food.fats}g</td>
                         <td className="px-6 py-4 text-right rtl:text-left">
                           <button
                             onClick={() => addFoodToMeal(food)}
-                            className="flex items-center gap-2 rounded-xl bg-soft-blue p-2 text-xs font-bold text-health-green transition-all hover:bg-health-green hover:text-white"
+                            className="flex items-center gap-2 rounded-xl bg-soft-blue p-2 text-xs font-bold text-gold-ink transition-all hover:bg-ink hover:text-white"
                           >
                             <Plus className="h-4 w-4" />
                             {t.foodDb.addAction}

@@ -103,15 +103,15 @@ export default function ResultLeadCapture({
   };
 
   return (
-    <div className="mt-8 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+    <div className="mt-8 rounded-[2rem] border border-line bg-white p-5 shadow-sm">
+      <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
         <Save className="h-3.5 w-3.5" />
         <span>{lang === 'en' ? 'Secure tracking log' : 'سجل متابعة آمن'}</span>
       </div>
 
       {user ? (
-        <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-          <div className="font-semibold text-slate-900">
+        <div className="mb-4 rounded-2xl border border-line bg-paper-deep/40 p-4 text-sm text-ink-soft">
+          <div className="font-semibold text-ink">
             {lang === 'en' ? 'Signed in as' : 'تم تسجيل الدخول باسم'}
           </div>
           <div className="mt-1">{user.email}</div>
@@ -130,7 +130,7 @@ export default function ResultLeadCapture({
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               to={`${navigationPaths.auth(lang)}?mode=signup`}
-              className="inline-flex items-center justify-center rounded-2xl bg-slate-900 px-4 py-2 text-sm font-bold text-white transition-all hover:bg-slate-800"
+              className="inline-flex items-center justify-center rounded-2xl bg-[#12100b] px-4 py-2 text-sm font-bold text-white transition-all hover:bg-slate-800"
             >
               {lang === 'en' ? 'Create account' : 'إنشئ حساب'}
             </Link>
@@ -149,8 +149,8 @@ export default function ResultLeadCapture({
         disabled={!user || status === 'saving'}
         className={`flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition-all ${
           user && status !== 'saving'
-            ? 'bg-health-green text-white hover:bg-health-green-dark'
-            : 'bg-slate-100 text-slate-400'
+            ? 'bg-ink text-white hover:opacity-90'
+            : 'bg-paper-deep/60 text-ink-soft/80'
         }`}
       >
         {status === 'saving' ? (
@@ -164,8 +164,8 @@ export default function ResultLeadCapture({
       </button>
 
       <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <div className="inline-flex items-center gap-2 text-xs text-slate-500">
-          <ShieldCheck className="h-4 w-4 text-health-green" />
+        <div className="inline-flex items-center gap-2 text-xs text-ink-soft">
+          <ShieldCheck className="h-4 w-4 text-gold-ink" />
           <span>
             {lang === 'en'
               ? 'Saved results are linked to your account and protected by Supabase Auth + RLS.'
@@ -175,7 +175,7 @@ export default function ResultLeadCapture({
         {message ? (
           <div
             className={`text-xs font-semibold ${
-              status === 'saved' ? 'text-health-green' : 'text-rose-600'
+              status === 'saved' ? 'text-gold-ink' : 'text-rose-600'
             }`}
           >
             {message}

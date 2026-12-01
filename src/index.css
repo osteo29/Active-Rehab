@@ -458,7 +458,7 @@
 }
 
 :root {
-  --font-display: 'Space Grotesk Display', var(--font-sans);
+  --font-display: 'Plex Sans Display', var(--font-sans);
   --hero-ink: #f8f4ea;
   --hero-soft: #b8ae9a;
   --hero-line: rgba(248, 244, 234, 0.16);
@@ -474,10 +474,23 @@
 }
 
 html[lang='ar'] .display {
-  font-family: 'Cairo Display', var(--font-arabic);
-  font-weight: 900;
+  font-family: 'Plex Arabic Display', var(--font-arabic);
+  font-weight: 700;
   letter-spacing: 0;
-  line-height: 1.08;
+  line-height: 1.12;
+}
+
+/* Site headings follow the same display face as the hero. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2 {
+  font-family: 'Plex Arabic Display', var(--font-arabic);
+  letter-spacing: 0;
 }
 
 /* Ink hero band */
@@ -784,6 +797,11 @@ html[lang='ar'] .hero-accent {
 @font-face{font-family:'Sora Display';src:url('/fonts/sora-700-latin.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Plex Arabic Display';src:url('/fonts/plex-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Plex Sans Display';src:url('/fonts/plex-sans-700-latin.woff2') format('woff2');font-weight:700;font-display:swap}
+
+html.font-1 .display{font-family:'Space Grotesk Display',var(--font-sans)!important;letter-spacing:-0.035em}
+html.font-1[lang='ar'] .display{font-family:'Cairo Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.08}
+html.font-1 h1,html.font-1 h2{font-family:'Space Grotesk Display',var(--font-sans)!important}
+html.font-1[lang='ar'] h1,html.font-1[lang='ar'] h2{font-family:'Cairo Display',var(--font-arabic)!important}
 
 html.font-2 .display{font-family:'Sora Display',var(--font-sans)!important;letter-spacing:-0.02em}
 html.font-2[lang='ar'] .display{font-family:'Tajawal Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.16}

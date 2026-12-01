@@ -345,7 +345,7 @@ export default function AuthPage({
               <div
                 className={`mt-4 rounded-2xl border px-4 py-3 text-sm ${
                   status === 'success'
-                    ? 'border-health-green/20 bg-health-green/10 text-health-green-dark'
+                    ? 'border-line bg-paper-deep/60 text-gold-ink'
                     : 'border-rose-200 bg-rose-50 text-rose-600'
                 }`}
               >

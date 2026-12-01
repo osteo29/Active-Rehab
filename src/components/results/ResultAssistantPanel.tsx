@@ -43,14 +43,14 @@ export default function ResultAssistantPanel({
               block: 'start',
             });
           }}
-          className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition-all hover:bg-slate-800"
+          className="rounded-2xl bg-[#12100b] px-4 py-3 text-sm font-bold text-white transition-all hover:bg-slate-800"
         >
           {lang === 'en' ? 'Analyze with AI' : 'حلل بالذكاء الاصطناعي'}
         </button>
 
         <Link
           to={navigationPaths.dashboard(lang)}
-          className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-all hover:border-health-green/30"
+          className="rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-all hover:border-line"
         >
           {lang === 'en' ? 'Open tracking dashboard' : 'افتح لوحة المتابعة'}
         </Link>

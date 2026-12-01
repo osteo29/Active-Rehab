@@ -46,7 +46,7 @@ export function AdSenseContainer({
 
   return (
     <div
-      className={`flex justify-center overflow-hidden bg-slate-50 ${className}`}
+      className={`flex justify-center overflow-hidden bg-paper-deep/40 ${className}`}
       style={{
         width: width,
         minHeight: height !== 'auto' ? height : reservedHeights[format],

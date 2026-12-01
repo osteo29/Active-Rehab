@@ -41,7 +41,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <div className="w-full max-w-lg rounded-[1.75rem] border border-slate-200 bg-white p-8 text-center shadow-sm">
+        <div className="w-full max-w-lg rounded-[1.75rem] border border-line bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -60,38 +60,38 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             </svg>
           </div>
 
-          <h2 className="mt-5 text-xl font-black text-slate-900">
+          <h2 className="mt-5 text-xl font-black text-ink">
             {isAr ? 'حدث خطأ غير متوقع' : 'Something went wrong'}
           </h2>
 
-          <p className="mt-3 text-sm leading-7 text-slate-600">
+          <p className="mt-3 text-sm leading-7 text-ink-soft">
             {isAr
               ? 'حصل خطأ أثناء تحميل الصفحة. جرب تحدث الصفحة أو ارجع للصفحة الرئيسية.'
               : 'An unexpected error occurred while loading this page. Try refreshing or go back to the home page.'}
           </p>
 
           {this.state.error ? (
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-left">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+            <div className="mt-4 rounded-2xl border border-line bg-paper-deep/40 px-4 py-3 text-left">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft/80">
                 {isAr ? 'تفاصيل الخطأ' : 'Error details'}
               </div>
-              <p className="mt-1 truncate text-xs text-slate-500">{this.state.error.message}</p>
+              <p className="mt-1 truncate text-xs text-ink-soft">{this.state.error.message}</p>
             </div>
           ) : null}
 
-          <button type="button" onClick={() => this.setState({hasError:false,error:null})} className="mt-6 rounded-xl border border-slate-200 px-5 py-2 text-sm font-bold text-slate-700">{isAr ? 'حاول مرة أخرى' : 'Try again'}</button>
+          <button type="button" onClick={() => this.setState({hasError:false,error:null})} className="mt-6 rounded-xl border border-line px-5 py-2 text-sm font-bold text-ink-soft">{isAr ? 'حاول مرة أخرى' : 'Try again'}</button>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-2xl bg-health-green px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-health-green-dark"
+              className="rounded-2xl bg-ink px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
             >
               {isAr ? 'تحديث الصفحة' : 'Refresh page'}
             </button>
 
             <a
               href={this.props.homeHref || '/'}
-              className="rounded-2xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-health-green/30 hover:text-health-green"
+              className="rounded-2xl border border-line bg-white px-6 py-2.5 text-sm font-bold text-ink-soft shadow-sm transition hover:border-line hover:text-gold-ink"
             >
               {isAr ? 'الصفحة الرئيسية' : 'Go home'}
             </a>

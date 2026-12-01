@@ -201,7 +201,7 @@ export default function InjuryProtocolsPage() {
                     })
                   }
                   placeholder={isAr ? lib.searchPlaceholder : 'Search an injury…'}
-                  className="h-11 w-full rounded-xl border border-line bg-white ps-9 pe-3 text-sm text-ink outline-none transition focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-white"
+                  className="h-11 w-full rounded-xl border border-line bg-white ps-9 pe-3 text-sm text-ink outline-none transition focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-ink"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export default function InjuryProtocolsPage() {
                   aria-label={isAr ? 'تصفية بالفئة' : 'Filter by category'}
                   value={category}
                   onChange={(event) => setCategory(event.target.value)}
-                  className="h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-white"
+                  className="h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-ink"
                 >
                   <option value="">{isAr ? 'كل الفئات' : 'All categories'}</option>
                   {categories.map((item) => (

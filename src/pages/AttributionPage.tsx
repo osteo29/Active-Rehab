@@ -48,9 +48,9 @@ export default function AttributionPage() {
         hreflangs={buildHreflangs('/attribution')}
       />
       <PageLayout title={isAr ? 'الحقوق والنسب' : 'Attribution & Media Credits'} relatedLinks={relatedLinks}>
-        <div className="space-y-10 text-slate-700 dark:text-slate-200">
+        <div className="space-y-10 text-ink-soft">
           <section>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-ink">
               {isAr ? 'الرسوم التشريحية للعضلات' : 'Muscle anatomy illustrations'}
             </h2>
             <p className="mt-2 text-sm leading-6">
@@ -58,13 +58,13 @@ export default function AttributionPage() {
                 ? 'جميع الرسوم التشريحية من ويكيميديا كومنز وهي إما في الملك العام أو مرخصة برخص المشاع الإبداعي المذكورة بجانب كل صورة. تُعرض الصور دون تعديل مع ذكر المؤلف والرخصة ورابط المصدر.'
                 : 'All anatomical illustrations come from Wikimedia Commons and are either public domain or used under the Creative Commons license listed next to each image. Images are shown unmodified with author, license, and source link.'}
             </p>
-            <ul className="mt-4 divide-y divide-slate-200 dark:divide-slate-700">
+            <ul className="mt-4 divide-y divide-line">
               {muscles.map((m) => (
                 <li key={m.image_source} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 text-sm">
-                  <span className="font-semibold text-slate-900 dark:text-white">
+                  <span className="font-semibold text-ink">
                     {isAr ? m.name_ar || m.name : m.name}
                   </span>
-                  <span className="text-slate-500 dark:text-slate-400">{m.image_author}</span>
+                  <span className="text-ink-soft dark:text-ink-soft/80">{m.image_author}</span>
                   {m.image_license_url ? (
                     <a href={m.image_license_url} target="_blank" rel="noreferrer" className="underline">
                       {m.image_license}
@@ -72,7 +72,7 @@ export default function AttributionPage() {
                   ) : (
                     <span>{m.image_license}</span>
                   )}
-                  <a href={m.image_source} target="_blank" rel="noreferrer" className="underline text-slate-500 dark:text-slate-400">
+                  <a href={m.image_source} target="_blank" rel="noreferrer" className="underline text-ink-soft dark:text-ink-soft/80">
                     {isAr ? 'المصدر' : 'Source'}
                   </a>
                 </li>
@@ -81,7 +81,7 @@ export default function AttributionPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-ink">
               {isAr ? 'مصغرات التمارين' : 'Exercise thumbnails'}
             </h2>
             <p className="mt-2 text-sm leading-6">
@@ -92,7 +92,7 @@ export default function AttributionPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-ink">
               {isAr ? 'فيديوهات التمارين' : 'Exercise videos'}
             </h2>
             <p className="mt-2 text-sm leading-6">
@@ -103,7 +103,7 @@ export default function AttributionPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-ink">
               {isAr ? 'الشعار والهوية' : 'Logo and brand assets'}
             </h2>
             <p className="mt-2 text-sm leading-6">

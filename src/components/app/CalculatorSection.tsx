@@ -113,7 +113,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
           <div className="mb-10 flex flex-col gap-6 sm:mb-12">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-health-green/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-paper-deep/60 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-ink">
                   <CalculatorIcon className="h-3.5 w-3.5" />
                   <span>{lang === 'en' ? 'Tool hub' : 'مركز الأدوات'}</span>
                 </div>
@@ -145,8 +145,8 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                   onClick={() => setActiveToolGroup(group.id)}
                   className={`min-w-[150px] rounded-2xl border px-4 py-3 text-left transition-all sm:min-w-0 ${
                     activeToolGroup === group.id
-                      ? 'border-health-green bg-soft-blue text-health-green shadow-sm'
-                      : 'border-line bg-white text-ink hover:border-health-green/30'
+                      ? 'border-ink bg-soft-blue text-gold-ink shadow-sm'
+                      : 'border-line bg-white text-ink hover:border-line'
                   }`}
                 >
                   <div className="text-sm font-bold">{group.label}</div>
@@ -166,11 +166,11 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                 }}
                 aria-label={calculator.title}
                 className={`medical-card group relative flex h-full flex-col items-start p-4 text-left transition-all sm:p-5 md:p-6 ${
-                  activeCalculator === calculator.id ? 'bg-soft-blue ring-2 ring-health-green' : ''
+                  activeCalculator === calculator.id ? 'bg-soft-blue ring-2 ring-gold-ink' : ''
                 }`}
               >
                 <div className="mb-4 flex w-full items-start justify-between gap-3">
-                  <div className={`rounded-2xl p-3 ${activeCalculator === calculator.id ? 'bg-health-green text-white' : 'bg-soft-blue text-health-green'}`}>
+                  <div className={`rounded-2xl p-3 ${activeCalculator === calculator.id ? 'bg-ink text-white' : 'bg-soft-blue text-gold-ink'}`}>
                     {calculator.icon}
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft">
@@ -185,7 +185,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                 </h3>
                 <p className="mb-3 text-sm leading-6 text-ink-soft">{calculator.desc}</p>
                 <div className="text-xs font-medium text-ink-soft">{calculator.hint}</div>
-                <div className="pointer-events-none absolute inset-0 rounded-2xl ring-0 ring-health-green/10 transition-all group-hover:ring-4" />
+                <div className="pointer-events-none absolute inset-0 rounded-2xl ring-0 ring-gold-ink/10 transition-all group-hover:ring-4" />
               </button>
             ))}
           </div>
@@ -208,7 +208,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
               <div className="mx-auto max-w-3xl">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-health-green">
+                    <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-ink">
                       {toolGroups.find((group) => group.id === activeCalculatorMeta?.group)?.label}
                     </div>
                     <h3 className="flex items-center gap-2 text-2xl font-bold">{activeCalculatorMeta?.title}</h3>
@@ -216,7 +216,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                   </div>
                   <button
                     onClick={controller.clearAllFields}
-                    className="rounded-xl border border-line px-4 py-2 text-sm font-bold text-ink transition-all hover:border-health-green hover:text-health-green"
+                    className="rounded-xl border border-line px-4 py-2 text-sm font-bold text-ink transition-all hover:border-ink hover:text-gold-ink"
                   >
                     {lang === 'en' ? 'Clear inputs' : 'مسح الحقول'}
                   </button>
@@ -234,7 +234,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={weight}
                       onChange={(event) => setWeight(normalizeNumericInput(event.target.value))}
                       placeholder={t.forms.placeholderWeight}
-                      className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                      className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                     />
                   </div>
 
@@ -244,7 +244,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         {t.forms.height}
                         {activeCalculator === 'IdealWeight' && (
                           <button type="button" onClick={() => showTooltip(t.forms.height, t.tooltips.ideal)}>
-                            <Info className="h-3 w-3 text-slate-400" />
+                            <Info className="h-3 w-3 text-ink-soft/80" />
                           </button>
                         )}
                       </label>
@@ -254,7 +254,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={height}
                         onChange={(event) => setHeight(normalizeNumericInput(event.target.value, {allowDecimal: false}))}
                         placeholder={t.forms.placeholderHeight}
-                        className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                        className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                       />
                     </div>
                   )}
@@ -265,7 +265,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         {t.forms.age}
                         {activeCalculator === 'BMR' && (
                           <button type="button" onClick={() => showTooltip(t.forms.age, t.tooltips.bmr)}>
-                            <Info className="h-3 w-3 text-slate-400" />
+                            <Info className="h-3 w-3 text-ink-soft/80" />
                           </button>
                         )}
                       </label>
@@ -275,7 +275,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={age}
                         onChange={(event) => setAge(normalizeNumericInput(event.target.value, {allowDecimal: false}))}
                         placeholder={t.forms.placeholderAge}
-                        className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                        className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                       />
                     </div>
                   )}
@@ -287,14 +287,14 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         <button
                           type="button"
                           onClick={() => setGender('male')}
-                          className={`flex-1 rounded-lg py-2 text-sm font-bold transition-all ${gender === 'male' ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                          className={`flex-1 rounded-lg py-2 text-sm font-bold transition-all ${gender === 'male' ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                         >
                           {t.forms.male}
                         </button>
                         <button
                           type="button"
                           onClick={() => setGender('female')}
-                          className={`flex-1 rounded-lg py-2 text-sm font-bold transition-all ${gender === 'female' ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                          className={`flex-1 rounded-lg py-2 text-sm font-bold transition-all ${gender === 'female' ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                         >
                           {t.forms.female}
                         </button>
@@ -308,21 +308,21 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         <label className="flex items-center gap-1 text-sm font-semibold text-ink-soft">
                           {t.forms.unitSystem}
                           <button type="button" onClick={() => showTooltip(t.forms.unitSystem, t.tooltips.navy)}>
-                            <Info className="h-3 w-3 text-slate-400" />
+                            <Info className="h-3 w-3 text-ink-soft/80" />
                           </button>
                         </label>
                         <div className="flex rounded-xl bg-slate-200 p-1">
                           <button
                             type="button"
                             onClick={() => setUnitSystem('metric')}
-                            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${unitSystem === 'metric' ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${unitSystem === 'metric' ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                           >
                             {t.forms.metric}
                           </button>
                           <button
                             type="button"
                             onClick={() => setUnitSystem('imperial')}
-                            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${unitSystem === 'imperial' ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${unitSystem === 'imperial' ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                           >
                             {t.forms.imperial}
                           </button>
@@ -336,7 +336,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={waist}
                           onChange={(event) => setWaist(normalizeNumericInput(event.target.value))}
                           placeholder={t.forms.placeholderWaist}
-                          className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                          className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                         />
                       </div>
                       <div className="space-y-2">
@@ -347,7 +347,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={neck}
                           onChange={(event) => setNeck(normalizeNumericInput(event.target.value))}
                           placeholder={t.forms.placeholderNeck}
-                          className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                          className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                         />
                       </div>
                       {gender === 'female' && (
@@ -359,7 +359,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={hip}
                             onChange={(event) => setHip(normalizeNumericInput(event.target.value))}
                             placeholder={t.forms.placeholderHip}
-                            className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                            className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                           />
                         </div>
                       )}
@@ -372,7 +372,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         {t.forms.activityLevel}
                         {['TDEE', 'Macros'].includes(activeCalculator) && (
                           <button type="button" onClick={() => showTooltip(t.forms.activityLevel, t.tooltips.tdee)}>
-                            <Info className="h-3 w-3 text-slate-400" />
+                            <Info className="h-3 w-3 text-ink-soft/80" />
                           </button>
                         )}
                       </label>
@@ -390,8 +390,8 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                             onClick={() => setActivity(option.val)}
                             className={`rounded-xl border px-3 py-2 text-xs font-bold transition-all ${
                               activity === option.val
-                                ? 'border-health-green bg-health-green text-white shadow-md'
-                                : 'border-line bg-white text-ink-soft hover:border-health-green'
+                                ? 'border-ink bg-ink text-white shadow-md'
+                                : 'border-line bg-white text-ink-soft hover:border-ink'
                             }`}
                           >
                             {option.label}
@@ -414,7 +414,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         <label htmlFor="knowBF" className="flex items-center gap-1 text-sm font-semibold text-ink-soft">
                           {t.forms.knowBodyFat}
                           <button type="button" onClick={() => showTooltip(t.forms.knowBodyFat, t.tooltips.katch)}>
-                            <Info className="h-3 w-3 text-slate-400" />
+                            <Info className="h-3 w-3 text-ink-soft/80" />
                           </button>
                         </label>
                       </div>
@@ -427,7 +427,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       value={bodyFatInput}
                             onChange={(event) => setBodyFatInput(normalizeNumericInput(event.target.value))}
                             placeholder="e.g. 15"
-                            className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                            className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                           />
                         </div>
                       )}
@@ -448,7 +448,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                               key={item.id}
                               type="button"
                               onClick={() => setGoal(item.id as typeof goal)}
-                              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${goal === item.id ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${goal === item.id ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                             >
                               {item.label}
                             </button>
@@ -459,7 +459,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         <label className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
                           {t.somatotype.title}
                           <button type="button" onClick={() => setIsWristModalOpen(true)}>
-                            <HelpCircle className="h-3 w-3 text-health-green" />
+                            <HelpCircle className="h-3 w-3 text-gold-ink" />
                           </button>
                         </label>
                         <div className="flex rounded-xl bg-slate-200 p-1">
@@ -472,13 +472,13 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                               key={item.id}
                               type="button"
                               onClick={() => setBodyType(item.id as typeof bodyType)}
-                              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${bodyType === item.id ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${bodyType === item.id ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                             >
                               {item.label}
                             </button>
                           ))}
                         </div>
-                        <p className="text-[10px] font-medium italic text-health-green">
+                        <p className="text-[10px] font-medium italic text-gold-ink">
                           {bodyType === 'ectomorph' ? t.somatotype.ectoTip : bodyType === 'mesomorph' ? t.somatotype.mesoTip : t.somatotype.endoTip}
                         </p>
                       </div>
@@ -498,7 +498,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                             key={item.id}
                             type="button"
                             onClick={() => setPace(item.id)}
-                            className={`flex-1 rounded-lg py-2 text-[10px] font-bold transition-all ${pace === item.id ? 'bg-white text-health-green shadow-sm' : 'text-ink-soft'}`}
+                            className={`flex-1 rounded-lg py-2 text-[10px] font-bold transition-all ${pace === item.id ? 'bg-white text-gold-ink shadow-sm' : 'text-ink-soft'}`}
                           >
                             {item.label}
                           </button>
@@ -539,8 +539,8 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                             onClick={() => setActivity(option.val)}
                             className={`rounded-xl border px-3 py-2 text-[10px] font-bold transition-all ${
                               activity === option.val
-                                ? 'border-health-green bg-health-green text-white shadow-md'
-                                : 'border-line bg-white text-ink-soft hover:border-health-green'
+                                ? 'border-ink bg-ink text-white shadow-md'
+                                : 'border-line bg-white text-ink-soft hover:border-ink'
                             }`}
                           >
                             {option.label}
@@ -561,7 +561,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                             placeholder={t.forms.ingredientName}
                             value={item.name}
                             onChange={(event) => updateMealItem(item.id, 'name', event.target.value)}
-                            className="flex-1 rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                            className="flex-1 rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                           />
                           <input
                             {...decimalInputProps}
@@ -569,7 +569,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                             placeholder={t.forms.calories}
                             value={item.calories}
                             onChange={(event) => updateMealItem(item.id, 'calories', event.target.value)}
-                            className="w-24 rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green"
+                            className="w-24 rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink"
                           />
                           <button type="button" aria-label={lang === 'ar' ? 'حذف المكون' : 'Remove ingredient'} onClick={() => removeMealItem(item.id)} className="rounded-xl p-3 text-red-500 transition-colors hover:bg-red-50">
                             <Trash2 className="h-5 w-5" />
@@ -577,7 +577,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         </div>
                       ))}
                       <div className="flex flex-wrap gap-4 border-t border-line pt-4">
-                        <button type="button" onClick={addMealItem} className="flex items-center gap-2 text-sm font-bold text-health-green hover:underline">
+                        <button type="button" onClick={addMealItem} className="flex items-center gap-2 text-sm font-bold text-gold-ink hover:underline">
                           <Plus className="h-4 w-4" /> {t.forms.addIngredient}
                         </button>
                         <button type="button" onClick={clearAllMealItems} className="flex items-center gap-2 text-sm font-bold text-red-500 hover:underline">
@@ -585,7 +585,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         </button>
                       </div>
                       <div className="pt-4">
-                        <a href="#food-db" className="flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-health-green">
+                        <a href="#food-db" className="flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-gold-ink">
                           <Search className="h-4 w-4" />
                           {t.forms.browseFoodDb}
                         </a>
@@ -596,7 +596,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
 
                 {error && <div className="mb-6 rounded-xl bg-red-50 p-4 text-sm font-medium text-red-600">{error}</div>}
 
-                <button onClick={handleCalculate} className="w-full rounded-2xl bg-health-green py-4 text-lg font-bold text-white shadow-lg shadow-health-green/20 transition-all hover:bg-health-green-dark">
+                <button onClick={handleCalculate} className="w-full rounded-2xl bg-ink py-4 text-lg font-bold text-white shadow-lg shadow-health-green/20 transition-all hover:opacity-90">
                   {t.forms.calculate}
                 </button>
 
@@ -604,14 +604,14 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                   <div className="relative mt-10 overflow-hidden rounded-2xl border border-white/20 bg-white/40 p-8 shadow-2xl backdrop-blur-xl">
                     <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-health-green to-medical-blue" />
                     <div className="relative z-10 text-center">
-                      <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-health-green">{t.results.yourResult}</span>
+                      <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-gold-ink">{t.results.yourResult}</span>
                       <div className="mb-4 text-5xl font-bold text-ink">
                         {typeof result === 'object' && activeCalculator === 'WHtR' ? (
                           <div className="space-y-2">
                             <div className="text-5xl font-bold text-ink">{objectResult?.ratio}</div>
                             <div className={`text-lg font-bold uppercase ${
                               String(objectResult?.category || '').includes('Healthy') || String(objectResult?.category || '').includes('صحي')
-                                ? 'text-health-green'
+                                ? 'text-gold-ink'
                                 : String(objectResult?.category || '').includes('Risk') || String(objectResult?.category || '').includes('مخاطر')
                                   ? 'text-amber-500'
                                   : 'text-rose-500'
@@ -622,13 +622,13 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                         ) : typeof result === 'object' && activeCalculator === 'Macros' ? (
                           <div className="space-y-8">
                             <div className="grid grid-cols-3 gap-4 text-2xl">
-                              <div><div className="text-health-green">{objectResult?.protein}g</div><div className="text-xs uppercase text-slate-400">{t.results.protein}</div></div>
-                              <div><div className="text-medical-blue">{objectResult?.carbs}g</div><div className="text-xs uppercase text-slate-400">{t.results.carbs}</div></div>
-                              <div><div className="text-orange-500">{objectResult?.fats}g</div><div className="text-xs uppercase text-slate-400">{t.results.fats}</div></div>
+                              <div><div className="text-gold-ink">{objectResult?.protein}g</div><div className="text-xs uppercase text-ink-soft/80">{t.results.protein}</div></div>
+                              <div><div className="text-medical-blue">{objectResult?.carbs}g</div><div className="text-xs uppercase text-ink-soft/80">{t.results.carbs}</div></div>
+                              <div><div className="text-orange-500">{objectResult?.fats}g</div><div className="text-xs uppercase text-ink-soft/80">{t.results.fats}</div></div>
                             </div>
                             <div className="rounded-2xl border border-line bg-paper-deep/40 p-4 text-center">
-                              <div className="mb-1 text-sm font-bold uppercase tracking-widest text-slate-400">{lang === 'en' ? 'Target Calories' : 'السعرات المستهدفة'}</div>
-                              <div className="text-3xl font-bold text-health-green">{objectResult?.totalCalories} <span className="text-sm">kcal</span></div>
+                              <div className="mb-1 text-sm font-bold uppercase tracking-widest text-ink-soft/80">{lang === 'en' ? 'Target Calories' : 'السعرات المستهدفة'}</div>
+                              <div className="text-3xl font-bold text-gold-ink">{objectResult?.totalCalories} <span className="text-sm">kcal</span></div>
                             </div>
                             <Suspense fallback={<div className="rounded-2xl border border-line bg-paper-deep/40 p-6 text-sm text-ink-soft">{lang === 'en' ? 'Loading chart...' : 'جارٍ تحميل الرسم...'}</div>}>
                               <ResultCharts activeCalculator="Macros" lang={lang} result={result as any} t={t} />
@@ -667,7 +667,7 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       {healthInterpretation?.message && <div className={`mt-3 text-sm font-bold ${statusToTextClass(healthInterpretation.status)}`}>{healthInterpretation.message}</div>}
 
                       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-soft-blue p-4 text-left">
-                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-health-green" />
+                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" />
                         <p className="text-sm italic leading-relaxed text-ink-soft">
                           <strong>{t.results.note}</strong>{' '}
                           {activeCalculator === 'BMI' ? t.results.bmiNote : activeCalculator === 'WHtR' ? t.results.whtrNote : activeCalculator === 'BMR' ? t.results.bmrNote : activeCalculator === 'TDEE' ? t.results.tdeeNote : activeCalculator === 'Macros' ? t.results.macrosNote : activeCalculator === 'Protein' ? t.results.proteinNote : activeCalculator === 'IdealWeight' ? t.results.idealWeightNote : activeCalculator === 'BodyFat' ? t.results.bodyFatNote : activeCalculator === 'Water' ? t.results.waterNote : activeCalculator === 'Deficit' ? t.results.deficitNote : t.results.mealNote}
@@ -676,11 +676,11 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
 
                       {practicalGuide && (
                         <div className="mt-6 rounded-2xl border border-line bg-white/80 p-5 text-left">
-                          <div className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-health-green">{practicalGuide.title}</div>
+                          <div className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-gold-ink">{practicalGuide.title}</div>
                           <div className="space-y-2">
                             {practicalGuide.items.map((item, index) => (
                               <div key={`${item}-${index}`} className="flex items-start gap-3 text-sm leading-6 text-ink-soft">
-                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-blue text-xs font-black text-health-green">{index + 1}</div>
+                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-blue text-xs font-black text-gold-ink">{index + 1}</div>
                                 <p>{item}</p>
                               </div>
                             ))}
@@ -694,10 +694,10 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                 {result !== null && activeCalculator && (
                   <div className="mt-8">
                     <div className="mb-4 flex flex-wrap gap-3">
-                      <button onClick={openResultAnalysis} className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition-all hover:bg-slate-800">
+                      <button onClick={openResultAnalysis} className="rounded-2xl bg-[#12100b] px-4 py-3 text-sm font-bold text-white transition-all hover:bg-slate-800">
                         {lang === 'en' ? 'Analyze with AI' : 'حلل بالذكاء الاصطناعي'}
                       </button>
-                      <Link to={`/${lang}/dashboard`} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-all hover:border-health-green/30">
+                      <Link to={`/${lang}/dashboard`} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-all hover:border-line">
                         {lang === 'en' ? 'Open tracking dashboard' : 'افتح لوحة المتابعة'}
                       </Link>
                     </div>
@@ -723,13 +723,13 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
 
       {isCustomModalOpen && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-          <div onClick={() => setIsCustomModalOpen(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" />
+          <div onClick={() => setIsCustomModalOpen(false)} className="absolute inset-0 bg-[#12100b]/60 backdrop-blur-sm" />
           <div className="relative max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-8">
             <h3 className="mb-6 text-2xl font-bold text-ink">{t.customFood.title}</h3>
             <div className="mb-8 space-y-4">
               <div>
                 <label className="mb-1 block text-sm font-semibold text-ink-soft">{t.customFood.nameLabel}</label>
-                <input aria-label={t.customFood.namePlaceholder} type="text" value={newFood.nameEn} onChange={(event) => setNewFood({...newFood, nameEn: event.target.value})} placeholder={t.customFood.namePlaceholder} className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green" />
+                <input aria-label={t.customFood.namePlaceholder} type="text" value={newFood.nameEn} onChange={(event) => setNewFood({...newFood, nameEn: event.target.value})} placeholder={t.customFood.namePlaceholder} className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink" />
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {[
@@ -740,14 +740,14 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                 ].map((field) => (
                   <div key={field.key}>
                     <label className="mb-1 block text-sm font-semibold text-ink-soft">{field.label}</label>
-                    <input aria-label={field.label} {...decimalInputProps} value={newFood[field.key as keyof typeof newFood]} onChange={(event) => setNewFood({...newFood, [field.key]: normalizeNumericInput(event.target.value)})} className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-health-green" />
+                    <input aria-label={field.label} {...decimalInputProps} value={newFood[field.key as keyof typeof newFood]} onChange={(event) => setNewFood({...newFood, [field.key]: normalizeNumericInput(event.target.value)})} className="w-full rounded-xl border border-line px-4 py-3 outline-none focus:ring-2 focus:ring-gold-ink" />
                   </div>
                 ))}
               </div>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <button onClick={() => setIsCustomModalOpen(false)} className="flex-1 rounded-xl py-3 font-bold text-ink-soft transition-all hover:bg-paper-deep/60">{t.ux.cancel}</button>
-              <button onClick={saveCustomFood} className="flex-1 rounded-xl bg-health-green py-3 font-bold text-white shadow-lg shadow-health-green/20 transition-all hover:bg-health-green-dark">{t.ux.saveFood}</button>
+              <button onClick={saveCustomFood} className="flex-1 rounded-xl bg-ink py-3 font-bold text-white shadow-lg shadow-health-green/20 transition-all hover:opacity-90">{t.ux.saveFood}</button>
             </div>
           </div>
         </div>
@@ -755,32 +755,32 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
 
       {isWristModalOpen && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-          <div onClick={() => setIsWristModalOpen(false)} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" />
+          <div onClick={() => setIsWristModalOpen(false)} className="absolute inset-0 bg-[#12100b]/60 backdrop-blur-sm" />
           <div className="relative max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-8">
             <div className="mb-6 flex items-center justify-between">
               <h3 className="text-2xl font-bold text-ink">{t.somatotype.wristTest}</h3>
               <button onClick={() => setIsWristModalOpen(false)} className="rounded-full p-2 hover:bg-paper-deep/60"><X className="h-5 w-5" /></button>
             </div>
             <div className="space-y-6">
-              <div className="rounded-2xl border border-health-green/10 bg-soft-blue p-4"><h4 className="mb-2 font-bold text-health-green">{t.somatotype.ecto}</h4><p className="text-sm text-ink-soft">{t.somatotype.ectoWrist}</p></div>
+              <div className="rounded-2xl border border-ink/10 bg-soft-blue p-4"><h4 className="mb-2 font-bold text-gold-ink">{t.somatotype.ecto}</h4><p className="text-sm text-ink-soft">{t.somatotype.ectoWrist}</p></div>
               <div className="rounded-2xl border border-line bg-paper-deep/40 p-4"><h4 className="mb-2 font-bold text-medical-blue">{t.somatotype.meso}</h4><p className="text-sm text-ink-soft">{t.somatotype.mesoWrist}</p></div>
               <div className="rounded-2xl border border-orange-100 bg-orange-50 p-4"><h4 className="mb-2 font-bold text-orange-500">{t.somatotype.endo}</h4><p className="text-sm text-ink-soft">{t.somatotype.endoWrist}</p></div>
             </div>
-            <button onClick={() => setIsWristModalOpen(false)} className="mt-8 w-full rounded-xl bg-health-green py-4 font-bold text-white transition-all hover:bg-health-green-dark">{t.ux.cancel}</button>
+            <button onClick={() => setIsWristModalOpen(false)} className="mt-8 w-full rounded-xl bg-ink py-4 font-bold text-white transition-all hover:opacity-90">{t.ux.cancel}</button>
           </div>
         </div>
       )}
 
       {isTooltipModalOpen && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
-          <div onClick={() => setIsTooltipModalOpen(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]" />
+          <div onClick={() => setIsTooltipModalOpen(false)} className="absolute inset-0 bg-[#12100b]/40 backdrop-blur-[2px]" />
           <div className="relative max-h-[calc(100vh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-2xl sm:p-6">
             <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-soft-blue p-2 text-health-green"><Info className="h-5 w-5" /></div>
+              <div className="rounded-lg bg-soft-blue p-2 text-gold-ink"><Info className="h-5 w-5" /></div>
               <h3 className="text-lg font-bold text-ink">{tooltipData.title}</h3>
             </div>
             <p className="mb-6 text-sm leading-relaxed text-ink-soft">{tooltipData.text}</p>
-            <button onClick={() => setIsTooltipModalOpen(false)} className="w-full rounded-xl py-3 font-bold text-health-green transition-all hover:bg-soft-blue">
+            <button onClick={() => setIsTooltipModalOpen(false)} className="w-full rounded-xl py-3 font-bold text-gold-ink transition-all hover:bg-soft-blue">
               {lang === 'en' ? 'Got it' : 'فهمت'}
             </button>
           </div>

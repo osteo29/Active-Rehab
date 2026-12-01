@@ -32,7 +32,7 @@ type TrendChartProps = {
 
 export default function TrendChart({chartRef, isAr, lineData, metricLabel}: TrendChartProps) {
   return (
-    <div className="h-[320px] rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4">
+    <div className="h-[320px] rounded-[1.5rem] border border-line bg-paper-deep/40 p-4">
       <Line
         ref={chartRef}
         data={lineData}
