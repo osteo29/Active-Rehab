@@ -78,17 +78,17 @@ export default function HealthProfileSection({
   };
 
   return (
-    <section className="bg-slate-50 py-16 dark:bg-slate-950 sm:py-20">
+    <section className="bg-transparent py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-health-green/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-health-green">
             <Brain className="h-4 w-4" />
             <span>{t.architect.title}</span>
           </div>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white sm:text-4xl">
+          <h2 className="text-2xl font-black text-ink dark:text-white sm:text-4xl">
             {t.architect.subtitle}
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-500 sm:text-sm">
+          <p className="mx-auto mt-2 max-w-2xl text-xs text-ink-soft sm:text-sm">
             {isAr
               ? 'احسب احتياجاتك من السعرات والماكروز وفق مرحلة التعافي الفعلية وتوصيات الغذاء والمكملات السريرية.'
               : 'Calculate calories, protein requirements, and phased anti-inflammatory nutrition for your recovery.'}
@@ -100,7 +100,7 @@ export default function HealthProfileSection({
           <div className="space-y-6 lg:col-span-4">
             <div className="medical-card p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-5 flex items-center justify-between">
-                <h3 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="flex items-center gap-2 text-base font-bold text-ink dark:text-white">
                   <ClipboardList className="h-5 w-5 text-health-green" />
                   <span>{t.architect.formTitle}</span>
                 </h3>
@@ -117,7 +117,7 @@ export default function HealthProfileSection({
               <div className="space-y-4 text-xs">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label htmlFor="architect-age" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-age" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.forms.age}
                     </label>
                     <input
@@ -126,11 +126,11 @@ export default function HealthProfileSection({
                       value={architectDraft.age}
                       onChange={(e) => updateArchitectDraft('age', e.target.value, {profileKey: 'age', min: 1})}
                       placeholder="28"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="architect-weight" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-weight" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.forms.weight} (kg)
                     </label>
                     <input
@@ -139,13 +139,13 @@ export default function HealthProfileSection({
                       value={architectDraft.weight}
                       onChange={(e) => updateArchitectDraft('weight', e.target.value, {profileKey: 'weight', min: 1})}
                       placeholder="74"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="architect-height" className="font-bold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="architect-height" className="font-bold text-ink-soft dark:text-slate-300">
                     {t.forms.height} (cm)
                   </label>
                   <input
@@ -154,34 +154,34 @@ export default function HealthProfileSection({
                     value={architectDraft.height}
                     onChange={(e) => updateArchitectDraft('height', e.target.value, {profileKey: 'height', min: 1})}
                     placeholder="176"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                    className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label htmlFor="architect-gender" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-gender" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.architect.gender}
                     </label>
                     <select
                       id="architect-gender"
                       value={architectProfile.gender}
                       onChange={(e) => setArchitectProfile({...architectProfile, gender: e.target.value as 'male' | 'female'})}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     >
                       <option value="male">{t.forms.male}</option>
                       <option value="female">{t.forms.female}</option>
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="architect-goal" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-goal" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.architect.goal}
                     </label>
                     <select
                       id="architect-goal"
                       value={architectProfile.goal}
                       onChange={(e) => setArchitectProfile({...architectProfile, goal: e.target.value as HealthProfile['goal']})}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     >
                       <option value="recovery">{isAr ? 'التعافي من الإصابة' : 'Injury Recovery'}</option>
                       <option value="maintain">{t.forms.maintain}</option>
@@ -192,14 +192,14 @@ export default function HealthProfileSection({
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="architect-injury-type" className="font-bold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="architect-injury-type" className="font-bold text-ink-soft dark:text-slate-300">
                     {t.architect.injuryType}
                   </label>
                   <select
                     id="architect-injury-type"
                     value={architectProfile.injuryType || ''}
                     onChange={(e) => setArchitectProfile({...architectProfile, injuryType: e.target.value || null})}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                    className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                   >
                     <option value="">{t.architect.noInjury}</option>
                     {Object.entries(injuryDatabase).map(([id, item]) => {
@@ -224,7 +224,7 @@ export default function HealthProfileSection({
 
                 {architectProfile.injuryType && (
                   <div className="space-y-1">
-                    <label htmlFor="architect-recovery-week" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-recovery-week" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.architect.recoveryWeek}
                     </label>
                     <input
@@ -233,14 +233,14 @@ export default function HealthProfileSection({
                       value={architectDraft.recoveryWeek}
                       onChange={(e) => updateArchitectDraft('recoveryWeek', e.target.value, {profileKey: 'recoveryWeek', min: 1})}
                       placeholder="3"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
                 )}
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label htmlFor="architect-waist" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-waist" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.forms.waist} (cm)
                     </label>
                     <input
@@ -249,11 +249,11 @@ export default function HealthProfileSection({
                       value={architectDraft.waist}
                       onChange={(e) => updateArchitectDraft('waist', e.target.value, {profileKey: 'waist', min: 1})}
                       placeholder="80"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="architect-neck" className="font-bold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="architect-neck" className="font-bold text-ink-soft dark:text-slate-300">
                       {t.forms.neck} (cm)
                     </label>
                     <input
@@ -262,13 +262,13 @@ export default function HealthProfileSection({
                       value={architectDraft.neck}
                       onChange={(e) => updateArchitectDraft('neck', e.target.value, {profileKey: 'neck', min: 1})}
                       placeholder="38"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-health-green dark:border-slate-800 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between font-bold text-slate-700 dark:text-slate-300">
+                  <div className="flex justify-between font-bold text-ink-soft dark:text-slate-300">
                     <span>{t.architect.sleep}</span>
                     <span className="text-health-green">{architectProfile.sleepHours}h</span>
                   </div>
@@ -313,7 +313,7 @@ export default function HealthProfileSection({
                       {architectMetrics.healthScore}
                       <span className="text-xs font-medium text-slate-400">/100</span>
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 text-xs text-ink-soft">
                       {isAr ? 'مؤشر كفاءة التعافي' : 'Recovery readiness'}
                     </div>
                   </div>
@@ -322,7 +322,7 @@ export default function HealthProfileSection({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       BMI & WHtR
                     </div>
-                    <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+                    <div className="mt-2 text-2xl font-black text-ink dark:text-white">
                       {architectMetrics.bmi.toFixed(1)}
                     </div>
                     <div className="mt-1 text-xs font-bold text-health-green">
@@ -334,10 +334,10 @@ export default function HealthProfileSection({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       {isAr ? 'السعرات المستهدفة' : 'Target Calories'}
                     </div>
-                    <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+                    <div className="mt-2 text-2xl font-black text-ink dark:text-white">
                       {architectMetrics.macros.totalCalories}
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">kcal / day</div>
+                    <div className="mt-1 text-xs text-ink-soft">kcal / day</div>
                   </div>
 
                   <div className="medical-card p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -347,7 +347,7 @@ export default function HealthProfileSection({
                     <div className="mt-2 text-2xl font-black text-health-green">
                       {architectMetrics.macros.protein}g
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 text-xs text-ink-soft">
                       {isAr ? 'لترميم الأنسجة' : 'For tissue repair'}
                     </div>
                   </div>
@@ -356,7 +356,7 @@ export default function HealthProfileSection({
                 {/* Recovery Stage & Phased Guidance */}
                 <div className="medical-card p-6 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <h4 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                    <h4 className="flex items-center gap-2 text-base font-bold text-ink dark:text-white">
                       <Activity className="h-5 w-5 text-health-green" />
                       <span>{architectMetrics.recoveryStage || (isAr ? 'مرحلة التعافي' : 'Recovery Phase')}</span>
                     </h4>
@@ -366,7 +366,7 @@ export default function HealthProfileSection({
                   </div>
 
                   <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                    <div className="rounded-2xl border border-line bg-paper-deep/40 p-4 dark:border-slate-800 dark:bg-slate-950">
                       <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                         {t.architect.nutrients}
                       </div>
@@ -374,7 +374,7 @@ export default function HealthProfileSection({
                         {architectMetrics.suggestedNutrients.map((n: any, i: number) => (
                           <span
                             key={i}
-                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                            className="rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink-soft dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                           >
                             {n.name} ({n.dosage})
                           </span>
@@ -382,7 +382,7 @@ export default function HealthProfileSection({
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                    <div className="rounded-2xl border border-line bg-paper-deep/40 p-4 dark:border-slate-800 dark:bg-slate-950">
                       <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                         {t.architect.foods}
                       </div>
@@ -404,11 +404,11 @@ export default function HealthProfileSection({
                 <div className="medical-card p-6 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h4 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                      <h4 className="flex items-center gap-2 text-base font-bold text-ink dark:text-white">
                         <Sparkles className="h-4 w-4 text-health-green" />
                         <span>{t.architect.aiDietTitle}</span>
                       </h4>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-ink-soft">
                         {isAr
                           ? 'خطة غذائية مفصلة تدعم مرحلة تأهيلك وتقلل الالتهابات'
                           : 'Personalized meal plan aligned with your rehabilitation stage'}
@@ -431,12 +431,12 @@ export default function HealthProfileSection({
                   </div>
 
                   {aiDietPlan ? (
-                    <div className="mt-5 max-h-[30rem] overflow-y-auto rounded-2xl border border-slate-100 bg-slate-50 p-5 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                    <div className="mt-5 max-h-[30rem] overflow-y-auto rounded-2xl border border-line bg-paper-deep/40 p-5 text-sm leading-relaxed text-ink-soft dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
                       <div className="whitespace-pre-line break-words">{aiDietPlan}</div>
                     </div>
                   ) : (
-                    <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-8 text-center dark:border-slate-800 dark:bg-slate-950/50">
-                      <Sparkles className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                    <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-paper-deep/40/50 p-8 text-center dark:border-slate-800 dark:bg-slate-950/50">
+                      <Sparkles className="h-8 w-8 text-slate-300 dark:text-ink-soft" />
                       <p className="mt-3 text-xs text-slate-400">
                         {isAr
                           ? 'اضغط على الزر بالأعلى لإنشاء خطتك الغذائية السريرية المتوافقة مع مرحلة تأهيلك.'
@@ -448,11 +448,11 @@ export default function HealthProfileSection({
               </>
             ) : (
               <div className="medical-card p-8 text-center dark:border-slate-800 dark:bg-slate-900">
-                <Brain className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
-                <h4 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+                <Brain className="mx-auto h-12 w-12 text-slate-300 dark:text-ink-soft" />
+                <h4 className="mt-4 text-xl font-bold text-ink dark:text-white">
                   {isAr ? 'أدخل بياناتك لتشغيل اللوحة' : 'Enter Your Information to Activate'}
                 </h4>
-                <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-500">
+                <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-ink-soft">
                   {isAr
                     ? 'أدخل العمر، الوزن، والطول في النموذج على اليمين، أو اضغط زر التجربة بنموذج لترى النتائج فورًا.'
                     : 'Fill in your age, weight, and height in the form, or click "Load Demo" to see instant results.'}

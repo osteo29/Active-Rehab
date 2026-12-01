@@ -39,7 +39,7 @@ export function IconComponent({name, className}: {name: string; className?: stri
 }
 
 export function HomeSectionFallback({
-  className = 'bg-white py-16',
+  className = 'py-12 sm:py-16',
   lines = 3,
 }: {
   className?: string;
@@ -48,16 +48,16 @@ export function HomeSectionFallback({
   return (
     <section className={className} aria-hidden="true">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="animate-pulse rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8">
-          <div className="mb-4 h-4 w-32 rounded-full bg-slate-200" />
-          <div className="mb-8 h-8 w-56 rounded-full bg-slate-200" />
+        <div className="animate-pulse rounded-2xl border border-line bg-paper-deep/40 p-6 sm:p-8">
+          <div className="mb-4 h-4 w-32 rounded-full bg-paper-deep" />
+          <div className="mb-8 h-8 w-56 rounded-full bg-paper-deep" />
           <div className="grid gap-4 md:grid-cols-3">
             {Array.from({length: lines}).map((_, index) => (
-              <div key={index} className="rounded-3xl border border-slate-200 bg-white p-5">
-                <div className="mb-4 h-10 w-10 rounded-2xl bg-slate-200" />
-                <div className="mb-3 h-4 w-2/3 rounded-full bg-slate-200" />
-                <div className="h-3 w-full rounded-full bg-slate-200" />
-                <div className="mt-2 h-3 w-5/6 rounded-full bg-slate-200" />
+              <div key={index} className="rounded-2xl border border-line bg-white p-5">
+                <div className="mb-4 h-10 w-10 rounded-2xl bg-paper-deep" />
+                <div className="mb-3 h-4 w-2/3 rounded-full bg-paper-deep" />
+                <div className="h-3 w-full rounded-full bg-paper-deep" />
+                <div className="mt-2 h-3 w-5/6 rounded-full bg-paper-deep" />
               </div>
             ))}
           </div>
