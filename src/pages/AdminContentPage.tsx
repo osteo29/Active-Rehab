@@ -114,27 +114,27 @@ export default function AdminContentPage() {
             {modules.map((module) => {
               const Icon = module.icon;
               return (
-                <div key={module.key} className="rounded-3xl border border-slate-200 bg-white p-5">
+                <div key={module.key} className="rounded-3xl border border-line bg-white p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-2">
-                      <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-health-green">
+                      <div className="inline-flex items-center gap-2 rounded-full bg-health-green/10 px-3 py-1 text-xs font-bold text-health-green">
                         <Icon className="h-4 w-4" />
                         <span>{module.status}</span>
                       </div>
-                      <h3 className="text-xl font-black text-slate-900">{module.title}</h3>
-                      <p className="text-sm leading-7 text-slate-600">{module.description}</p>
+                      <h3 className="text-xl font-black text-ink">{module.title}</h3>
+                      <p className="text-sm leading-7 text-ink-soft">{module.description}</p>
                     </div>
                   </div>
                   <div className="mt-4">
                     {module.enabled ? (
                       <Link
                         to={module.to}
-                        className="inline-flex rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-900 transition hover:border-health-green hover:text-health-green"
+                        className="inline-flex rounded-2xl border border-line bg-paper px-4 py-2 text-sm font-bold text-ink transition hover:border-health-green hover:text-health-green"
                       >
                         {isAr ? 'فتح الوحدة' : 'Open module'}
                       </Link>
                     ) : (
-                      <div className="text-sm font-medium text-slate-400">{isAr ? 'غير متاح لهذا الدور' : 'Not available for this role'}</div>
+                      <div className="text-sm font-medium text-ink-soft">{isAr ? 'غير متاح لهذا الدور' : 'Not available for this role'}</div>
                     )}
                   </div>
                 </div>

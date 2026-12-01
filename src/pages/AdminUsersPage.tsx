@@ -87,26 +87,26 @@ export default function AdminUsersPage() {
           canManageExercises={access.canManageExercises}
           canManageUsers={access.canManageUsers}
         >
-          <div className="rounded-3xl border border-slate-200 bg-white p-6">
+          <div className="rounded-3xl border border-line bg-white p-6">
             {loading ? (
-              <p className="text-sm text-slate-500">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
+              <p className="text-sm text-ink-soft">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
             ) : (
               <div className="space-y-4">
                 {users.length === 0 ? <p>{isAr ? 'لا يوجد مستخدمون لعرضهم.' : 'No users to display.'}</p> : null}
                 {users.map((user) => (
-                  <div key={user.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <div key={user.id} className="rounded-2xl border border-line bg-paper p-4">
                     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr),repeat(4,minmax(0,1fr))]">
                       <div>
-                        <div className="font-bold text-slate-900">{user.full_name || user.email}</div>
-                        <div className="text-sm text-slate-500">{user.email}</div>
+                        <div className="font-bold text-ink">{user.full_name || user.email}</div>
+                        <div className="text-sm text-ink-soft">{user.email}</div>
                       </div>
                       <label className="space-y-2 text-sm">
-                        <span className="font-bold text-slate-700">{isAr ? 'الدور' : 'Role'}</span>
+                        <span className="font-bold text-ink-soft">{isAr ? 'الدور' : 'Role'}</span>
                         <select
                           value={user.role || 'editor'}
                           onChange={(event) => void handleFieldChange(user, 'role', event.target.value)}
                           disabled={savingId !== null}
-                          className="w-full rounded-2xl border border-slate-200 px-3 py-2"
+                          className="w-full rounded-2xl border border-line px-3 py-2"
                         >
                           <option value="admin">{isAr ? 'مدير النظام' : 'Admin'}</option>
                           <option value="editor">{isAr ? 'محرر' : 'Editor'}</option>
@@ -119,14 +119,14 @@ export default function AdminUsersPage() {
                         ['can_edit_supplements', isAr ? 'مكملات' : 'Supplements'],
                         ['can_delete', isAr ? 'حذف' : 'Delete'],
                       ].map(([field, label]) => (
-                        <label key={field} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm">
+                        <label key={field} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-3 text-sm">
                           <input
                             type="checkbox"
                             checked={Boolean(user[field as keyof AdminUserRow])}
                             onChange={(event) => void handleFieldChange(user, field as keyof AdminUserRow, event.target.checked)}
                             disabled={savingId !== null}
                           />
-                          <span className="font-bold text-slate-700">{label}</span>
+                          <span className="font-bold text-ink-soft">{label}</span>
                         </label>
                       ))}
                     </div>
@@ -135,7 +135,7 @@ export default function AdminUsersPage() {
               </div>
             )}
 
-            {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">{notice}</p> : null}
+            {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-ink-soft">{notice}</p> : null}
           </div>
         </AdminShell>
       </AdminAccessBoundary>

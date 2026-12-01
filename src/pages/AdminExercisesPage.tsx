@@ -204,9 +204,9 @@ export default function AdminExercisesPage() {
           canManageUsers={access.canManageUsers}
         >
           <div className="grid gap-6 xl:grid-cols-[320px,minmax(0,1fr)]">
-            <div className="rounded-3xl border border-slate-200 bg-white p-5">
+            <div className="rounded-3xl border border-line bg-white p-5">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-lg font-black text-slate-900">{isAr ? 'التمارين' : 'Exercises'}</h3>
+                <h3 className="text-lg font-black text-ink">{isAr ? 'التمارين' : 'Exercises'}</h3>
                 <button type="button" onClick={handleCreate} className="rounded-2xl bg-health-green px-3 py-2 text-sm font-bold text-white">
                   {isAr ? 'جديد' : 'New'}
                 </button>
@@ -215,56 +215,56 @@ export default function AdminExercisesPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={isAr ? 'ابحث...' : 'Search...'}
-                className="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm"
+                className="mt-4 w-full rounded-2xl border border-line px-4 py-3 text-sm"
               />
               <div className="mt-4 space-y-2">
                 {loading ? (
-                  <p className="text-sm text-slate-500">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
+                  <p className="text-sm text-ink-soft">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
                 ) : (
                   filteredItems.map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleSelect(item)}
-                      className={`block w-full rounded-2xl border px-4 py-3 text-left text-sm ${selectedId === item.id ? 'border-health-green bg-emerald-50' : 'border-slate-200 bg-slate-50'}`}
+                      className={`block w-full rounded-2xl border px-4 py-3 text-left text-sm ${selectedId === item.id ? 'border-health-green bg-health-green/10' : 'border-line bg-paper'}`}
                     >
-                      <div className="font-bold text-slate-900">{item.name}</div>
-                      <div className="text-slate-500">{item.slug}</div>
+                      <div className="font-bold text-ink">{item.name}</div>
+                      <div className="text-ink-soft">{item.slug}</div>
                     </button>
                   ))
                 )}
               </div>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6">
+            <div className="rounded-3xl border border-line bg-white p-6">
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">Slug</span>
-                  <input value={draft.slug || ''} onChange={(event) => setDraft((current) => ({...current, slug: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">Slug</span>
+                  <input value={draft.slug || ''} onChange={(event) => setDraft((current) => ({...current, slug: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'الاسم' : 'Name'}</span>
-                  <input value={draft.name || ''} onChange={(event) => setDraft((current) => ({...current, name: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'الاسم' : 'Name'}</span>
+                  <input value={draft.name || ''} onChange={(event) => setDraft((current) => ({...current, name: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'المنطقة' : 'Region'}</span>
-                  <input value={draft.region || ''} onChange={(event) => setDraft((current) => ({...current, region: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'المنطقة' : 'Region'}</span>
+                  <input value={draft.region || ''} onChange={(event) => setDraft((current) => ({...current, region: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'الصعوبة' : 'Difficulty'}</span>
-                  <input value={draft.difficulty || ''} onChange={(event) => setDraft((current) => ({...current, difficulty: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'الصعوبة' : 'Difficulty'}</span>
+                  <input value={draft.difficulty || ''} onChange={(event) => setDraft((current) => ({...current, difficulty: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm md:col-span-2">
-                  <span className="font-bold text-slate-700">{isAr ? 'الوصف' : 'Description'}</span>
-                  <textarea value={draft.description || ''} onChange={(event) => setDraft((current) => ({...current, description: event.target.value}))} rows={4} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'الوصف' : 'Description'}</span>
+                  <textarea value={draft.description || ''} onChange={(event) => setDraft((current) => ({...current, description: event.target.value}))} rows={4} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm md:col-span-2">
-                  <span className="font-bold text-slate-700">{isAr ? 'رابط الفيديو' : 'Video URL'}</span>
-                  <input value={draft.video_url || ''} onChange={(event) => setDraft((current) => ({...current, video_url: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'رابط الفيديو' : 'Video URL'}</span>
+                  <input value={draft.video_url || ''} onChange={(event) => setDraft((current) => ({...current, video_url: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm md:col-span-2">
-                  <span className="font-bold text-slate-700">{isAr ? 'مسار الصورة' : 'Thumbnail path'}</span>
-                  <input value={draft.thumbnail_path || ''} onChange={(event) => setDraft((current) => ({...current, thumbnail_path: event.target.value}))} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'مسار الصورة' : 'Thumbnail path'}</span>
+                  <input value={draft.thumbnail_path || ''} onChange={(event) => setDraft((current) => ({...current, thumbnail_path: event.target.value}))} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
               </div>
 
@@ -279,7 +279,7 @@ export default function AdminExercisesPage() {
                 ) : null}
               </div>
 
-              {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">{notice}</p> : null}
+              {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-ink-soft">{notice}</p> : null}
             </div>
           </div>
         </AdminShell>

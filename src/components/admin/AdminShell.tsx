@@ -161,17 +161,17 @@ export default function AdminShell({
   return (
     <PageLayout title={copy.workspace}>
       <div className="space-y-6">
-        <section className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+        <section className="rounded-3xl border border-line bg-paper p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="text-xs font-black uppercase tracking-[0.24em] text-health-green">{copy.workspace}</div>
-              <h2 className="text-2xl font-black text-slate-900">{title}</h2>
-              <p className="max-w-3xl text-sm leading-7 text-slate-600">{description}</p>
+              <h2 className="text-2xl font-black text-ink">{title}</h2>
+              <p className="max-w-3xl text-sm leading-7 text-ink-soft">{description}</p>
             </div>
-            <div className="rounded-2xl border border-emerald-200 bg-white px-4 py-3 text-sm text-slate-700">
-              <div className="font-bold text-slate-900">{copy.account}</div>
+            <div className="rounded-2xl border border-health-green/30 bg-white px-4 py-3 text-sm text-ink-soft">
+              <div className="font-bold text-ink">{copy.account}</div>
               <div className="break-all" dir="ltr">{user?.email || 'unknown'}</div>
-              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-soft">
                 {copy.role}: {adminRole}
               </div>
             </div>
@@ -179,22 +179,22 @@ export default function AdminShell({
         </section>
 
         <div className="grid gap-6 xl:grid-cols-[280px,minmax(0,1fr)]">
-          <aside className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5">
+          <aside className="space-y-4 rounded-3xl border border-line bg-white p-5">
             <div>
-              <div className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">{copy.workspace}</div>
+              <div className="text-xs font-black uppercase tracking-[0.18em] text-ink-soft">{copy.workspace}</div>
               <nav aria-label={lang === 'ar' ? 'أقسام الإدارة' : 'Admin sections'} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-1">
                 {items.map((item) => {
                   const Icon = item.icon;
                   const active = currentTab === item.key || location.pathname === item.to;
                   const classes = active
-                    ? 'border-health-green bg-emerald-50 text-health-green'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300';
+                    ? 'border-health-green bg-health-green/10 text-health-green'
+                    : 'border-line bg-paper text-ink-soft hover:border-line';
 
                   if (!item.enabled) {
                     return (
                       <div
                         key={item.key}
-                        className="rounded-2xl border border-dashed border-slate-200 px-4 py-3 text-sm text-slate-400"
+                        className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-ink-soft"
                       >
                         <Icon className="me-2 inline h-4 w-4" />
                         {item.label}
@@ -217,8 +217,8 @@ export default function AdminShell({
               </nav>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-              <div className="mb-3 flex items-center gap-2 font-bold text-slate-900">
+            <div className="rounded-2xl border border-line bg-paper p-4 text-sm text-ink-soft">
+              <div className="mb-3 flex items-center gap-2 font-bold text-ink">
                 <ShieldCheck className="h-4 w-4 text-health-green" />
                 {copy.capabilities}
               </div>
@@ -243,8 +243,8 @@ export default function AdminShell({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-              <div className="mb-3 font-bold text-slate-900">{copy.quickLinks}</div>
+            <div className="rounded-2xl border border-line bg-paper p-4 text-sm text-ink-soft">
+              <div className="mb-3 font-bold text-ink">{copy.quickLinks}</div>
               <div className="space-y-2">
                 <Link to={navigationPaths.home(lang)} className="block hover:text-health-green">
                   {copy.publicSite}

@@ -79,21 +79,21 @@ export default function ProtocolImportPanel({lang, user, onNotice, onImported}: 
   };
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-3xl border border-line bg-white p-6 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-health-green/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-health-green-dark">
             <UploadCloud className="h-3.5 w-3.5" />
             <span>Protocol import</span>
           </div>
-          <h2 className="mt-3 text-xl font-black text-slate-900">Import exercise protocols into Supabase</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+          <h2 className="mt-3 text-xl font-black text-ink">Import exercise protocols into Supabase</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-soft">
             Paste the bulk raw text or upload a single txt file. The importer parses injuries, matches them to the site library,
             then updates Supabase injury phases without replacing nutrition content.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft">
           <FileUp className="h-4 w-4" />
           <span>{fileName || 'Upload txt file'}</span>
           <input type="file" accept=".txt,.md" className="hidden" onChange={handleFileChange} />
@@ -108,7 +108,7 @@ export default function ProtocolImportPanel({lang, user, onNotice, onImported}: 
           setParsed([]);
         }}
         rows={16}
-        className="mt-5 w-full rounded-3xl border border-slate-300 px-4 py-4 text-sm leading-7 outline-none focus:border-health-green"
+        className="mt-5 w-full rounded-3xl border border-line px-4 py-4 text-sm leading-7 outline-none focus:border-health-green"
         placeholder="Paste the raw protocol text here..."
       />
 
@@ -116,7 +116,7 @@ export default function ProtocolImportPanel({lang, user, onNotice, onImported}: 
         <button
           type="button"
           onClick={handlePreview}
-          className="rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700"
+          className="rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft"
         >
           Preview parse
         </button>
@@ -132,15 +132,15 @@ export default function ProtocolImportPanel({lang, user, onNotice, onImported}: 
 
       {previewed ? (
         <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr),340px]">
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-            <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-900">
+          <div className="rounded-3xl border border-line bg-paper p-4">
+            <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
               <ListChecks className="h-4 w-4 text-health-green" />
               <span>Parse summary</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-slate-400">Parsed</div><div className="mt-2 text-2xl font-black text-slate-900">{summary.parsedCount}</div></div>
-              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-slate-400">Matched</div><div className="mt-2 text-2xl font-black text-health-green-dark">{summary.matchedCount}</div></div>
-              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-slate-400">Unmatched</div><div className="mt-2 text-2xl font-black text-rose-600">{summary.unmatchedCount}</div></div>
+              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-ink-soft">Parsed</div><div className="mt-2 text-2xl font-black text-ink">{summary.parsedCount}</div></div>
+              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-ink-soft">Matched</div><div className="mt-2 text-2xl font-black text-health-green-dark">{summary.matchedCount}</div></div>
+              <div className="rounded-2xl bg-white p-4"><div className="text-xs uppercase tracking-[0.14em] text-ink-soft">Unmatched</div><div className="mt-2 text-2xl font-black text-rose-600">{summary.unmatchedCount}</div></div>
             </div>
 
             {summary.unmatched.length ? (
@@ -156,33 +156,33 @@ export default function ProtocolImportPanel({lang, user, onNotice, onImported}: 
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-sm font-black text-slate-900">Site injuries still missing imported exercise protocols</div>
-              <div className="mt-2 text-xs text-slate-500">{missingInjuries.length} injuries</div>
-              <div className="mt-3 max-h-[260px] space-y-2 overflow-auto text-sm text-slate-700">
+            <div className="rounded-3xl border border-line bg-paper p-4">
+              <div className="text-sm font-black text-ink">Site injuries still missing imported exercise protocols</div>
+              <div className="mt-2 text-xs text-ink-soft">{missingInjuries.length} injuries</div>
+              <div className="mt-3 max-h-[260px] space-y-2 overflow-auto text-sm text-ink-soft">
                 {missingInjuries.map((injury) => (
                   <div key={injury.id} className="rounded-xl bg-white px-3 py-2">
-                    <div className="font-bold text-slate-900">{injury.name}</div>
-                    <div className="text-xs text-slate-500">{injury.id}</div>
+                    <div className="font-bold text-ink">{injury.name}</div>
+                    <div className="text-xs text-ink-soft">{injury.id}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-sm font-black text-slate-900">Site injuries missing core nutrition plans</div>
-              <div className="mt-2 text-xs text-slate-500">{missingNutritionInjuries.length} injuries</div>
+            <div className="rounded-3xl border border-line bg-paper p-4">
+              <div className="text-sm font-black text-ink">Site injuries missing core nutrition plans</div>
+              <div className="mt-2 text-xs text-ink-soft">{missingNutritionInjuries.length} injuries</div>
               {missingNutritionInjuries.length ? (
-                <div className="mt-3 max-h-[220px] space-y-2 overflow-auto text-sm text-slate-700">
+                <div className="mt-3 max-h-[220px] space-y-2 overflow-auto text-sm text-ink-soft">
                   {missingNutritionInjuries.map((injury) => (
                     <div key={injury.id} className="rounded-xl bg-white px-3 py-2">
-                      <div className="font-bold text-slate-900">{injury.name}</div>
-                      <div className="text-xs text-slate-500">{injury.id}</div>
+                      <div className="font-bold text-ink">{injury.name}</div>
+                      <div className="text-xs text-ink-soft">{injury.id}</div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="mt-3 rounded-xl bg-white px-3 py-3 text-sm text-slate-600">
+                <div className="mt-3 rounded-xl bg-white px-3 py-3 text-sm text-ink-soft">
                   All current site injuries already have core nutrition-plan data.
                 </div>
               )}

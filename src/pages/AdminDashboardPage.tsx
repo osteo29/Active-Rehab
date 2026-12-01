@@ -138,15 +138,15 @@ export default function AdminDashboardPage() {
             {cards.map((card) => {
               const Icon = card.icon;
               return (
-                <div key={card.key} className="rounded-3xl border border-slate-200 bg-white p-5">
+                <div key={card.key} className="rounded-3xl border border-line bg-white p-5">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <div className="text-sm font-bold text-slate-500">{card.label}</div>
-                      <div className="mt-2 text-3xl font-black text-slate-900">
+                      <div className="text-sm font-bold text-ink-soft">{card.label}</div>
+                      <div className="mt-2 text-3xl font-black text-ink">
                         {loading ? '...' : card.value === null ? (isAr ? 'غير متاح' : 'Unavailable') : card.value}
                       </div>
                     </div>
-                    <div className="rounded-2xl bg-emerald-50 p-3 text-health-green">
+                    <div className="rounded-2xl bg-health-green/10 p-3 text-health-green">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
@@ -155,11 +155,11 @@ export default function AdminDashboardPage() {
             })}
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6">
-            <h3 className="text-xl font-black text-slate-900">
+          <div className="rounded-3xl border border-line bg-white p-6">
+            <h3 className="text-xl font-black text-ink">
               {isAr ? 'حالة الربط' : 'Connection status'}
             </h3>
-            <div className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+            <div className="mt-4 space-y-3 text-sm leading-7 text-ink-soft">
               <p>
                 {isAr
                   ? 'تم توحيد مساحة الإدارة على Supabase session وصلاحيات admin_users مع تمييز منفصل لصلاحيات المقالات.'
@@ -171,26 +171,26 @@ export default function AdminDashboardPage() {
                   : 'An unavailable metric does not mean zero records. Your role may not have read access to every table.'}
               </p>
               {errorMessage ? <p role="alert" className="font-bold text-rose-600">{errorMessage}</p> : null}
-              <button type="button" disabled={loading} onClick={() => setReloadKey((value) => value + 1)} className="rounded-xl border border-slate-300 px-4 py-2 font-bold disabled:opacity-50">{isAr ? 'تحديث المؤشرات' : 'Refresh metrics'}</button>
+              <button type="button" disabled={loading} onClick={() => setReloadKey((value) => value + 1)} className="rounded-xl border border-line px-4 py-2 font-bold disabled:opacity-50">{isAr ? 'تحديث المؤشرات' : 'Refresh metrics'}</button>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6">
+          <div className="rounded-3xl border border-line bg-white p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="text-xs font-black uppercase tracking-[0.18em] text-health-green">{isAr ? 'تقرير المحتوى' : 'Content report'}</div>
-                <h3 className="mt-2 text-xl font-black text-slate-900">{isAr ? 'نواقص مكتبة الإصابات' : 'Injury library gaps'}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+                <h3 className="mt-2 text-xl font-black text-ink">{isAr ? 'نواقص مكتبة الإصابات' : 'Injury library gaps'}</h3>
+                <p className="mt-2 max-w-3xl text-sm leading-7 text-ink-soft">
                   {isAr ? 'تقرير محلي يساعد على مراجعة نواقص المحتوى والتكرار المحتمل وروابط التمارين. هذه مؤشرات للمراجعة، وليست تقييمًا سريريًا لجودة العلاج.' : 'A local report of missing content, possible duplicates and exercise links. These are review prompts, not a clinical assessment of treatment quality.'}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-                <button type="button" onClick={() => {try {downloadContentReport(contentReport);setExportError('');} catch {setExportError(isAr ? 'تعذر تنزيل التقرير. حاول مرة أخرى.' : 'Could not download the report. Try again.');}}} className="font-bold text-slate-700">{isAr ? 'تنزيل تقرير المحتوى JSON' : 'Download content report JSON'}</button>
+              <div className="rounded-2xl border border-line bg-paper px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+                <button type="button" onClick={() => {try {downloadContentReport(contentReport);setExportError('');} catch {setExportError(isAr ? 'تعذر تنزيل التقرير. حاول مرة أخرى.' : 'Could not download the report. Try again.');}}} className="font-bold text-ink-soft">{isAr ? 'تنزيل تقرير المحتوى JSON' : 'Download content report JSON'}</button>
               </div>
             </div>
 
             {exportError && <p role="alert" className="mt-3 text-sm text-rose-600">{exportError}</p>}
-            <p className="mt-3 text-xs text-slate-500">{isAr ? 'تقرير بنية المحتوى المحلي فقط، لا يتضمن بيانات المستخدمين أو المرضى.' : 'Local content structure only. No user or patient records are included.'}</p>
+            <p className="mt-3 text-xs text-ink-soft">{isAr ? 'تقرير بنية المحتوى المحلي فقط، لا يتضمن بيانات المستخدمين أو المرضى.' : 'Local content structure only. No user or patient records are included.'}</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {[
                 [isAr ? 'خطط تغذية مفقودة' : 'Missing nutrition', contentReport.totals.missingNutritionPlans],
@@ -198,35 +198,35 @@ export default function AdminDashboardPage() {
                 [isAr ? 'مجموعات تكرار محتملة' : 'Duplicate groups', contentReport.totals.possibleDuplicateGroups],
                 [isAr ? 'مراجع تمارين غير مرتبطة' : 'Unlinked exercise refs', contentReport.totals.unlinkedExercises],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{label}</div>
-                  <div className="mt-2 text-2xl font-black text-slate-900">{value}</div>
+                <div key={label} className="rounded-2xl border border-line bg-paper p-4">
+                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">{label}</div>
+                  <div className="mt-2 text-2xl font-black text-ink">{value}</div>
                 </div>
               ))}
             </div>
 
             <div className="mt-5 grid gap-4 xl:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div className="mb-3 text-sm font-black text-slate-900">{isAr ? 'أبرز نواقص المحتوى' : 'Top missing content'}</div>
+              <div className="rounded-2xl border border-line bg-paper p-4">
+                <div className="mb-3 text-sm font-black text-ink">{isAr ? 'أبرز نواقص المحتوى' : 'Top missing content'}</div>
                 <div className="max-h-80 space-y-2 overflow-auto">
                   {contentReport.topMissingContent.slice(0, 10).map((item) => (
                     <div key={item.id} className="rounded-xl bg-white px-3 py-3 text-sm">
-                      <div className="font-bold text-slate-900">{item.name}</div>
-                      <div className="mt-1 text-xs text-slate-500">{item.id}</div>
-                      <div className="mt-2 text-xs leading-5 text-slate-600">{item.reasons.slice(0, 3).join(' | ')}</div>
+                      <div className="font-bold text-ink">{item.name}</div>
+                      <div className="mt-1 text-xs text-ink-soft">{item.id}</div>
+                      <div className="mt-2 text-xs leading-5 text-ink-soft">{item.reasons.slice(0, 3).join(' | ')}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div className="mb-3 text-sm font-black text-slate-900">{isAr ? 'بروتوكولات مختصرة' : 'Short protocols'}</div>
+              <div className="rounded-2xl border border-line bg-paper p-4">
+                <div className="mb-3 text-sm font-black text-ink">{isAr ? 'بروتوكولات مختصرة' : 'Short protocols'}</div>
                 <div className="max-h-80 space-y-2 overflow-auto">
                   {contentReport.shortProtocols.slice(0, 10).map((item) => (
                     <div key={item.id} className="rounded-xl bg-white px-3 py-3 text-sm">
-                      <div className="font-bold text-slate-900">{item.name}</div>
-                      <div className="mt-1 text-xs text-slate-500">{item.id}</div>
-                      <div className="mt-2 text-xs leading-5 text-slate-600">{item.reasons.join(' | ')}</div>
+                      <div className="font-bold text-ink">{item.name}</div>
+                      <div className="mt-1 text-xs text-ink-soft">{item.id}</div>
+                      <div className="mt-2 text-xs leading-5 text-ink-soft">{item.reasons.join(' | ')}</div>
                     </div>
                   ))}
                 </div>

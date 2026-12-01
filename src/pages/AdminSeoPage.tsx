@@ -182,26 +182,26 @@ export default function AdminSeoPage() {
           canManageUsers={access.canManageUsers}
         >
           <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-5">
+            <div className="rounded-3xl border border-line bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-black text-slate-900">
+                  <div className="text-sm font-black text-ink">
                     {isAr ? 'البحث داخل الصفحات' : 'Search pages'}
                   </div>
-                  <div className="mt-1 text-sm text-slate-500">
+                  <div className="mt-1 text-sm text-ink-soft">
                     {isAr
                       ? 'ابحث باسم الصفحة أو المسار أو المفتاح البرمجي.'
                       : 'Search by label, route pattern, or internal page key.'}
                   </div>
                 </div>
                 <div className="relative w-full max-w-md">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
                   <input
                     aria-label={isAr ? 'البحث في صفحات الموقع' : 'Search site pages'}
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={isAr ? 'ابحث عن صفحة...' : 'Search a page...'}
-                    className="w-full rounded-2xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                    className="w-full rounded-2xl border border-line py-3 pl-10 pr-4 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
                   />
                 </div>
               </div>
@@ -214,13 +214,13 @@ export default function AdminSeoPage() {
             ) : null}
 
             {successMessage ? (
-              <div role="status" aria-live="polite" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+              <div role="status" aria-live="polite" className="rounded-2xl border border-health-green/30 bg-health-green/10 px-4 py-3 text-sm font-semibold text-gold-ink">
                 {successMessage}
               </div>
             ) : null}
 
             {loading ? (
-              <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-slate-200 bg-white">
+              <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-line bg-white">
                 <LoaderCircle className="h-5 w-5 animate-spin text-health-green" />
               </div>
             ) : (
@@ -230,16 +230,16 @@ export default function AdminSeoPage() {
                   const isSaving = savingKey === definition.key;
 
                   return (
-                    <section key={definition.key} className="rounded-3xl border border-slate-200 bg-white p-6">
+                    <section key={definition.key} className="rounded-3xl border border-line bg-white p-6">
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="space-y-2">
                           <div className="text-xs font-black uppercase tracking-[0.18em] text-health-green">
                             {definition.key}
                           </div>
-                          <h3 className="text-xl font-black text-slate-900">
+                          <h3 className="text-xl font-black text-ink">
                             {isAr ? definition.labelAr : definition.labelEn}
                           </h3>
-                          <div className="text-sm text-slate-500">{definition.pathPattern}</div>
+                          <div className="text-sm text-ink-soft">{definition.pathPattern}</div>
                         </div>
                         <button
                           type="button"
@@ -260,46 +260,46 @@ export default function AdminSeoPage() {
                       ) : null}
 
                       <div className="mt-5 grid gap-5 xl:grid-cols-2">
-                        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                          <div className="text-sm font-black text-slate-900">English</div>
+                        <div className="space-y-4 rounded-2xl border border-line bg-paper p-4">
+                          <div className="text-sm font-black text-ink">English</div>
                           <label className="block space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Title</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">Title</span>
                             <input
                               value={draft?.titleEn || ''}
                               onChange={(event) => updateDraft(definition.key, 'titleEn', event.target.value)}
-                              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                              className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
                             />
                           </label>
                           <label className="block space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Meta description</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">Meta description</span>
                             <textarea
                               value={draft?.descriptionEn || ''}
                               onChange={(event) => updateDraft(definition.key, 'descriptionEn', event.target.value)}
                               rows={4}
-                              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                              className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
                             />
                           </label>
                         </div>
 
-                        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                          <div className="text-sm font-black text-slate-900">العربية</div>
+                        <div className="space-y-4 rounded-2xl border border-line bg-paper p-4">
+                          <div className="text-sm font-black text-ink">العربية</div>
                           <label className="block space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Title</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">Title</span>
                             <input
                               dir="rtl"
                               value={draft?.titleAr || ''}
                               onChange={(event) => updateDraft(definition.key, 'titleAr', event.target.value)}
-                              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                              className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
                             />
                           </label>
                           <label className="block space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Meta description</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">Meta description</span>
                             <textarea
                               dir="rtl"
                               value={draft?.descriptionAr || ''}
                               onChange={(event) => updateDraft(definition.key, 'descriptionAr', event.target.value)}
                               rows={4}
-                              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+                              className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-health-green focus:ring-2 focus:ring-health-green/20"
                             />
                           </label>
                         </div>

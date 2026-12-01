@@ -1,5 +1,5 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
-import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
+import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, Printer, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {getCurrentUser, isSupabaseConfigured, onSupabaseAuthChange, type User} from '../lib/supabase';
@@ -9,6 +9,8 @@ import {getMuscleLinksForSlugs, getMuscleSlugsForBodyRegion, getMusclesForBodyRe
 import {getVideoExercisesForMuscles} from '../services/exerciseBiomechanicsService';
 import {getNutritionGoalMatches} from '../services/injuryNutritionMatcher';
 import {getInjuryRehabLinks} from '../services/injuryRehabLinks';
+import {getRehabStagePlans} from '../services/injuryRehabProtocols';
+import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
   getCatalogInjuries,
@@ -295,6 +297,7 @@ export default function InjuryDetailPage() {
   const {slug = ''} = useParams();
   const lang = usePreferredLang();
   const isAr = lang === 'ar';
+  const [printMode, setPrintMode] = useState(false);
   const [injury, setInjury] = useState<InjuryProtocol | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -390,6 +393,7 @@ export default function InjuryDetailPage() {
   const bodyRegionDisplay = translated.bodyRegion;
   const localizedOverview = translated.overview;
   const phases = injury.phases || [];
+  const printPlans = getRehabStagePlans(injury, lang);
   const redFlags = normalizeStringList(injury.redFlags);
   const commonIn = (injury.commonIn || [])
     .map((item) => translateActivityContext(normalizeCopy(item), lang))
@@ -539,6 +543,21 @@ export default function InjuryDetailPage() {
     },
   ];
 
+  if (printMode) {
+    return (
+      <PageLayout title={labels.title} hideTitle wide flat libraryNav>
+        <ProtocolPrintSheet
+          injury={injury}
+          displayName={injuryDisplayName}
+          plans={printPlans}
+          lang={lang}
+          sourceLabel={sourceMeta.label}
+          onDone={() => setPrintMode(false)}
+        />
+      </PageLayout>
+    );
+  }
+
   return (
     <>
       <Seo
@@ -565,19 +584,27 @@ export default function InjuryDetailPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className={injuryBadge}>{categoryDisplay}</span>
                   <span className={injuryBadge}>{bodyRegionDisplay}</span>
                   <span className={injuryBadge}>
                     {phases.length} {isAr ? 'مراحل' : 'phases'}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setPrintMode(true)}
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold text-ink transition hover:border-ink/30"
+                  >
+                    <Printer className="h-3.5 w-3.5" />
+                    {isAr ? 'طباعة البروتوكول' : 'Print protocol'}
+                  </button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   {isTracked ? (
                     <Link
                       to={navigationPaths.dashboard(lang)}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-health-green px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-health-green-dark"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       <span>
