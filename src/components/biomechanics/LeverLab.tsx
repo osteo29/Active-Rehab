@@ -56,11 +56,11 @@ export default function LeverLab({isAr}: {isAr: boolean}) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl border border-line bg-paper px-4 py-3">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'عزم الحمل' : 'Load torque'}</div>
-          <div className="mt-1 text-lg font-black text-ink">{loadTorque.toFixed(1)} N·m</div>
+          <div className="mt-1 text-lg font-black text-ink" dir="ltr">{loadTorque.toFixed(1)} N·m</div>
         </div>
         <div className="rounded-2xl border border-line bg-paper px-4 py-3">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'الجهد المطلوب للتوازن' : 'Effort needed to balance'}</div>
-          <div className="mt-1 text-lg font-black text-ink">{Math.round(requiredEffort)} N</div>
+          <div className="mt-1 text-lg font-black text-ink" dir="ltr">{Math.round(requiredEffort)} N</div>
         </div>
       </div>
       <p className="text-xs leading-6 text-ink-soft">
