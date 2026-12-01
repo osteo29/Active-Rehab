@@ -124,17 +124,17 @@ function ExercisePlanCard({plan, isAr, panelClass, libraryHref}: ExercisePlanCar
           <div className="mt-2 flex flex-wrap gap-2">
             {plan.sets ? (
               <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
-                {isAr ? 'الجرعة' : 'Dose'}: {normalizeCopy(plan.sets)}
+                {isAr ? 'الجرعة' : 'Dose'}: <span className="num">{normalizeCopy(plan.sets)}</span>
               </span>
             ) : null}
             {plan.reps ? (
               <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
-                {isAr ? 'العدّات' : 'Reps'}: {normalizeCopy(plan.reps)}
+                {isAr ? 'العدّات' : 'Reps'}: <span className="num">{normalizeCopy(plan.reps)}</span>
               </span>
             ) : null}
             {plan.rest ? (
               <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
-                {isAr ? 'الراحة' : 'Rest'}: {normalizeCopy(plan.rest)}
+                {isAr ? 'الراحة' : 'Rest'}: <span className="num">{normalizeCopy(plan.rest)}</span>
               </span>
             ) : null}
             {plan.equipment ? (

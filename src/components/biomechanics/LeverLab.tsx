@@ -35,19 +35,19 @@ export default function LeverLab({isAr}: {isAr: boolean}) {
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="block space-y-2">
           <span className="flex justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-            <span>{isAr ? 'بعد الحمل' : 'Load distance'}</span><span className="text-ink">{loadDistance} cm</span>
+            <span>{isAr ? 'بعد الحمل' : 'Load distance'}</span><span className="text-ink num">{loadDistance} cm</span>
           </span>
           <input type="range" min={5} max={45} step={5} value={loadDistance} onChange={(e) => setLoadDistance(Number(e.target.value))} className="w-full accent-[var(--brand-accent-fill)]" aria-label={isAr ? 'بعد الحمل بالسنتيمتر' : 'Load distance in centimetres'} />
         </label>
         <label className="block space-y-2">
           <span className="flex justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-            <span>{isAr ? 'بعد الجهد' : 'Effort distance'}</span><span className="text-ink">{effortDistance} cm</span>
+            <span>{isAr ? 'بعد الجهد' : 'Effort distance'}</span><span className="text-ink num">{effortDistance} cm</span>
           </span>
           <input type="range" min={5} max={45} step={5} value={effortDistance} onChange={(e) => setEffortDistance(Number(e.target.value))} className="w-full accent-[var(--brand-accent-fill)]" aria-label={isAr ? 'بعد الجهد بالسنتيمتر' : 'Effort distance in centimetres'} />
         </label>
         <label className="block space-y-2">
           <span className="flex justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-            <span>{isAr ? 'وزن الحمل' : 'Load force'}</span><span className="text-ink">{loadForce} N</span>
+            <span>{isAr ? 'وزن الحمل' : 'Load force'}</span><span className="text-ink num">{loadForce} N</span>
           </span>
           <input type="range" min={50} max={600} step={25} value={loadForce} onChange={(e) => setLoadForce(Number(e.target.value))} className="w-full accent-[var(--brand-accent-fill)]" aria-label={isAr ? 'قوة الحمل بالنيوتن' : 'Load force in newtons'} />
         </label>
@@ -56,11 +56,11 @@ export default function LeverLab({isAr}: {isAr: boolean}) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl border border-line bg-paper px-4 py-3">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'عزم الحمل' : 'Load torque'}</div>
-          <div className="mt-1 text-lg font-black text-ink" dir="ltr">{loadTorque.toFixed(1)} N·m</div>
+          <div className="mt-1 text-lg font-black text-ink"><span className="num">{loadTorque.toFixed(1)} N·m</span></div>
         </div>
         <div className="rounded-2xl border border-line bg-paper px-4 py-3">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'الجهد المطلوب للتوازن' : 'Effort needed to balance'}</div>
-          <div className="mt-1 text-lg font-black text-ink" dir="ltr">{Math.round(requiredEffort)} N</div>
+          <div className="mt-1 text-lg font-black text-ink"><span className="num">{Math.round(requiredEffort)} N</span></div>
         </div>
       </div>
       <p className="text-xs leading-6 text-ink-soft">

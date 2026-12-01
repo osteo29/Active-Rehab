@@ -100,8 +100,8 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
                         .join(' · ');
                       return (
                         <tr key={`${plan.phaseId}-${item.label}-${itemIndex}`} className="border-b border-ink/10 align-top">
-                          <td className="py-1.5 pr-2 font-bold" dir="ltr">{translateExerciseLabel(item.label, isAr ? 'ar' : 'en')}</td>
-                          <td className="py-1.5 pr-2" dir="ltr">{dose}</td>
+                          <td className="py-1.5 pr-2 font-bold">{translateExerciseLabel(item.label, isAr ? 'ar' : 'en')}</td>
+                          <td className="py-1.5 pr-2"><span className="num">{dose}</span></td>
                           {hasNotes ? <td className="py-1.5">{notes || '-'}</td> : null}
                         </tr>
                       );

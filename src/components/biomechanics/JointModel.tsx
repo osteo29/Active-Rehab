@@ -78,7 +78,7 @@ export default function JointModel({isAr}: {isAr: boolean}) {
           <label className="block space-y-2">
             <span className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">
               <span>{isAr ? 'الزاوية' : 'Angle'}</span>
-              <span className="text-ink" dir="ltr">{angle}°</span>
+              <span className="text-ink num">{angle}°</span>
             </span>
             <input
               type="range"
@@ -95,7 +95,7 @@ export default function JointModel({isAr}: {isAr: boolean}) {
           <label className="block space-y-2">
             <span className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">
               <span>{isAr ? 'قوة افتراضية' : 'Hypothetical force'}</span>
-              <span className="text-ink" dir="ltr">{force} N</span>
+              <span className="text-ink num">{force} N</span>
             </span>
             <input
               type="range"
@@ -112,11 +112,11 @@ export default function JointModel({isAr}: {isAr: boolean}) {
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-2xl border border-line bg-paper px-4 py-3">
               <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'ذراع القوة' : 'Moment arm'}</dt>
-              <dd className="mt-1 text-lg font-black text-ink" dir="ltr">{momentArmCm.toFixed(1)} cm</dd>
+              <dd className="mt-1 text-lg font-black text-ink"><span className="num">{momentArmCm.toFixed(1)} cm</span></dd>
             </div>
             <div className="rounded-2xl border border-line bg-paper px-4 py-3">
               <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">{isAr ? 'العزم' : 'Torque'}</dt>
-              <dd className="mt-1 text-lg font-black text-ink" dir="ltr">{torqueNm.toFixed(1)} N·m</dd>
+              <dd className="mt-1 text-lg font-black text-ink"><span className="num">{torqueNm.toFixed(1)} N·m</span></dd>
             </div>
           </dl>
 

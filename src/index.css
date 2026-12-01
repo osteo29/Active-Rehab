@@ -811,3 +811,11 @@ html.font-3[lang='ar'] .display{font-family:'Almarai Display',var(--font-arabic)
 
 html.font-4 .display{font-family:'Plex Sans Display',var(--font-sans)!important;letter-spacing:-0.03em}
 html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-arabic)!important;letter-spacing:0;line-height:1.16}
+
+/* Numeric readouts inside Arabic copy: keep value-then-unit, left to right, as one unit. */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  white-space: nowrap;
+}
