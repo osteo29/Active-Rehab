@@ -290,6 +290,55 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
     referenceIds: ['hik-ackland-2018-shoulder-moment-arms', 'ackland-2008-shoulder-moment-arms'],
   },
   {
+    slug: 'knee-patellofemoral-biomechanics',
+    track: 'regional',
+    title: {en: 'Knee: the extensor mechanism', ar: 'الركبة: جهاز البسط'},
+    summary: {
+      en: 'The quadriceps pulls through the patella, and the patella decides how much leverage that pull gets. Why the tendon moment arm changes with angle, and why a bigger number is not automatically a bigger joint load.',
+      ar: 'تشد العضلة الرباعية عبر الرضفة، والرضفة تحدد مقدار الرافعة التي تحصل عليها هذه الشدة. لماذا يتغير ذراع عزم الوتر مع الزاوية، ولماذا لا يعني الرقم الأكبر تلقائيًا حملًا أكبر على المفصل.',
+    },
+    sections: [
+      {
+        heading: {en: 'A pulley that moves', ar: 'بكرة تتحرك'},
+        body: [
+          {
+            en: 'The patella is a sesamoid bone inside the quadriceps tendon. It holds the tendon away from the axis of the knee, which turns a pull that would otherwise pass close to the centre into one with a usable lever. Remove the patella, or change how it tracks, and the lever changes with it.',
+            ar: 'الرضفة عظم سمسماني داخل وتر العضلة الرباعية. تُبعد الوتر عن محور الركبة، فتحوّل شدة كانت ستمر قريبة من المركز إلى شدة لها رافعة صالحة للعمل. وإذا غابت الرضفة أو تغيّر مسارها تغيّرت الرافعة معها.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'The moment arm through range', ar: 'ذراع العزم خلال المدى'},
+        body: [
+          {
+            en: 'In vivo measurement during volitional knee extension in 34 participants found the patellar tendon moment arm generally increasing from 20 to 50 mm through the movement. That is a group average in one task measured with fast phase-contrast MRI, not a point-by-point curve you can apply to one knee. It does establish the direction: the extensor mechanism has less leverage near full extension than it does further into flexion.',
+            ar: 'أظهر قياس داخل الجسم أثناء بسط الركبة الطوعي في 34 مشاركًا أن ذراع عزم وتر الرضفة يزيد بوجه عام من 20 إلى 50 مم خلال الحركة. هذا متوسط مجموعة في مهمة واحدة بقياس التصوير سريع التباين الطوري، وليس منحنى نقطة بنقطة يمكن تطبيقه على ركبة واحدة. لكنه يثبت الاتجاه: رافعة جهاز البسط أقل قرب البسط الكامل منها في الثني الأعمق.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What changes the number', ar: 'ما الذي يغيّر الرقم'},
+        body: [
+          {
+            en: 'The angle between the tendon and the tibia, the height of the patella, how the patella sits in the trochlea and the axis you choose all move the moment arm. That is why two studies can report different values for the same knee angle without either being wrong, and why a moment arm from a paper is a starting point for reasoning, not a personal measurement.',
+            ar: 'الزاوية بين الوتر والظنبوب، وارتفاع الرضفة، وموضع الرضفة داخل البكرة، والمحور الذي تختاره، كلها تغيّر ذراع العزم. لهذا قد تبلغ دراستان بقيمتين مختلفتين لزاوية الركبة نفسها دون أن تكون أي منهما خاطئة، ولهذا فذراع العزم من دراسة نقطة بداية للتفكير وليس قياسًا لشخص بعينه.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Leverage is not load', ar: 'الرافعة ليست الحمل'},
+        body: [
+          {
+            en: 'A longer moment arm means more torque for the same muscle force. It does not mean more force on the joint surface, more tendon stress, or more stretch on the quadriceps. Those depend on the force, the contact area and the geometry of the moment, and a moment arm alone cannot answer them. Any statement that a moment arm curve shows where the knee is most loaded has added something the measurement did not contain.',
+            ar: 'ذراع العزم الأطول يعني عزمًا أكبر من قوة العضلة نفسها. ولا يعني قوة أكبر على سطح المفصل، ولا إجهادًا أكبر في الوتر، ولا شدًا أكبر للعضلة الرباعية. فهذه تعتمد على القوة ومساحة التلامس وهندسة العزم، ولا يستطيع ذراع العزم وحده الإجابة عنها. وأي عبارة تقول إن منحنى ذراع العزم يوضح أين يكون الحمل على الركبة أكبر فقد أضافت ما لم يحتوِه القياس.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['knee'],
+    referenceIds: ['sheehan-2007-patellar-tendon-moment-arm'],
+  },
+  {
     slug: 'interactive-joint-and-lever-model',
     track: 'foundations',
     title: {en: 'Try it: joint angle, moment arm and torque', ar: 'جرّبها: زاوية المفصل وذراع القوة والعزم'},
