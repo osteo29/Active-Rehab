@@ -11,6 +11,7 @@ import {
   Mail,
   Menu,
   Moon,
+  Compass,
   Search,
   Stethoscope,
   Sun,
@@ -187,6 +188,11 @@ const SiteHeader = memo(function SiteHeader({
       label: isAr ? 'التشريح' : 'Anatomy',
       href: navigationPaths.anatomy(lang),
       icon: <LayoutDashboard className="h-4 w-4" />,
+    },
+    {
+      label: isAr ? 'الميكانيكا الحيوية' : 'Biomechanics',
+      href: `/${lang}/biomechanics`,
+      icon: <Compass className="h-4 w-4" />,
     },
     {
       label: isAr ? 'المقالات' : 'Articles',

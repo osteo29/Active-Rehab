@@ -29,7 +29,7 @@ export default function SearchPage() {
 
   const hits = useMemo(() => (ready ? searchSite(query, lang, 6) : []), [ready, query, lang]);
   const grouped = useMemo(() => {
-    const order: Array<'protocol' | 'exercise' | 'article' | 'calculator'> = ['protocol', 'exercise', 'article', 'calculator'];
+    const order: Array<'protocol' | 'exercise' | 'biomechanics' | 'article' | 'calculator'> = ['protocol', 'exercise', 'biomechanics', 'article', 'calculator'];
     return order
       .map((type) => ({type, items: hits.filter((hit) => hit.type === type)}))
       .filter((group) => group.items.length > 0);

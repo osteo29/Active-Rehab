@@ -1,0 +1,86 @@
+import {ArrowLeft, ArrowRight} from 'lucide-react';
+import {Link, Navigate, useParams} from 'react-router-dom';
+import Seo from '../components/seo/Seo';
+import PageLayout from './PageLayout';
+import usePreferredLang from './usePreferredLang';
+import {LeverDiagram, PlanesDiagram, RollGlideDiagram} from '../components/biomechanics/Diagrams';
+import {biomechanicsTopics, getBiomechanicsTopic} from '../services/biomechanics/topics';
+import {buildAbsoluteUrl} from '../services/site';
+import {buildHreflangs} from '../utils/langUrlHelper';
+
+const DIAGRAMS = {planes: PlanesDiagram, lever: LeverDiagram, rollGlide: RollGlideDiagram};
+
+export default function BiomechanicsTopicPage() {
+  const {slug = ''} = useParams();
+  const lang = usePreferredLang();
+  const isAr = lang === 'ar';
+  const topic = getBiomechanicsTopic(slug);
+
+  if (!topic) return <Navigate to={`/${lang}/biomechanics`} replace />;
+
+  const index = biomechanicsTopics.findIndex((item) => item.slug === topic.slug);
+  const next = biomechanicsTopics[index + 1] ?? null;
+
+  return (
+    <>
+      <Seo
+        title={topic.title[lang]}
+        description={topic.summary[lang]}
+        canonicalPath={`/biomechanics/${topic.slug}`}
+        hreflangs={buildHreflangs(`/biomechanics/${topic.slug}`)}
+        structuredData={[{id: 'biomechanics-topic', json: {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: topic.title[lang],
+          description: topic.summary[lang],
+          url: buildAbsoluteUrl(`/biomechanics/${topic.slug}`),
+          isPartOf: {'@type': 'CollectionPage', url: buildAbsoluteUrl('/biomechanics')},
+          citation: 'Neumann DA. Kinesiology of the Musculoskeletal System. Elsevier.',
+        }}]}
+      />
+      <PageLayout title={topic.title[lang]} hideTitle wide flat>
+        <article className="mx-auto max-w-3xl not-prose">
+          <Link to={`/${lang}/biomechanics`} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ink-soft hover:text-ink">
+            <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+            {isAr ? 'كل الدروس' : 'All lessons'}
+          </Link>
+
+          <header className="mt-6 space-y-4 border-b border-line pb-8">
+            <h1 className="display text-3xl font-black leading-tight text-ink sm:text-5xl">{topic.title[lang]}</h1>
+            <p className="text-lg leading-9 text-ink-soft">{topic.summary[lang]}</p>
+          </header>
+
+          <div className="mt-10 space-y-10">
+            {topic.sections.map((section) => {
+              const Diagram = section.diagram ? DIAGRAMS[section.diagram] : null;
+              return (
+                <section key={section.heading.en} className="space-y-4">
+                  <h2 className="display text-xl font-black text-ink sm:text-2xl">{section.heading[lang]}</h2>
+                  {section.body.map((paragraph) => (
+                    <p key={paragraph.en} className="text-base leading-9 text-ink/85">{paragraph[lang]}</p>
+                  ))}
+                  {Diagram ? <Diagram isAr={isAr} /> : null}
+                </section>
+              );
+            })}
+          </div>
+
+          <footer className="mt-14 space-y-6 border-t border-line pt-8">
+            <p className="text-xs leading-6 text-ink-soft">
+              {isAr
+                ? 'المفاهيم مبنية على مبادئ الكينيزيولوجيا المعتمدة (Neumann, Kinesiology of the Musculoskeletal System) وأُعيدت صياغتها هنا بكلماتنا. الرسوم من إعداد الموقع، وليست منقولة من أي كتاب.'
+                : 'The concepts follow standard kinesiology teaching (Neumann, Kinesiology of the Musculoskeletal System) and are rewritten here in our own words. Every diagram is drawn by us, not reproduced from any book.'}
+            </p>
+            {next ? (
+              <Link to={`/${lang}/biomechanics/${next.slug}`} className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-white/70 px-5 py-4 transition hover:border-ink/30">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft">{isAr ? 'الدرس التالي' : 'Next lesson'}</span>
+                <span className="text-base font-black text-ink">{next.title[lang]}</span>
+                <ArrowRight className="h-4 w-4 text-ink transition group-hover:translate-x-1 rtl:rotate-180" />
+              </Link>
+            ) : null}
+          </footer>
+        </article>
+      </PageLayout>
+    </>
+  );
+}

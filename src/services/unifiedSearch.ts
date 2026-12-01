@@ -2,12 +2,13 @@ import {CALCULATOR_PAGE_CONFIGS} from './calculatorPages';
 import {getArticles} from './articles';
 import {getExercises, ensureExercisesLoaded} from './exerciseService';
 import {getAllInjuries, getInjurySlug} from './injuryDatabase';
+import {biomechanicsTopics} from './biomechanics/topics';
 import {translateInjury} from './injuryI18n';
 import type {Language} from './translations';
 import {navigationPaths} from '../utils/langUrlHelper';
 import {getExerciseSlug} from './exerciseService';
 
-export type SearchHitType = 'protocol' | 'exercise' | 'article' | 'calculator';
+export type SearchHitType = 'protocol' | 'exercise' | 'article' | 'calculator' | 'biomechanics';
 
 export type SearchHit = {
   type: SearchHitType;
@@ -22,6 +23,7 @@ const TYPE_WEIGHT: Record<SearchHitType, number> = {
   exercise: 2,
   article: 2,
   calculator: 2,
+  biomechanics: 2,
 };
 
 const TYPE_LABEL: Record<SearchHitType, {en: string; ar: string}> = {
@@ -29,6 +31,7 @@ const TYPE_LABEL: Record<SearchHitType, {en: string; ar: string}> = {
   exercise: {en: 'Exercise', ar: 'تمرين'},
   article: {en: 'Article', ar: 'مقال'},
   calculator: {en: 'Calculator', ar: 'حاسبة'},
+  biomechanics: {en: 'Biomechanics', ar: 'الميكانيكا الحيوية'},
 };
 
 export function searchTypeLabel(type: SearchHitType, lang: Language) {
@@ -123,6 +126,19 @@ export function searchSite(rawQuery: string, lang: Language, limitPerType = 8): 
       subtitle: article.category,
       href: `/${lang}/insights/${article.slug}`,
       score: score * TYPE_WEIGHT.article,
+    });
+  }
+
+  // Biomechanics lessons
+  for (const topic of biomechanicsTopics) {
+    const score = scoreText(topic.title[lang], tokens, true) + scoreText(topic.summary[lang], tokens, false);
+    if (score <= 0) continue;
+    hits.push({
+      type: 'biomechanics',
+      title: topic.title[lang],
+      subtitle: topic.summary[lang],
+      href: `/${lang}/biomechanics/${topic.slug}`,
+      score: score * TYPE_WEIGHT.biomechanics,
     });
   }
 
