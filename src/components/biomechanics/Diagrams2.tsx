@@ -62,6 +62,49 @@ function Foot({x, y, k = 0.15, rotate = 0, pivot = {x: 0, y: 0}}: {x: number; y:
   );
 }
 
+
+/** A tapered long bone from `a` to `b`: a shaft that flares at both ends. */
+function longBone(a: Pt, b: Pt, w: number): string {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = -uy;
+  const ny = ux;
+  const wa = w / 2;
+  const wb = w * 0.33;
+  return [
+    `M${fmt({x: a.x + nx * wa, y: a.y + ny * wa})}`,
+    `C${fmt({x: a.x + nx * wa + ux * len * 0.14, y: a.y + ny * wa + uy * len * 0.14})} ${fmt({x: b.x + nx * wb - ux * len * 0.1, y: b.y + ny * wb - uy * len * 0.1})} ${fmt({x: b.x + nx * wb, y: b.y + ny * wb})}`,
+    `L${fmt({x: b.x - nx * wb, y: b.y - ny * wb})}`,
+    `C${fmt({x: b.x - nx * wb - ux * len * 0.1, y: b.y - ny * wb - uy * len * 0.1})} ${fmt({x: a.x - nx * wa + ux * len * 0.14, y: a.y - ny * wa + uy * len * 0.14})} ${fmt({x: a.x - nx * wa, y: a.y - ny * wa})}`,
+    'Z',
+  ].join(' ');
+}
+
+/** One bone of the hand skeleton, filled like the rest of the anatomy art. */
+function Bone({d, gold = false}: {d: string; gold?: boolean}) {
+  return (
+    <g>
+      <path d={d} fill={gold ? 'var(--brand-accent-fill)' : 'var(--bone-fill)'} stroke={gold ? 'var(--brand-accent)' : 'var(--bone-edge)'} strokeWidth="1" strokeLinejoin="round" />
+    </g>
+  );
+}
+
+/** A finger: proximal, middle and distal phalanges laid end to end from the knuckle. */
+function Finger({knuckle, angle, lengths, width}: {knuckle: Pt; angle: number; lengths: number[]; width: number}) {
+  const rad = (angle * Math.PI) / 180;
+  let cur = knuckle;
+  const bones: string[] = [];
+  lengths.forEach((L, i) => {
+    const next = {x: cur.x + Math.sin(rad) * L, y: cur.y - Math.cos(rad) * L};
+    bones.push(longBone(cur, next, width * (1 - i * 0.14)));
+    cur = next;
+  });
+  return <>{bones.map((d, i) => <Bone key={i} d={d} />)}</>;
+}
+
 /* ============================================================ load curve ==== */
 
 /**
@@ -199,45 +242,69 @@ export function BalanceDiagram({isAr}: DiagramProps) {
 
 /* =================================================================== hand ==== */
 
-/** The two arches of the hand, with a flexor tendon held by its pulleys. */
+/** The arches of the hand on the hand skeleton: a flexor tendon held by its pulleys. */
 export function HandArchesDiagram({isAr}: DiagramProps) {
+  const knuckles: Pt[] = [
+    {x: 120, y: 110},
+    {x: 147, y: 102},
+    {x: 174, y: 106},
+    {x: 197, y: 120},
+  ];
+  const lengths: number[][] = [
+    [34, 22, 17],
+    [38, 25, 18],
+    [34, 23, 17],
+    [27, 18, 15],
+  ];
+  const angles = [-9, -2, 6, 15];
+  const bases: Pt[] = [
+    {x: 132, y: 176},
+    {x: 148, y: 172},
+    {x: 166, y: 174},
+    {x: 182, y: 180},
+  ];
+  const carpus: Pt[] = [
+    {x: 134, y: 194}, {x: 148, y: 191}, {x: 162, y: 192}, {x: 175, y: 197},
+    {x: 137, y: 205}, {x: 151, y: 203}, {x: 165, y: 204}, {x: 177, y: 209},
+  ];
+  const metacarpals = knuckles.map((k, i) => longBone(bases[i], k, 12 - i));
+  const thumbMc = longBone({x: 134, y: 200}, {x: 110, y: 176}, 13);
+  const thumbP1 = longBone({x: 110, y: 176}, {x: 96, y: 158}, 10);
+  const thumbP2 = longBone({x: 96, y: 158}, {x: 89, y: 146}, 8);
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 216" role="img" aria-label={isAr ? 'أقواس اليد وبكرات الأوتار' : 'The arches of the hand and the flexor pulleys'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 300 240" role="img" aria-label={isAr ? 'أقواس اليد وبكرات الأوتار' : 'The arches of the hand and the flexor pulleys'} className="mx-auto w-full max-w-md">
           <Defs id="hand" />
-          <path
-            d="M96 78 C86 96 84 124 90 148 C94 164 106 176 124 180 C146 185 172 178 188 162 C202 148 208 126 204 106 C200 88 188 76 172 72 C150 66 116 66 96 78 Z"
-            fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round"
-          />
-          {[0, 1, 2, 3].map((i) => (
-            <path
-              key={i}
-              d={`M${122 + i * 20} 74 C${120 + i * 20} 52 ${122 + i * 20} 34 ${128 + i * 20} 22`}
-              fill="none" stroke="var(--bone-edge)" strokeWidth="4.6" strokeLinecap="round" opacity="0.5"
-            />
+          {carpus.map((c, i) => (
+            <circle key={i} cx={c.x} cy={c.y} r={i % 2 ? 5.6 : 6.4} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" />
           ))}
-          <path d="M100 106 C118 116 156 118 186 106" fill="none" stroke="var(--brand-accent-fill)" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.9" />
-          <path d="M126 168 C150 176 176 168 192 148" fill="none" stroke="var(--brand-accent-fill)" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.9" />
-          <path d="M140 176 C146 140 148 108 142 84" fill="none" stroke="var(--muscle-edge)" strokeWidth="3.4" opacity="0.75" />
-          {[112, 136, 158].map((y, i) => (
-            <rect key={i} x={139} y={y} width="9" height="5" rx="2" fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.8" />
+          {metacarpals.map((d, i) => <Bone key={i} d={d} />)}
+          {knuckles.map((k, i) => (
+            <Finger key={i} knuckle={k} angle={angles[i]} lengths={lengths[i]} width={9 - i * 0.7} />
           ))}
-          <text x={150} y={58} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {isAr ? 'القوس العرضي' : 'transverse arch'}
+          <Bone d={thumbMc} />
+          <Bone d={thumbP1} />
+          <Bone d={thumbP2} />
+
+          <path d="M126 198 C142 186 172 186 188 202" fill="none" stroke="var(--brand-accent)" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M118 116 C140 100 176 100 199 124" fill="none" stroke="var(--brand-accent)" strokeWidth="2" strokeLinecap="round" opacity="0.5" strokeDasharray="4 3" />
+          <text x={44} y={214} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'قوس عرضي' : 'transverse arch'}
           </text>
-          <text x={196} y={150} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {isAr ? 'القوس الطولي' : 'longitudinal arch'}
-          </text>
-          <text x={154} y={130} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
-            {isAr ? 'البكرات' : 'pulleys'}
+          <path d="M146 198 C147 186 147 168 147 146 C148 134 148 124 148 116" fill="none" stroke="var(--muscle-edge)" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+          {[178, 158, 138].map((y, i) => (
+            <path key={i} d={`M${139 - i * 3} ${y} q8 5 15 0`} fill="none" stroke="var(--bone-edge)" strokeWidth="2.2" strokeLinecap="round" />
+          ))}
+          <text x={192} y={150} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'وتر وبكرات' : 'tendon and pulleys'}
           </text>
         </svg>
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
-          ? 'الرسم يوضح الفكرة: القوسان يحفظان شكل اليد، والبكرات تُبقي الوتر قريبًا من العظم. الشكل تخطيطي لا تشريحي.'
-          : 'The drawing shows the idea: two arches hold the shape of the hand, and the pulleys keep the tendon close to the bone. The shape is schematic, not anatomical.'}
+          ? 'الأقواس تعطي اليد شكلها المنحني، والأوتار تمر عبر بكرات تثبتها قريبًا من العظام. الشكل توضيحي وليس قياسًا.'
+          : 'The arches give the hand its curved shape, and the tendons run through pulleys that hold them close to the bones. The figure is illustrative, not a measurement.'}
       </figcaption>
     </figure>
   );
@@ -248,50 +315,64 @@ export function HandArchesDiagram({isAr}: DiagramProps) {
 /** Single-leg stance: the abductor force against body weight, and the pelvis when it fails. */
 export function HipAbductorDiagram({isAr}: DiagramProps) {
   const [force, setForce] = useState(2);
-  const drop = Math.max(0, 3 - force) * 6;
-  const stance = {x: 186, y: 132};
-  const swing = {x: 114, y: 132 + drop};
-  const crest = {x: 186, y: 74};
-  const troch = {x: 200, y: 146};
-  const com = {x: 186, y: 44};
+  const drop = Math.max(0, 3 - force) * 7;
+  const stanceHip = {x: 174, y: 158};
+  const swingHip = {x: 126, y: 158 + drop};
+  const crest = {x: 196, y: 88};
+  const troch = {x: 190, y: 172};
+  const weight = 146;
+  const knee = {x: 184, y: 238};
+
+  const femur = (hip: Pt, kneePoint: Pt) => (
+    <g>
+      <circle cx={hip.x} cy={hip.y} r="7" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.2" />
+      <path
+        d={`M${hip.x + 4} ${hip.y - 6} C${hip.x + 15} ${hip.y + 1} ${hip.x + 19} ${hip.y + 10} ${hip.x + 20} ${hip.y + 24} L${kneePoint.x + 11} ${kneePoint.y - 8} C${kneePoint.x + 12} ${kneePoint.y + 2} ${kneePoint.x + 6} ${kneePoint.y + 6} ${kneePoint.x} ${kneePoint.y + 6} C${kneePoint.x - 6} ${kneePoint.y + 6} ${kneePoint.x - 12} ${kneePoint.y + 2} ${kneePoint.x - 11} ${kneePoint.y - 8} L${hip.x + 2} ${hip.y + 26} C${hip.x - 1} ${hip.y + 15} ${hip.x - 3} ${hip.y + 4} ${hip.x - 6} ${hip.y - 2} Z`}
+        fill="var(--bone-fill)"
+        stroke="var(--bone-edge)"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <ellipse cx={hip.x + 15} cy={hip.y + 13} rx="7.5" ry="9" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.1" />
+    </g>
+  );
+
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 250" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 300 258" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
           <Defs id="hip" />
-          {/* pelvis: two wings and a bar between the hips */}
-          <path d={`M${swing.x - 6} ${swing.y - 26} C${swing.x + 8} ${swing.y - 44} ${swing.x + 30} ${swing.y - 42} ${swing.x + 36} ${swing.y - 22} L${crest.x + 16} ${crest.y + 8} C${crest.x + 10} ${crest.y - 10} ${crest.x - 12} ${crest.y - 12} ${crest.x - 18} ${crest.y + 6} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d={`M${swing.x + 12} ${swing.y} L${stance.x - 12} ${stance.y}`} stroke="var(--bone-edge)" strokeWidth="8" strokeLinecap="round" opacity="0.55" />
-          <circle cx={stance.x} cy={stance.y} r="8" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" />
-          <circle cx={swing.x} cy={swing.y} r="8" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" opacity="0.7" />
-          <path d={`M${stance.x} ${stance.y + 6} C${stance.x + 3} ${stance.y + 40} ${stance.x + 5} ${stance.y + 70} ${stance.x + 7} ${stance.y + 92}`} fill="none" stroke="var(--bone-edge)" strokeWidth="7" strokeLinecap="round" opacity="0.5" />
+          <g transform={`translate(0 ${drop * 0.35})`}>
+            <PelvisRing />
+          </g>
 
-          {/* reference line for level */}
-          <line x1={swing.x - 10} y1={stance.y} x2={stance.x + 10} y2={stance.y} stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
+          {femur(swingHip, {x: swingHip.x - 6, y: swingHip.y + 74})}
+          {femur(stanceHip, knee)}
 
-          <line x1={com.x} y1={com.y} x2={com.x} y2={com.y + 40} stroke="currentColor" strokeWidth="1.8" markerEnd="url(#hip-arrow)" opacity="0.8" />
-          <text x={com.x + 8} y={com.y + 16} fontSize="9" fill="currentColor" {...LABEL}>
-            {isAr ? 'وزن الجسم' : 'body weight'}
-          </text>
-          <line x1={troch.x + 26} y1={troch.y + 20} x2={stance.x + 4} y2={stance.y + 4} stroke="var(--brand-accent-fill)" strokeWidth="2.4" markerEnd="url(#hip-arrow-gold)" />
-          <text x={troch.x + 34} y={troch.y - 14} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+          <Belly from={[crest.x + 6, crest.y + 8]} to={[troch.x - 2, troch.y - 8]} width={26} gold={force < 2} bulge={5} />
+          <text x={crest.x + 8} y={crest.y - 2} fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'المُبعِدات' : 'abductors'}
           </text>
 
-          <line x1={stance.x} y1={stance.y + 34} x2={com.x} y2={stance.y + 34} stroke="currentColor" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.55" />
-          <line x1={stance.x} y1={stance.y + 34} x2={troch.x} y2={stance.y + 34} stroke="var(--brand-accent)" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.75" />
-          <text x={stance.x - 4} y={stance.y + 46} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+          <line x1={weight} y1={40} x2={weight} y2={214} stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.6" markerEnd="url(#hip-arrow)" />
+          <text x={weight - 6} y={34} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'وزن الجسم' : 'body weight'}
+          </text>
+
+          <line x1={stanceHip.x} y1={214} x2={weight} y2={214} stroke="currentColor" strokeWidth="1.4" opacity="0.75" />
+          <line x1={stanceHip.x} y1={222} x2={troch.x} y2={222} stroke="var(--brand-accent)" strokeWidth="1.4" opacity="0.85" />
+          <text x={stanceHip.x + 14} y={198} fontSize="8.5" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? 'ذراع الوزن' : 'weight arm'}
           </text>
-          <text x={stance.x + 26} y={stance.y + 70} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+          <text x={stanceHip.x + 14} y={214} fontSize="8.5" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? 'ذراع المُبعِدات' : 'abductor arm'}
           </text>
 
-          <text x={20} y={32} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+          <text x={22} y={34} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? `قوة المُبعِدات ×${force}` : `abductor force x${force}`}
           </text>
-          <text x={20} y={52} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {drop > 3 ? (isAr ? 'الحوض: هبوط' : 'pelvis: dropping') : isAr ? 'الحوض: مستوٍ' : 'pelvis: level'}
+          <text x={22} y={52} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {drop > 4 ? (isAr ? 'الحوض: هبوط' : 'pelvis: dropping') : isAr ? 'الحوض: مستوٍ' : 'pelvis: level'}
           </text>
         </svg>
         <Slider isAr={isAr} label={isAr ? 'قوة المُبعِدات' : 'Abductor force'} min={1} max={3} value={force} onChange={setForce} />
@@ -360,41 +441,125 @@ export function FootRockerDiagram({isAr}: DiagramProps) {
 
 /* ================================================================== spine ==== */
 
+type Vertebra = {x: number; y: number; angle: number; h: number; region: 'c' | 't' | 'l'};
+
+const SPINE_BASE = {x: 150, y: 198};
+const SPINE_SEGS: Array<['c' | 't' | 'l', number, number]> = [
+  ['l', 5, 9.2],
+  ['t', 12, 6.6],
+  ['c', 7, 5.4],
+];
+const CERV = 7 * 5.4;
+const SPINE_TOTAL = SPINE_SEGS.reduce((a, [, n, h]) => a + n * h, 0);
+const bell = (v: number, c: number, w: number) => Math.exp(-(((v - c) / w) ** 2));
+/** Anterior-positive offset of the sagittal curve, `s` units up from the sacrum. */
+const spineX = (s: number) => 14 * bell(s, 22, 24) - 12 * bell(s, 86, 30) + 8 * bell(s, SPINE_TOTAL - 14, 13);
+
+/** The column from sacrum to atlas. `shear` carries the head and neck forward. */
+function spineVertices(scale = 0.95, shear = 0): Vertebra[] {
+  const out: Vertebra[] = [];
+  let s = 0;
+  for (const [region, n, h] of SPINE_SEGS) {
+    for (let i = 0; i < n; i++) {
+      const sc = s + h / 2;
+      const t = region === 'c' ? Math.max(0, (sc - (SPINE_TOTAL - CERV)) / CERV) ** 2 : 0;
+      out.push({
+        region,
+        h: h * scale,
+        x: SPINE_BASE.x + (spineX(sc) + shear * t) * scale,
+        y: SPINE_BASE.y - sc * scale,
+        angle: Math.atan((spineX(sc + 3) - spineX(sc - 3)) / 6) * (180 / Math.PI),
+      });
+      s += h;
+    }
+  }
+  return out;
+}
+
+const SPINE = spineVertices();
+
+/** One vertebra in lateral view: body in front, pedicle and spinous process behind. */
+function VertebraShape({v, fill = 'var(--bone-fill)', opacity = 1}: {v: Vertebra; fill?: string; opacity?: number}) {
+  const h = v.h;
+  const spin = v.region === 'c' ? 0.58 : v.region === 't' ? 0.92 : 0.8;
+  const drop = v.region === 't' ? 0.5 : 0.3;
+  return (
+    <g transform={`translate(${v.x} ${v.y}) rotate(${v.angle})`} opacity={opacity}>
+      <path
+        d={`M${-h * 0.14} ${-h * 0.18} L${-h * spin} ${h * drop} L${-h * spin * 0.82} ${h * (drop + 0.22)} L${-h * 0.1} ${h * 0.16} Z`}
+        fill={fill}
+        stroke="var(--bone-edge)"
+        strokeWidth="0.65"
+        strokeLinejoin="round"
+      />
+      <rect x={-h * 0.2} y={-h * 0.46} width={h * 1.24} height={h * 0.92} rx={h * 0.26} fill={fill} stroke="var(--bone-edge)" strokeWidth="0.85" />
+      <path d={`M${h * 0.3} ${-h * 0.34} L${h * 0.86} ${-h * 0.3}`} stroke="var(--bone-edge)" strokeWidth="0.5" opacity="0.4" />
+      <path d={`M${h * 0.24} ${h * 0.2} L${h * 0.84} ${h * 0.16}`} stroke="var(--bone-edge)" strokeWidth="0.5" opacity="0.35" />
+    </g>
+  );
+}
+
+/** A lateral skull, face to the right. */
+function Skull({x, y}: Pt) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d={`M0 ${-17} C9 ${-17} 15.5 ${-12} 16.5 ${-5} C17.2 ${-1} 16.4 2 17.4 4.4 L21 8.4 L16.2 10.4 C17 12.4 16.2 14.4 15 16.4 C13.6 18.6 10.6 20.6 6.8 20.6 C2 20.6 -2.6 17 -4.6 11.4 C-6.6 5.8 -6.6 -5.4 -3.6 -11.6 C-2.6 -14.6 -1.4 -17 0 -17 Z`}
+        fill="var(--bone-fill)"
+        stroke="var(--bone-edge)"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      <circle cx={8} cy={-5} r="3.2" fill="none" stroke="var(--bone-edge)" strokeWidth="0.9" />
+      <path d={`M5 8 C8.4 9 11.6 8 12.8 5.4`} fill="none" stroke="var(--bone-edge)" strokeWidth="0.8" opacity="0.7" />
+      <path d={`M-2 -13 C2 -9 4 -2 3 6`} fill="none" stroke="var(--bone-edge)" strokeWidth="0.7" opacity="0.35" />
+    </g>
+  );
+}
+
 /** Sagittal spine: three curves, and the moment arm of the head. */
 export function SpineCurveDiagram({isAr}: DiagramProps) {
-  const [offset, setOffset] = useState(10);
-  const base = {x: 150, y: 200};
-  const head = {x: base.x + offset, y: 46};
+  const [offset, setOffset] = useState(4);
+  const verts = spineVertices(0.95, offset);
+  const atlas = verts[verts.length - 1];
+  const c7 = verts[verts.length - 8];
+  const skull = {x: atlas.x + 3, y: atlas.y - atlas.h - 10};
+  const base = {x: SPINE_BASE.x, y: SPINE_BASE.y};
+  const arm = Math.round((skull.x - base.x) * 10) / 10;
+  const armY = c7.y - 3;
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
         <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'انحناءات العمود الفقري وذراع حمل الرأس' : 'The curves of the spine and the moment arm of the head'} className="mx-auto w-full max-w-md">
           <Defs id="spine" />
-          <path d={`M${base.x} ${base.y} C${base.x + 26} 172 ${base.x + 30} 140 ${base.x + 12} 116 C${base.x - 10} 92 ${base.x - 12} 70 ${head.x} ${head.y + 12}`} fill="none" stroke="var(--bone-edge)" strokeWidth="9" strokeLinecap="round" opacity="0.55" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-            const t = i / 7;
-            const y = base.y - t * (base.y - head.y - 12);
-            const x = base.x + Math.sin(t * Math.PI * 2.2) * 12 + offset * t * t;
-            return <line key={i} x1={x - 9} y1={y} x2={x + 9} y2={y} stroke="var(--bone-edge)" strokeWidth="2.2" opacity="0.6" />;
-          })}
-          <circle cx={head.x} cy={head.y} r="14" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" />
-          <circle cx={head.x} cy={head.y} r="2.4" fill="currentColor" opacity="0.8" />
-          <line x1={head.x} y1={head.y} x2={head.x} y2={head.y + 62} stroke="currentColor" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.65" markerEnd="url(#spine-arrow)" />
-          <line x1={head.x} y1={head.y + 12} x2={base.x} y2={head.y + 12} stroke="var(--brand-accent)" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.85" />
-          <line x1={base.x} y1={head.y + 12} x2={base.x} y2={base.y} stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3" opacity="0.4" />
-          <text x={base.x + offset + 6} y={head.y + 66} fontSize="9" fill="currentColor" {...LABEL}>
+          <line x1={base.x} y1={30} x2={base.x} y2={220} stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 4" opacity="0.32" />
+          <path d={`M${base.x - 11} ${base.y - 7} L${base.x + 6} ${base.y - 7} C${base.x + 4} ${base.y + 1} ${base.x + 2} ${base.y + 9} ${base.x} ${base.y + 15} C${base.x - 3} ${base.y + 9} ${base.x - 8} ${base.y + 1} ${base.x - 11} ${base.y - 7} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" strokeLinejoin="round" />
+          {verts.map((v, i) => (
+            <VertebraShape key={i} v={v} />
+          ))}
+          <Belly from={[skull.x - 9, skull.y + 12]} to={[c7.x - 8, c7.y + 1]} width={9} gold={offset > 14} bulge={1} />
+          <Skull x={skull.x} y={skull.y} />
+          <line x1={skull.x} y1={skull.y + 16} x2={skull.x} y2={armY + 66} stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" markerEnd="url(#spine-arrow)" />
+          <line x1={base.x} y1={armY} x2={skull.x} y2={armY} stroke="var(--brand-accent)" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.9" />
+          <text x={skull.x + 7} y={armY + 13} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? `ذراع ${arm}` : `arm ${arm}`}
+          </text>
+          <text x={skull.x + 10} y={armY + 68} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'وزن الرأس' : 'head weight'}
           </text>
-          <text x={(head.x + base.x) / 2} y={head.y + 6} textAnchor="middle" fontSize="9" fill="var(--brand-accent)" {...LABEL}>
-            {isAr ? `ذراع ${offset}` : `arm ${offset}`}
+          <text x={skull.x + 22} y={skull.y - 8} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'باسطات الرقبة' : 'neck extensors'}
           </text>
-          <text x={base.x + 18} y={base.y - 6} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+          <line x1={170} y1={84} x2={atlas.x + 4} y2={76} stroke="currentColor" strokeWidth="0.7" opacity="0.4" />
+          <text x={174} y={86} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
             {isAr ? 'قَعَس عنقي' : 'cervical lordosis'}
           </text>
-          <text x={base.x + 6} y={116} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+          <line x1={106} y1={116} x2={133} y2={120} stroke="currentColor" strokeWidth="0.7" opacity="0.4" />
+          <text x={18} y={116} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
             {isAr ? 'حُداب صدري' : 'thoracic kyphosis'}
           </text>
-          <text x={base.x + 10} y={176} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+          <line x1={176} y1={186} x2={159} y2={184} stroke="currentColor" strokeWidth="0.7" opacity="0.4" />
+          <text x={180} y={189} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
             {isAr ? 'قَعَس قطني' : 'lumbar lordosis'}
           </text>
         </svg>
@@ -411,45 +576,88 @@ export function SpineCurveDiagram({isAr}: DiagramProps) {
 
 /* ================================================================= lumbar ==== */
 
-/** Trunk flexion with a load: distance sets the moment before weight does. */
+/** Trunk flexion with a load, hinged at L5-S1: distance sets the moment first. */
 export function LumbarMomentDiagram({isAr}: DiagramProps) {
-  const [distance, setDistance] = useState(30);
-  const joint = {x: 96, y: 150};
-  const shoulder = {x: joint.x + 96, y: joint.y - 74};
-  const load = {x: shoulder.x + distance, y: shoulder.y + 54};
-  const moment = ((distance + 40) / 20).toFixed(1);
+  const [flex, setFlex] = useState(24);
+  const [reach, setReach] = useState(8);
+  const pivot = {x: 152, y: 176};
+  const lum: Vertebra[] = [0, 1, 2, 3, 4].map((i) => ({
+    region: 'l',
+    h: 8.6,
+    x: pivot.x + [1, 4, 6, 5, 2][i],
+    y: pivot.y - 5 - i * 9.2,
+    angle: [-7, -5, -1, 2, 5][i],
+  }));
+  const tho: Vertebra[] = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+    region: 't',
+    h: 6.2,
+    x: pivot.x + [1, -1, -3, -4, -5, -5, -4, -3][i],
+    y: pivot.y - 50 - i * 6.6,
+    angle: [-3, -5, -7, -8, -8, -7, -5, -3][i],
+  }));
+  const rad = (flex * Math.PI) / 180;
+  const dir = {x: Math.sin(rad), y: -Math.cos(rad)};
+  const perp = {x: Math.cos(rad), y: Math.sin(rad)};
+  const shoulder = {x: pivot.x + dir.x * 100, y: pivot.y + dir.y * 100};
+  const hands = {x: shoulder.x + perp.x * 32 + dir.x * 8, y: shoulder.y + perp.y * 32 + dir.y * 8};
+  const load = {x: hands.x + reach * 0.6, y: hands.y + 12};
+  const arm = Math.max(0, Math.round(load.x - pivot.x));
+  const moment = (arm / 11).toFixed(1);
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
         <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'عزم البسط ومسافة الحمل' : 'Extensor moment and the distance of the load'} className="mx-auto w-full max-w-md">
           <Defs id="lumbar" />
-          <line x1={40} y1={196} x2={262} y2={196} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
-          <circle cx={joint.x} cy={joint.y} r="5" fill="currentColor" />
-          <line x1={joint.x} y1={joint.y} x2={shoulder.x} y2={shoulder.y} stroke="var(--bone-edge)" strokeWidth="9" strokeLinecap="round" opacity="0.5" />
-          <line x1={joint.x} y1={joint.y} x2={joint.x} y2={196} stroke="var(--bone-edge)" strokeWidth="7" strokeLinecap="round" opacity="0.45" />
+          <line x1={26} y1={214} x2={276} y2={214} stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
+          <path d={`M${pivot.x - 12} ${pivot.y - 5} L${pivot.x + 6} ${pivot.y - 5} C${pivot.x + 4} ${pivot.y + 2} ${pivot.x + 2} ${pivot.y + 9} ${pivot.x} ${pivot.y + 15} C${pivot.x - 3} ${pivot.y + 9} ${pivot.x - 8} ${pivot.y + 2} ${pivot.x - 12} ${pivot.y - 5} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" strokeLinejoin="round" />
+          <g transform={`rotate(${flex} ${pivot.x} ${pivot.y})`}>
+            <path d={`M${pivot.x - 17} ${pivot.y - 8} C${pivot.x - 24} ${pivot.y - 42} ${pivot.x - 23} ${pivot.y - 80} ${pivot.x - 14} ${pivot.y - 102} C${pivot.x - 3} ${pivot.y - 112} ${pivot.x + 16} ${pivot.y - 110} ${pivot.x + 21} ${pivot.y - 99} C${pivot.x + 26} ${pivot.y - 68} ${pivot.x + 21} ${pivot.y - 28} ${pivot.x + 15} ${pivot.y - 8} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" opacity="0.7" />
+            {[0, 1, 2, 3, 4].map((i) => {
+              const y = pivot.y - 52 - i * 12;
+              return <path key={i} d={`M${pivot.x - 4} ${y} Q${pivot.x + 16} ${y - 7} ${pivot.x + 20} ${y + 12}`} fill="none" stroke="var(--bone-edge)" strokeWidth="1.1" opacity="0.45" />;
+            })}
+            <rect x={pivot.x + 17} y={pivot.y - 100} width="4.6" height="52" rx="2.3" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="0.9" />
+            {lum.map((v, i) => (
+              <VertebraShape key={`l${i}`} v={v} />
+            ))}
+            {tho.map((v, i) => (
+              <VertebraShape key={`t${i}`} v={v} />
+            ))}
+            <Belly from={[pivot.x - 8, pivot.y + 1]} to={[pivot.x - 11, pivot.y - 52]} width={9} gold={flex > 34} bulge={1} />
+            <circle cx={pivot.x + 14} cy={pivot.y - 98} r="3.4" fill="var(--bone-edge)" opacity="0.55" />
+          </g>
+          <path d={`M${shoulder.x} ${shoulder.y} Q${shoulder.x + perp.x * 16 + dir.x * 4} ${shoulder.y + perp.y * 16 + dir.y * 4} ${hands.x} ${hands.y}`} fill="none" stroke="var(--bone-edge)" strokeWidth="3.6" strokeLinecap="round" opacity="0.55" />
           <circle cx={load.x} cy={load.y} r="9" fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.2" />
-          <line x1={load.x} y1={load.y + 8} x2={load.x} y2={load.y + 44} stroke="currentColor" strokeWidth="1.6" markerEnd="url(#lumbar-arrow)" opacity="0.75" />
-          <line x1={joint.x} y1={joint.y} x2={load.x} y2={joint.y} stroke="var(--brand-accent)" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.75" />
-          <line x1={load.x} y1={joint.y} x2={load.x} y2={load.y} stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3" opacity="0.4" />
-          <text x={load.x + 10} y={load.y + 34} fontSize="9" fill="currentColor" {...LABEL}>
-            {isAr ? 'وزن الجسم' : 'load'}
+          <line x1={load.x} y1={load.y + 8} x2={load.x} y2={load.y + 38} stroke="currentColor" strokeWidth="1.6" markerEnd="url(#lumbar-arrow)" opacity="0.75" />
+          <line x1={pivot.x} y1={pivot.y - 4} x2={load.x} y2={pivot.y - 4} stroke="var(--brand-accent)" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.85" />
+          <line x1={load.x} y1={load.y} x2={load.x} y2={pivot.y - 4} stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 3" opacity="0.35" />
+          <text x={load.x - 2} y={pivot.y - 9} textAnchor={isAr ? 'start' : 'end'} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? `ذراع ${arm}` : `arm ${arm}`}
           </text>
-          <text x={(joint.x + load.x) / 2} y={joint.y - 8} textAnchor="middle" fontSize="9" fill="var(--brand-accent)" {...LABEL}>
-            {isAr ? `ذراع ${distance}` : `arm ${distance}`}
+          <text x={load.x + 10} y={load.y + 30} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'الحمل' : 'load'}
           </text>
-          <text x={joint.x - 8} y={joint.y + 18} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {isAr ? 'المفصل' : 'joint'}
+          <text x={pivot.x - 17} y={pivot.y - 34} textAnchor={isAr ? 'start' : 'end'} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'باسطات الظهر' : 'erector spinae'}
           </text>
-          <text x={44} y={40} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+          <text x={pivot.x - 17} y={pivot.y + 12} textAnchor={isAr ? 'start' : 'end'} fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? 'L5–S1' : 'L5–S1'}
+          </text>
+          <circle cx={pivot.x} cy={pivot.y} r="2.6" fill="currentColor" opacity="0.7" />
+          <text x={26} y={38} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? `العزم النسبي ${moment}` : `relative moment ${moment}`}
           </text>
+          <text x={26} y={52} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? `انثناء ${flex}°` : `flexion ${flex}°`}
+          </text>
         </svg>
-        <Slider isAr={isAr} label={isAr ? 'المسافة إلى الحمل' : 'Distance to the load'} min={0} max={60} value={distance} onChange={setDistance} />
+        <Slider isAr={isAr} label={isAr ? 'انثناء الجذع' : 'Trunk flexion'} min={0} max={60} value={flex} onChange={setFlex} />
+        <Slider isAr={isAr} label={isAr ? 'بُعد الحمل عن الجسم' : 'Load further from the body'} min={0} max={40} value={reach} onChange={setReach} />
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
-          ? 'العزم = القوة × المسافة. مضاعفة المسافة تضاعف العزم عند الوزن نفسه، ولهذا تُقاس المسافة قبل الوزن. القيم نسبية.'
-          : 'Moment equals force times distance. Doubling the distance doubles the moment at the same weight, which is why distance is read before weight. The values are relative.'}
+          ? 'العزم = القوة × المسافة، ويُقاس عند القرص بين الفقرة الخامسة والعجز. كلما زاد الانثناء أو بَعُد الحمل عن الجسم طال الذراع وضاعف العزم عند الوزن نفسه، ولهذا تُقاس المسافة قبل الوزن. القيم نسبية.'
+          : 'Moment equals force times distance, measured at the L5-S1 disc. Flexing the trunk or holding the load further away lengthens the arm and multiplies the moment at the same weight, which is why distance is read before weight. The values are relative.'}
       </figcaption>
     </figure>
   );
