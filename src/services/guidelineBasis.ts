@@ -245,3 +245,6 @@ export const guidelineBasisByInjury: Record<string, GuidelineBasis> = {
 
 // The protocol page id comes from the protocol name (for example patellofemoral_pain_syndrome_pfps), so the same block is keyed under both ids.
 guidelineBasisByInjury.patellofemoral_pain_syndrome_pfps = guidelineBasisByInjury.patellofemoral_pain;
+
+import {moreGuidelineBasis} from './guidelineBasisMore';
+Object.assign(guidelineBasisByInjury, moreGuidelineBasis);
