@@ -23,6 +23,16 @@ const AR_MONTHS = [
 ];
 
 /** ISO date to something a reader can parse in either language. */
+const ANATOMY_PLATES: {file: string; use: {en: string; ar: string}}[] = [
+  {file: 'Gray188', use: {en: 'lateral skull, in the cervical spine figure', ar: 'الجمجمة من الجانب، في رسم العمود الفقري العنقي'}},
+  {file: 'Gray219', use: {en: 'bones of the hand, proportions for the hand figure', ar: 'عظام اليد، أبعاد رسم اليد'}},
+  {file: 'Gray220', use: {en: 'bones of the hand, proportions for the hand figure', ar: 'عظام اليد، أبعاد رسم اليد'}},
+  {file: 'Gray236', use: {en: 'right hip bone, lateral view', ar: 'عظمة الحوض اليمنى من الجانب'}},
+  {file: 'Gray241', use: {en: 'pelvis, anterior view, in the hip abductor figure', ar: 'الحوض من الأمام، في رسم مبعِدات الورك'}},
+  {file: 'Gray245', use: {en: 'right femur, in the hip abductor figure', ar: 'عظم الفخذ الأيمن، في رسم مبعِدات الورك'}},
+  {file: 'Gray291', use: {en: 'bones of the foot, lateral view, in the foot rockers figure', ar: 'عظام القدم من الجانب، في رسم تدحرج القدم'}},
+];
+
 function formatCheckedDate(iso: string, isAr: boolean) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!match) return iso;
@@ -128,6 +138,26 @@ export default function SourcesPage() {
                   </li>
                 );
               })}
+            </ul>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-ink">{isAr ? 'لوحات التشريح' : 'Anatomy plates'}</h2>
+            <p className="text-sm leading-7">
+              {isAr
+                ? 'الهياكل العظمية في رسوم الميكانيكا الحيوية مرسومة من لوحات كتاب غراي للتشريح (Gray\u2019s Anatomy)، وهي في الملك العام. الأسهم والقوى وأقواس اليد والبكرات والعضلات المرسومة فوق العظام من عملنا نحن، وليست من اللوحات.'
+                : 'The bones in the biomechanics figures are traced from plates of Gray\u2019s Anatomy, which are in the public domain. The force arrows, the hand arches and pulleys, and the muscles drawn over the bones are our own teaching overlays, not part of the plates.'}
+            </p>
+            <ul className="space-y-1 text-sm leading-7">
+              {ANATOMY_PLATES.map((plate) => (
+                <li key={plate.file}>
+                  <a href={`https://commons.wikimedia.org/wiki/File:${plate.file}.png`} target="_blank" rel="noreferrer noopener" className="font-bold text-ink underline decoration-line underline-offset-4">
+                    {plate.file}
+                  </a>
+                  {' \u2013 '}
+                  {plate.use[isAr ? 'ar' : 'en']}
+                </li>
+              ))}
             </ul>
           </section>
 
