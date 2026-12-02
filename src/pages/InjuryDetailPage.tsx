@@ -41,6 +41,7 @@ import PageLayout from './PageLayout';
 import {navigationPaths} from '../utils/langUrlHelper';
 import usePreferredLang from './usePreferredLang';
 import {useMyRecovery} from '../hooks/useMyRecovery';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 
 const DrugNutrientChecker = lazy(() => import('../components/ai/DrugNutrientChecker'));
 
@@ -577,6 +578,15 @@ export default function InjuryDetailPage() {
           <section className={injuryHeroShell}>
             <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
               <div className="space-y-5">
+                <Breadcrumbs
+                  isAr={isAr}
+                  crumbs={[
+                    {label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}/`},
+                    {label: isAr ? 'البروتوكولات' : 'Protocols', href: `/${lang}/injuries`},
+                    {label: bodyRegionDisplay, href: `/${lang}/injuries?region=${encodeURIComponent(injury.bodyRegion || '')}`},
+                    {label: injuryDisplayName},
+                  ]}
+                />
                 <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] ${sourceMeta.className}`}>
                   <Stethoscope className="h-3.5 w-3.5" />
                   <span>{sourceMeta.label}</span>
