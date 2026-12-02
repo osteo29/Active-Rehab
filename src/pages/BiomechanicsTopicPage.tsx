@@ -46,6 +46,8 @@ const DIAGRAMS = {
   sijForce: SijForceDiagram,
 };
 
+const sectionId = (en: string) => en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export default function BiomechanicsTopicPage() {
   const {slug = ''} = useParams();
   const lang = usePreferredLang();
@@ -98,11 +100,37 @@ export default function BiomechanicsTopicPage() {
             <p className="text-lg leading-9 text-ink-soft">{topic.summary[lang]}</p>
           </header>
 
+          <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
+            <nav aria-label={isAr ? 'محتويات الدرس' : 'In this lesson'} className="min-w-0 flex-1">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-soft">{isAr ? 'في هذا الدرس' : 'In this lesson'}</div>
+              <ol className="mt-2 list-decimal space-y-1 ps-5 text-sm text-ink">
+                {topic.sections.map((section) => (
+                  <li key={section.heading.en}><a href={`#${sectionId(section.heading.en)}`} className="underline decoration-line underline-offset-4 hover:text-gold-ink">{section.heading[lang]}</a></li>
+                ))}
+              </ol>
+            </nav>
+            <button
+              type="button"
+              onClick={async () => {
+                const url = window.location.href;
+                try {
+                  if (navigator.share) await navigator.share({title: topic.title[lang], url});
+                  else await navigator.clipboard.writeText(url);
+                } catch {
+                  /* the user closed the share sheet */
+                }
+              }}
+              className="rounded-xl border border-line bg-white/70 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:text-ink"
+            >
+              {isAr ? 'شارك الدرس' : 'Share lesson'}
+            </button>
+          </div>
+
           <div className="mt-10 space-y-10">
             {topic.sections.map((section) => {
               const Diagram = section.diagram ? DIAGRAMS[section.diagram] : null;
               return (
-                <section key={section.heading.en} className="space-y-4">
+                <section key={section.heading.en} id={sectionId(section.heading.en)} className="scroll-mt-24 space-y-4">
                   <h2 className="display text-xl font-black text-ink sm:text-2xl">{section.heading[lang]}</h2>
                   {section.body.map((paragraph) => (
                     <p key={paragraph.en} className="text-base leading-9 text-ink/85">{paragraph[lang]}</p>
