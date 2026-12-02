@@ -54,6 +54,16 @@ export default function SourcesPage() {
         : 'The lessons that use these sources, with the limit of each number.',
     },
     {
+      label: isAr ? 'قاموس المصطلحات' : 'Glossary',
+      href: navigationPaths.glossary(lang),
+      description: isAr ? 'معاني المصطلحات المستخدمة في الدروس.' : 'What the terms used in the lessons mean.',
+    },
+    {
+      label: isAr ? 'العلاج الكهربائي' : 'Electrotherapy',
+      href: navigationPaths.electrotherapy(lang),
+      description: isAr ? 'معاملات الأجهزة وموانع استعمالها، مع مصادرها.' : 'Device parameters and contraindications, with their sources.',
+    },
+    {
       label: isAr ? 'إخلاء المسؤولية الطبي' : 'Medical disclaimer',
       href: navigationPaths.disclaimer(lang),
       description: isAr ? 'نطاق المحتوى التعليمي في الموقع.' : 'The educational scope of the site.',
