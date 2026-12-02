@@ -22,6 +22,7 @@ const SourcesPage = lazy(() => import('../pages/SourcesPage'));
 const OneRepMaxPage = lazy(() => import('../pages/OneRepMaxPage'));
 const ActivityCaloriesPage = lazy(() => import('../pages/ActivityCaloriesPage'));
 const GlossaryPage = lazy(() => import('../pages/GlossaryPage'));
+const ComparePage = lazy(() => import('../pages/ComparePage'));
 const ElectrotherapyPage = lazy(() => import('../pages/ElectrotherapyPage'));
 const BiomechanicsTopicPage = lazy(() => import('../pages/BiomechanicsTopicPage'));
 const InjuryDetailPage = lazy(() => import('../pages/InjuryDetailPage'));
@@ -145,6 +146,7 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       <Route path="/:lang/one-rep-max" element={<OneRepMaxPage />} />
       <Route path="/:lang/activity-calories" element={<ActivityCaloriesPage />} />
       <Route path="/:lang/glossary" element={<GlossaryPage />} />
+      <Route path="/:lang/compare" element={<ComparePage />} />
       <Route path="/:lang/electrotherapy" element={<ElectrotherapyPage />} />
       <Route path="/:lang/injuries/:slug" element={<InjuryDetailPage />} />
       <Route path="/:lang/admin" element={<AdminDashboardPage />} />

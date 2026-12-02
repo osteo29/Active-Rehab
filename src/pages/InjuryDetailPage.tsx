@@ -1323,6 +1323,12 @@ export default function InjuryDetailPage() {
                 </section>
               )}
 
+              <p className="no-print text-sm">
+                <Link to={`/${lang}/compare?a=${injury.id.replace(/_/g, '-')}`} className="font-bold text-ink underline decoration-line underline-offset-4">
+                  {isAr ? 'قارن هذا البروتوكول ببروتوكول آخر' : 'Compare this protocol with another'}
+                </Link>
+              </p>
+
               {relatedInjuries.length > 0 && (
                 <section className={injuryPanel}>
                   <div className="mb-4 text-sm font-black text-ink">{isAr ? 'إصابات مشابهة' : 'Related injury pages'}</div>
