@@ -40,7 +40,13 @@ export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'e
   if (lang !== 'ar' || !text) return text;
   const exact = base[kind][text.trim()];
   if (exact) return exact;
-  const cleaned = text.trim().replace(/\s+/g, ' ');
+  // Imported data sometimes keeps the stage number in front of the criterion
+  // ("3 Grip strength ≥90% of uninvolved hand"). The stage is already the
+  // heading, so the number is dropped before matching.
+  const cleaned = text
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/^\d{1,2}\s+(?=[A-Za-z])/, '');
   const hit = base[kind][cleaned];
   if (hit) return hit;
   for (const rule of RULES) {
