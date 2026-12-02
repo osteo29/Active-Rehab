@@ -162,4 +162,29 @@ export const guidelineBasisByInjury: Record<string, GuidelineBasis> = {
       }},
     ],
   },
+  achilles_tendinopathy: {
+    source: {
+      label: 'Midportion Achilles Tendinopathy: Clinical Practice Guidelines Revision 2018, Orthopaedic Section APTA (decision tree and components, JOSPT 2018;48(5))',
+      url: 'https://www.orthopt.org/uploads/content_files/files/Achilles%20Revision%20Decision%20Tree%20and%20Components.pdf',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'This guideline is for midportion Achilles tendinopathy. For tendon pain lasting more than 3 months, with pain after higher-level activity such as jumping and running: mechanical loading exercise (eccentric, concentric and eccentric, or heavy and slow). Strong evidence, grade A.',
+        ar: 'هذه الإرشادات خاصة بالتهاب وتر أخيل في منتصفه. لألم الوتر الذي يستمر أكثر من 3 أشهر ويظهر بعد النشاط عالي المستوى مثل القفز والجري: تمارين التحميل الميكانيكي (لا مركزية، أو مركزية ولا مركزية، أو ثقيلة وبطيئة). دليل قوي، درجة A.',
+      }},
+      {kind: 'do', text: {
+        en: 'Patient education is part of both the acute and non-acute plans (grade B). Stretching for loss of motion (grade C).',
+        ar: 'تثقيف المريض جزء من الخطة في المرحلة الحادة وغير الحادة (درجة B). الإطالة عند فقدان الحركة (درجة C).',
+      }},
+      {kind: 'may', text: {
+        en: 'In the acute stage, with pain and inflammation, iontophoresis (grade B). Rigid taping and bracing for painful motion, and joint or soft-tissue mobilization, rest on expert opinion (grade F).',
+        ar: 'في المرحلة الحادة مع الألم والالتهاب: الأيونتوفوريسيس (درجة B). أما اللصق الصلب والدعامات للحركة المؤلمة وتحريك المفاصل والأنسجة الرخوة فتستند إلى رأي الخبراء (درجة F).',
+      }},
+      {kind: 'may', text: {
+        en: 'If the patient is not improving, the guideline suggests consulting other providers about options such as extracorporeal shockwave therapy or injections. The goal is successful recovery at 6 to 12 months, for example a VISA-A score above 80.',
+        ar: 'إذا لم يتحسن المريض، تقترح الإرشادات استشارة مختصين آخرين بشأن خيارات مثل العلاج بالموجات الصدمية أو الحقن. والهدف تعافٍ ناجح خلال 6 إلى 12 شهراً، مثلاً درجة VISA-A أعلى من 80.',
+      }},
+    ],
+  },
 };
