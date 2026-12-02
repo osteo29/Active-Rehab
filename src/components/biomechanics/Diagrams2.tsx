@@ -1,12 +1,28 @@
 import {useState} from 'react';
 import {FEMUR} from './anatomy';
 import {AnatomyDefs, PelvisRing} from './AnatomyArt';
-import {FOOT_LATERAL, HIP_BONE} from './boneArt';
+import {FEMUR_FRONT, FOOT_LATERAL, HAND_DORSAL, HIP_BONE, PELVIS_FRONT} from './boneArt';
 
 type DiagramProps = {isAr: boolean};
 type Pt = {x: number; y: number};
 const fmt = (p: Pt) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
 const Defs = AnatomyDefs;
+
+/** Catmull-Rom through the points, as cubic segments, for open curves. */
+function smoothPath(pts: Pt[]): string {
+  if (pts.length < 2) return '';
+  let d = `M${fmt(pts[0])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1 = {x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6};
+    const c2 = {x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6};
+    d += `C${fmt(c1)} ${fmt(c2)} ${fmt(p2)}`;
+  }
+  return d;
+}
 
 const LABEL = {
   stroke: 'var(--paper-halo)',
@@ -64,45 +80,12 @@ function Foot({x, y, k = 0.15, rotate = 0, pivot = {x: 0, y: 0}}: {x: number; y:
 
 
 /** A tapered long bone from `a` to `b`: a shaft that flares at both ends. */
-function longBone(a: Pt, b: Pt, w: number): string {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len;
-  const uy = dy / len;
-  const nx = -uy;
-  const ny = ux;
-  const wa = w / 2;
-  const wb = w * 0.33;
-  return [
-    `M${fmt({x: a.x + nx * wa, y: a.y + ny * wa})}`,
-    `C${fmt({x: a.x + nx * wa + ux * len * 0.14, y: a.y + ny * wa + uy * len * 0.14})} ${fmt({x: b.x + nx * wb - ux * len * 0.1, y: b.y + ny * wb - uy * len * 0.1})} ${fmt({x: b.x + nx * wb, y: b.y + ny * wb})}`,
-    `L${fmt({x: b.x - nx * wb, y: b.y - ny * wb})}`,
-    `C${fmt({x: b.x - nx * wb - ux * len * 0.1, y: b.y - ny * wb - uy * len * 0.1})} ${fmt({x: a.x - nx * wa + ux * len * 0.14, y: a.y - ny * wa + uy * len * 0.14})} ${fmt({x: a.x - nx * wa, y: a.y - ny * wa})}`,
-    'Z',
-  ].join(' ');
-}
-
-/** One bone of the hand skeleton, filled like the rest of the anatomy art. */
 function Bone({d, gold = false}: {d: string; gold?: boolean}) {
   return (
     <g>
       <path d={d} fill={gold ? 'var(--brand-accent-fill)' : 'var(--bone-fill)'} stroke={gold ? 'var(--brand-accent)' : 'var(--bone-edge)'} strokeWidth="1" strokeLinejoin="round" />
     </g>
   );
-}
-
-/** A finger: proximal, middle and distal phalanges laid end to end from the knuckle. */
-function Finger({knuckle, angle, lengths, width}: {knuckle: Pt; angle: number; lengths: number[]; width: number}) {
-  const rad = (angle * Math.PI) / 180;
-  let cur = knuckle;
-  const bones: string[] = [];
-  lengths.forEach((L, i) => {
-    const next = {x: cur.x + Math.sin(rad) * L, y: cur.y - Math.cos(rad) * L};
-    bones.push(longBone(cur, next, width * (1 - i * 0.14)));
-    cur = next;
-  });
-  return <>{bones.map((d, i) => <Bone key={i} d={d} />)}</>;
 }
 
 /* ============================================================ load curve ==== */
@@ -243,68 +226,78 @@ export function BalanceDiagram({isAr}: DiagramProps) {
 /* =================================================================== hand ==== */
 
 /** The arches of the hand on the hand skeleton: a flexor tendon held by its pulleys. */
+/** Hand skeleton, dorsal view, after Gray 220, with the palmar arches and the flexor
+ *  pulleys projected onto it from the palmar side. Units: 1000 = wrist to middle
+ *  fingertip, origin at the wrist centre, +y distal and +x toward the ulnar side. */
+const HAND_K = 0.2;
+const HAND_OX = 92;
+const HAND_OY = 42;
+
 export function HandArchesDiagram({isAr}: DiagramProps) {
-  const knuckles: Pt[] = [
-    {x: 120, y: 110},
-    {x: 147, y: 102},
-    {x: 174, y: 106},
-    {x: 197, y: 120},
+  const p = (x: number, y: number): Pt => ({x: HAND_OX + x * HAND_K, y: HAND_OY + y * HAND_K});
+  const archSuper = smoothPath([p(204, 300), p(170, 344), p(106, 362), p(36, 356), p(-30, 338), p(-88, 314)]);
+  const archDeep = smoothPath([p(-166, 212), p(-116, 246), p(-46, 264), p(24, 266), p(94, 256), p(148, 238)]);
+  const fingerX = (y: number) => 19 + (y - 415) * 0.045;
+  const pulleys = [
+    {y: 428, w: 44},
+    {y: 522, w: 40},
+    {y: 700, w: 40},
+    {y: 796, w: 36},
+    {y: 876, w: 32},
   ];
-  const lengths: number[][] = [
-    [34, 22, 17],
-    [38, 25, 18],
-    [34, 23, 17],
-    [27, 18, 15],
+  const notes: {y: number; at: Pt; text: string}[] = [
+    {y: 42, at: p(-46, 262), text: isAr ? 'القوس الراحية العميقة' : 'deep palmar arch'},
+    {y: 68, at: p(96, 356), text: isAr ? 'القوس الراحية السطحية' : 'superficial palmar arch'},
+    {y: 104, at: p(-20, 80), text: isAr ? 'عظام الرسغ' : 'carpals'},
+    {y: 146, at: p(64, 296), text: isAr ? 'عظام المشط' : 'metacarpals'},
+    {y: 192, at: p(300, 700), text: isAr ? 'السلاميات' : 'phalanges'},
+    {y: 228, at: p(fingerX(560), 560), text: isAr ? 'بكرات الأوتار A1–A5' : 'flexor pulleys A1–A5'},
   ];
-  const angles = [-9, -2, 6, 15];
-  const bases: Pt[] = [
-    {x: 132, y: 176},
-    {x: 148, y: 172},
-    {x: 166, y: 174},
-    {x: 182, y: 180},
-  ];
-  const carpus: Pt[] = [
-    {x: 134, y: 194}, {x: 148, y: 191}, {x: 162, y: 192}, {x: 175, y: 197},
-    {x: 137, y: 205}, {x: 151, y: 203}, {x: 165, y: 204}, {x: 177, y: 209},
-  ];
-  const metacarpals = knuckles.map((k, i) => longBone(bases[i], k, 12 - i));
-  const thumbMc = longBone({x: 134, y: 200}, {x: 110, y: 176}, 13);
-  const thumbP1 = longBone({x: 110, y: 176}, {x: 96, y: 158}, 10);
-  const thumbP2 = longBone({x: 96, y: 158}, {x: 89, y: 146}, 8);
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 240" role="img" aria-label={isAr ? 'أقواس اليد وبكرات الأوتار' : 'The arches of the hand and the flexor pulleys'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 320 258" role="img" aria-label={isAr ? 'أقواس اليد وبكرات الأوتار على عظام اليد' : 'The arches of the hand and the flexor pulleys on the bones of the hand'} className="mx-auto w-full max-w-md">
           <Defs id="hand" />
-          {carpus.map((c, i) => (
-            <circle key={i} cx={c.x} cy={c.y} r={i % 2 ? 5.6 : 6.4} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" />
-          ))}
-          {metacarpals.map((d, i) => <Bone key={i} d={d} />)}
-          {knuckles.map((k, i) => (
-            <Finger key={i} knuckle={k} angle={angles[i]} lengths={lengths[i]} width={9 - i * 0.7} />
-          ))}
-          <Bone d={thumbMc} />
-          <Bone d={thumbP1} />
-          <Bone d={thumbP2} />
+          <g transform={`translate(${HAND_OX} ${HAND_OY}) scale(${HAND_K})`}>
+            {HAND_DORSAL.filter((b) => b.name !== 'radius' && b.name !== 'ulna').map((b) => (
+              <path key={b.name} d={b.d} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="7" strokeLinejoin="round" />
+            ))}
+          </g>
 
-          <path d="M126 198 C142 186 172 186 188 202" fill="none" stroke="var(--brand-accent)" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M118 116 C140 100 176 100 199 124" fill="none" stroke="var(--brand-accent)" strokeWidth="2" strokeLinecap="round" opacity="0.5" strokeDasharray="4 3" />
-          <text x={44} y={214} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
-            {isAr ? 'قوس عرضي' : 'transverse arch'}
-          </text>
-          <path d="M146 198 C147 186 147 168 147 146 C148 134 148 124 148 116" fill="none" stroke="var(--muscle-edge)" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
-          {[178, 158, 138].map((y, i) => (
-            <path key={i} d={`M${139 - i * 3} ${y} q8 5 15 0`} fill="none" stroke="var(--bone-edge)" strokeWidth="2.2" strokeLinecap="round" />
+          <path d={archSuper} fill="none" stroke="var(--muscle-edge)" strokeWidth="2.8" strokeLinecap="round" />
+          <path d={archDeep} fill="none" stroke="var(--muscle-edge)" strokeWidth="2.4" strokeLinecap="round" opacity="0.5" strokeDasharray="5 3.5" />
+
+          {pulleys.map((b, i) => {
+            const c = p(fingerX(b.y), b.y);
+            return (
+              <line
+                key={i}
+                x1={c.x - (b.w * HAND_K) / 2}
+                y1={c.y}
+                x2={c.x + (b.w * HAND_K) / 2}
+                y2={c.y}
+                stroke="var(--brand-accent)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            );
+          })}
+
+          {notes.map((n, i) => (
+            <g key={i}>
+              <line x1={196} y1={n.y - 3} x2={n.at.x} y2={n.at.y} stroke="currentColor" strokeWidth="0.7" opacity="0.45" />
+              <circle cx={n.at.x} cy={n.at.y} r="1.6" fill="currentColor" opacity="0.6" />
+              <text x={202} y={n.y} fontSize="8.5" fill="currentColor" textAnchor="start" {...LABEL}>
+                {n.text}
+              </text>
+            </g>
           ))}
-          <text x={192} y={150} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {isAr ? 'وتر وبكرات' : 'tendon and pulleys'}
-          </text>
         </svg>
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
-          ? 'الأقواس تعطي اليد شكلها المنحني، والأوتار تمر عبر بكرات تثبتها قريبًا من العظام. الشكل توضيحي وليس قياسًا.'
-          : 'The arches give the hand its curved shape, and the tendons run through pulleys that hold them close to the bones. The figure is illustrative, not a measurement.'}
+          ? 'قوسا الرسغ والمشط يُبقيان راحة اليد منحنية حتى تلتف الأصابع حول الشيء، وبكرات الأوتار تثبت الأوتار قريبة من العظام حتى تسحب على طول الإصبع بدل أن تنحرف عنها. الشرايين والبكرات مرسومة إسقاطًا على العظام من الناحية الراحية، والشكل توضيحي وليس قياسًا.'
+          : 'The carpal and metacarpal arches keep the palm curved so the fingers can wrap around an object, and the flexor pulleys hold the tendons against the bones so they pull along the finger instead of bowing away from it. The arteries and pulleys are drawn projected onto the bones from the palmar side; the figure is illustrative, not a measurement.'}
       </figcaption>
     </figure>
   );
@@ -312,75 +305,95 @@ export function HandArchesDiagram({isAr}: DiagramProps) {
 
 /* ==================================================================== hip ==== */
 
-/** Single-leg stance: the abductor force against body weight, and the pelvis when it fails. */
+/** Single-leg stance on a traced pelvis and femur: the abductors against body weight,
+ *  and the pelvis when they fail. Pelvis units: 1000 across the iliac wings, origin at
+ *  the top of the sacrum. Femur units: 1000 from head to condyles, origin at the head. */
+const PEL_K = 0.1;
+const PEL_X = 150;
+const PEL_Y = 10;
+const FEM_K = 0.171;
+const ACET = {left: {x: -205, y: 468}, right: {x: 205, y: 468}};
+const HEAD_OFF = {x: -85, y: -10};
+const TROCH = {x: 130, y: -25};
+
 export function HipAbductorDiagram({isAr}: DiagramProps) {
   const [force, setForce] = useState(2);
-  const drop = Math.max(0, 3 - force) * 7;
-  const stanceHip = {x: 174, y: 158};
-  const swingHip = {x: 126, y: 158 + drop};
-  const crest = {x: 196, y: 88};
-  const troch = {x: 190, y: 172};
-  const weight = 146;
-  const knee = {x: 184, y: 238};
+  const tilt = Math.max(0, 3 - force) * 4.5;
+  const pelvisPt = (p: Pt): Pt => ({x: PEL_X + p.x * PEL_K, y: PEL_Y + p.y * PEL_K});
+  const acet = {left: pelvisPt(ACET.left), right: pelvisPt(ACET.right)};
+  const stanceHip = acet.right;
+  const swingHip = acet.left;
+  const troch = {x: stanceHip.x + TROCH.x * FEM_K, y: stanceHip.y + TROCH.y * FEM_K};
+  const weight = 140;
 
-  const femur = (hip: Pt, kneePoint: Pt) => (
-    <g>
-      <circle cx={hip.x} cy={hip.y} r="7" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.2" />
-      <path
-        d={`M${hip.x + 4} ${hip.y - 6} C${hip.x + 15} ${hip.y + 1} ${hip.x + 19} ${hip.y + 10} ${hip.x + 20} ${hip.y + 24} L${kneePoint.x + 11} ${kneePoint.y - 8} C${kneePoint.x + 12} ${kneePoint.y + 2} ${kneePoint.x + 6} ${kneePoint.y + 6} ${kneePoint.x} ${kneePoint.y + 6} C${kneePoint.x - 6} ${kneePoint.y + 6} ${kneePoint.x - 12} ${kneePoint.y + 2} ${kneePoint.x - 11} ${kneePoint.y - 8} L${hip.x + 2} ${hip.y + 26} C${hip.x - 1} ${hip.y + 15} ${hip.x - 3} ${hip.y + 4} ${hip.x - 6} ${hip.y - 2} Z`}
-        fill="var(--bone-fill)"
-        stroke="var(--bone-edge)"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      <ellipse cx={hip.x + 15} cy={hip.y + 13} rx="7.5" ry="9" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.1" />
+  const femur = (hip: Pt, mirror: boolean) => (
+    <g transform={`rotate(${mirror ? 7 : -7} ${hip.x} ${hip.y}) translate(${hip.x} ${hip.y}) scale(${mirror ? -FEM_K : FEM_K} ${FEM_K}) translate(${-HEAD_OFF.x} ${-HEAD_OFF.y})`}>
+      <path d={FEMUR_FRONT} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth={4.6} strokeLinejoin="round" />
     </g>
   );
+
+  const crest: Pt[] = [pelvisPt({x: 236, y: 66}), pelvisPt({x: 320, y: 46}), pelvisPt({x: 404, y: 78}), pelvisPt({x: 452, y: 142})];
+  const belly = smoothPath([
+    crest[0],
+    crest[1],
+    crest[2],
+    crest[3],
+    {x: troch.x + 20, y: troch.y - 8},
+    {x: troch.x + 4, y: troch.y + 2},
+    {x: troch.x - 2, y: troch.y - 6},
+    {x: (crest[1].x + troch.x) / 2 + 2, y: (crest[1].y + troch.y) / 2 + 2},
+  ]) + 'Z';
 
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
         <svg viewBox="0 0 300 258" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
           <Defs id="hip" />
-          <g transform={`translate(0 ${drop * 0.35})`}>
-            <PelvisRing />
+
+          {femur(stanceHip, false)}
+
+          <g transform={`rotate(${-tilt} ${stanceHip.x} ${stanceHip.y})`}>
+            <g transform={`translate(${PEL_X} ${PEL_Y}) scale(${PEL_K})`}>
+              <path d={PELVIS_FRONT} fillRule="evenodd" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth={4.6} strokeLinejoin="round" />
+            </g>
+            {femur(swingHip, true)}
           </g>
 
-          {femur(swingHip, {x: swingHip.x - 6, y: swingHip.y + 74})}
-          {femur(stanceHip, knee)}
-
-          <Belly from={[crest.x + 6, crest.y + 8]} to={[troch.x - 2, troch.y - 8]} width={26} gold={force < 2} bulge={5} />
-          <text x={crest.x + 8} y={crest.y - 2} fontSize="9" fill="currentColor" {...LABEL}>
+          <path d={belly} fill={force < 2 ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'} stroke={force < 2 ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="1" opacity="0.92" />
+          <path d={`M${troch.x - 1} ${troch.y - 7} L${troch.x} ${troch.y + 1}`} stroke={force < 2 ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="2.6" strokeLinecap="round" />
+          <text x={crest[0].x - 10} y={10} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'المُبعِدات' : 'abductors'}
           </text>
 
-          <line x1={weight} y1={40} x2={weight} y2={214} stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.6" markerEnd="url(#hip-arrow)" />
-          <text x={weight - 6} y={34} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
+          <line x1={weight} y1={22} x2={weight} y2={214} stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.6" markerEnd="url(#hip-arrow)" />
+          <text x={weight - 5} y={46} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'وزن الجسم' : 'body weight'}
           </text>
 
-          <line x1={stanceHip.x} y1={214} x2={weight} y2={214} stroke="currentColor" strokeWidth="1.4" opacity="0.75" />
-          <line x1={stanceHip.x} y1={222} x2={troch.x} y2={222} stroke="var(--brand-accent)" strokeWidth="1.4" opacity="0.85" />
-          <text x={stanceHip.x + 14} y={198} fontSize="8.5" fill="currentColor" opacity="0.8" {...LABEL}>
+          <line x1={stanceHip.x} y1={stanceHip.y} x2={stanceHip.x} y2={112} stroke="currentColor" strokeWidth="0.7" strokeDasharray="2 2" opacity="0.45" />
+          <line x1={troch.x} y1={troch.y} x2={troch.x} y2={112} stroke="var(--brand-accent)" strokeWidth="0.7" strokeDasharray="2 2" opacity="0.5" />
+          <line x1={stanceHip.x} y1={96} x2={weight} y2={96} stroke="currentColor" strokeWidth="1.4" opacity="0.75" />
+          <line x1={stanceHip.x} y1={104} x2={troch.x} y2={104} stroke="var(--brand-accent)" strokeWidth="1.4" opacity="0.85" />
+          <text x={weight - 4} y={92} textAnchor="end" fontSize="8.5" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? 'ذراع الوزن' : 'weight arm'}
           </text>
-          <text x={stanceHip.x + 14} y={214} fontSize="8.5" fill="var(--brand-accent)" {...LABEL}>
+          <text x={troch.x + 6} y={92} fontSize="8.5" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? 'ذراع المُبعِدات' : 'abductor arm'}
           </text>
 
-          <text x={22} y={34} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+          <text x={16} y={30} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? `قوة المُبعِدات ×${force}` : `abductor force x${force}`}
           </text>
-          <text x={22} y={52} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {drop > 4 ? (isAr ? 'الحوض: هبوط' : 'pelvis: dropping') : isAr ? 'الحوض: مستوٍ' : 'pelvis: level'}
+          <text x={16} y={48} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {tilt > 1 ? (isAr ? 'الحوض: هبوط' : 'pelvis: dropping') : isAr ? 'الحوض: مستوٍ' : 'pelvis: level'}
           </text>
         </svg>
         <Slider isAr={isAr} label={isAr ? 'قوة المُبعِدات' : 'Abductor force'} min={1} max={3} value={force} onChange={setForce} />
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
-          ? 'ذراع الوزن أطول من ذراع المُبعِدات، فتحتاج المُبعِدات قوة أكبر من وزن الجسم فوق الورك لتُبقي الحوض أفقيًا. الأرقام على الرسم نسبية.'
-          : 'The weight arm is longer than the abductor arm, so the abductors must produce more than the body weight above the hip to keep the pelvis level. The figures on the drawing are relative, not measured.'}
+          ? 'ذراع الوزن أطول من ذراع المُبعِدات، فتحتاج المُبعِدات قوة أكبر من وزن الجسم فوق الورك لتُبقي الحوض أفقيًا. لو ضعفت، هبط جانب الحوض في الجهة الأخرى. الأرقام على الرسم نسبية.'
+          : 'The weight arm is longer than the abductor arm, so the abductors must produce more than the body weight above the hip to keep the pelvis level. If they fail, the pelvis drops on the other side. The figures on the drawing are relative, not measured.'}
       </figcaption>
     </figure>
   );
