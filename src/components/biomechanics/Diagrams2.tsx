@@ -297,7 +297,7 @@ export function HandArchesDiagram({isAr}: DiagramProps) {
           <Defs id="hand" />
           <g transform={`translate(${HAND_OX} ${HAND_OY}) scale(${HAND_K})`}>
             {HAND_DORSAL.filter((b) => b.name !== 'radius' && b.name !== 'ulna').map((b) => (
-              <path key={b.name} d={b.d} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="7" strokeLinejoin="round" />
+              <path key={b.name} d={b.d} fill={CARPALS.has(b.name) ? 'var(--bone-fill-muted)' : 'var(--bone-fill)'} stroke="var(--bone-edge)" strokeWidth={CARPALS.has(b.name) ? 9 : 7} strokeLinejoin="round" />
             ))}
           </g>
 
@@ -369,17 +369,22 @@ export function HipAbductorDiagram({isAr}: DiagramProps) {
     </g>
   );
 
-  const crest: Pt[] = [pelvisPt({x: 236, y: 66}), pelvisPt({x: 320, y: 46}), pelvisPt({x: 404, y: 78}), pelvisPt({x: 452, y: 142})];
-  const belly = smoothPath([
-    crest[0],
-    crest[1],
-    crest[2],
-    crest[3],
-    {x: troch.x + 20, y: troch.y - 8},
-    {x: troch.x + 4, y: troch.y + 2},
-    {x: troch.x - 2, y: troch.y - 6},
-    {x: (crest[1].x + troch.x) / 2 + 2, y: (crest[1].y + troch.y) / 2 + 2},
-  ]) + 'Z';
+  const rot = (p: Pt): Pt => {
+    const a = (-tilt * Math.PI) / 180;
+    const dx = p.x - stanceHip.x;
+    const dy = p.y - stanceHip.y;
+    return {x: stanceHip.x + dx * Math.cos(a) - dy * Math.sin(a), y: stanceHip.y + dx * Math.sin(a) + dy * Math.cos(a)};
+  };
+  // Gluteus medius: fibres leave the outer surface of the ilium below the crest and
+  // converge on one tendon at the greater trochanter, so the fan narrows toward the femur.
+  const origins: Pt[] = [
+    {x: 205, y: 86}, {x: 255, y: 62}, {x: 315, y: 48}, {x: 380, y: 58}, {x: 432, y: 94}, {x: 462, y: 150},
+  ].map((p) => rot(pelvisPt(p)));
+  const tendon: Pt = {x: troch.x + 4, y: troch.y - 2};
+  const fan = `M${origins[0].x} ${origins[0].y} ` +
+    origins.slice(1).map((p) => `L${p.x} ${p.y}`).join(' ') +
+    ` L${tendon.x + 1.6} ${tendon.y - 1} L${tendon.x - 1.6} ${tendon.y - 1} Z`;
+  const fibreColor = force < 2 ? 'var(--brand-accent)' : 'var(--muscle-edge)';
 
   return (
     <figure className="my-8">
@@ -387,18 +392,20 @@ export function HipAbductorDiagram({isAr}: DiagramProps) {
         <svg viewBox="0 0 300 258" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
           <Defs id="hip" />
 
-          {femur(stanceHip, false)}
-
           <g transform={`rotate(${-tilt} ${stanceHip.x} ${stanceHip.y})`}>
             <g transform={`translate(${PEL_X} ${PEL_Y}) scale(${PEL_K})`}>
               <path d={PELVIS_FRONT} fillRule="evenodd" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth={4.6} strokeLinejoin="round" />
             </g>
             {femur(swingHip, true)}
           </g>
+          {femur(stanceHip, false)}
 
-          <path d={belly} fill={force < 2 ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'} stroke={force < 2 ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="1" opacity="0.92" />
-          <path d={`M${troch.x - 1} ${troch.y - 7} L${troch.x} ${troch.y + 1}`} stroke={force < 2 ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="2.6" strokeLinecap="round" />
-          <text x={crest[0].x - 10} y={10} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
+          <path d={fan} fill={force < 2 ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'} stroke={fibreColor} strokeWidth="0.8" strokeLinejoin="round" opacity="0.9" />
+          {origins.slice(1, -1).map((p, i) => (
+            <line key={i} x1={p.x} y1={p.y} x2={tendon.x} y2={tendon.y} stroke={fibreColor} strokeWidth="0.5" opacity="0.55" />
+          ))}
+          <path d={`M${tendon.x} ${tendon.y} L${troch.x - 1} ${troch.y + 5}`} stroke={fibreColor} strokeWidth="2.2" strokeLinecap="round" />
+          <text x={origins[0].x - 10} y={10} textAnchor="end" fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'المُبعِدات' : 'abductors'}
           </text>
 
@@ -550,6 +557,8 @@ function VertebraShape({v, fill = 'var(--bone-fill)', opacity = 1}: {v: Vertebra
 }
 
 /** A lateral skull, face to the right. */
+const CARPALS = new Set(['scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate']);
+
 const SKULL_K = 0.0365;
 
 function Skull({x, y}: Pt) {
