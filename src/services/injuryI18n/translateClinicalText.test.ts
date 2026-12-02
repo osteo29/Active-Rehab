@@ -38,3 +38,22 @@ describe('red flag phrases', () => {
     expect(translateClinicalText('Unmapped phrase', 'redFlags', 'ar')).toBe('Unmapped phrase');
   });
 });
+
+describe('template caution and marker coverage', () => {
+  it('translates the most repeated template lines', async () => {
+    const {translateClinicalText} = await import('./translateClinicalText');
+    const samples: Array<[string, 'cautions' | 'markers']> = [
+      ['Avoid aggravating movements', 'cautions'],
+      ['Monitor 24h pain response', 'cautions'],
+      ['10% weekly load increase rule', 'cautions'],
+      ['Return to full daily activities', 'cautions'],
+      ['Ready for progressive loading', 'markers'],
+      ['Full pain-free ROM', 'markers'],
+      ['Normal gait', 'markers'],
+      ['Surgeon clearance', 'markers'],
+    ];
+    for (const [text, kind] of samples) {
+      expect(/[\u0600-\u06FF]/.test(translateClinicalText(text, kind, 'ar'))).toBe(true);
+    }
+  });
+});
