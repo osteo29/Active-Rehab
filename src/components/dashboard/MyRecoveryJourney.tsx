@@ -1,3 +1,4 @@
+import PainTrendChart from './PainTrendChart';
 import {downloadRecoveryCsv} from '../../services/recoveryCsv';
 import {memo, useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -488,6 +489,10 @@ export const MyRecoveryJourney = memo(function MyRecoveryJourney({
                 {isAr ? `تأكيد تسجيل الألم (${sliderPain}/10)` : `Save Pain Reading (${sliderPain}/10)`}
               </button>
             )}
+
+            <div className="text-ink">
+              <PainTrendChart history={activeJourney.painHistory} isAr={isAr} />
+            </div>
 
             {/* Safe loading clinical advice */}
             <div className="mt-4 rounded-xl border border-amber-200/70 bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-200">
