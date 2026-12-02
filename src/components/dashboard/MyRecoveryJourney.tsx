@@ -1,5 +1,5 @@
 import PainTrendChart from './PainTrendChart';
-import {downloadRecoveryCsv} from '../../services/recoveryCsv';
+import {buildClinicianSummary, downloadRecoveryCsv} from '../../services/recoveryCsv';
 import {memo, useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {
@@ -77,6 +77,7 @@ export const MyRecoveryJourney = memo(function MyRecoveryJourney({
   const [newNoteText, setNewNoteText] = useState('');
   const [sliderPain, setSliderPain] = useState<number>(activeJourney?.painLevel ?? 4);
   const [isLoggingPain, setIsLoggingPain] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setSliderPain(activeJourney?.painLevel ?? 4);
@@ -228,6 +229,9 @@ export const MyRecoveryJourney = memo(function MyRecoveryJourney({
 
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => {try {downloadRecoveryCsv(activeJourney,lang);setExportError('')}catch {setExportError(isAr ? 'تعذر التنزيل. حاول مرة أخرى.' : 'Download failed. Please try again.')}}} className="rounded-xl border border-line px-3.5 py-2 text-xs font-bold text-ink-soft dark:text-ink-soft">{isAr ? 'تنزيل السجل CSV' : 'Download log CSV'}</button>
+          <button type="button" onClick={async () => {try {await navigator.clipboard.writeText(buildClinicianSummary(activeJourney,lang));setExportError('');setCopied(true);window.setTimeout(() => setCopied(false), 2500)} catch {setExportError(isAr ? 'تعذر النسخ. حاول مرة أخرى.' : 'Copy failed. Please try again.')}}} className="rounded-xl border border-line bg-paper-deep/40 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:border-line dark:border-line dark:bg-white/5 dark:text-ink-soft">
+            {copied ? (isAr ? 'تم النسخ' : 'Copied') : (isAr ? 'انسخ ملخصًا لمعالجي' : 'Copy summary for my clinician')}
+          </button>
           <Link
             to={navigationPaths.injuryDetail(lang, activeJourney.injurySlug)}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper-deep/40 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:border-line dark:border-line dark:bg-white/5 dark:text-ink-soft"
