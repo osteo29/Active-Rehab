@@ -53,6 +53,7 @@
     --muscle-hi: rgba(255, 255, 255, 0.34);
     --muscle-lo: rgba(60, 20, 10, 0.3);
     --tendon-fill: #e8dcc6;
+    --paper-halo: rgba(252, 250, 245, 0.9);
   }
 
   html {
@@ -153,6 +154,7 @@
     --muscle-hi: rgba(255, 255, 255, 0.12);
     --muscle-lo: rgba(0, 0, 0, 0.4);
     --tendon-fill: #6f6552;
+    --paper-halo: rgba(16, 14, 10, 0.88);
   }
 
   .dark body {

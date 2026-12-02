@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {FEMUR, FOREARM, HUMERUS, PATELLA, TIBIA} from './anatomy';
+import {FEMUR, HUMERUS, PATELLA, RADIUS, TIBIA, ULNA} from './anatomy';
 
 type DiagramProps = {isAr: boolean};
 type Pt = {x: number; y: number};
@@ -265,12 +265,24 @@ function perpendicularFoot(point: Pt, a: Pt, b: Pt): Pt {
   return {x: a.x + t * dx, y: a.y + t * dy};
 }
 
+/** A label sitting on the paper, not on the drawing: the halo keeps it legible if a leader crosses art. */
+const LABEL = {
+  stroke: 'var(--paper-halo)',
+  strokeWidth: 2.4,
+  paintOrder: 'stroke' as const,
+  strokeLinejoin: 'round' as const,
+};
+
+/** Right scapula, anterior view: a triangular plate with a spine, acromion, coracoid and glenoid. */
 const SCAPULA =
-  'M150 132 C140 142 130 154 122 168 C114 184 108 202 104 216 C100 228 90 238 78 240 C64 242 52 230 46 210 C40 188 40 154 46 126 C52 98 64 76 80 66 C94 58 110 60 122 72 C130 82 136 96 141 112 C144 121 147 127 150 132 Z';
-const ACROMION = 'M122 72 C134 60 154 56 170 62 C180 66 180 76 170 78 C156 81 142 88 134 98 C128 106 122 104 121 96 C120 88 120 78 122 72 Z';
-const CORACOID = 'M128 100 C135 106 139 114 136 120 C133 126 126 125 124 119 C122 112 124 105 128 100 Z';
+  'M146 131 C139 139 132 148 127 157 L104 184 C101 187 99 186 99 182 L100 118 C100 110 105 104 113 103 L120 103 C130 104 136 108 140 117 C143 122 145 127 146 131 Z';
+/** The spine of the scapula: the ridge that runs out to the acromion. */
+const SCAPULA_SPINE = 'M100 116 C110 112 124 112 137 116 L136 124 C124 120 111 120 100 124 Z';
+const ACROMION =
+  'M136 115 C146 105 160 99 173 104 C181 108 180 117 171 117 C159 118 146 122 139 127 C135 123 134 118 136 115 Z';
+const CORACOID = 'M125 119 C132 121 136 127 134 133 C132 138 125 137 123 132 C121 127 122 121 125 119 Z';
 /** Gray's plates draw the long bones slender; widen the shaft so it reads at figure size. */
-const HUMERUS_WIDEN = 1;
+const HUMERUS_WIDEN = 1.3;
 
 /**
  * Coronal abduction at three angles, on the humerus and scapula from Gray's
@@ -280,41 +292,48 @@ const HUMERUS_WIDEN = 1;
 export function ShoulderAbductionDiagram({isAr}: DiagramProps) {
   const [angle, setAngle] = useState(60);
   const joint = {x: 150, y: 128};
-  const armLength = 132;
+  const armLength = 150;
   const s = armLength / 1000;
-  const deltoidA = {x: 119, y: 96};
-  const deltoidB = {x: 164, y: 98};
+  const acromionEdge = {x: 174, y: 109};
+  const anteriorOrigin = {x: 140, y: 123};
+  const posteriorOrigin = {x: 120, y: 121};
   const tuberosity = placeJoint(joint, -angle, armLength, {x: 40 * HUMERUS_WIDEN, y: 421});
-  const foot = perpendicularFoot(joint, deltoidB, tuberosity);
-  const lever = perpendicularDistance(joint, deltoidB, tuberosity);
-  const mid = {x: (joint.x + foot.x) / 2, y: (joint.y + foot.y) / 2};
-  const labelSide = mid.x > joint.x ? 1 : -1;
+  const foot = perpendicularFoot(joint, acromionEdge, tuberosity);
+  const lever = perpendicularDistance(joint, acromionEdge, tuberosity);
   const arcRadius = 46;
+
+  // Leaders run from a fixed label column on the left into clear space, so no
+  // label can land on the bone, the muscle or another label at any angle.
+  const leaderMoment = {x: 76, y: 39};
+  const leaderJoint = {x: 76, y: 56};
+  const leaderAcromion = {x: 70, y: 73};
 
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="16 28 296 254" role="img" aria-label={isAr ? 'ذراع عزم الدالية الوسطى في البسط الجانبي' : 'Middle deltoid moment arm in coronal abduction'} className="mx-auto w-full max-w-md">
+        <svg viewBox="2 22 322 272" role="img" aria-label={isAr ? 'ذراع عزم الدالية الوسطى في البسط الجانبي' : 'Middle deltoid moment arm in coronal abduction'} className="mx-auto w-full max-w-md">
           <BoneDefs id="shoulder" />
-          <g transform="translate(150 132) scale(0.62) translate(-150 -132)">
+          <g>
             <path d={SCAPULA} fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
             <path d={SCAPULA} fill="url(#shoulder-bone)" opacity="0.85" />
-            <path d="M84 68 C106 74 126 82 146 92" fill="none" stroke="var(--bone-edge)" strokeWidth="1" opacity="0.45" />
-            <path d={ACROMION} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d={SCAPULA_SPINE} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="0.9" strokeLinejoin="round" />
+            <ellipse cx="146" cy="132" rx="5.5" ry="10.5" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.1" transform="rotate(-22 146 132)" />
             <path d={CORACOID} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.1" strokeLinejoin="round" />
-            <ellipse cx="147" cy="128" rx="6.5" ry="11" fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.1" transform="rotate(-20 147 128)" />
           </g>
 
           <Bone d={HUMERUS} transform={`translate(${joint.x} ${joint.y}) rotate(${-angle}) scale(${s * HUMERUS_WIDEN} ${s})`} gradient="shoulder-bone" />
 
           <g>
-            <path d={fanPath(deltoidA, deltoidB, tuberosity, 22, joint)} fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.1" opacity="0.92" />
-            <path d={tendonPath(deltoidB, tuberosity, 0.16, 5)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
-            <path d={tendonPath(tuberosity, deltoidB, 0.14, 3.2)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
+            <path d={fanPath(posteriorOrigin, {x: 130, y: 126}, tuberosity, 9, joint)} fill="var(--muscle-fill)" stroke="var(--muscle-edge)" strokeWidth="1" opacity="0.95" />
+            <path d={fanPath({x: 160, y: 101}, acromionEdge, tuberosity, 15, joint)} fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.1" opacity="0.9" />
+            <path d={fanPath({x: 160, y: 101}, acromionEdge, tuberosity, 15, joint)} fill="url(#shoulder-muscle)" />
+            <path d={fanPath(anteriorOrigin, {x: 150, y: 131}, tuberosity, 8, joint)} fill="var(--muscle-fill)" stroke="var(--muscle-edge)" strokeWidth="1" opacity="0.95" />
+            <path d={ACROMION} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" strokeLinejoin="round" />
+            <path d={tendonPath(tuberosity, acromionEdge, 0.13, 4.6)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
           </g>
 
-          <line x1={deltoidB.x} y1={deltoidB.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="5 3" opacity="0.8" />
-          <line x1={joint.x} y1={joint.y} x2={foot.x} y2={foot.y} stroke="currentColor" strokeWidth="1.7" strokeDasharray="4 3" opacity="0.7" />
+          <line x1={acromionEdge.x} y1={acromionEdge.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="5 3" opacity="0.75" />
+          <line x1={joint.x} y1={joint.y} x2={foot.x} y2={foot.y} stroke="currentColor" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.65" />
           <circle cx={joint.x} cy={joint.y} r="3.2" fill="currentColor" />
           <circle cx={foot.x} cy={foot.y} r="2.5" fill="var(--brand-accent)" />
           <circle cx={tuberosity.x} cy={tuberosity.y} r="2.4" fill="currentColor" opacity="0.75" />
@@ -328,16 +347,22 @@ export function ShoulderAbductionDiagram({isAr}: DiagramProps) {
             opacity="0.4"
           />
 
-          <text x={deltoidB.x + 4} y={deltoidB.y - 8} fontSize="9" fill="currentColor" opacity="0.8">
-            {isAr ? 'الأخرمية' : 'acromion'}
-          </text>
-          <text x={joint.x - 9} y={joint.y + 17} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.7">
-            {isAr ? 'مركز المفصل' : 'joint centre'}
-          </text>
-          <text x={foot.x + 6} y={foot.y + 14} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize="9" fill="currentColor" opacity="0.85">
+          <g strokeLinecap="round">
+            <line x1={leaderMoment.x} y1={leaderMoment.y} x2={foot.x} y2={foot.y} stroke="var(--brand-accent)" strokeWidth="0.7" strokeDasharray="2 2.5" opacity="0.55" />
+            <line x1={leaderJoint.x} y1={leaderJoint.y} x2={joint.x} y2={joint.y} stroke="currentColor" strokeWidth="0.7" opacity="0.35" />
+            <line x1={leaderAcromion.x} y1={leaderAcromion.y} x2={acromionEdge.x} y2={acromionEdge.y} stroke="currentColor" strokeWidth="0.7" opacity="0.35" />
+          </g>
+
+          <text x={14} y={42} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? `ذراع القوة ${lever.toFixed(0)}` : `moment arm ${lever.toFixed(0)}`}
           </text>
-          <text x={164} y={276} textAnchor="middle" fontSize="10.5" fill="currentColor" opacity="0.8">
+          <text x={14} y={59} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'مركز المفصل' : 'joint centre'}
+          </text>
+          <text x={14} y={76} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'الأخرمية' : 'acromion'}
+          </text>
+          <text x={14} y={268} fontSize="10.5" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? `بسط ${angle}°` : `abduction ${angle}°`}
           </text>
         </svg>
@@ -504,7 +529,8 @@ export function ElbowCarryDiagram({isAr}: DiagramProps) {
             <svg viewBox="108 4 102 222" role="img" aria-label={isAr ? 'الزاوية الحاملة للكوع' : 'The carrying angle of the elbow'} className="mx-auto w-full max-w-md">
               <BoneDefs id="elbow" />
               <Bone d={HUMERUS} transform={`translate(${shoulder.x} ${shoulder.y}) scale(${(upperLength * HUMERUS_WIDEN) / 1000} ${upperLength / 1000})`} gradient="elbow-bone" />
-              <Bone d={FOREARM} transform={`translate(${elbow.x} ${elbow.y}) rotate(${-carryAngle}) scale(${foreLength / 1000})`} gradient="elbow-bone" />
+              <Bone d={ULNA} transform={`translate(${elbow.x} ${elbow.y}) rotate(${-carryAngle}) scale(${foreLength / 1000})`} gradient="elbow-bone" />
+              <Bone d={RADIUS} transform={`translate(${elbow.x} ${elbow.y}) rotate(${-carryAngle}) scale(${foreLength / 1000})`} gradient="elbow-bone" />
 
               {/* humeral axis against the forearm axis */}
               <line x1={elbow.x} y1={elbow.y} x2={elbow.x} y2={elbow.y + arcRadius} stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.5" />
@@ -514,7 +540,7 @@ export function ElbowCarryDiagram({isAr}: DiagramProps) {
                 stroke="var(--brand-accent-fill)"
                 strokeWidth="2"
               />
-              <circle cx={elbow.x} cy={elbow.y} r="3.4" fill="currentColor" />
+              <circle cx={elbow.x} cy={elbow.y} r="2.4" fill="currentColor" />
 
               <text x={shoulder.x + 12} y={shoulder.y + 12} fontSize="4.4" fill="currentColor" opacity="0.75">
                 {isAr ? 'الكتف' : 'shoulder'}

@@ -11,11 +11,21 @@ import {
   RollGlideDiagram,
   ShoulderAbductionDiagram,
 } from '../components/biomechanics/Diagrams';
+import {
+  BalanceDiagram,
+  FootRockerDiagram,
+  HandArchesDiagram,
+  HipAbductorDiagram,
+  LoadToleranceDiagram,
+  LumbarMomentDiagram,
+  SijForceDiagram,
+  SpineCurveDiagram,
+} from '../components/biomechanics/Diagrams2';
 import JointModel from '../components/biomechanics/JointModel';
 import RelatedContent from '../components/biomechanics/RelatedContent';
 import SourceReferences from '../components/biomechanics/SourceReferences';
 import LeverLab from '../components/biomechanics/LeverLab';
-import {biomechanicsTopics, getBiomechanicsTopic} from '../services/biomechanics/topics';
+import {getBiomechanicsTopic, lessonsInTrack} from '../services/biomechanics/topics';
 import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs} from '../utils/langUrlHelper';
 
@@ -26,6 +36,14 @@ const DIAGRAMS = {
   shoulderAbduction: ShoulderAbductionDiagram,
   kneeExtensor: KneeExtensorDiagram,
   elbowCarry: ElbowCarryDiagram,
+  loadTolerance: LoadToleranceDiagram,
+  balance: BalanceDiagram,
+  handArches: HandArchesDiagram,
+  hipAbductor: HipAbductorDiagram,
+  footRocker: FootRockerDiagram,
+  spineCurve: SpineCurveDiagram,
+  lumbarMoment: LumbarMomentDiagram,
+  sijForce: SijForceDiagram,
 };
 
 export default function BiomechanicsTopicPage() {
@@ -36,8 +54,13 @@ export default function BiomechanicsTopicPage() {
 
   if (!topic) return <Navigate to={`/${lang}/biomechanics`} replace />;
 
-  const index = biomechanicsTopics.findIndex((item) => item.slug === topic.slug);
-  const next = biomechanicsTopics[index + 1] ?? null;
+  const track = lessonsInTrack(topic.track);
+  const index = track.findIndex((item) => item.slug === topic.slug);
+  const previous = index > 0 ? track[index - 1] : null;
+  const next = index >= 0 && index < track.length - 1 ? track[index + 1] : null;
+  const trackName = topic.track === 'foundations'
+    ? (isAr ? 'المسار التأسيسي' : 'Foundations track')
+    : (isAr ? 'المسار الإقليمي' : 'Regional track');
 
   return (
     <>
@@ -64,6 +87,13 @@ export default function BiomechanicsTopicPage() {
           </Link>
 
           <header className="mt-6 space-y-4 border-b border-line pb-8">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+              <span>{trackName}</span>
+              <span aria-hidden>&middot;</span>
+              <span className="text-gold-ink">
+                {isAr ? `الدرس ${index + 1} من ${track.length}` : `Lesson ${index + 1} of ${track.length}`}
+              </span>
+            </div>
             <h1 className="display text-3xl font-black leading-tight text-ink sm:text-5xl">{topic.title[lang]}</h1>
             <p className="text-lg leading-9 text-ink-soft">{topic.summary[lang]}</p>
           </header>
@@ -95,13 +125,26 @@ export default function BiomechanicsTopicPage() {
                 ? 'المفاهيم مبنية على مبادئ الكينيزيولوجيا المعتمدة (Neumann, Kinesiology of the Musculoskeletal System) وأُعيدت صياغتها هنا بكلماتنا. الرسوم من إعداد الموقع، وليست منقولة من أي كتاب.'
                 : 'The concepts follow standard kinesiology teaching (Neumann, Kinesiology of the Musculoskeletal System) and are rewritten here in our own words. Every diagram is drawn by us, not reproduced from any book.'}
             </p>
-            {next ? (
-              <Link to={`/${lang}/biomechanics/${next.slug}`} className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-white/70 px-5 py-4 transition hover:border-ink/30">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft">{isAr ? 'الدرس التالي' : 'Next lesson'}</span>
-                <span className="text-base font-black text-ink">{next.title[lang]}</span>
-                <ArrowRight className="h-4 w-4 text-ink transition group-hover:translate-x-1 rtl:rotate-180" />
-              </Link>
-            ) : null}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {previous ? (
+                <Link to={`/${lang}/biomechanics/${previous.slug}`} className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-white/70 px-5 py-4 transition hover:border-ink/30">
+                  <ArrowLeft className="h-4 w-4 text-ink-soft transition group-hover:-translate-x-1 rtl:rotate-180" />
+                  <span className="space-y-1">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">{isAr ? 'الدرس السابق' : 'Previous lesson'}</span>
+                    <span className="block text-sm font-black text-ink">{previous.title[lang]}</span>
+                  </span>
+                </Link>
+              ) : null}
+              {next ? (
+                <Link to={`/${lang}/biomechanics/${next.slug}`} className="group inline-flex items-center justify-between gap-3 rounded-2xl border border-line bg-white/70 px-5 py-4 transition hover:border-ink/30 sm:col-start-2">
+                  <span className="space-y-1">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">{isAr ? 'الدرس التالي' : 'Next lesson'}</span>
+                    <span className="block text-sm font-black text-ink">{next.title[lang]}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-ink transition group-hover:translate-x-1 rtl:rotate-180" />
+                </Link>
+              ) : null}
+            </div>
           </footer>
         </article>
       </PageLayout>

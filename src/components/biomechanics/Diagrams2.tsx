@@ -1,0 +1,428 @@
+import {useState} from 'react';
+
+type DiagramProps = {isAr: boolean};
+type Pt = {x: number; y: number};
+
+const DEG = Math.PI / 180;
+const fmt = (p: Pt) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+const LABEL = {
+  stroke: 'var(--paper-halo)',
+  strokeWidth: 2.4,
+  paintOrder: 'stroke' as const,
+  strokeLinejoin: 'round' as const,
+};
+
+function Defs({id}: {id: string}) {
+  return (
+    <defs>
+      <linearGradient id={`${id}-bone`} x1="0.1" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stopColor="var(--bone-hi)" />
+        <stop offset="52%" stopColor="var(--bone-hi)" stopOpacity="0.06" />
+        <stop offset="100%" stopColor="var(--bone-lo)" />
+      </linearGradient>
+      <marker id={`${id}-arrow`} markerWidth="7" markerHeight="7" refX="5.6" refY="2.6" orient="auto">
+        <path d="M0,0 L6,2.6 L0,5.2 z" fill="currentColor" />
+      </marker>
+      <marker id={`${id}-arrow-gold`} markerWidth="7" markerHeight="7" refX="5.6" refY="2.6" orient="auto">
+        <path d="M0,0 L6,2.6 L0,5.2 z" fill="var(--brand-accent-fill)" />
+      </marker>
+    </defs>
+  );
+}
+
+function Slider({isAr, label, min, max, value, onChange}: {isAr: boolean; label: string; min: number; max: number; value: number; onChange: (v: number) => void}) {
+  return (
+    <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
+      {label}
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="mt-2 w-full accent-current"
+        aria-label={label}
+      />
+    </label>
+  );
+}
+
+/**
+ * A stress-strain curve: the toe region, the linear region, yield and failure,
+ * with the same tissue after progressive loading shown as a second curve.
+ */
+export function LoadToleranceDiagram({isAr}: DiagramProps) {
+  const x0 = 46;
+  const y0 = 190;
+  const w = 236;
+  const h = 132;
+  const curve = (k: number) =>
+    `M${x0} ${y0} C${x0 + 26 * k} ${y0 - 2} ${x0 + 44 * k} ${y0 - 26 * k} ${x0 + 88 * k} ${y0 - 70 * k} C${x0 + 122 * k} ${y0 - 104 * k} ${x0 + 150 * k} ${y0 - 118 * k} ${x0 + 186 * k} ${y0 - h * 0.94} C${x0 + 206 * k} ${y0 - h * 0.88} ${x0 + 216 * k} ${y0 - h * 0.6} ${x0 + 224 * k} ${y0 - h * 0.2}`;
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 232" role="img" aria-label={isAr ? 'منحنى الإجهاد والانفعال للنسيج الرخو' : 'Stress-strain curve of soft tissue'} className="mx-auto w-full max-w-md">
+          <Defs id="load" />
+          <line x1={x0} y1={y0} x2={x0 + w} y2={y0} stroke="currentColor" strokeWidth="1" opacity="0.5" markerEnd="url(#load-arrow)" />
+          <line x1={x0} y1={y0} x2={x0} y2={y0 - h - 8} stroke="currentColor" strokeWidth="1" opacity="0.5" markerEnd="url(#load-arrow)" />
+          <text x={x0 + w} y={y0 + 16} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? 'الانفعال (التشوه)' : 'strain (deformation)'}
+          </text>
+          <text x={x0 - 6} y={y0 - h - 4} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? 'الإجهاد' : 'stress'}
+          </text>
+
+          <path d={curve(1)} fill="none" stroke="currentColor" strokeWidth="2.1" opacity="0.85" />
+          <path d={curve(1.12)} fill="none" stroke="var(--brand-accent-fill)" strokeWidth="2.1" strokeDasharray="6 4" opacity="0.95" />
+
+          <line x1={x0 + 88} y1={y0} x2={x0 + 88} y2={y0 - 70} stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.35" />
+          <line x1={x0 + 186} y1={y0} x2={x0 + 186} y2={y0 - h * 0.94} stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.35" />
+          <circle cx={x0 + 186} cy={y0 - h * 0.94} r="2.6" fill="var(--brand-accent)" />
+
+          <text x={x0 + 20} y={y0 - 10} fontSize="8.5" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'منطقة الانثناء' : 'toe region'}
+          </text>
+          <text x={x0 + 96} y={y0 - 84} fontSize="8.5" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'خطي: الصلابة' : 'linear: stiffness'}
+          </text>
+          <text x={x0 + 190} y={y0 - h * 0.94 - 8} fontSize="8.5" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'الاستسلام' : 'yield'}
+          </text>
+          <text x={x0 + 196} y={y0 - 18} fontSize="8.5" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'الفشل' : 'failure'}
+          </text>
+          <text x={x0 + 4} y={y0 + 30} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'متقطع: بعد التحميل التدريجي' : 'dashed: after progressive loading'}
+          </text>
+        </svg>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'الرسم توضيحي للشكل العام للمنحنى فقط، وليس بيانات مقاسة. التحميل التدريجي يرفع المنحنى ولا يغيّر تسلسل مراحله.'
+          : 'The drawing shows the general shape of the curve only, not measured data. Progressive loading raises the curve; it does not change the order of its phases.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Centre of mass over the base of support, with the sway loop it makes while you stand. */
+export function BalanceDiagram({isAr}: DiagramProps) {
+  const [sway, setSway] = useState(6);
+  const cx = 150;
+  const floor = 196;
+  const com = {x: cx + sway, y: 96};
+  const cop = {x: cx + sway * 0.6, y: floor};
+  const loop: Pt[] = Array.from({length: 13}, (_, i) => {
+    const t = (i / 12) * Math.PI * 2;
+    return {x: cx + Math.cos(t) * sway * 1.6, y: 88 + Math.sin(t * 2) * sway};
+  });
+  const loopPath = loop.map((p, i) => `${i === 0 ? 'M' : 'L'}${fmt(p)}`).join(' ');
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'مركز الكتلة فوق قاعدة الارتكاز' : 'Centre of mass over the base of support'} className="mx-auto w-full max-w-md">
+          <Defs id="bal" />
+          <line x1={40} y1={floor} x2={260} y2={floor} stroke="currentColor" strokeWidth="1.2" opacity="0.45" />
+          <path d={`M${cx - 46} ${floor} L${cx + 46} ${floor}`} stroke="var(--brand-accent-fill)" strokeWidth="5" opacity="0.55" strokeLinecap="round" />
+          <text x={cx} y={floor + 18} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? 'قاعدة الارتكاز' : 'base of support'}
+          </text>
+
+          <path d={loopPath} fill="none" stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.7" />
+          <circle cx={com.x} cy={com.y} r="6" fill="currentColor" opacity="0.85" />
+          <line x1={com.x} y1={com.y} x2={cop.x} y2={cop.y} stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" opacity="0.5" />
+          <circle cx={cop.x} cy={cop.y} r="3.4" fill="var(--brand-accent)" />
+          <text x={com.x + 10} y={com.y - 6} fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'مركز الكتلة' : 'centre of mass'}
+          </text>
+          <text x={cop.x + 10} y={cop.y - 8} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'مركز الضغط' : 'centre of pressure'}
+          </text>
+          <text x={44} y={40} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? `التمايل ${sway}` : `sway ${sway}`}
+          </text>
+        </svg>
+        <Slider isAr={isAr} label={isAr ? 'مقدار التمايل' : 'Sway'} min={1} max={30} value={sway} onChange={setSway} />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'مركز الضغط يتحرك قبل مركز الكتلة ويقوده. حجم الحلقة توضيحي، وليس قياسًا لتمايل شخص.'
+          : 'The centre of pressure moves ahead of the centre of mass and steers it. The loop is illustrative, not a measurement of anyone\u2019s sway.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The two arches of the hand, with a flexor tendon held by its pulleys. */
+export function HandArchesDiagram({isAr}: DiagramProps) {
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 216" role="img" aria-label={isAr ? 'أقواس اليد وبكرات الأوتار' : 'The arches of the hand and the flexor pulleys'} className="mx-auto w-full max-w-md">
+          <Defs id="hand" />
+          <path
+            d="M96 78 C86 96 84 124 90 148 C94 164 106 176 124 180 C146 185 172 178 188 162 C202 148 208 126 204 106 C200 88 188 76 172 72 C150 66 116 66 96 78 Z"
+            fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round"
+          />
+          {[0, 1, 2, 3].map((i) => (
+            <path
+              key={i}
+              d={`M${122 + i * 20} 74 C${120 + i * 20} 52 ${122 + i * 20} 34 ${128 + i * 20} 22`}
+              fill="none" stroke="var(--bone-edge)" strokeWidth="4.6" strokeLinecap="round" opacity="0.5"
+            />
+          ))}
+          <path d="M100 106 C118 116 156 118 186 106" fill="none" stroke="var(--brand-accent-fill)" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.9" />
+          <path d="M126 168 C150 176 176 168 192 148" fill="none" stroke="var(--brand-accent-fill)" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.9" />
+          <path d="M140 176 C146 140 148 108 142 84" fill="none" stroke="var(--muscle-edge)" strokeWidth="3.4" opacity="0.75" />
+          {[112, 136, 158].map((y, i) => (
+            <rect key={i} x={139} y={y} width="9" height="5" rx="2" fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.8" />
+          ))}
+          <text x={150} y={58} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'القوس العرضي' : 'transverse arch'}
+          </text>
+          <text x={196} y={150} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'القوس الطولي' : 'longitudinal arch'}
+          </text>
+          <text x={154} y={130} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'البكرات' : 'pulleys'}
+          </text>
+        </svg>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'الرسم يوضح الفكرة: القوسان يحفظان شكل اليد، والبكرات تُبقي الوتر قريبًا من العظم. الشكل تخطيطي لا تشريحي.'
+          : 'The drawing shows the idea: two arches hold the shape of the hand, and the pulleys keep the tendon close to the bone. The shape is schematic, not anatomical.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Single-leg stance: the abductor force against body weight, and the pelvis when it fails. */
+export function HipAbductorDiagram({isAr}: DiagramProps) {
+  const [force, setForce] = useState(2);
+  const drop = Math.max(0, 3 - force) * 6;
+  const stance = {x: 186, y: 132};
+  const swing = {x: 114, y: 132 + drop};
+  const crest = {x: 186, y: 74};
+  const troch = {x: 200, y: 146};
+  const com = {x: 186, y: 44};
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 240" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
+          <Defs id="hip" />
+          {/* pelvis: two wings and a bar between the hips */}
+          <path d={`M${swing.x - 6} ${swing.y - 26} C${swing.x + 8} ${swing.y - 44} ${swing.x + 30} ${swing.y - 42} ${swing.x + 36} ${swing.y - 22} L${crest.x + 16} ${crest.y + 8} C${crest.x + 10} ${crest.y - 10} ${crest.x - 12} ${crest.y - 12} ${crest.x - 18} ${crest.y + 6} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d={`M${swing.x + 12} ${swing.y} L${stance.x - 12} ${stance.y}`} stroke="var(--bone-edge)" strokeWidth="8" strokeLinecap="round" opacity="0.55" />
+          <circle cx={stance.x} cy={stance.y} r="8" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" />
+          <circle cx={swing.x} cy={swing.y} r="8" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" opacity="0.7" />
+          <path d={`M${stance.x} ${stance.y + 6} C${stance.x + 3} ${stance.y + 40} ${stance.x + 5} ${stance.y + 70} ${stance.x + 7} ${stance.y + 92}`} fill="none" stroke="var(--bone-edge)" strokeWidth="7" strokeLinecap="round" opacity="0.5" />
+
+          {/* reference line for level */}
+          <line x1={swing.x - 10} y1={stance.y} x2={stance.x + 10} y2={stance.y} stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
+
+          <line x1={com.x} y1={com.y} x2={com.x} y2={com.y + 40} stroke="currentColor" strokeWidth="1.8" markerEnd="url(#hip-arrow)" opacity="0.8" />
+          <text x={com.x + 8} y={com.y + 16} fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'وزن الجسم' : 'body weight'}
+          </text>
+          <line x1={troch.x + 26} y1={troch.y + 20} x2={stance.x + 4} y2={stance.y + 4} stroke="var(--brand-accent-fill)" strokeWidth="2.4" markerEnd="url(#hip-arrow-gold)" />
+          <text x={troch.x + 30} y={troch.y + 34} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'المُبعِدات' : 'abductors'}
+          </text>
+
+          <line x1={stance.x} y1={stance.y + 34} x2={com.x} y2={stance.y + 34} stroke="currentColor" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.55" />
+          <line x1={stance.x} y1={stance.y + 34} x2={troch.x} y2={stance.y + 34} stroke="var(--brand-accent)" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.75" />
+          <text x={stance.x - 4} y={stance.y + 50} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'ذراع الوزن' : 'weight arm'}
+          </text>
+          <text x={stance.x + 18} y={stance.y + 50} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'ذراع المُبعِدات' : 'abductor arm'}
+          </text>
+
+          <text x={20} y={32} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? `قوة المُبعِدات ×${force}` : `abductor force x${force}`}
+          </text>
+          <text x={20} y={52} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {drop > 3 ? (isAr ? 'الحوض: هبوط' : 'pelvis: dropping') : isAr ? 'الحوض: مستوٍ' : 'pelvis: level'}
+          </text>
+        </svg>
+        <Slider isAr={isAr} label={isAr ? 'قوة المُبعِدات' : 'Abductor force'} min={1} max={3} value={force} onChange={setForce} />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'ذراع الوزن أطول من ذراع المُبعِدات، فتحتاج المُبعِدات قوة أكبر من وزن الجسم فوق الورك لتُبقي الحوض أفقيًا. الأرقام على الرسم نسبية.'
+          : 'The weight arm is longer than the abductor arm, so the abductors must produce more than the body weight above the hip to keep the pelvis level. The figures on the drawing are relative, not measured.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The three rockers of the foot through stance. */
+export function FootRockerDiagram({isAr}: DiagramProps) {
+  const [phase, setPhase] = useState(0);
+  const labels = isAr ? ['محور الكعب', 'محور الكاحل', 'محور مشط القدم'] : ['heel rocker', 'ankle rocker', 'forefoot rocker'];
+  const pivot = [{x: 78, y: 190}, {x: 150, y: 190}, {x: 214, y: 190}][phase];
+  const tilt = [12, 0, -16][phase];
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 216" role="img" aria-label={isAr ? 'محاور دوران القدم الثلاثة' : 'The three rockers of the foot'} className="mx-auto w-full max-w-md">
+          <Defs id="foot" />
+          <line x1={30} y1={190} x2={272} y2={190} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+          <g transform={`rotate(${tilt} ${pivot.x} ${pivot.y})`}>
+            <path d="M72 186 C76 172 96 166 120 168 C150 170 176 176 202 178 C220 180 228 186 224 190 L76 190 Z" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M120 168 C128 146 140 132 150 130 L158 160" fill="none" stroke="var(--bone-edge)" strokeWidth="6" strokeLinecap="round" opacity="0.45" />
+            <path d="M204 178 C216 176 224 180 226 186" fill="none" stroke="var(--bone-edge)" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          </g>
+          <circle cx={pivot.x} cy={pivot.y} r="4" fill="var(--brand-accent)" />
+          <line x1={pivot.x} y1={pivot.y} x2={pivot.x} y2={150} stroke="var(--brand-accent)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
+          <text x={150} y={30} textAnchor="middle" fontSize="10" fill="currentColor" {...LABEL}>
+            {labels[phase]}
+          </text>
+          <text x={150} y={210} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? `${phase + 1} من 3` : `${phase + 1} of 3`}
+          </text>
+        </svg>
+        <Slider isAr={isAr} label={isAr ? 'مرحلة الارتكاز' : 'Stance phase'} min={0} max={2} value={phase} onChange={setPhase} />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'في كل مرحلة تدور القدم حول نقطة مختلفة. فقدان أي محور ينقل العمل إلى المحورين الآخرين.'
+          : 'In each phase the foot rolls over a different point. Losing one rocker moves the work to the other two.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Sagittal spine: three curves, and the moment arm of the head. */
+export function SpineCurveDiagram({isAr}: DiagramProps) {
+  const [offset, setOffset] = useState(10);
+  const base = {x: 150, y: 200};
+  const head = {x: base.x + offset, y: 46};
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'انحناءات العمود الفقري وذراع حمل الرأس' : 'The curves of the spine and the moment arm of the head'} className="mx-auto w-full max-w-md">
+          <Defs id="spine" />
+          <path d={`M${base.x} ${base.y} C${base.x + 26} 172 ${base.x + 30} 140 ${base.x + 12} 116 C${base.x - 10} 92 ${base.x - 12} 70 ${head.x} ${head.y + 12}`} fill="none" stroke="var(--bone-edge)" strokeWidth="9" strokeLinecap="round" opacity="0.55" />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+            const t = i / 7;
+            const y = base.y - t * (base.y - head.y - 12);
+            const x = base.x + Math.sin(t * Math.PI * 2.2) * 12 + offset * t * t;
+            return <line key={i} x1={x - 9} y1={y} x2={x + 9} y2={y} stroke="var(--bone-edge)" strokeWidth="2.2" opacity="0.6" />;
+          })}
+          <circle cx={head.x} cy={head.y} r="14" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" />
+          <circle cx={head.x} cy={head.y} r="2.4" fill="currentColor" opacity="0.8" />
+          <line x1={head.x} y1={head.y} x2={head.x} y2={head.y + 62} stroke="currentColor" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.65" markerEnd="url(#spine-arrow)" />
+          <line x1={head.x} y1={head.y + 12} x2={base.x} y2={head.y + 12} stroke="var(--brand-accent)" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.85" />
+          <line x1={base.x} y1={head.y + 12} x2={base.x} y2={base.y} stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3" opacity="0.4" />
+          <text x={base.x + offset + 6} y={head.y + 66} fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'وزن الرأس' : 'head weight'}
+          </text>
+          <text x={(head.x + base.x) / 2} y={head.y + 6} textAnchor="middle" fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? `ذراع ${offset}` : `arm ${offset}`}
+          </text>
+          <text x={base.x + 18} y={base.y - 6} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'قَعَس عنقي' : 'cervical lordosis'}
+          </text>
+          <text x={base.x + 6} y={116} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'حُداب صدري' : 'thoracic kyphosis'}
+          </text>
+          <text x={base.x + 10} y={176} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'قَعَس قطني' : 'lumbar lordosis'}
+          </text>
+        </svg>
+        <Slider isAr={isAr} label={isAr ? 'انزياح الرأس للأمام' : 'Head offset forward'} min={0} max={30} value={offset} onChange={setOffset} />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'كلما تقدم مركز كتلة الرأس زاد ذراع قوة الجاذبية، وزاد عزم البسط الذي يجب أن تحمله عضلات الرقبة. الأرقام نسبية في وحدات الرسم.'
+          : 'The further forward the head\u2019s centre of mass, the longer the moment arm of gravity and the larger the extensor moment the neck muscles must hold. The numbers are relative drawing units.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Trunk flexion with a load: distance sets the moment before weight does. */
+export function LumbarMomentDiagram({isAr}: DiagramProps) {
+  const [distance, setDistance] = useState(30);
+  const joint = {x: 96, y: 150};
+  const shoulder = {x: joint.x + 96, y: joint.y - 74};
+  const load = {x: shoulder.x + distance, y: shoulder.y + 54};
+  const moment = ((distance + 40) / 20).toFixed(1);
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'عزم البسط ومسافة الحمل' : 'Extensor moment and the distance of the load'} className="mx-auto w-full max-w-md">
+          <Defs id="lumbar" />
+          <line x1={40} y1={196} x2={262} y2={196} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+          <circle cx={joint.x} cy={joint.y} r="5" fill="currentColor" />
+          <line x1={joint.x} y1={joint.y} x2={shoulder.x} y2={shoulder.y} stroke="var(--bone-edge)" strokeWidth="9" strokeLinecap="round" opacity="0.5" />
+          <line x1={joint.x} y1={joint.y} x2={joint.x} y2={196} stroke="var(--bone-edge)" strokeWidth="7" strokeLinecap="round" opacity="0.45" />
+          <circle cx={load.x} cy={load.y} r="9" fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.2" />
+          <line x1={load.x} y1={load.y + 8} x2={load.x} y2={load.y + 44} stroke="currentColor" strokeWidth="1.6" markerEnd="url(#lumbar-arrow)" opacity="0.75" />
+          <line x1={joint.x} y1={joint.y} x2={load.x} y2={joint.y} stroke="var(--brand-accent)" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.75" />
+          <line x1={load.x} y1={joint.y} x2={load.x} y2={load.y} stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3" opacity="0.4" />
+          <text x={load.x + 10} y={load.y + 34} fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'وزن الجسم' : 'load'}
+          </text>
+          <text x={(joint.x + load.x) / 2} y={joint.y - 8} textAnchor="middle" fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? `ذراع ${distance}` : `arm ${distance}`}
+          </text>
+          <text x={joint.x - 8} y={joint.y + 18} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+            {isAr ? 'المفصل' : 'joint'}
+          </text>
+          <text x={44} y={40} fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? `العزم النسبي ${moment}` : `relative moment ${moment}`}
+          </text>
+        </svg>
+        <Slider isAr={isAr} label={isAr ? 'المسافة إلى الحمل' : 'Distance to the load'} min={0} max={60} value={distance} onChange={setDistance} />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'العزم = القوة × المسافة. مضاعفة المسافة تضاعف العزم عند الوزن نفسه، ولهذا تُقاس المسافة قبل الوزن. القيم نسبية.'
+          : 'Moment equals force times distance. Doubling the distance doubles the moment at the same weight, which is why distance is read before weight. The values are relative.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The pelvic ring: load in through the sacrum, out through both hips. */
+export function SijForceDiagram({isAr}: DiagramProps) {
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 300 220" role="img" aria-label={isAr ? 'حلقة الحوض وانتقال الحمل' : 'The pelvic ring and load transfer'} className="mx-auto w-full max-w-md">
+          <Defs id="sij" />
+          <path d="M150 60 C176 60 196 76 200 100 C204 124 190 146 168 154 C156 158 144 158 132 154 C110 146 96 124 100 100 C104 76 124 60 150 60 Z" fill="none" stroke="var(--bone-edge)" strokeWidth="8" opacity="0.45" />
+          <path d="M126 78 C136 96 136 128 126 148" fill="none" stroke="var(--bone-edge)" strokeWidth="3.4" opacity="0.8" />
+          <path d="M174 78 C164 96 164 128 174 148" fill="none" stroke="var(--bone-edge)" strokeWidth="3.4" opacity="0.8" />
+          <ellipse cx={150} cy={78} rx="20" ry="9" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.3" />
+          <line x1={150} y1={16} x2={150} y2={64} stroke="currentColor" strokeWidth="2" markerEnd="url(#sij-arrow)" opacity="0.8" />
+          <text x={150} y={12} textAnchor="middle" fontSize="9" fill="currentColor" {...LABEL}>
+            {isAr ? 'من العمود الفقري' : 'from the spine'}
+          </text>
+          <line x1={110} y1={150} x2={72} y2={186} stroke="var(--brand-accent-fill)" strokeWidth="2" markerEnd="url(#sij-arrow-gold)" />
+          <line x1={190} y1={150} x2={228} y2={186} stroke="var(--brand-accent-fill)" strokeWidth="2" markerEnd="url(#sij-arrow-gold)" />
+          <text x={54} y={204} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'إلى الورك' : 'to the hip'}
+          </text>
+          <text x={212} y={204} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+            {isAr ? 'إلى الورك' : 'to the hip'}
+          </text>
+          <text x={150} y={116} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+            {isAr ? 'الإغلاق بالقوة' : 'force closure'}
+          </text>
+          <text x={44} y={44} fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+            {isAr ? 'الإغلاق الشكلي' : 'form closure'}
+          </text>
+        </svg>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'الحمل النازل ينقسم عند العجز ويخرج عبر الوركين. الحركة هنا صغيرة جدًا، والثبات يأتي من الشكل والضغط لا من مدى واسع.'
+          : 'Load coming down splits at the sacrum and leaves through both hips. Movement here is very small; stability comes from shape and compression, not from range.'}
+      </figcaption>
+    </figure>
+  );
+}
