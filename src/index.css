@@ -849,9 +849,16 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   .no-print {
     display: none !important;
   }
-  body {
+  body,
+  html,
+  [class*='bg-paper'] {
     background: #fff !important;
     color: #000 !important;
+  }
+  footer,
+  .fixed,
+  input[type='range'] {
+    display: none !important;
   }
   section,
   figure,

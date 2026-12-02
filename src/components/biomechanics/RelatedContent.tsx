@@ -2,23 +2,32 @@ import {ArrowRight, Bone, Dumbbell, ClipboardList} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
-type RegionKey = 'shoulder' | 'knee' | 'hip' | 'ankle-foot' | 'elbow-wrist-hand' | 'spine' | 'pelvis';
+type RegionKey = string;
+type RegionEntry = {protocolRegion: string; exerciseSlug: string; anatomyQuery?: string; en: string; ar: string};
 
-const REGION_MAP: Record<RegionKey, {protocolRegion: string; exerciseSlug: string; anatomyQuery?: string; en: string; ar: string}> = {
-  shoulder: {protocolRegion: 'Shoulder', exerciseSlug: 'shoulder', anatomyQuery: 'Shoulder', en: 'Shoulder', ar: 'الكتف'},
-  knee: {protocolRegion: 'Knee', exerciseSlug: 'knee', anatomyQuery: 'Knee', en: 'Knee', ar: 'الركبة'},
-  hip: {protocolRegion: 'Hip', exerciseSlug: 'hip', anatomyQuery: 'Hip', en: 'Hip', ar: 'الورك'},
-  'ankle-foot': {protocolRegion: 'Ankle', exerciseSlug: 'ankle-foot', anatomyQuery: 'Ankle', en: 'Ankle and foot', ar: 'الكاحل والقدم'},
-  'elbow-wrist-hand': {protocolRegion: 'Elbow', exerciseSlug: 'elbow-wrist-hand', anatomyQuery: 'Elbow', en: 'Elbow and wrist', ar: 'الكوع والرسغ'},
-  spine: {protocolRegion: 'Spine', exerciseSlug: 'spine', anatomyQuery: 'Spine', en: 'Spine', ar: 'العمود الفقري'},
-  pelvis: {protocolRegion: 'Pelvis', exerciseSlug: 'hip', anatomyQuery: 'Pelvis', en: 'Pelvis', ar: 'الحوض'},
+// exerciseSlug must be an existing /exercises/:slug page (checked against the built site): shoulders, legs, hip, calves, arms, forearms, back, lower-back, neck, glutes.
+const shoulder: RegionEntry = {protocolRegion: 'Shoulder', exerciseSlug: 'shoulders', anatomyQuery: 'Shoulder', en: 'Shoulder', ar: 'الكتف'};
+const knee: RegionEntry = {protocolRegion: 'Knee', exerciseSlug: 'legs', anatomyQuery: 'Knee', en: 'Knee', ar: 'الركبة'};
+const hip: RegionEntry = {protocolRegion: 'Hip', exerciseSlug: 'hip', anatomyQuery: 'Hip', en: 'Hip', ar: 'الورك'};
+const ankle: RegionEntry = {protocolRegion: 'Ankle', exerciseSlug: 'calves', anatomyQuery: 'Ankle', en: 'Ankle and foot', ar: 'الكاحل والقدم'};
+const elbow: RegionEntry = {protocolRegion: 'Elbow', exerciseSlug: 'arms', anatomyQuery: 'Elbow', en: 'Elbow', ar: 'الكوع'};
+const wristHand: RegionEntry = {protocolRegion: 'Wrist', exerciseSlug: 'forearms', anatomyQuery: 'Wrist', en: 'Wrist and hand', ar: 'الرسغ واليد'};
+const spine: RegionEntry = {protocolRegion: 'Spine', exerciseSlug: 'back', anatomyQuery: 'Spine', en: 'Spine', ar: 'العمود الفقري'};
+const lowerBack: RegionEntry = {protocolRegion: 'Back', exerciseSlug: 'lower-back', anatomyQuery: 'Spine', en: 'Lower back', ar: 'أسفل الظهر'};
+const upperBack: RegionEntry = {protocolRegion: 'Back', exerciseSlug: 'back', anatomyQuery: 'Spine', en: 'Upper back', ar: 'أعلى الظهر'};
+const neck: RegionEntry = {protocolRegion: 'Neck', exerciseSlug: 'neck', anatomyQuery: 'Neck', en: 'Neck', ar: 'الرقبة'};
+const pelvis: RegionEntry = {protocolRegion: 'Pelvis', exerciseSlug: 'hip', anatomyQuery: 'Pelvis', en: 'Pelvis and sacroiliac joint', ar: 'الحوض والمفصل العجزي الحرقفي'};
+
+const REGION_MAP: Record<string, RegionEntry> = {
+  shoulder, knee, hip, 'ankle-foot': ankle, ankle_foot: ankle, elbow, 'elbow-wrist-hand': elbow, wrist_hand: wristHand,
+  spine, lumbar: lowerBack, lower_back: lowerBack, upper_back: upperBack, neck, pelvis, pelvis_sij: pelvis,
 };
 
 /** Turns a lesson's region list into links into the protocol library, the exercise library and anatomy. */
 export default function RelatedContent({regions, lang}: {regions: string[]; lang: 'en' | 'ar'}) {
   const isAr = lang === 'ar';
   const items = regions
-    .map((region) => ({key: region as RegionKey, map: REGION_MAP[region as RegionKey]}))
+    .map((region) => ({key: region as RegionKey, map: REGION_MAP[region]}))
     .filter((item) => Boolean(item.map));
   if (!items.length) return null;
 
