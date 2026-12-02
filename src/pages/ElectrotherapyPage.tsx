@@ -76,6 +76,7 @@ export default function ElectrotherapyPage() {
             ))}
           </div>
         </section>
+        {electroPending.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg font-black text-ink">{isAr ? 'لم تُضف بعد' : 'Not covered yet'}</h2>
           <p className="mt-2 text-sm leading-7 text-ink-soft">
@@ -84,6 +85,7 @@ export default function ElectrotherapyPage() {
               : 'A modality is added only once a source stating its parameters has been read: ' + electroPending.join(', ') + '.'}
           </p>
         </section>
+        )}
         <section className="mt-10">
           <h2 className="text-lg font-black text-ink">{isAr ? 'المصادر' : 'Sources'}</h2>
           <ol className="mt-2 list-decimal space-y-2 ps-5 text-xs leading-6 text-ink-soft">

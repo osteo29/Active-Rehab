@@ -89,6 +89,41 @@ export const electroSources: ElectroSource[] = [
     verifiedOn: '2026-12-02',
     claim: {en: 'Statements on laser, ultrasound, iontophoresis, interferential current and phonophoresis for plantar heel pain.', ar: 'توصيات عن الليزر والموجات فوق الصوتية والأيونتوفوريسيس والتيار التداخلي والفونوفوريسيس في ألم الكعب الأخمصي.'},
   },
+  {
+    id: 'hvpc-wound-2014',
+    label: 'High-Voltage Pulsed Current Electrical Stimulation in Wound Treatment (PMC3928985)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3928985/',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Defines HVPC and lists the stimulus settings used in the wound-healing trials it reviews.', ar: 'يعرّف HVPC ويذكر إعدادات التحفيز المستخدمة في تجارب التئام الجروح التي يراجعها.'},
+  },
+  {
+    id: 'swd-koa-2019',
+    label: 'Effectiveness of continuous versus pulsed short-wave diathermy in the management of knee osteoarthritis: A randomized pilot study (PMC6856911)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6856911/',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'States the frequency, modes and session schedule used in a trial of continuous versus pulsed SWD for knee osteoarthritis.', ar: 'يذكر التردد والأنماط وجدول الجلسات في تجربة قارنت الموجات القصيرة المستمرة والنابضة في خشونة الركبة.'},
+  },
+  {
+    id: 'ionto-cts-2023',
+    label: 'Use of Iontophoresis with Corticosteroid in Carpal Tunnel Syndrome: Systematic Review and Meta-Analysis (PMC10001463)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10001463/',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Table of the current, dose and session settings used in the included carpal tunnel trials.', ar: 'جدول بالتيار والجرعة وعدد الجلسات المستخدمة في تجارب متلازمة النفق الرسغي المشمولة.'},
+  },
+  {
+    id: 'lllt-dose-2020',
+    label: 'Low-Level Laser Light Therapy Dosage Variables vs Treatment Efficacy of Neuromusculoskeletal Conditions: A Scoping Review (PMC7729198)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7729198/',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Scoping review of laser dose variables. It found doses too inconsistently reported to link any dose to outcome.', ar: 'مراجعة نطاق لمتغيرات جرعة الليزر. وجدت أن الجرعات تُذكر بشكل غير متسق بحيث لا يمكن ربط جرعة بنتيجة.'},
+  },
+  {
+    id: 'cpg-elbow-2022',
+    label: 'Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines, JOSPT 2022',
+    url: 'https://www.orthopt.org/uploads/content_files/files/lucado_et_al_2022_lateral_elbow_pain_and_muscle_function_impairments.pdf',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Grade C recommendations on burst TENS, cryotherapy with burst TENS, laser and iontophoresis for lateral elbow pain.', ar: 'توصيات من درجة C عن TENS النابض والعلاج بالتبريد مع TENS النابض والليزر والأيونتوفوريزيس لألم الكوع الجانبي.'},
+  },
 ];
 
 export const electroModalities: ElectroModality[] = [
@@ -213,10 +248,94 @@ export const electroModalities: ElectroModality[] = [
     ],
     sourceIds: ['us-2024'],
   },
+  {
+    id: 'hvpc',
+    name: {en: 'High-voltage pulsed current', ar: 'التيار النابض عالي الجهد'},
+    abbr: 'HVPC',
+    summary: {en: 'A monophasic pulsed current of double-peaked impulses. The source describes it for wound healing; its settings below come from those wound trials, not from pain or muscle use.', ar: 'تيار نابض أحادي الطور من نبضات مزدوجة القمة. يصفه المصدر لالتئام الجروح، والإعدادات أدناه من تجارب الجروح وليست لاستخدامه في الألم أو العضلات.'},
+    parameters: [
+      {label: {en: 'Pulse duration', ar: 'مدة النبضة'}, value: {en: '5 to 200 microseconds', ar: 'من 5 إلى 200 ميكروثانية'}},
+      {label: {en: 'Peak current', ar: 'ذروة التيار'}, value: {en: '2 to 2.5 A', ar: 'من 2 إلى 2.5 أمبير'}},
+      {label: {en: 'Voltage', ar: 'الجهد'}, value: {en: 'Up to 500 V', ar: 'حتى 500 فولت'}},
+      {label: {en: 'Frequency', ar: 'التردد'}, value: {en: '1 to 125 pulses per second', ar: 'من 1 إلى 125 نبضة في الثانية'}},
+      {label: {en: 'Settings used in the reviewed wound trials', ar: 'الإعدادات في تجارب الجروح المراجَعة'}, value: {en: '100 microseconds, 100 pulses per second, 100 V, 50 minutes, 6 days a week, felt as comfortable sub-motor sensation. Another trial used 50 V at 100 microseconds, worn overnight for 8 hours with 20 minutes on and 40 off.', ar: '100 ميكروثانية، 100 نبضة في الثانية، 100 فولت، 50 دقيقة، 6 أيام في الأسبوع، بإحساس مريح دون انقباض عضلي. وفي تجربة أخرى 50 فولت و100 ميكروثانية، تُلبس ليلا 8 ساعات: 20 دقيقة تشغيل و40 إيقاف.'}},
+    ],
+    application: [
+      {en: 'In the first trials, each session started with cathodal stimulation, continued for 1 to 3 weeks until granulation tissue was seen.', ar: 'في التجارب الأولى بدأت كل جلسة بالتحفيز بالقطب السالب واستمرت من أسبوع إلى 3 أسابيع حتى ظهر نسيج التحبب.'},
+    ],
+    cautions: [
+      {en: 'The source covers wound treatment only. It does not give settings for pain, swelling or muscle work, so none are listed.', ar: 'المصدر يغطي علاج الجروح فقط ولا يذكر إعدادات للألم أو التورم أو العمل العضلي، لذلك لم تُدرج.'},
+      {en: 'Contraindications and precautions for electrical stimulation are in the general contraindications source.', ar: 'موانع الاستعمال والاحتياطات للتحفيز الكهربائي في مصدر موانع الاستعمال العام.'},
+    ],
+    sourceIds: ['hvpc-wound-2014', 'epa-contra-2010'],
+  },
+  {
+    id: 'swd',
+    name: {en: 'Shortwave diathermy', ar: 'الموجات القصيرة'},
+    abbr: 'SWD',
+    summary: {en: 'Electromagnetic radiation at 27.12 MHz, given as continuous (thermal) or pulsed (athermal) mode. Settings below are from one small trial in knee osteoarthritis.', ar: 'إشعاع كهرومغناطيسي بتردد 27.12 ميجاهرتز، يُعطى بنمط مستمر (حراري) أو نابض (غير حراري). الإعدادات أدناه من تجربة صغيرة واحدة في خشونة الركبة.'},
+    parameters: [
+      {label: {en: 'Frequency', ar: 'التردد'}, value: {en: '27.12 MHz', ar: '27.12 ميجاهرتز'}},
+      {label: {en: 'Modes', ar: 'الأنماط'}, value: {en: 'Continuous (thermal) or pulsed (athermal)', ar: 'مستمر (حراري) أو نابض (غير حراري)'}},
+      {label: {en: 'Session length', ar: 'مدة الجلسة'}, value: {en: '15 minutes', ar: '15 دقيقة'}},
+      {label: {en: 'Schedule in the trial', ar: 'الجدول في التجربة'}, value: {en: '5 consecutive days a week for 3 weeks', ar: '5 أيام متتالية في الأسبوع لمدة 3 أسابيع'}},
+      {label: {en: 'Thermal dose, per the contraindications guide', ar: 'الجرعة الحرارية بحسب دليل موانع الاستعمال'}, value: {en: 'Perceptible warming and at least 1 degree C deep heating is considered likely at a mean power of about 35 to 40 W or higher', ar: 'الدفء المحسوس وارتفاع حرارة الأنسجة العميقة درجة مئوية على الأقل مرجح عند متوسط قدرة نحو 35 إلى 40 واط أو أعلى'}},
+    ],
+    application: [
+      {en: 'In the trial both modes reduced pain and improved function in knee osteoarthritis, with a small effect size and no clear winner. Walking capacity did not improve.', ar: 'في التجربة خفض النمطان الألم وحسّنا الوظيفة في خشونة الركبة بحجم تأثير صغير ودون تفوق واضح. ولم تتحسن القدرة على المشي.'},
+    ],
+    cautions: [
+      {en: 'The contraindications guide raises keeping metal furniture at least 2 m from the operating unit, and notes this may be hard in current clinics.', ar: 'يذكر دليل موانع الاستعمال إبعاد الأثاث المعدني مترين على الأقل عن الجهاز العامل، ويشير إلى أنه قد يصعب في العيادات الحالية.'},
+      {en: 'A trial of 27 patients is a pilot. It is not a general protocol.', ar: 'تجربة على 27 مريضا تجربة استطلاعية وليست بروتوكولا عاما.'},
+    ],
+    sourceIds: ['swd-koa-2019', 'epa-contra-2010'],
+  },
+  {
+    id: 'ionto',
+    name: {en: 'Iontophoresis (corticosteroid)', ar: 'الأيونتوفوريزيس (كورتيكوستيرويد)'},
+    abbr: 'IPH',
+    summary: {en: 'Galvanic (direct) current used to drive a drug through the skin. Settings below are those reported in carpal tunnel trials using dexamethasone or betamethasone.', ar: 'تيار جلفاني (مستمر) يدفع الدواء عبر الجلد. الإعدادات أدناه كما وردت في تجارب متلازمة النفق الرسغي باستخدام الديكساميثازون أو البيتاميثازون.'},
+    parameters: [
+      {label: {en: 'Current', ar: 'التيار'}, value: {en: 'Galvanic, reported from 0.4 mA/cm2 to 4 mA depending on the trial', ar: 'جلفاني، وتراوح في التجارب من 0.4 مللي أمبير/سم2 إلى 4 مللي أمبير'}},
+      {label: {en: 'Dose', ar: 'الجرعة'}, value: {en: 'Two trials report 2 mA per minute, with total doses of 40 and 80 mA-minutes', ar: 'أبلغت تجربتان عن 2 مللي أمبير في الدقيقة بجرعة كلية 40 و80 مللي أمبير-دقيقة'}},
+      {label: {en: 'Session length', ar: 'مدة الجلسة'}, value: {en: '10 to 20 minutes', ar: 'من 10 إلى 20 دقيقة'}},
+      {label: {en: 'Frequency of sessions', ar: 'عدد الجلسات'}, value: {en: '1 to 5 a week, for 2 to 6 weeks', ar: 'من 1 إلى 5 أسبوعيا لمدة 2 إلى 6 أسابيع'}},
+      {label: {en: 'Drug solutions reported', ar: 'محاليل الدواء المذكورة'}, value: {en: 'Dexamethasone sodium phosphate 0.4%, betamethasone 0.1%', ar: 'ديكساميثازون صوديوم فوسفات 0.4%، بيتاميثازون 0.1%'}},
+    ],
+    application: [
+      {en: 'The active electrode (carrying the drug) is placed over the carpal tunnel in the trials, with the other electrode on the forearm.', ar: 'وُضع القطب الفعال (الحامل للدواء) فوق النفق الرسغي في التجارب، والقطب الآخر على الساعد.'},
+    ],
+    cautions: [
+      {en: 'The drug is a medical decision. A clinician orders and sets it.', ar: 'الدواء قرار طبي. الطبيب أو المعالج هو من يصفه ويضبطه.'},
+      {en: 'Trials differ a lot in current and time. These are reported ranges, not a recommended dose.', ar: 'تختلف التجارب كثيرا في التيار والزمن. هذه نطاقات مذكورة وليست جرعة موصى بها.'},
+    ],
+    sourceIds: ['ionto-cts-2023'],
+  },
+  {
+    id: 'laser',
+    name: {en: 'Low-level laser therapy', ar: 'العلاج بالليزر منخفض الشدة'},
+    abbr: 'LLLT',
+    summary: {en: 'Light therapy applied to the skin. The scoping review found doses too inconsistently reported to link any dose to outcome, so no single dose is listed.', ar: 'علاج بالضوء يُطبق على الجلد. وجدت مراجعة النطاق أن الجرعات تُذكر بشكل غير متسق بحيث لا يمكن ربط جرعة بنتيجة، لذلك لا تُدرج جرعة واحدة.'},
+    parameters: [
+      {label: {en: 'Wavelength range in use', ar: 'نطاق الطول الموجي المستخدم'}, value: {en: 'Commonly 600 to 1000 nm. Mean 810 nm in studies with improved outcomes, 846 nm in studies without', ar: 'عادة من 600 إلى 1000 نانومتر. المتوسط 810 في الدراسات التي تحسنت فيها النتائج و846 في التي لم تتحسن'}},
+      {label: {en: 'Dose', ar: 'الجرعة'}, value: {en: 'Energy in joules equals average power in watts times time in seconds', ar: 'الطاقة بالجول = متوسط القدرة بالواط × الزمن بالثانية'}},
+      {label: {en: 'Reported for knee osteoarthritis (2007 review)', ar: 'المذكور لخشونة الركبة (مراجعة 2007)'}, value: {en: '1 to 4 J per point at 12 to 60 mW with a 904 nm pulsed laser', ar: 'من 1 إلى 4 جول للنقطة عند 12 إلى 60 ميلي واط بليزر نابض 904 نانومتر'}},
+      {label: {en: 'Reported for neck pain', ar: 'المذكور لألم الرقبة'}, value: {en: '820 to 830 nm, 0.8 to 9 J for 15 to 180 seconds', ar: 'من 820 إلى 830 نانومتر، من 0.8 إلى 9 جول لمدة 15 إلى 180 ثانية'}},
+    ],
+    application: [
+      {en: 'Time is the main setting a clinician can change, because machines have a fixed average and peak power.', ar: 'الزمن هو الإعداد الرئيسي الذي يغيره المعالج لأن للأجهزة متوسط قدرة وقدرة ذروة ثابتتين.'},
+      {en: 'The review points to the WALT dosage guidelines as a starting point and warns that technique can make a dose too low or too high.', ar: 'تشير المراجعة إلى إرشادات WALT للجرعة كنقطة بداية وتحذر من أن أسلوب التطبيق قد يجعل الجرعة قليلة أو زائدة.'},
+    ],
+    cautions: [
+      {en: 'Contraindications and precautions for laser are covered in the general contraindications source.', ar: 'موانع الاستعمال والاحتياطات الخاصة بالليزر موجودة في مصدر موانع الاستعمال العام.'},
+      {en: 'Ranges above are reported findings, not a prescription.', ar: 'النطاقات أعلاه نتائج مذكورة وليست وصفة علاجية.'},
+    ],
+    sourceIds: ['lllt-dose-2020', 'epa-contra-2010'],
+  },
 ];
 
 /** Modalities not yet covered because no source with their parameters has been read. */
-export const electroPending = ['Shortwave diathermy', 'High-voltage pulsed current', 'Iontophoresis', 'Low-level laser'];
+export const electroPending: string[] = [];
 
 /** What condition-specific guidelines say about these agents. Each line is a statement in a guideline that was read. */
 export const electroByCondition: {condition: Bi; lines: Bi[]; sourceId: string}[] = [
@@ -241,6 +360,16 @@ export const electroByCondition: {condition: Bi; lines: Bi[]; sourceId: string}[
       {en: 'Low-level laser therapy should be used as part of rehabilitation to reduce pain in the short term.', ar: 'ينبغي استخدام الليزر منخفض الشدة ضمن التأهيل لتخفيف الألم على المدى القصير.'},
       {en: 'Manual therapy, stretching and orthoses may be used instead of electrotherapy. Iontophoresis or premodulated interferential current can be a second line of treatment.', ar: 'يمكن استخدام العلاج اليدوي والإطالة والنعل الطبي بدلاً من العلاج الكهربائي. ويمكن أن يكون الأيونتوفوريسيس أو التيار التداخلي المعدَّل مسبقاً خط علاج ثانياً.'},
       {en: 'Ultrasound should not be used to add to the benefit of stretching.', ar: 'لا ينبغي استخدام الموجات فوق الصوتية لإضافة فائدة إلى الإطالة.'},
+    ],
+  },
+  {
+    condition: {en: 'Lateral elbow pain (tennis elbow)', ar: 'ألم الكوع الجانبي (كوع التنس)'},
+    sourceId: 'cpg-elbow-2022',
+    lines: [
+      {en: 'Burst TENS on the painful area, or high- or low-frequency TENS on acupuncture points, may be used for short-term pain relief (grade C).', ar: 'يمكن استخدام TENS النابض على المنطقة المؤلمة، أو TENS عالي أو منخفض التردد على نقاط الوخز، لتخفيف الألم على المدى القصير (درجة C).'},
+      {en: 'Cryotherapy with burst TENS may be used for short-term pain relief when symptoms last more than 30 days (grade C).', ar: 'يمكن استخدام العلاج بالتبريد مع TENS النابض لتخفيف الألم على المدى القصير عندما تستمر الأعراض أكثر من 30 يوما (درجة C).'},
+      {en: 'Laser may be used for pain and grip strength seen at follow-up beyond 4 weeks to 6 months (grade C).', ar: 'يمكن استخدام الليزر للألم وقوة القبضة التي تظهر في المتابعة بعد 4 أسابيع إلى 6 أشهر (درجة C).'},
+      {en: 'Iontophoresis with an anti-inflammatory drug may be used early in rehabilitation, no later than 2 to 4 weeks from onset or aggravation (grade C).', ar: 'يمكن استخدام الأيونتوفوريزيس بدواء مضاد للالتهاب مبكرا في التأهيل، وليس بعد 2 إلى 4 أسابيع من بدء الأعراض أو تفاقمها (درجة C).'},
     ],
   },
 ];
