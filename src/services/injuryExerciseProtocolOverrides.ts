@@ -5321,11 +5321,7 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Pain-free with all sport demands",
           "No neurological symptoms with loading",
           "Clinician and surgeon clearance for full return",
-          "Spine J.",
-          "spondylolisthesis. Spine J.",
-          "Spine & Upper Limb - Evidence-Based Phased Rehabilitation",
-          "Table of Contents"
-        ],
+                                      ],
         "exercises": [
           "Romanian Deadlift (hip hinge)",
           "Trap Bar Deadlift",
@@ -8069,7 +8065,6 @@ export const injuryExerciseProtocolOverrides: Record<string, InjuryExerciseProto
           "Forearm rotation LSI ≥90%",
           "Grip strength ≥90% symmetry",
           "Upper Limb & Sports - Evidence-Based Phased Rehabilitation",
-          "Table of Contents"
         ],
         "exercises": []
       }
