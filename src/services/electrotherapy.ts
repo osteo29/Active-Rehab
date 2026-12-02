@@ -48,6 +48,26 @@ export const electroSources: ElectroSource[] = [
       ar: 'إرشادات بإجماع الخبراء عن موانع الاستعمال والاحتياطات للوسائل الفيزيائية الكهربائية. وتذكر المقدمة أنه لا يبدو أن هناك دليلاً على منع NMES في كل مناطق الجسم أثناء الحمل، مع تجنب البطن والفقرات القطنية.',
     },
   },
+  {
+    id: 'ifc-tens-2018',
+    label: 'Transcutaneous electrical nerve stimulation and interferential current demonstrate similar effects in relieving acute and chronic pain: a systematic review with meta-analysis (PMC6157468)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6157468/',
+    verifiedOn: '2026-12-02',
+    claim: {
+      en: 'Defines IFC and reports the settings used across included studies; found no difference between TENS and IFC for pain on the visual analogue scale.',
+      ar: 'يعرّف التيار التداخلي ويذكر الإعدادات المستخدمة في الدراسات المشمولة، ولم يجد فرقاً بين TENS والتيار التداخلي في الألم بحسب المقياس البصري التناظري.',
+    },
+  },
+  {
+    id: 'us-2024',
+    label: 'Overview of therapeutic ultrasound applications and safety considerations: 2024 update (PMC11796337)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11796337/',
+    verifiedOn: '2026-12-02',
+    claim: {
+      en: 'States the intensity range of unfocused physiotherapy ultrasound and that the benefit of heating for these injuries is debated.',
+      ar: 'يذكر مدى شدة الموجات فوق الصوتية غير المركّزة في العلاج الطبيعي، وأن فائدة التسخين لهذه الإصابات محل جدل.',
+    },
+  },
 ];
 
 export const electroModalities: ElectroModality[] = [
@@ -129,7 +149,50 @@ export const electroModalities: ElectroModality[] = [
     ],
     sourceIds: ['nmes-quad-2021', 'epa-contra-2010'],
   },
+  {
+    id: 'ifc',
+    name: {en: 'Interferential current', ar: 'التيار التداخلي'},
+    abbr: 'IFC',
+    summary: {
+      en: 'Two medium-frequency alternating currents cross inside the tissue and produce an amplitude-modulated frequency of 1 to 200 Hz. It is used for pain.',
+      ar: 'يتقاطع تياران متناوبان متوسطا التردد داخل النسيج وينتجان تردداً معدَّل السعة من 1 إلى 200 هرتز. يُستخدم للألم.',
+    },
+    parameters: [
+      {label: {en: 'Modulated frequency', ar: 'التردد المعدَّل'}, value: {en: '1 to 200 Hz (definition). In the reviewed studies, 0.2 to 120 Hz was used and 100 Hz was most common.', ar: 'من 1 إلى 200 هرتز (التعريف). في الدراسات المراجَعة استُخدم من 0.2 إلى 120 هرتز، وكان 100 هرتز الأكثر شيوعاً.'}},
+      {label: {en: 'Carrier frequency', ar: 'التردد الحامل'}, value: {en: '4000 Hz in six of the eight IFC studies; not stated in the other two', ar: '4000 هرتز في ست من ثماني دراسات؛ ولم يُذكر في الدراستين الأخريين'}},
+      {label: {en: 'Session length', ar: 'مدة الجلسة'}, value: {en: '20 minutes was the most common (51%), then 30 minutes (29%)', ar: '20 دقيقة هي الأكثر شيوعاً (51%)، ثم 30 دقيقة (29%)'}},
+      {label: {en: 'Intensity', ar: 'الشدة'}, value: {en: 'Set by touch sensation, with no visible muscle contraction', ar: 'تُضبط بحسب الإحساس باللمس، دون انقباض عضلي ظاهر'}},
+    ],
+    application: [
+      {en: 'The meta-analysis found no difference between TENS and IFC for pain. The differences between the two remain unclear.', ar: 'لم تجد المراجعة التحليلية فرقاً بين TENS والتيار التداخلي في الألم. وما زالت الفروق بينهما غير واضحة.'},
+      {en: 'The included studies varied widely in settings, and none adjusted intensity for sensory habituation.', ar: 'اختلفت الإعدادات كثيراً بين الدراسات المشمولة، ولم تعدّل أي منها الشدة بسبب التعوّد الحسي.'},
+    ],
+    cautions: [
+      {en: 'The source read for IFC does not list contraindications, so none are stated here. Do not assume the TENS limits are complete for IFC.', ar: 'المصدر الذي قُرئ عن التيار التداخلي لا يذكر موانع الاستعمال، لذلك لا تُذكر هنا. لا تفترض أن حدود TENS كافية للتيار التداخلي.'},
+    ],
+    sourceIds: ['ifc-tens-2018'],
+  },
+  {
+    id: 'us',
+    name: {en: 'Therapeutic ultrasound', ar: 'الموجات فوق الصوتية العلاجية'},
+    abbr: 'US',
+    summary: {
+      en: 'Unfocused ultrasound used for osteoarthritis, soft-tissue injuries and myofascial pain, mainly to heat injured tissue. Whether heating helps these injuries is debated in the physical therapy community.',
+      ar: 'موجات فوق صوتية غير مركّزة تُستخدم في خشونة المفاصل وإصابات الأنسجة الرخوة وألم اللفافة العضلية، أساساً لتسخين النسيج المصاب. وفائدة التسخين لهذه الإصابات محل جدل بين المعالجين الطبيعيين.',
+    },
+    parameters: [
+      {label: {en: 'Spatial-average temporal-average intensity', ar: 'متوسط الشدة المكاني والزمني'}, value: {en: '0.02 to 2.5 W/cm²', ar: 'من 0.02 إلى 2.5 واط/سم²'}},
+      {label: {en: 'Frequency in physiotherapy devices', ar: 'التردد في أجهزة العلاج الطبيعي'}, value: {en: '1 to 3 MHz (9 of 10 devices listed), 90 kHz (1 of 10); continuous or pulsed wave', ar: 'من 1 إلى 3 ميغاهرتز (9 من 10 أجهزة)، و90 كيلوهرتز (جهاز واحد)؛ موجة مستمرة أو نابضة'}},
+    ],
+    application: [
+      {en: 'The source gives the range of intensity and frequency, not a dose for a particular injury. No dose per condition is given here for that reason.', ar: 'يذكر المصدر مدى الشدة والتردد وليس جرعة لإصابة محددة. لذلك لا تُذكر هنا جرعة لكل حالة.'},
+    ],
+    cautions: [
+      {en: 'The source read for ultrasound does not list contraindications for physiotherapy use, so none are stated here.', ar: 'المصدر الذي قُرئ عن الموجات فوق الصوتية لا يذكر موانع الاستعمال في العلاج الطبيعي، لذلك لا تُذكر هنا.'},
+    ],
+    sourceIds: ['us-2024'],
+  },
 ];
 
 /** Modalities not yet covered because no source with their parameters has been read. */
-export const electroPending = ['Interferential current', 'Therapeutic ultrasound', 'Shortwave diathermy', 'High-voltage pulsed current', 'Iontophoresis', 'Low-level laser'];
+export const electroPending = ['Shortwave diathermy', 'High-voltage pulsed current', 'Iontophoresis', 'Low-level laser'];
