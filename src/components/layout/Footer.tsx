@@ -35,6 +35,7 @@ const Footer = memo(({t, lang}: {t: any; lang: Language}) => {
         {label: isAr ? 'التشريح والعضلات' : 'Anatomy & muscles', href: navigationPaths.anatomy(lang)},
         {label: isAr ? 'الأنظمة الغذائية' : 'Diets & regimens', href: navigationPaths.diets(lang)},
         {label: isAr ? 'العلاج الكهربائي' : 'Electrotherapy', href: navigationPaths.electrotherapy(lang)},
+        {label: isAr ? 'حاسبة 1RM' : 'One-rep max', href: navigationPaths.oneRepMax(lang)},
         {label: isAr ? 'قاموس المصطلحات' : 'Glossary', href: navigationPaths.glossary(lang)},
         {label: isAr ? 'الحقوق والنسب' : 'Attribution & credits', href: navigationPaths.attribution(lang)},
       ],

@@ -69,6 +69,7 @@ const staticRoutes: RouteEntry[] = [
   {path: '/insights', changefreq: 'weekly', priority: '0.8', lastmod: GENERATED_LASTMOD},
   {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', lastmod: GENERATED_LASTMOD},
   {path: '/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
+  {path: '/one-rep-max', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
   {path: '/glossary', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
   {path: '/electrotherapy', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
   ...biomechanicsTopics.map((topic) => ({
