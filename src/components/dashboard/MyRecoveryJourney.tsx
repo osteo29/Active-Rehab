@@ -351,6 +351,26 @@ export const MyRecoveryJourney = memo(function MyRecoveryJourney({
         </div>
       </div>
 
+      {(() => {
+        const nextGoals = (currentPhaseProgress?.goals ?? []).filter((g) => !g.completed).slice(0, 2);
+        const lastLog = activeJourney.painHistory[activeJourney.painHistory.length - 1];
+        const loggedToday = lastLog ? new Date(lastLog.date).toDateString() === new Date().toDateString() : false;
+        return (
+          <section className="mt-6 rounded-2xl border border-line bg-white/70 p-4 dark:bg-white/5" aria-label={isAr ? 'ما تفعله اليوم' : 'What to do today'}>
+            <h4 className="text-sm font-black uppercase tracking-wider text-ink">{isAr ? 'ما تفعله اليوم' : 'What to do today'}</h4>
+            <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-ink-soft">
+              {!loggedToday && <li>{isAr ? 'سجّل مستوى الألم اليوم.' : 'Log your pain level today.'}</li>}
+              {nextGoals.map((g) => (
+                <li key={g.id}>{isAr ? 'الهدف التالي: ' : 'Next milestone: '}{g.text}</li>
+              ))}
+              {loggedToday && nextGoals.length === 0 && (
+                <li>{isAr ? 'أكملت أهداف هذه المرحلة. اتبع خطة المعالج للمرحلة التالية.' : 'You have finished this phase\'s milestones. Follow your clinician\'s plan for the next phase.'}</li>
+              )}
+            </ul>
+          </section>
+        );
+      })()}
+
       {/* Main interactive grid: Phase Goals + Pain Tracker */}
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Left / Primary: Current Phase Goals checklist */}
