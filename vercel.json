@@ -131,7 +131,7 @@
       "dest": "/index.html"
     },
     {
-      "src": "/((en|ar)/)?(calculators|privacy|terms|cookies|disclaimer|about|contact|insights|injury-protocols|injuries|admin|studio|assistant|auth|dashboard|diets|exercises|anatomy|muscles)(/.*)?",
+      "src": "/((en|ar)/)?(calculators|privacy|terms|cookies|disclaimer|about|contact|insights|injury-protocols|injuries|admin|studio|assistant|auth|dashboard|diets|exercises|anatomy|muscles|glossary|electrotherapy|compare|one-rep-max|activity-calories|search|tools)(/.*)?",
       "dest": "/index.html"
     },
     {
