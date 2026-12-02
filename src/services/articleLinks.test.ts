@@ -1,8 +1,8 @@
 import {expect,it} from 'vitest';import {resolveArticleLink} from './articleLinks';
 it('preserves exactly one fragment on localized links',()=>{
  expect(resolveArticleLink('/injuries#knee','ar')).toEqual({href:'/ar/injuries#knee',internal:true});
- expect(resolveArticleLink('/calculators','en')?.href).toBe('/en/#calculators');
- expect(resolveArticleLink('/calculators#bmi','en')?.href).toBe('/en/#bmi');
+ expect(resolveArticleLink('/calculators','en')?.href).toBe('/en/calculators');
+ expect(resolveArticleLink('/calculators#bmi','en')?.href).toBe('/en/calculators#bmi');
  expect(resolveArticleLink('/unknown#heading','ar')?.href).toBe('/ar/unknown#heading');
  expect(resolveArticleLink('/en/injuries#knee','ar')?.href).toBe('/en/injuries#knee');
 });

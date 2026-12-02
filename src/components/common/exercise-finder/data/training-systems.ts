@@ -19,7 +19,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'mixed',
     levels: ['beginner', 'intermediate'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full-body-rehab'],
-    accent: 'border-emerald-200 bg-[linear-gradient(180deg,rgba(236,253,245,0.95),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'upper-lower-balance',
@@ -39,7 +39,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'mixed',
     levels: ['intermediate', 'advanced'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'core', 'legs'],
-    accent: 'border-sky-200 bg-[linear-gradient(180deg,rgba(239,246,255,0.95),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'push-pull-legs',
@@ -59,7 +59,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'barbell',
     levels: ['intermediate', 'advanced'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'legs'],
-    accent: 'border-rose-200 bg-[linear-gradient(180deg,rgba(255,241,242,0.95),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'strength-triad',
@@ -79,7 +79,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'barbell',
     levels: ['intermediate', 'advanced'],
     muscleGroups: ['chest', 'back', 'shoulders', 'core', 'legs'],
-    accent: 'border-amber-200 bg-[linear-gradient(180deg,rgba(255,251,235,0.96),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'dumbbell-hotel-plan',
@@ -99,7 +99,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'dumbbell',
     levels: ['beginner', 'intermediate'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'core', 'legs'],
-    accent: 'border-violet-200 bg-[linear-gradient(180deg,rgba(245,243,255,0.95),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'bodyweight-conditioning',
@@ -119,7 +119,7 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'bodyweight',
     levels: ['beginner', 'intermediate', 'advanced'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full-body-rehab'],
-    accent: 'border-orange-200 bg-[linear-gradient(180deg,rgba(255,247,237,0.96),rgba(255,255,255,0.98))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
   {
     id: 'return-to-training',
@@ -139,6 +139,6 @@ export const TRAINING_SYSTEMS: TrainingSystem[] = [
     equipment: 'band',
     levels: ['beginner', 'intermediate'],
     muscleGroups: ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'neck', 'hip', 'wrist-rehab', 'full-body-rehab'],
-    accent: 'border-slate-200 bg-[linear-gradient(180deg,rgba(248,250,252,0.96),rgba(255,255,255,0.99))]',
+    accent: 'border-line bg-white dark:bg-[#17140f]',
   },
 ];

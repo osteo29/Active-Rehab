@@ -5,7 +5,6 @@ export type ProtocolTranslationEntry = {
   regionEn: string;
   nameAr: string;
   regionAr: string;
-  overviewAr: string;
 };
 
 export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
@@ -15,7 +14,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـإعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'acl-tear-conservative-management': {
     slug: 'acl-tear-conservative-management',
@@ -23,7 +21,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'تمزق الرباط الصليبي الأمامي — علاج محافظ',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق الرباط الصليبي الأمامي — علاج محافظ في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'meniscus-repair-post-operative': {
     slug: 'meniscus-repair-post-operative',
@@ -31,7 +28,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'إصلاح الغضروف الهلالي (ما بعد العملية)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصلاح الغضروف الهلالي (ما بعد العملية) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'patellofemoral-pain-syndrome-pfps': {
     slug: 'patellofemoral-pain-syndrome-pfps',
@@ -39,7 +35,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'متلازمة ألم الرضفة الفخذية',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة ألم الرضفة الفخذية في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'patellar-tendinopathy': {
     slug: 'patellar-tendinopathy',
@@ -47,7 +42,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'اعتلال وتر الرضفة',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر الرضفة في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'mcl-sprain-grade-ii': {
     slug: 'mcl-sprain-grade-ii',
@@ -55,7 +49,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'التواء الرباط الجانبي الإنسي للركبة (درجة II)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتواء الرباط الجانبي الإنسي للركبة (درجة II) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'total-knee-arthroplasty-tka': {
     slug: 'total-knee-arthroplasty-tka',
@@ -63,7 +56,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'استبدال مفصل الركبة الكامل',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـاستبدال مفصل الركبة الكامل في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'pcl-tear-conservative': {
     slug: 'pcl-tear-conservative',
@@ -71,7 +63,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'تمزق الرباط الصليبي الخلفي — علاج محافظ',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق الرباط الصليبي الخلفي — علاج محافظ في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'rotator-cuff-repair-post-operative': {
     slug: 'rotator-cuff-repair-post-operative',
@@ -79,7 +70,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'إصلاح الكفة المدورة (ما بعد العملية)',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصلاح الكفة المدورة (ما بعد العملية) في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'shoulder-impingement-syndrome': {
     slug: 'shoulder-impingement-syndrome',
@@ -87,7 +77,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'متلازمة انحشار الكتف',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة انحشار الكتف في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'frozen-shoulder-adhesive-capsulitis': {
     slug: 'frozen-shoulder-adhesive-capsulitis',
@@ -95,7 +84,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'تصلب الكتف (التصاق المحفظة)',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـتصلب الكتف (التصاق المحفظة) في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'anterior-shoulder-dislocation-first-time': {
     slug: 'anterior-shoulder-dislocation-first-time',
@@ -103,7 +91,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'خلع أمامي للكتف (أول مرة)',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـخلع أمامي للكتف (أول مرة) في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'lateral-ankle-sprain-grade-i-ii': {
     slug: 'lateral-ankle-sprain-grade-i-ii',
@@ -111,7 +98,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'التواء الكاحل الجانبي (درجة I–II)',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتواء الكاحل الجانبي (درجة I–II) في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'achilles-tendinopathy': {
     slug: 'achilles-tendinopathy',
@@ -119,7 +105,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'اعتلال وتر أخيل',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر أخيل في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'plantar-fasciitis': {
     slug: 'plantar-fasciitis',
@@ -127,7 +112,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'التهاب اللفافة الأخمصية',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتهاب اللفافة الأخمصية في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'ankle-fracture-post-immobilisation': {
     slug: 'ankle-fracture-post-immobilisation',
@@ -135,7 +119,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'كسر الكاحل (ما بعد التثبيت)',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر الكاحل (ما بعد التثبيت) في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'non-specific-low-back-pain-acute': {
     slug: 'non-specific-low-back-pain-acute',
@@ -143,7 +126,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'ألم أسفل الظهر غير محدد (حاد)',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـألم أسفل الظهر غير محدد (حاد) في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'lumbar-disc-herniation-with-radiculopathy': {
     slug: 'lumbar-disc-herniation-with-radiculopathy',
@@ -151,7 +133,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'فتق القرص القطني مع إشعاع عصبي',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـفتق القرص القطني مع إشعاع عصبي في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'cervical-radiculopathy': {
     slug: 'cervical-radiculopathy',
@@ -159,7 +140,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'الإشعاع العصبي العنقي',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـالإشعاع العصبي العنقي في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'spondylolisthesis-grade-iii-conservative': {
     slug: 'spondylolisthesis-grade-iii-conservative',
@@ -167,7 +147,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'انزلاق فقاري (درجة III) — علاج محافظ',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـانزلاق فقاري (درجة III) — علاج محافظ في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'hip-labral-tear-conservative': {
     slug: 'hip-labral-tear-conservative',
@@ -175,7 +154,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'تمزق الشفا الحقية في الورك — علاج محافظ',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق الشفا الحقية في الورك — علاج محافظ في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'total-hip-arthroplasty-tha': {
     slug: 'total-hip-arthroplasty-tha',
@@ -183,7 +161,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'استبدال مفصل الورك الكامل',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـاستبدال مفصل الورك الكامل في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'lateral-epicondylalgia-tennis-elbow': {
     slug: 'lateral-epicondylalgia-tennis-elbow',
@@ -191,7 +168,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'ألم مرفق التنس (التهاب اللقيمة الجانبي)',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـألم مرفق التنس (التهاب اللقيمة الجانبي) في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'distal-radius-fracture-post-immobilisation': {
     slug: 'distal-radius-fracture-post-immobilisation',
@@ -199,7 +175,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'كسر نهاية عظم الكعبرة (ما بعد التثبيت)',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر نهاية عظم الكعبرة (ما بعد التثبيت) في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'hamstring-strain-grade-ii': {
     slug: 'hamstring-strain-grade-ii',
@@ -207,7 +182,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'إجهاد عضلات الفخذ الخلفية (درجة II)',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلات الفخذ الخلفية (درجة II) في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'greater-trochanteric-pain-syndrome-gtps': {
     slug: 'greater-trochanteric-pain-syndrome-gtps',
@@ -215,7 +189,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'متلازمة ألم المدور الأكبر',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة ألم المدور الأكبر في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'iliotibial-band-syndrome': {
     slug: 'iliotibial-band-syndrome',
@@ -223,7 +196,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'متلازمة الشريط الحرقفي',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة الشريط الحرقفي في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'ac-joint-sprain-grade-i-ii': {
     slug: 'ac-joint-sprain-grade-i-ii',
@@ -231,7 +203,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'التواء مفصل الأخرم والترقوة (درجة I–II)',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتواء مفصل الأخرم والترقوة (درجة I–II) في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'thoracic-outlet-syndrome-tos': {
     slug: 'thoracic-outlet-syndrome-tos',
@@ -239,7 +210,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'متلازمة مخرج الصدر',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة مخرج الصدر في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'quadriceps-tendinopathy': {
     slug: 'quadriceps-tendinopathy',
@@ -247,7 +217,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'اعتلال وتر الفخذة الرباعية',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر الفخذة الرباعية في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'biceps-tendinopathy-long-head': {
     slug: 'biceps-tendinopathy-long-head',
@@ -255,7 +224,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'اعتلال وتر العضلة ذات الرأسين (الرأس الطويل)',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر العضلة ذات الرأسين (الرأس الطويل) في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'slap-lesion-conservative': {
     slug: 'slap-lesion-conservative',
@@ -263,7 +231,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'إصابة SLAP في الكتف — علاج محافظ',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصابة SLAP في الكتف — علاج محافظ في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'posterior-shoulder-instability': {
     slug: 'posterior-shoulder-instability',
@@ -271,7 +238,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'عدم استقرار الكتف الخلفي',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـعدم استقرار الكتف الخلفي في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'supraspinatus-tear-partial-conservative': {
     slug: 'supraspinatus-tear-partial-conservative',
@@ -279,7 +245,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'تمزق جزئي للعضلة فوق الشوكة — علاج محافظ',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق جزئي للعضلة فوق الشوكة — علاج محافظ في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'calcific-tendinitis': {
     slug: 'calcific-tendinitis',
@@ -287,7 +252,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Shoulder',
     nameAr: 'التهاب وتر تحت الكالسي',
     regionAr: 'الكتف',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتهاب وتر تحت الكالسي في منطقة الكتف، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'medial-epicondylalgia-golfers-elbow': {
     slug: 'medial-epicondylalgia-golfers-elbow',
@@ -295,7 +259,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'ألم مرفق الجولف (التهاب اللقيمة الإنسي)',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـألم مرفق الجولف (التهاب اللقيمة الإنسي) في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'ucl-sprain-elbow-ulnar-collateral': {
     slug: 'ucl-sprain-elbow-ulnar-collateral',
@@ -303,7 +266,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'التواء الرباط الزندي الجانبي للكوع',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتواء الرباط الزندي الجانبي للكوع في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'carpal-tunnel-syndrome-conservative': {
     slug: 'carpal-tunnel-syndrome-conservative',
@@ -311,7 +273,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'متلازمة النفق الرسغي — علاج محافظ',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة النفق الرسغي — علاج محافظ في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'de-quervains-tenosynovitis': {
     slug: 'de-quervains-tenosynovitis',
@@ -319,7 +280,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'التهاب غمد وتر دي كيرفين',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتهاب غمد وتر دي كيرفين في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'scaphoid-fracture-post-immobilisation': {
     slug: 'scaphoid-fracture-post-immobilisation',
@@ -327,7 +287,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'كسر العظم الزورقي (ما بعد التثبيت)',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر العظم الزورقي (ما بعد التثبيت) في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'tfcc-injury-triangular-fibrocartilage': {
     slug: 'tfcc-injury-triangular-fibrocartilage',
@@ -335,7 +294,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Elbow & Wrist',
     nameAr: 'إصابة الغضروف المثلث في الرسغ',
     regionAr: 'الكوع والرسغ',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصابة الغضروف المثلث في الرسغ في منطقة الكوع والرسغ، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'femoroacetabular-impingement-fai': {
     slug: 'femoroacetabular-impingement-fai',
@@ -343,7 +301,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'احتكاك عظمي فخذي-وركي',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـاحتكاك عظمي فخذي-وركي في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'hip-flexor-strain-iliopsoas': {
     slug: 'hip-flexor-strain-iliopsoas',
@@ -351,7 +308,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'إجهاد عضلات مثني الورك (الإيليو-psoas)',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلات مثني الورك (الإيليو-psoas) في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'adductor-groin-strain': {
     slug: 'adductor-groin-strain',
@@ -359,7 +315,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'إجهاد عضلات الفخذ الداخلية (شد الفخذ)',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلات الفخذ الداخلية (شد الفخذ) في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'piriformis-syndrome': {
     slug: 'piriformis-syndrome',
@@ -367,7 +322,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'متلازمة العضلة الكمثرية',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة العضلة الكمثرية في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'hip-osteoarthritis-conservative': {
     slug: 'hip-osteoarthritis-conservative',
@@ -375,7 +329,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'خشونة مفصل الورك — علاج محافظ',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـخشونة مفصل الورك — علاج محافظ في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'snapping-hip-syndrome-coxa-saltans': {
     slug: 'snapping-hip-syndrome-coxa-saltans',
@@ -383,7 +336,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Hip',
     nameAr: 'متلازمة الورك الطقطاق',
     regionAr: 'الورك',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة الورك الطقطاق في منطقة الورك، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'pes-anserine-bursitis': {
     slug: 'pes-anserine-bursitis',
@@ -391,7 +343,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'التهاب جراب الإوزة',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتهاب جراب الإوزة في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'bakers-cyst': {
     slug: 'bakers-cyst',
@@ -399,7 +350,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'كيس بيكر (خراج خلف الركبة)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـكيس بيكر (خراج خلف الركبة) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'tibial-plateau-fracture-post-op': {
     slug: 'tibial-plateau-fracture-post-op',
@@ -407,7 +357,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'كسر صفيحة الساق (ما بعد العملية)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر صفيحة الساق (ما بعد العملية) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'knee-osteoarthritis-conservative': {
     slug: 'knee-osteoarthritis-conservative',
@@ -415,7 +364,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'خشونة الركبة — علاج محافظ',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـخشونة الركبة — علاج محافظ في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'osgood-schlatter-disease': {
     slug: 'osgood-schlatter-disease',
@@ -423,7 +371,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'مرض أوسجود-شلاتر',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـمرض أوسجود-شلاتر في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'meniscectomy-post-operative': {
     slug: 'meniscectomy-post-operative',
@@ -431,7 +378,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Knee',
     nameAr: 'استئصال الغضروف الهلالي (ما بعد العملية)',
     regionAr: 'الركبة',
-    overviewAr: 'بروتوكول تأهيل منظم لـاستئصال الغضروف الهلالي (ما بعد العملية) في منطقة الركبة، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'peroneal-tendinopathy': {
     slug: 'peroneal-tendinopathy',
@@ -439,7 +385,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'اعتلال وتر الفيبياليس',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر الفيبياليس في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'posterior-tibial-tendon-dysfunction-pttd': {
     slug: 'posterior-tibial-tendon-dysfunction-pttd',
@@ -447,7 +392,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'خلل وتر الظنبوب الخلفي',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـخلل وتر الظنبوب الخلفي في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'sinus-tarsi-syndrome': {
     slug: 'sinus-tarsi-syndrome',
@@ -455,7 +399,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'متلازمة الجيب الجنبي للكاحل',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة الجيب الجنبي للكاحل في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   '5th-metatarsal-fracture-jones-fracture': {
     slug: '5th-metatarsal-fracture-jones-fracture',
@@ -463,7 +406,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'كسر العظم المشطي الخامس (كسر جونز)',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر العظم المشطي الخامس (كسر جونز) في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'ankle-fracture-orif-post-operative': {
     slug: 'ankle-fracture-orif-post-operative',
@@ -471,7 +413,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'كسر الكاحل مع تثبيت داخلي (ما بعد العملية)',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر الكاحل مع تثبيت داخلي (ما بعد العملية) في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'hallux-valgus-post-surgical-rehabilitation': {
     slug: 'hallux-valgus-post-surgical-rehabilitation',
@@ -479,7 +420,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'تأهيل إبهام القدم بعد جراحة الانحراف',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـتأهيل إبهام القدم بعد جراحة الانحراف في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'tibialis-anterior-tendinopathy': {
     slug: 'tibialis-anterior-tendinopathy',
@@ -487,7 +427,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Ankle & Foot',
     nameAr: 'اعتلال وتر الظنبوب الأمامي',
     regionAr: 'الكاحل والقدم',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر الظنبوب الأمامي في منطقة الكاحل والقدم، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'spinal-stenosis-lumbar-conservative': {
     slug: 'spinal-stenosis-lumbar-conservative',
@@ -495,7 +434,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'تضيق القناة الشوكية القطني — علاج محافظ',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـتضيق القناة الشوكية القطني — علاج محافظ في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'facet-joint-dysfunction-lumbar': {
     slug: 'facet-joint-dysfunction-lumbar',
@@ -503,7 +441,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'خلل مفصل الوجه القطني',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـخلل مفصل الوجه القطني في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'sacroiliac-joint-dysfunction': {
     slug: 'sacroiliac-joint-dysfunction',
@@ -511,7 +448,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'خلل مفصل العجزي الحرقفي',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـخلل مفصل العجزي الحرقفي في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'piriformis-syndrome-sciatic-nerve-compression': {
     slug: 'piriformis-syndrome-sciatic-nerve-compression',
@@ -519,7 +455,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'متلازمة العضلة الكمثرية مع ضغط العصب الوركي',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة العضلة الكمثرية مع ضغط العصب الوركي في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'cervical-facet-joint-pain': {
     slug: 'cervical-facet-joint-pain',
@@ -527,7 +462,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'ألم مفصل الوجه العنقي',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـألم مفصل الوجه العنقي في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'whiplash-associated-disorder-wad-grade-ii': {
     slug: 'whiplash-associated-disorder-wad-grade-ii',
@@ -535,7 +469,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'اضطراب ارتجاج الرقبة (درجة II)',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـاضطراب ارتجاج الرقبة (درجة II) في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'osteoporotic-vertebral-fracture-conservative': {
     slug: 'osteoporotic-vertebral-fracture-conservative',
@@ -543,7 +476,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'كسر فقري هش (علاج محافظ)',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر فقري هش (علاج محافظ) في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'scheuermanns-kyphosis-conservative': {
     slug: 'scheuermanns-kyphosis-conservative',
@@ -551,7 +483,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'حداب شوييرمان — علاج محافظ',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـحداب شوييرمان — علاج محافظ في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'thoracic-disc-herniation': {
     slug: 'thoracic-disc-herniation',
@@ -559,7 +490,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'فتق القرص الصدري',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـفتق القرص الصدري في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'post-laminectomy-rehabilitation': {
     slug: 'post-laminectomy-rehabilitation',
@@ -567,7 +497,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Spine',
     nameAr: 'تأهيل ما بعد استئصال القوس الفقري',
     regionAr: 'العمود الفقري',
-    overviewAr: 'بروتوكول تأهيل منظم لـتأهيل ما بعد استئصال القوس الفقري في منطقة العمود الفقري، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'cubital-tunnel-syndrome': {
     slug: 'cubital-tunnel-syndrome',
@@ -575,7 +504,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'متلازمة النفق الزندي',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة النفق الزندي في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'radial-tunnel-syndrome': {
     slug: 'radial-tunnel-syndrome',
@@ -583,7 +511,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'متلازمة النفق الكعبري',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة النفق الكعبري في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'trigger-finger-post-injection-post-op': {
     slug: 'trigger-finger-post-injection-post-op',
@@ -591,7 +518,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'إصبع الزناد (ما بعد الحقن أو العملية)',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصبع الزناد (ما بعد الحقن أو العملية) في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'mallet-finger': {
     slug: 'mallet-finger',
@@ -599,7 +525,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'إصبع المطرقة',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصبع المطرقة في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'boutonniere-deformity': {
     slug: 'boutonniere-deformity',
@@ -607,7 +532,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'تشوه زر السترة',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـتشوه زر السترة في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'flexor-tendon-repair-zone-ii': {
     slug: 'flexor-tendon-repair-zone-ii',
@@ -615,7 +539,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'إصلاح وتر المثني (المنطقة II)',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصلاح وتر المثني (المنطقة II) في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'extensor-tendon-repair': {
     slug: 'extensor-tendon-repair',
@@ -623,7 +546,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'إصلاح وتر الباسط',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصلاح وتر الباسط في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'dupuytrens-contracture-post-surgical': {
     slug: 'dupuytrens-contracture-post-surgical',
@@ -631,7 +553,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'تشنج دوبوترين (ما بعد الجراحة)',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـتشنج دوبوترين (ما بعد الجراحة) في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'thumb-ucl-sprain-skiers-thumb': {
     slug: 'thumb-ucl-sprain-skiers-thumb',
@@ -639,7 +560,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'التواء الرباط الجانبي للإبهام (إبهام المتزلج)',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـالتواء الرباط الجانبي للإبهام (إبهام المتزلج) في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'proximal-humerus-fracture-non-operative': {
     slug: 'proximal-humerus-fracture-non-operative',
@@ -647,7 +567,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Upper Limb',
     nameAr: 'كسر قريب من رأس العضد — علاج غير جراحي',
     regionAr: 'الطرف العلوي',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر قريب من رأس العضد — علاج غير جراحي في منطقة الطرف العلوي، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'quadriceps-strain-grade-ii': {
     slug: 'quadriceps-strain-grade-ii',
@@ -655,7 +574,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'إجهاد عضلة الفخذة الرباعية (درجة II)',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلة الفخذة الرباعية (درجة II) في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'calf-strain-gastrocnemius': {
     slug: 'calf-strain-gastrocnemius',
@@ -663,7 +581,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'إجهاد عضلة السمانة',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلة السمانة في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'rectus-femoris-strain': {
     slug: 'rectus-femoris-strain',
@@ -671,7 +588,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'إجهاد العضلة المستقيمة للفخذ',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد العضلة المستقيمة للفخذ في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'gluteal-muscle-strain': {
     slug: 'gluteal-muscle-strain',
@@ -679,7 +595,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'إجهاد عضلات الأرداف',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـإجهاد عضلات الأرداف في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'tibial-stress-fracture-return-to-running': {
     slug: 'tibial-stress-fracture-return-to-running',
@@ -687,7 +602,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'كسر إجهاد الساق — العودة للجري',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـكسر إجهاد الساق — العودة للجري في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'medial-tibial-stress-syndrome-shin': {
     slug: 'medial-tibial-stress-syndrome-shin',
@@ -695,7 +609,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'متلازمة إجهاد الساق الإنسي (ألم الظنب)',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة إجهاد الساق الإنسي (ألم الظنب) في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'stress-reaction-femoral-neck': {
     slug: 'stress-reaction-femoral-neck',
@@ -703,7 +616,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'رد فعل إجهادي في عنق عظم الفخذ',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـرد فعل إجهادي في عنق عظم الفخذ في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'pectoralis-major-tear-conservative': {
     slug: 'pectoralis-major-tear-conservative',
@@ -711,7 +623,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'تمزق العضلة الصدرية الكبرى — علاج محافظ',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق العضلة الصدرية الكبرى — علاج محافظ في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'biceps-rupture-distal-post-op': {
     slug: 'biceps-rupture-distal-post-op',
@@ -719,7 +630,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'تمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية)',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـتمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية) في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'triceps-tendinopathy': {
     slug: 'triceps-tendinopathy',
@@ -727,7 +637,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Sports & Trauma',
     nameAr: 'اعتلال وتر العضلة ثلاثية الرؤوس',
     regionAr: 'Sports & Trauma',
-    overviewAr: 'بروتوكول تأهيل منظم لـاعتلال وتر العضلة ثلاثية الرؤوس في منطقة Sports & Trauma، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'severs-disease-calcaneal': {
     slug: 'severs-disease-calcaneal',
@@ -735,7 +644,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Paediatric',
     nameAr: 'مرض سيفر (التهاب عظم الكعب عند الأطفال)',
     regionAr: 'Paediatric',
-    overviewAr: 'بروتوكول تأهيل منظم لـمرض سيفر (التهاب عظم الكعب عند الأطفال) في منطقة Paediatric، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'little-leaguers-shoulder-proximal': {
     slug: 'little-leaguers-shoulder-proximal',
@@ -743,7 +651,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Paediatric',
     nameAr: 'كتف لاعبي البيسبول الصغار (إصابة نمو قريبة)',
     regionAr: 'Paediatric',
-    overviewAr: 'بروتوكول تأهيل منظم لـكتف لاعبي البيسبول الصغار (إصابة نمو قريبة) في منطقة Paediatric، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'juvenile-osgood-schlatter': {
     slug: 'juvenile-osgood-schlatter',
@@ -751,7 +658,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Paediatric',
     nameAr: 'أوسجود-شلاتر عند المراهقين',
     regionAr: 'Paediatric',
-    overviewAr: 'بروتوكول تأهيل منظم لـأوسجود-شلاتر عند المراهقين في منطقة Paediatric، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'sinding-larsen-johansson': {
     slug: 'sinding-larsen-johansson',
@@ -759,7 +665,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Paediatric',
     nameAr: 'متلازمة سيندينغ-لارسن-يوهانسون',
     regionAr: 'Paediatric',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة سيندينغ-لارسن-يوهانسون في منطقة Paediatric، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'perthes-disease-rehabilitation': {
     slug: 'perthes-disease-rehabilitation',
@@ -767,7 +672,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Paediatric',
     nameAr: 'مرض بيرثس — تأهيل',
     regionAr: 'Paediatric',
-    overviewAr: 'بروتوكول تأهيل منظم لـمرض بيرثس — تأهيل في منطقة Paediatric، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'peripheral-nerve-injury-peroneal': {
     slug: 'peripheral-nerve-injury-peroneal',
@@ -775,7 +679,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Neurological',
     nameAr: 'إصابة العصب الوركي الشعاعي',
     regionAr: 'Neurological',
-    overviewAr: 'بروتوكول تأهيل منظم لـإصابة العصب الوركي الشعاعي في منطقة Neurological، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'complex-regional-pain-syndrome': {
     slug: 'complex-regional-pain-syndrome',
@@ -783,7 +686,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Neurological',
     nameAr: 'متلازمة الألم الإقليمي المعقد',
     regionAr: 'Neurological',
-    overviewAr: 'بروتوكول تأهيل منظم لـمتلازمة الألم الإقليمي المعقد في منطقة Neurological، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'brachial-plexus-neuropraxia': {
     slug: 'brachial-plexus-neuropraxia',
@@ -791,7 +693,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Neurological',
     nameAr: 'شلل عصبي عابر لضفيرة الذراع',
     regionAr: 'Neurological',
-    overviewAr: 'بروتوكول تأهيل منظم لـشلل عصبي عابر لضفيرة الذراع في منطقة Neurological، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'thoracic-hyperkyphosis-postural': {
     slug: 'thoracic-hyperkyphosis-postural',
@@ -799,7 +700,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Neurological',
     nameAr: 'زيادة حداب الصدر الوضعي',
     regionAr: 'Neurological',
-    overviewAr: 'بروتوكول تأهيل منظم لـزيادة حداب الصدر الوضعي في منطقة Neurological، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
   'temporomandibular-joint': {
     slug: 'temporomandibular-joint',
@@ -807,7 +707,6 @@ export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {
     regionEn: 'Neurological',
     nameAr: 'اضطراب المفصل الصدغي الفكي',
     regionAr: 'Neurological',
-    overviewAr: 'بروتوكول تأهيل منظم لـاضطراب المفصل الصدغي الفكي في منطقة Neurological، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.',
   },
 };
 

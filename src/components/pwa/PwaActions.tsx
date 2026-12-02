@@ -87,33 +87,33 @@ function PromptCard({
   hint?: string;
 }) {
   return (
-    <div className="w-full rounded-[1.5rem] border border-slate-200 bg-white/95 p-4 shadow-xl shadow-slate-300/20 backdrop-blur">
+    <div className="w-full rounded-[1.5rem] border border-line bg-white/95 p-4 shadow-xl shadow-slate-300/20 backdrop-blur">
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-health-green/10 text-health-green">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-paper-deep/60 text-gold-ink">
           {icon}
         </div>
         <button
           type="button"
           onClick={onDismiss}
           aria-label={dismissLabel}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 transition-all hover:border-slate-300 hover:text-slate-700"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink-soft/80 transition-all hover:border-line hover:text-ink-soft"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       <div className="min-w-0">
-        <div className="text-sm font-extrabold text-slate-900">{title}</div>
-        <p className="mt-1 text-xs leading-6 text-slate-600">{body}</p>
+        <div className="text-sm font-extrabold text-ink">{title}</div>
+        <p className="mt-1 text-xs leading-6 text-ink-soft">{body}</p>
         <button
           type="button"
           onClick={onAction}
           disabled={disabled}
-          className="mt-3 inline-flex items-center justify-center rounded-xl bg-health-green px-4 py-2 text-sm font-bold text-white transition-all hover:bg-health-green-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-3 inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {actionLabel}
         </button>
-        {hint ? <p className="mt-2 text-xs leading-6 text-health-green-dark">{hint}</p> : null}
+        {hint ? <p className="mt-2 text-xs leading-6 text-gold-ink">{hint}</p> : null}
       </div>
     </div>
   );
@@ -275,12 +275,12 @@ export default function PwaActions({lang}: {lang: Language}) {
             type="button"
             onClick={triggerInstall}
             disabled={isInstalled || isInstalling}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-sm transition-all hover:border-health-green/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-line bg-white px-5 py-3 text-sm font-bold text-ink shadow-sm transition-all hover:border-line disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isInstalled ? (
-              <CheckCircle2 className="h-4 w-4 text-health-green" />
+              <CheckCircle2 className="h-4 w-4 text-gold-ink" />
             ) : (
-              <Download className="h-4 w-4 text-health-green" />
+              <Download className="h-4 w-4 text-gold-ink" />
             )}
             <span>
               {isInstalled
@@ -301,24 +301,24 @@ export default function PwaActions({lang}: {lang: Language}) {
             type="button"
             onClick={requestNotifications}
             disabled={notificationState === 'unsupported' || notificationState === 'granted'}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-sm transition-all hover:border-health-green/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-line bg-white px-5 py-3 text-sm font-bold text-ink shadow-sm transition-all hover:border-line disabled:cursor-not-allowed disabled:opacity-60"
           >
             {notificationState === 'granted' ? (
-              <BellRing className="h-4 w-4 text-health-green" />
+              <BellRing className="h-4 w-4 text-gold-ink" />
             ) : (
-              <Bell className="h-4 w-4 text-health-green" />
+              <Bell className="h-4 w-4 text-gold-ink" />
             )}
             <span>{notificationLabel}</span>
           </button>
         </div>
 
-        <p className="text-center text-xs leading-6 text-slate-500">
+        <p className="text-center text-xs leading-6 text-ink-soft">
           {isAr
             ? 'ثبّت Active Rehab على جهازك للوصول السريع، وفعّل الإشعارات استعدادًا للتذكيرات والمتابعة لاحقًا.'
             : 'Install Active Rehab for faster access, and enable notifications so follow-up reminders are ready later.'}
         </p>
 
-        {installHint ? <p className="text-center text-xs leading-6 text-health-green-dark">{installHint}</p> : null}
+        {installHint ? <p className="text-center text-xs leading-6 text-gold-ink">{installHint}</p> : null}
       </div>
 
       {showNotificationPrompt || showInstallPrompt ? (

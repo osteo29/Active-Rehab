@@ -1,4 +1,4 @@
-﻿import {Activity, ArrowRight, ChevronRight, Layers3, Network} from 'lucide-react';
+import {ArrowRight, Activity, Layers3, Network, Search} from 'lucide-react';
 import {Link} from 'react-router-dom';
 
 import ExerciseFinder, {
@@ -18,129 +18,139 @@ export default function ExercisesPage() {
   const lang = usePreferredLang();
   const isAr = lang === 'ar';
   const title = isAr ? 'دليل التمارين' : 'Exercise Finder';
+  const regionLabel = (region: StaticMuscleSlug) =>
+    isAr ? EXERCISE_FINDER_STATIC_ARABIC_LABELS[region] : EXERCISE_FINDER_STATIC_LABELS[region];
+
+  const entryPoints = [
+    {
+      icon: Activity,
+      label: isAr ? 'مكتبة العضلات' : 'Anatomy',
+      title: isAr ? 'التشريح والعضلات' : 'Muscle anatomy index',
+      body: isAr ? '107 عضلة موثقة ومربوطة بتمارين التأهيل والقوة.' : '107 verified muscles linked to rehab and strength exercises.',
+      href: navigationPaths.anatomy(lang),
+      anchor: false,
+    },
+    {
+      icon: Network,
+      label: isAr ? 'أنظمة التمرين' : 'Systems',
+      title: isAr ? 'صفحات الأنظمة' : 'System guides',
+      body: isAr ? 'كل نظام له صفحة مستقلة وخطة أسبوعية وروابط تمارين.' : 'Every system has its own page, weekly structure, and exercise links.',
+      href: navigationPaths.exerciseSystems(lang),
+      anchor: false,
+    },
+    {
+      icon: Search,
+      label: isAr ? 'التصفح المباشر' : 'Browse now',
+      title: isAr ? 'افتح المكتبة' : 'Open the library',
+      body: isAr ? 'ابحث وفلتر من نفس الصفحة الأساسية.' : 'Search and filter straight from this page.',
+      href: '#exercise-finder-hub',
+      anchor: true,
+    },
+  ];
 
   return (
-    <PageLayout title={title}>
-      <div className="not-prose space-y-8">
-        <section className="overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-700 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.12),transparent_42%),linear-gradient(180deg,#ffffff,#f8fafc)] p-6 sm:p-8">
-          <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-health-green/20 bg-health-green/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-health-green-dark">
-                <Layers3 className="h-4 w-4" />
-                <span>{isAr ? 'مركز التمارين' : 'Exercises hub'}</span>
-              </div>
-              <p className="text-base leading-8 text-slate-700 dark:text-slate-200">
-                {isAr
-                  ? 'هذه الصفحة أصبحت البوابة الأساسية لمكتبة التمارين: منها تقدر تتصفح كل التمارين، وتدخل صفحات منفصلة لكل منطقة عضلية، وتفتح صفحة مستقلة لكل نظام تدريبي مع مقارناته وخطته الأسبوعية.'
-                  : 'This page is now the main hub for the exercise library. Use it to browse all exercises, jump into dedicated region pages, and open full training-system pages with comparisons and weekly plans.'}
-              </p>
-            </div>
+    <PageLayout title={title} wide flat libraryNav>
+      <div className="space-y-12">
+        <section>
+          <p className="eyebrow">{isAr ? 'مركز التمارين' : 'Exercises hub'}</p>
+          <p className="lede mt-3 max-w-2xl">
+            {isAr
+              ? 'ابحث في مكتبة التمارين حسب العضلة والمستوى والمعدات، أو ادخل من صفحة منطقة عضلية أو نظام تدريبي.'
+              : 'Search the exercise library by muscle, level and equipment, or start from a muscle-region page or a training system.'}
+          </p>
 
-            <div className="grid gap-3 sm:grid-cols-3">
-              <Link to={navigationPaths.anatomy(lang)} className="rounded-[1.6rem] border border-health-green/30 bg-health-green/10 p-5 transition hover:-translate-y-0.5 hover:border-health-green/50">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-health-green-dark">
-                  <Activity className="h-4 w-4 text-health-green" />
-                  <span>{isAr ? 'مكتبة العضلات' : 'Anatomy'}</span>
-                </div>
-                <div className="mt-3 text-lg font-black text-slate-900 dark:text-white">{isAr ? 'التشريح والعضلات' : 'Muscle Anatomy Index'}</div>
-                <div className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">{isAr ? '107 عضلات موثقة ومربوطة بتمارين التأهيل والقوة.' : '107 verified muscles linked directly to exercises.'}</div>
-              </Link>
-
-              <Link to={navigationPaths.exerciseSystems(lang)} className="rounded-[1.6rem] border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-5 transition hover:-translate-y-0.5 hover:border-health-green/30">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                  <Network className="h-4 w-4 text-health-green" />
-                  <span>{isAr ? 'أنظمة التمرين' : 'Systems'}</span>
-                </div>
-                <div className="mt-3 text-lg font-black text-slate-900 dark:text-white">{isAr ? 'صفحات الأنظمة والمقارنات' : 'System guides and comparisons'}</div>
-                <div className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{isAr ? 'كل نظام له صفحة مستقلة وخطة أسبوعية وروابط تمارين.' : 'Every system has its own page, weekly structure, and exercise links.'}</div>
-              </Link>
-
-              <a href="#exercise-finder-hub" className="rounded-[1.6rem] border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-5 transition hover:-translate-y-0.5 hover:border-health-green/30">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                  <ChevronRight className="h-4 w-4 text-health-green" />
-                  <span>{isAr ? 'التصفح المباشر' : 'Browse now'}</span>
-                </div>
-                <div className="mt-3 text-lg font-black text-slate-900 dark:text-white">{isAr ? 'افتح مكتبة التمارين' : 'Open the exercise library'}</div>
-                <div className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{isAr ? 'ابحث وفلتر من نفس الصفحة الأساسية.' : 'Search and filter directly from the main hub.'}</div>
-              </a>
-            </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {entryPoints.map((entry) => {
+              const Icon = entry.icon;
+              const content = (
+                <>
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-ink">
+                    <Icon className="h-3.5 w-3.5" />
+                    {entry.label}
+                  </div>
+                  <div className="mt-2 text-base font-bold text-ink">{entry.title}</div>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{entry.body}</p>
+                </>
+              );
+              return entry.anchor ? (
+                <a key={entry.title} href={entry.href} className="card-surface p-4">
+                  {content}
+                </a>
+              ) : (
+                <Link key={entry.title} to={entry.href} className="card-surface p-4">
+                  {content}
+                </Link>
+              );
+            })}
           </div>
         </section>
 
-        <section className="space-y-5">
-          <div className="flex items-center justify-between gap-4">
+        <section>
+          <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white">{isAr ? 'صفحات المناطق العضلية' : 'Muscle region pages'}</h2>
-              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                {isAr ? 'كل صفحة منطقة فيها تشريح بسيط، مكتبة التمارين الكاملة، وأنظمة مرتبطة.' : 'Each region page includes simple anatomy, the full exercise library, and related systems.'}
+              <h2 className="text-xl font-black tracking-tight text-ink sm:text-2xl">
+                {isAr ? 'صفحات المناطق العضلية' : 'Muscle region pages'}
+              </h2>
+              <p className="mt-1 text-sm text-ink-soft">
+                {isAr
+                  ? 'كل صفحة فيها تشريح مبسط، مكتبة التمارين الكاملة، وأنظمة مرتبطة.'
+                  : 'Each page has simple anatomy, the full exercise library, and related systems.'}
               </p>
             </div>
+            <Layers3 className="hidden h-5 w-5 text-gold-ink sm:block" />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {HUB_REGIONS.map((region) => (
-              <Link
-                key={region}
-                to={navigationPaths.exercisesMuscle(lang, region)}
-                className="group rounded-[1.6rem] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-health-green/30"
-              >
-                <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                  {isAr ? 'صفحة منطقة' : 'Region page'}
+              <Link key={region} to={navigationPaths.exercisesMuscle(lang, region)} className="card-surface group p-4">
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                  {isAr ? 'منطقة' : 'Region'}
                 </div>
-                <div className="mt-3 text-xl font-black text-slate-900 dark:text-white">
-                  {isAr ? EXERCISE_FINDER_STATIC_ARABIC_LABELS[region] : EXERCISE_FINDER_STATIC_LABELS[region]}
-                </div>
-                <div className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                  {isAr ? 'تشريح مبسط + تمارين كاملة + ربط داخلي مع الأنظمة والخطط.' : 'Simple anatomy, full exercises, and internal links to related systems and plans.'}
-                </div>
-                <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-health-green transition group-hover:text-health-green-dark">
-                  <span>{isAr ? 'افتح الصفحة' : 'Open page'}</span>
-                  <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                <div className="mt-1 text-lg font-black text-ink">{regionLabel(region)}</div>
+                <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition group-hover:text-ink">
+                  {isAr ? 'افتح الصفحة' : 'Open page'}
+                  <ArrowRight className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`} />
                 </div>
               </Link>
             ))}
           </div>
         </section>
 
-        <section className="space-y-5">
+        <section>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white">{isAr ? 'صفحات التأهيل الموجّه' : 'Targeted rehab pages'}</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-              {isAr ? 'صفحات مركزة لتمارين الرقبة والورك والرسغ مع مسارات أوسع لاكتشاف تمارين العودة للتدريب.' : 'Focused pages for neck, hip, wrist, and broader return-to-training exercise discovery.'}
+            <h2 className="text-xl font-black tracking-tight text-ink sm:text-2xl">
+              {isAr ? 'صفحات التأهيل الموجّه' : 'Targeted rehab pages'}
+            </h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              {isAr
+                ? 'صفحات مركزة للرقبة والورك والرسغ، ومسار أوسع للعودة للتدريب.'
+                : 'Focused pages for neck, hip and wrist, plus a broader return-to-training path.'}
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {REHAB_REGIONS.map((region) => (
-              <Link
-                key={region}
-                to={navigationPaths.exercisesMuscle(lang, region)}
-                className="group rounded-[1.6rem] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-health-green/30"
-              >
-                <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                  {isAr ? 'صفحة تأهيل' : 'Rehab page'}
+              <Link key={region} to={navigationPaths.exercisesMuscle(lang, region)} className="card-surface group p-4">
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                  {isAr ? 'تأهيل' : 'Rehab'}
                 </div>
-                <div className="mt-3 text-xl font-black text-slate-900 dark:text-white">
-                  {isAr ? EXERCISE_FINDER_STATIC_ARABIC_LABELS[region] : EXERCISE_FINDER_STATIC_LABELS[region]}
-                </div>
-                <div className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                  {isAr ? 'مجموعات تمارين منتقاة مرتبطة بالتأهيل والعودة التدريجية إلى التدريب.' : 'Curated exercise groups connected to rehab and return-to-training needs.'}
-                </div>
-                <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-health-green transition group-hover:text-health-green-dark">
-                  <span>{isAr ? 'افتح الصفحة' : 'Open page'}</span>
-                  <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                <div className="mt-1 text-base font-bold text-ink">{regionLabel(region)}</div>
+                <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition group-hover:text-ink">
+                  {isAr ? 'افتح' : 'Open'}
+                  <ArrowRight className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`} />
                 </div>
               </Link>
             ))}
           </div>
         </section>
 
-        <section id="exercise-finder-hub">
+        <section id="exercise-finder-hub" className="scroll-mt-24">
           <ExerciseFinder
             canonicalBasePath="/exercises"
             enableSeo
             lang={lang}
             pathMuscle={null}
+            headingLevel="h2"
             key={`exercises-hub-${lang}-${EXERCISE_FINDER_STATIC_SLUGS.length}`}
           />
         </section>
@@ -150,4 +160,3 @@ export default function ExercisesPage() {
 }
 
 export const EXERCISE_ROUTE_LABELS = EXERCISE_FINDER_STATIC_LABELS;
-

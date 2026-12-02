@@ -527,7 +527,7 @@ export function AddInjuryWizard({ onClose, onSuccess }: AddInjuryWizardProps) {
             <button
               onClick={handleSave}
               disabled={isLoading}
-              className="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-600 text-white rounded-lg font-semibold"
+              className="px-6 py-2 bg-health-green hover:bg-health-green-dark disabled:bg-gray-600 text-white rounded-lg font-semibold"
             >
               {isLoading ? '⏳ جاري الحفظ...' : '✅ حفظ الإصابة'}
             </button>

@@ -7,8 +7,8 @@ import {extractLangFromPath, navigationPaths} from './utils/langUrlHelper';
 
 function RouteFallback({isAr}: {isAr: boolean}) {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center bg-slate-50 px-4">
-      <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-600 shadow-sm">
+    <div className="flex min-h-[40vh] items-center justify-center bg-paper px-4">
+      <div className="rounded-2xl border border-line bg-white px-5 py-4 text-sm font-semibold text-ink-soft dark:bg-[#17140f]">
         {isAr ? 'جارٍ التحميل...' : 'Loading...'}
       </div>
     </div>

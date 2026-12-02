@@ -126,9 +126,9 @@ const REGION_AR = {
   'Whole body': 'الجسم بالكامل',
 };
 
-function overviewAr(nameAr, regionAr) {
-  return `بروتوكول تأهيل منظم لـ${nameAr} في منطقة ${regionAr}، يتضمن مراحل علاجية متدرجة وأهدافًا واضحة للتعافي.`;
-}
+// The Arabic overview sentence is generated at render time from name, region,
+// category and phase count (see buildOverviewAr in src/services/injuryI18n/index.ts),
+// so no per-protocol prose is stored here.
 
 const entries = protocols.map((p) => {
   const nameAr = SLUG_AR[p.slug] || p.title;
@@ -139,7 +139,6 @@ const entries = protocols.map((p) => {
     regionEn: p.region,
     nameAr,
     regionAr,
-    overviewAr: overviewAr(nameAr, regionAr),
   };
 });
 
@@ -158,7 +157,6 @@ const lines = [
   '  regionEn: string;',
   '  nameAr: string;',
   '  regionAr: string;',
-  '  overviewAr: string;',
   '};',
   '',
   'export const PROTOCOL_TRANSLATIONS: Record<string, ProtocolTranslationEntry> = {',
@@ -172,7 +170,6 @@ for (const e of entries) {
   lines.push(`    regionEn: '${esc(e.regionEn)}',`);
   lines.push(`    nameAr: '${esc(e.nameAr)}',`);
   lines.push(`    regionAr: '${esc(e.regionAr)}',`);
-  lines.push(`    overviewAr: '${esc(e.overviewAr)}',`);
   lines.push('  },');
 }
 

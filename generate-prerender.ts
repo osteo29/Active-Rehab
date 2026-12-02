@@ -13,6 +13,8 @@ import {CALCULATOR_PAGE_CONFIGS} from './src/services/calculatorPages';
 import {INJURY_CANONICAL_PARENT_MAP, normalizeExerciseUrlSlug} from './src/services/seoAliases';
 import {buildAbsoluteUrl, getSiteUrl} from './src/services/site';
 import {TRAINING_SYSTEMS} from './src/components/common/exercise-finder/data/training-systems';
+import {biomechanicsTopics} from './src/services/biomechanics/topics';
+import {biomechanicsReferences} from './src/services/biomechanics/references';
 import musclesLibraryData from './json/muscles_library.json';
 import muscleExercisesIndex from './json/muscle_exercises_index.json';
 import videoPublishDates from './json/video-publish-dates.json';
@@ -433,6 +435,44 @@ function calculatorDetailRoute(
             <li><a href="/${lang}/injuries">${isAr ? 'مكتبة بروتوكولات الإصابات' : 'Open the injury library'}</a></li>
             <li><a href="/${lang}/diets">${isAr ? 'دليل الأنظمة الغذائية العلاجية' : 'Review diet guides'}</a></li>
             <li><a href="/${lang}/insights">${isAr ? 'مقالات التغذية والتعافي الرياضي' : 'Read recovery and nutrition insights'}</a></li>
+          </ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
+function nutritionToolsRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/tools/nutrition`,
+    lang,
+    title: isAr ? 'أدوات التغذية: قاعدة الأغذية وفحص التداخلات' : 'Nutrition tools: food database and interaction check',
+    description: isAr
+      ? 'ابحث في قاعدة الأغذية، احسب سعرات الوجبة، وافحص التداخلات بين الأدوية والعناصر الغذائية.'
+      : 'Search the food database, total a meal calories, and check drug-nutrient interactions.',
+    body: layout(
+      lang,
+      isAr ? 'أدوات التغذية' : 'Nutrition tools',
+      isAr ? 'قاعدة أغذية وفحص تداخلات في صفحة واحدة' : 'A food database and an interaction check on one page',
+      isAr
+        ? 'صفحة أدوات التغذية تجمع قاعدة الأغذية القابلة للبحث وحساب سعرات الوجبة وفحص التداخلات بين الأدوية والعناصر الغذائية، والقيم فيها تقديرية للاستخدام التعليمي.'
+        : 'The nutrition tools page brings together a searchable food database, meal calorie totals, and a drug-nutrient interaction check. Values are estimates for educational use.',
+      [
+        section(
+          isAr ? 'إيه اللي هتلاقيه هنا' : 'What you will find',
+          `<ul>
+            <li>${isAr ? 'بحث في قاعدة الأغذية حسب الفئة' : 'Search the food database by category'}</li>
+            <li>${isAr ? 'إضافة أصناف لوجبة وحساب إجمالي السعرات' : 'Add foods to a meal and total the calories'}</li>
+            <li>${isAr ? 'فحص سريع للتداخلات بين الأدوية والعناصر' : 'A quick drug-nutrient interaction check'}</li>
+          </ul>`,
+        ),
+        section(
+          isAr ? 'روابط مفيدة' : 'Helpful next steps',
+          `<ul class="link-list">
+            <li><a href="/${lang}/calculators">${isAr ? 'الحاسبات والملف الصحي' : 'Calculators and health profile'}</a></li>
+            <li><a href="/${lang}/diets">${isAr ? 'الأنظمة الغذائية' : 'Diets and regimens'}</a></li>
+            <li><a href="/${lang}/insights">${isAr ? 'مقالات التغذية' : 'Nutrition articles'}</a></li>
           </ul>`,
         ),
       ],
@@ -1416,18 +1456,120 @@ function musclePageRoute(lang: Lang, muscle: MuscleRecord): RouteDefinition {
   };
 }
 
+
+function biomechanicsIndexRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  const foundations = biomechanicsTopics.filter((topic) => topic.track === 'foundations');
+  const regional = biomechanicsTopics.filter((topic) => topic.track === 'regional');
+  const list = (topics: typeof biomechanicsTopics) =>
+    `<ul class="link-list">${topics
+      .map((topic) => `<li><a href="/${lang}/biomechanics/${topic.slug}">${text(topic.title[lang])}</a> — ${text(topic.summary[lang])}</li>`)
+      .join('')}</ul>`;
+  return {
+    path: `/${lang}/biomechanics`,
+    lang,
+    title: isAr ? 'الميكانيكا الحيوية للتأهيل' : 'Rehabilitation biomechanics',
+    description: isAr
+      ? 'دروس في ميكانيكا المفاصل والقوى وأذرع العزم ودورة المشي، بأمثلة محسوبة ورسوم من إعداد الموقع.'
+      : 'Lessons on joint mechanics, force, moment arms and the gait cycle, with worked examples and diagrams drawn by the site.',
+    body: layout(
+      lang,
+      isAr ? 'الميكانيكا الحيوية' : 'Biomechanics',
+      isAr ? 'كيف يتحرك الجسم ولماذا تختلف الأحمال بين المفاصل' : 'How the body moves and why load differs between joints',
+      isAr
+        ? 'مسار تأسيسي ثم مسارات لكل منطقة. كل درس يشرح المفهوم بلغتنا، وأي رقم مقاس مذكور كما ورد في مصدره.'
+        : 'A foundations track, then a track per region. Each lesson explains the concept in our own words, and any measured number is quoted as its source reports it.',
+      [
+        section(isAr ? 'الأساسيات' : 'Foundations', list(foundations)),
+        ...(regional.length ? [section(isAr ? 'حسب المنطقة' : 'By region', list(regional))] : []),
+      ],
+    ),
+  };
+}
+
+function biomechanicsTopicRoute(lang: Lang, topic: (typeof biomechanicsTopics)[number]): RouteDefinition {
+  const isAr = lang === 'ar';
+  const path = `/${lang}/biomechanics/${topic.slug}`;
+  const url = absoluteUrl(path);
+  return {
+    path,
+    lang,
+    title: topic.title[lang],
+    description: topic.summary[lang],
+    body: layout(
+      lang,
+      isAr ? 'الميكانيكا الحيوية' : 'Biomechanics',
+      topic.title[lang],
+      topic.summary[lang],
+      topic.sections.map((topicSection) =>
+        section(
+          topicSection.heading[lang],
+          topicSection.body.map((paragraph) => `<p>${text(paragraph[lang])}</p>`).join(''),
+        ),
+      ),
+    ),
+    structuredData: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: topic.title[lang],
+        description: topic.summary[lang],
+        url,
+        inLanguage: lang,
+        isPartOf: {'@type': 'CollectionPage', url: absoluteUrl(`/${lang}/biomechanics`)},
+      },
+    ],
+  };
+}
+
+
+function sourcesRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/sources`,
+    lang,
+    title: isAr ? 'المصادر والمراجع' : 'Sources and references',
+    description: isAr
+      ? 'كل مصدر يُستخدم في الميكانيكا الحيوية، مع الرقم الذي يدعمه وحدود ما يقيسه وتاريخ التحقق من الرابط.'
+      : 'Every source used in the biomechanics section, the number it supports, the limit of what it measures, and the date its link was checked.',
+    body: layout(
+      lang,
+      isAr ? 'المصادر' : 'Sources',
+      isAr ? 'المصادر والمراجع' : 'Sources and references',
+      isAr
+        ? 'لا يُذكر هنا مصدر لم يُفتح ويُقرأ. كل مدخل يوضح الرقم أو الفكرة التي يدعمها المصدر وحدود ما يقيسه.'
+        : 'Nothing is listed here unless it was opened and read. Each entry states the number or idea the source supports and the limit of what it measures.',
+      [
+        section(
+          isAr ? 'الدراسات' : 'Studies',
+          `<ul class="link-list">${biomechanicsReferences
+            .map(
+              (reference) =>
+                `<li><a href="${escapeHtml(reference.url)}">${text(reference.citation)}</a><br/>${text(reference.claim[lang])}<br/><em>${text(reference.verifiedOn)}</em></li>`,
+            )
+            .join('')}</ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
 const staticRoutes: RouteDefinition[] = [
   ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
     homeRoute(lang),
     anatomyRoute(lang),
     ...Object.values(MUSCLE_LIBRARY).map((muscle) => musclePageRoute(lang, muscle)),
     calculatorsRoute(lang),
+    nutritionToolsRoute(lang),
     ...CALCULATOR_PAGE_CONFIGS.map((calculator) => calculatorDetailRoute(lang, calculator)),
     insightsRoute(lang),
     injuriesRoute(lang),
     dietsRoute(lang),
     ...dietRegimensCatalog.map((diet) => dietDetailRoute(lang, diet)),
     ...(['about', 'contact', 'privacy', 'terms', 'cookies', 'disclaimer', 'attribution'] as const).map((page) => infoPageRoute(lang, page)),
+    biomechanicsIndexRoute(lang),
+    sourcesRoute(lang),
+    ...biomechanicsTopics.map((topic) => biomechanicsTopicRoute(lang, topic)),
     exercisesRoute(lang),
     ...EXERCISE_FINDER_STATIC_SLUGS.map((slug) => exercisesRoute(lang, slug)),
     exerciseSystemsRoute(lang),

@@ -62,7 +62,7 @@ describe('ClinicalCalculators', () => {
   });
 
   it('maps statuses to the expected text classes', () => {
-    expect(statusToTextClass('success')).toBe('text-health-green');
+    expect(statusToTextClass('success')).toBe('text-gold-ink');
     expect(statusToTextClass('warning')).toBe('text-amber-500');
     expect(statusToTextClass('danger')).toBe('text-rose-500');
   });

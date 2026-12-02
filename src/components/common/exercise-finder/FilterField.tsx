@@ -17,14 +17,14 @@ function FilterField({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <label htmlFor={id} className="block text-sm font-semibold text-ink-soft">
         {label}
       </label>
       <select
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm text-slate-900 dark:text-white outline-none transition focus:border-health-green focus:ring-2 focus:ring-health-green/20"
+        className="w-full rounded-2xl border border-line bg-white dark:bg-[#17140f] px-4 py-3 text-sm text-ink outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/20"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -41,8 +41,8 @@ function Badge({children, tone = 'neutral'}: {children: ReactNode; tone?: 'neutr
     tone === 'green'
       ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
       : tone === 'blue'
-        ? 'border-health-green/20 bg-health-green/10 text-health-green-dark'
-        : 'border-slate-200 bg-slate-50 text-slate-600';
+        ? 'border-line bg-paper-deep/60 text-gold-ink'
+        : 'border-line bg-paper-deep/40 text-ink-soft';
 
   return (
     <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${classes}`}>
@@ -66,7 +66,7 @@ function ChipGroup({
 }) {
   return (
     <div className="space-y-2">
-      <div className="text-sm font-semibold text-slate-700 dark:text-slate-200">{label}</div>
+      <div className="text-sm font-semibold text-ink-soft">{label}</div>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const isActive = value === option.value;
@@ -78,8 +78,8 @@ function ChipGroup({
               onClick={() => onChange(option.value)}
               className={`rounded-2xl border px-3 py-1.5 text-xs font-semibold transition ${
                 isActive
-                  ? color || 'border-health-green bg-health-green/10 text-health-green'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                  ? color || 'border-ink bg-paper-deep/60 text-gold-ink'
+                  : 'border-line bg-white text-ink-soft hover:border-line'
               }`}
             >
               {option.label}

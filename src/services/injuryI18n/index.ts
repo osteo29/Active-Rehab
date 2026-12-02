@@ -24,6 +24,8 @@ export type InjuryTranslationInput = {
   regionEn?: string;
   /** English overview / description */
   overviewEn?: string;
+  /** Number of phases in the protocol, used by the generated overview sentence */
+  phaseCount?: number;
 };
 
 export type InjuryTranslationResult = {
@@ -45,8 +47,35 @@ function hasArabicText(value: string) {
   return /[\u0600-\u06FF]/.test(value);
 }
 
-function buildOverviewAr(nameAr: string, categoryAr: string, bodyRegionAr: string) {
-  return `${nameAr} من إصابات ${categoryAr} التي تؤثر على ${bodyRegionAr}، وتحتاج إلى تدرج جيد في العلاج والتغذية والعودة للنشاط.`;
+/** Arabic phase count with correct agreement: 1 مرحلة, 2 مرحلتان, 3-10 مراحل, 11+ مرحلة. */
+export function arabicPhaseCount(count: number): string {
+  if (!Number.isFinite(count) || count < 1) return '';
+  if (count === 1) return 'مرحلة علاجية واحدة';
+  if (count === 2) return 'مرحلتين علاجيتين';
+  if (count <= 10) return `${count} مراحل علاجية`;
+  return `${count} مرحلة علاجية`;
+}
+
+/** Generated overview sentence — one template for every protocol, both languages. */
+export function buildOverviewAr(
+  nameAr: string,
+  categoryAr: string,
+  bodyRegionAr: string,
+  phaseCount?: number,
+) {
+  const phases = phaseCount ? arabicPhaseCount(phaseCount) : '';
+  const phaseClause = phases ? `، يتضمن ${phases} متدرجة` : '';
+  return `${nameAr}: بروتوكول تأهيل منظم في منطقة ${bodyRegionAr} من فئة ${categoryAr}${phaseClause} وأهدافًا واضحة للتعافي.`;
+}
+
+export function buildOverviewEn(
+  name: string,
+  category: string,
+  bodyRegion: string,
+  phaseCount?: number,
+) {
+  const phaseClause = phaseCount ? ` with ${phaseCount} progressive phase${phaseCount === 1 ? '' : 's'}` : ' with progressive phases';
+  return `${name} is a structured rehab protocol for the ${bodyRegion.toLowerCase()} (${category.toLowerCase()})${phaseClause}, clear goals and progression criteria.`;
 }
 
 /**
@@ -72,9 +101,12 @@ export function translateInjury(
       bodyRegion: translateBodyRegion(bodyRegionKey, 'en'),
       overview:
         input.overviewEn ||
-        (protocolEntry
-          ? `${protocolEntry.titleEn} is a structured rehab protocol for the ${bodyRegionKey.toLowerCase()} with phased goals and progression criteria.`
-          : `${name} rehab protocol with phased goals, precautions, and progression criteria.`),
+        buildOverviewEn(
+          protocolEntry?.titleEn || name,
+          translateCategory(categoryRaw, 'en'),
+          translateBodyRegion(bodyRegionKey, 'en'),
+          input.phaseCount,
+        ),
     };
   }
 
@@ -88,10 +120,7 @@ export function translateInjury(
 
   const overview =
     (input.overviewEn && hasArabicText(input.overviewEn) ? input.overviewEn : null) ||
-    protocolEntry?.overviewAr ||
-    (input.overviewEn && !hasArabicText(input.overviewEn)
-      ? buildOverviewAr(nameAr, categoryAr, bodyRegionAr)
-      : buildOverviewAr(nameAr, categoryAr, bodyRegionAr));
+    buildOverviewAr(nameAr, categoryAr, bodyRegionAr, input.phaseCount);
 
   return {
     name: nameAr,

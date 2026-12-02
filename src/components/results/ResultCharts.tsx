@@ -76,15 +76,15 @@ export default function ResultCharts({activeCalculator, lang, pace, result, t}: 
       </div>
 
       <div className="mx-auto max-w-[400px]">
-        <div className="mb-2 flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="mb-2 flex justify-between text-xs font-bold uppercase tracking-wider text-ink-soft/80">
           <span>{t.charts.deficit}</span>
           <span>{Math.round((result.deficit / result.tdee) * 100)}%</span>
         </div>
-        <div className="h-3 w-full overflow-hidden rounded-full border border-slate-200 bg-slate-100">
+        <div className="h-3 w-full overflow-hidden rounded-full border border-line bg-paper-deep/60">
           <motion.div
             animate={{width: `${(result.deficit / result.tdee) * 100}%`}}
             initial={{width: 0}}
-            className="h-full bg-health-green"
+            className="h-full bg-ink"
           />
         </div>
       </div>

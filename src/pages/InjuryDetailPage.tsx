@@ -1,6 +1,8 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
-import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, ShieldAlert, Sparkles, Stethoscope, Tags} from 'lucide-react';
+import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, Printer, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
+import {guidelineBasisByInjury} from '../services/guidelineBasis';
+import {translateNutritionText} from '../services/injuryI18n/translateNutrition';
 import Seo from '../components/seo/Seo';
 import {getCurrentUser, isSupabaseConfigured, onSupabaseAuthChange, type User} from '../lib/supabase';
 import type {InjuryPhase, InjuryProtocol} from '../services/injuryDatabase';
@@ -9,6 +11,14 @@ import {getMuscleLinksForSlugs, getMuscleSlugsForBodyRegion, getMusclesForBodyRe
 import {getVideoExercisesForMuscles} from '../services/exerciseBiomechanicsService';
 import {getNutritionGoalMatches} from '../services/injuryNutritionMatcher';
 import {getInjuryRehabLinks} from '../services/injuryRehabLinks';
+import {getRehabStagePlans} from '../services/injuryRehabProtocols';
+import {
+  translateExerciseLabel,
+  translatePhaseDuration,
+  translatePhaseLabel,
+} from '../services/injuryI18n/translateLabels';
+import {translateClinicalText} from '../services/injuryI18n/translateClinicalText';
+import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
   getCatalogInjuries,
@@ -31,10 +41,13 @@ import {
   injurySubtle,
   injuryTitle,
 } from './injuryPageStyles';
+import ConnectedRail from '../components/library/ConnectedRail';
+import {findLibraryExerciseForPlan} from '../services/exerciseNameIndex';
 import PageLayout from './PageLayout';
 import {navigationPaths} from '../utils/langUrlHelper';
 import usePreferredLang from './usePreferredLang';
 import {useMyRecovery} from '../hooks/useMyRecovery';
+import Breadcrumbs from '../components/common/Breadcrumbs';
 
 const DrugNutrientChecker = lazy(() => import('../components/ai/DrugNutrientChecker'));
 
@@ -87,16 +100,17 @@ type ExercisePlanCardProps = {
   plan: import('../services/injuryDatabase').ExercisePlan;
   isAr: boolean;
   panelClass: string;
+  libraryHref?: string | null;
 };
 
-function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
+function ExercisePlanCard({plan, isAr, panelClass, libraryHref}: ExercisePlanCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const tags = (plan.alternatives || []).map(normalizeCopy).filter(Boolean);
   const hasDetails = tags.length > 0 || (plan.cues?.length ?? 0) > 0;
 
   return (
     <div
-      className={`${panelClass} ${hasDetails ? 'cursor-pointer transition hover:border-health-green/40 hover:shadow-md' : ''}`}
+      className={`${panelClass} ${hasDetails ? 'cursor-pointer transition hover:border-line hover:shadow-md' : ''}`}
       onClick={hasDetails ? () => setIsOpen((v) => !v) : undefined}
       role={hasDetails ? 'button' : undefined}
       tabIndex={hasDetails ? 0 : undefined}
@@ -114,32 +128,42 @@ function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="text-lg font-black text-slate-900 dark:text-white">{normalizeCopy(plan.label)}</div>
+          <div className="text-lg font-black text-ink">{normalizeCopy(translateExerciseLabel(plan.label, isAr ? 'ar' : 'en'))}</div>
           <div className="mt-2 flex flex-wrap gap-2">
             {plan.sets ? (
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700">
-                {isAr ? 'الجرعة' : 'Dose'}: {normalizeCopy(plan.sets)}
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
+                {isAr ? 'الجرعة' : 'Dose'}: <span className="num">{normalizeCopy(plan.sets)}</span>
               </span>
             ) : null}
             {plan.reps ? (
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700">
-                {isAr ? 'العدّات' : 'Reps'}: {normalizeCopy(plan.reps)}
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
+                {isAr ? 'العدّات' : 'Reps'}: <span className="num">{normalizeCopy(plan.reps)}</span>
               </span>
             ) : null}
             {plan.rest ? (
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700">
-                {isAr ? 'الراحة' : 'Rest'}: {normalizeCopy(plan.rest)}
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
+                {isAr ? 'الراحة' : 'Rest'}: <span className="num">{normalizeCopy(plan.rest)}</span>
               </span>
             ) : null}
             {plan.equipment ? (
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700">
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line dark:bg-[#17140f] dark:text-ink-soft">
                 {isAr ? 'الأداة' : 'Equipment'}: {normalizeCopy(plan.equipment)}
               </span>
             ) : null}
           </div>
+          {libraryHref ? (
+            <Link
+              to={libraryHref}
+              onClick={(event) => event.stopPropagation()}
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-gold-ink transition hover:text-ink"
+            >
+              <Library className="h-3.5 w-3.5" />
+              {isAr ? 'افتح التمرين في مكتبة التمارين' : 'Open in the exercise library'}
+            </Link>
+          ) : null}
         </div>
         {hasDetails ? (
-          <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-health-green">
+          <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-gold-ink">
             {isOpen ? (isAr ? 'إخفاء' : 'Hide') : (isAr ? 'التفاصيل' : 'Details')}
             <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </span>
@@ -148,7 +172,7 @@ function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
 
       {isOpen && plan.cues?.length ? (
         <div className="mt-4">
-          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
             {isAr ? 'ملاحظات التنفيذ' : 'Execution cues'}
           </div>
           {renderBulletList(plan.cues.map(normalizeCopy), 'accent')}
@@ -157,13 +181,13 @@ function ExercisePlanCard({plan, isAr, panelClass}: ExercisePlanCardProps) {
 
       {isOpen && tags.length ? (
         <div className="mt-4">
-          <div className="mb-2 flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <div className="mb-2 flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
             <Tags className="h-3 w-3" />
             {isAr ? 'الوسوم' : 'Tags'}
           </div>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              <span key={tag} className="rounded-full bg-paper-deep/60 px-3 py-1 text-xs font-semibold text-ink-soft dark:bg-white/5 dark:text-ink-soft">
                 {tag}
               </span>
             ))}
@@ -181,11 +205,11 @@ function renderBulletList(items: string[], tone: 'neutral' | 'success' | 'warnin
       : tone === 'warning'
         ? 'text-amber-500'
         : tone === 'accent'
-          ? 'text-health-green'
-          : 'text-slate-400';
+          ? 'text-gold-ink'
+          : 'text-ink-soft/80';
 
   return (
-    <ul className="space-y-3 text-sm text-slate-700 dark:text-slate-200">
+    <ul className="space-y-3 text-sm text-ink-soft">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
           <span className={`mt-1 text-base leading-none ${dotClass}`}>•</span>
@@ -211,29 +235,44 @@ function PhaseSummaryCard({
   locked: boolean;
   onClick: () => void;
 }) {
+  const summaryLine = (() => {
+    const goalText = normalizeCopy(phase.goals[0] || '');
+    if (!isAr) return phase.focus ? normalizeCopy(phase.focus) : goalText;
+    const raw = normalizeCopy(phase.focus || phase.goals[0] || '');
+    if (/[\u0600-\u06FF]/.test(raw)) return raw;
+    const translated = translateClinicalText(raw, 'markers', 'ar');
+    if (translated !== raw) return translated;
+    const goal = translateClinicalText(goalText, 'goals', 'ar');
+    // No reviewed Arabic for this line yet: leave it out rather than repeat the
+    // protocol overview on every card.
+    return goal !== goalText ? goal : '';
+  })();
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`w-full rounded-[1.5rem] border px-4 py-4 text-start transition ${
+      className={`w-full rounded-2xl border px-4 py-4 text-start transition ${
         active
-          ? 'border-health-green bg-health-green text-white shadow-lg shadow-health-green/20'
-          : 'border-slate-200 bg-white text-slate-800 hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-health-green/10'
+          ? 'border-ink bg-ink text-paper'
+          : 'border-line bg-white text-ink hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-[#17140f] dark:text-ink dark:hover:bg-paper-deep/60'
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <div className={`text-xs font-bold uppercase tracking-[0.18em] ${active ? 'text-white/80' : 'text-slate-400'}`}>
+        <div className={`text-xs font-bold uppercase tracking-[0.18em] ${active ? 'text-white/80' : 'text-ink-soft/80'}`}>
           {isAr ? `المرحلة ${index + 1}` : `Phase ${index + 1}`}
         </div>
         <div className="flex items-center gap-2">
           {locked ? <LockKeyhole className={`h-3.5 w-3.5 ${active ? 'text-white/80' : 'text-amber-500'}`} /> : null}
-          <div className={`text-xs ${active ? 'text-white/80' : 'text-slate-500'}`}>{normalizeCopy(phase.duration)}</div>
+          <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>
+            {normalizeCopy(translatePhaseDuration(phase.duration, isAr ? 'ar' : 'en'))}
+          </div>
         </div>
       </div>
-      <div className="mt-2 text-base font-black">{normalizeCopy(phase.label)}</div>
-      <div className={`mt-2 text-sm leading-6 ${active ? 'text-white/90' : 'text-slate-600 dark:text-slate-300'}`}>
-        {phase.focus ? normalizeCopy(phase.focus) : normalizeCopy(phase.goals[0] || '')}
-      </div>
+      <div className="mt-2 text-base font-black">{normalizeCopy(translatePhaseLabel(phase.label, isAr ? 'ar' : 'en'))}</div>
+      {summaryLine ? (
+        <div className={`mt-2 text-sm leading-6 ${active ? 'text-white/90' : 'text-ink-soft'}`}>{summaryLine}</div>
+      ) : null}
     </button>
   );
 }
@@ -246,15 +285,15 @@ function LockedProtocolGate({
   isAr: boolean;
 }) {
   return (
-    <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[1.8rem] bg-slate-950/45 p-5 backdrop-blur-[2px]">
-      <div className="w-full max-w-xl rounded-[1.8rem] border border-white/20 bg-white/95 p-6 text-center shadow-2xl shadow-slate-900/20">
+    <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-ink/45 p-5 backdrop-blur-[2px]">
+      <div className="w-full max-w-xl rounded-2xl border border-white/20 bg-white/95 p-6 text-center shadow-2xl ">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700">
           <LockKeyhole className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-xl font-black text-slate-950">
+        <h3 className="mt-4 text-xl font-black text-ink">
           {isAr ? 'افتح باقي البروتوكول بالحساب' : 'Unlock the rest of this protocol'}
         </h3>
-        <p className="mt-3 text-sm leading-7 text-slate-600">
+        <p className="mt-3 text-sm leading-7 text-ink-soft">
           {isAr
             ? 'أول مرحلتين ظاهرين بالكامل. باقي المراحل ومحتوى التغذية متاحين بعد إنشاء حساب أو تسجيل الدخول.'
             : 'The first two phases stay fully visible. The remaining phases and nutrition guidance unlock after signup or sign in.'}
@@ -262,13 +301,13 @@ function LockedProtocolGate({
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <Link
             to={`${navigationPaths.auth(lang)}?mode=signup`}
-            className="inline-flex items-center justify-center rounded-2xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-2xl bg-ink px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
           >
             {isAr ? 'إنشاء حساب' : 'Create account'}
           </Link>
           <Link
             to={`${navigationPaths.auth(lang)}?mode=signin`}
-            className="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:border-health-green/40 hover:text-slate-950"
+            className="inline-flex items-center justify-center rounded-2xl border border-line bg-white px-4 py-2.5 text-sm font-bold text-ink-soft transition hover:border-line hover:text-ink"
           >
             {isAr ? 'تسجيل الدخول' : 'Sign in'}
           </Link>
@@ -282,6 +321,7 @@ export default function InjuryDetailPage() {
   const {slug = ''} = useParams();
   const lang = usePreferredLang();
   const isAr = lang === 'ar';
+  const [printMode, setPrintMode] = useState(false);
   const [injury, setInjury] = useState<InjuryProtocol | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -354,8 +394,8 @@ export default function InjuryDetailPage() {
 
   if (!injury) {
     return (
-      <PageLayout title={isAr ? 'جارٍ تحميل البروتوكول' : 'Loading protocol'} hideTitle wide flat>
-        <div className={`${injuryPanelMuted} text-sm text-slate-500 dark:text-slate-400`}>
+      <PageLayout title={isAr ? 'جارٍ تحميل البروتوكول' : 'Loading protocol'} hideTitle wide flat libraryNav>
+        <div className={`${injuryPanelMuted} text-sm text-ink-soft dark:text-ink-soft/80`}>
           {isAr ? 'جارٍ تحميل تفاصيل الإصابة...' : 'Loading injury details...'}
         </div>
       </PageLayout>
@@ -369,6 +409,7 @@ export default function InjuryDetailPage() {
       category: injury.category,
       regionEn: injury.bodyRegion,
       overviewEn: injury.overview || '',
+      phaseCount: injury.phases?.length ?? 0,
     },
     lang,
   );
@@ -377,11 +418,15 @@ export default function InjuryDetailPage() {
   const bodyRegionDisplay = translated.bodyRegion;
   const localizedOverview = translated.overview;
   const phases = injury.phases || [];
-  const redFlags = normalizeStringList(injury.redFlags);
+  const printPlans = getRehabStagePlans(injury, lang);
+  const redFlags = normalizeStringList(injury.redFlags).map((flag) =>
+    translateClinicalText(normalizeCopy(flag), 'redFlags', isAr ? 'ar' : 'en'),
+  );
   const commonIn = (injury.commonIn || [])
     .map((item) => translateActivityContext(normalizeCopy(item), lang))
     .filter(Boolean);
-  const medicationNotes = [...normalizeStringList(injury.safetyNotes?.medications), ...normalizeStringList(injury.safetyNotes?.supplements)];
+  const nt = (value: string) => normalizeCopy(translateNutritionText(normalizeCopy(value), isAr ? 'ar' : 'en'));
+  const medicationNotes = [...normalizeStringList(injury.safetyNotes?.medications), ...normalizeStringList(injury.safetyNotes?.supplements)].map(nt);
   const symptoms = normalizeStringList(injury.pageContent?.symptoms);
   const rehabNotes = normalizeStringList(injury.pageContent?.rehabNotes);
   const isNutritionTab = activeTab === phases.length;
@@ -404,6 +449,13 @@ export default function InjuryDetailPage() {
     .filter((item) => item.id !== injury.id)
     .filter((item) => item.category === categoryDisplay || item.bodyRegion === bodyRegionDisplay)
     .slice(0, 6);
+
+  // Previous and next inside the same body region, in catalog order.
+  const regionSiblings = catalogInjuries.filter((item) => item.bodyRegion === bodyRegionDisplay);
+  const siblingIndex = regionSiblings.findIndex((item) => item.id === injury.id);
+  const previousInRegion = siblingIndex > 0 ? regionSiblings[siblingIndex - 1] : null;
+  const nextInRegion =
+    siblingIndex >= 0 && siblingIndex < regionSiblings.length - 1 ? regionSiblings[siblingIndex + 1] : null;
 
   const relatedExerciseLinks = getInjuryExerciseLinks({
     injuryId: injury.id,
@@ -526,6 +578,21 @@ export default function InjuryDetailPage() {
     },
   ];
 
+  if (printMode) {
+    return (
+      <PageLayout title={labels.title} hideTitle wide flat libraryNav>
+        <ProtocolPrintSheet
+          injury={injury}
+          displayName={injuryDisplayName}
+          plans={printPlans}
+          lang={lang}
+          sourceLabel={sourceMeta.label}
+          onDone={() => setPrintMode(false)}
+        />
+      </PageLayout>
+    );
+  }
+
   return (
     <>
       <Seo
@@ -535,11 +602,20 @@ export default function InjuryDetailPage() {
         structuredData={structuredData}
         hreflangs={hreflangs}
       />
-      <PageLayout title={labels.title} hideTitle wide flat>
+      <PageLayout title={labels.title} hideTitle wide flat libraryNav>
         <div className="space-y-8 not-prose">
           <section className={injuryHeroShell}>
             <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
               <div className="space-y-5">
+                <Breadcrumbs
+                  isAr={isAr}
+                  crumbs={[
+                    {label: isAr ? 'الرئيسية' : 'Home', href: `/${lang}/`},
+                    {label: isAr ? 'البروتوكولات' : 'Protocols', href: `/${lang}/injuries`},
+                    {label: bodyRegionDisplay, href: `/${lang}/injuries?region=${encodeURIComponent(injury.bodyRegion || '')}`},
+                    {label: injuryDisplayName},
+                  ]}
+                />
                 <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] ${sourceMeta.className}`}>
                   <Stethoscope className="h-3.5 w-3.5" />
                   <span>{sourceMeta.label}</span>
@@ -547,24 +623,32 @@ export default function InjuryDetailPage() {
 
                 <div>
                   <h1 className={injuryHeroTitle}>{injuryDisplayName}</h1>
-                  <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-soft sm:text-base">
                     {normalizeCopy(localizedOverview)}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className={injuryBadge}>{categoryDisplay}</span>
                   <span className={injuryBadge}>{bodyRegionDisplay}</span>
                   <span className={injuryBadge}>
                     {phases.length} {isAr ? 'مراحل' : 'phases'}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setPrintMode(true)}
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold text-ink transition hover:border-ink/30"
+                  >
+                    <Printer className="h-3.5 w-3.5" />
+                    {isAr ? 'طباعة البروتوكول' : 'Print protocol'}
+                  </button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   {isTracked ? (
                     <Link
                       to={navigationPaths.dashboard(lang)}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-health-green px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-health-green-dark"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       <span>
@@ -585,7 +669,7 @@ export default function InjuryDetailPage() {
                           totalPhases: phases.length || 3,
                         });
                       }}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-health-green px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition hover:bg-[#d3aa54]"
+                      className="btn btn-gold inline-flex items-center gap-2 px-5 py-3 text-sm font-bold"
                     >
                       <Activity className="h-4 w-4" />
                       <span>
@@ -595,31 +679,70 @@ export default function InjuryDetailPage() {
                   )}
                 </div>
 
+                {isTracked ? (
+                  <div className="max-w-sm">
+                    <div className="flex items-center justify-between text-xs font-bold text-ink-soft">
+                      <span>
+                        {isAr
+                          ? `المرحلة ${activeJourneyRecord?.currentPhase || 1} من ${phases.length || activeJourneyRecord?.totalPhases || 1}`
+                          : `Phase ${activeJourneyRecord?.currentPhase || 1} of ${phases.length || activeJourneyRecord?.totalPhases || 1}`}
+                      </span>
+                      <span className="text-gold-ink">
+                        {Math.round(
+                          ((activeJourneyRecord?.currentPhase || 1) /
+                            (phases.length || activeJourneyRecord?.totalPhases || 1)) *
+                            100,
+                        )}
+                        %
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep dark:bg-white/10">
+                      <div
+                        className="phase-progress h-full rounded-full bg-gold-ink"
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.round(
+                              ((activeJourneyRecord?.currentPhase || 1) /
+                                (phases.length || activeJourneyRecord?.totalPhases || 1)) *
+                                100,
+                            ),
+                          )}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className={injuryStatCard}>
-                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'ملخص الخطة' : 'Plan focus'}</div>
-                    <div className="mt-2 text-sm font-semibold leading-6 text-slate-700 dark:text-slate-200">
-                      {normalizeCopy(injury.rehabSummary || (currentPhase?.focus || ''))}
+                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'ملخص الخطة' : 'Plan focus'}</div>
+                    <div className="mt-2 text-sm font-semibold leading-6 text-ink-soft">
+                      {isAr
+                        ? phases.length
+                          ? `${phases.length} ${phases.length <= 10 ? 'مراحل تأهيلية' : 'مرحلة تأهيلية'} لمنطقة ${bodyRegionDisplay} تشمل ${totalExercisePlans} تمرينًا تفصيليًا، مع أهداف ومحاذير وقواعد تدرّج لكل مرحلة.`
+                          : 'تدرّج تأهيلي منظم.'
+                        : normalizeCopy(injury.rehabSummary || (currentPhase?.focus || ''))}
                     </div>
                   </div>
                   <div className={injuryStatCard}>
-                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'المخاطر المهمة' : 'Red flags'}</div>
-                    <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{redFlags.length}</div>
+                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'المخاطر المهمة' : 'Red flags'}</div>
+                    <div className="mt-2 text-2xl font-black text-ink">{redFlags.length}</div>
                   </div>
                   <div className={injuryStatCard}>
-                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'مصدر الداتا' : 'Data source'}</div>
-                    <div className="mt-2 text-sm font-semibold leading-6 text-slate-700 dark:text-slate-200">{sourceMeta.description}</div>
+                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'مصدر الداتا' : 'Data source'}</div>
+                    <div className="mt-2 text-sm font-semibold leading-6 text-ink-soft">{sourceMeta.description}</div>
                   </div>
                 </div>
 
                 {commonIn.length > 0 ? (
                   <div>
-                    <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+                    <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
                       {isAr ? 'شائعة في' : 'Common in'}
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {commonIn.map((item) => (
-                        <span key={item} className="rounded-full border border-health-green/20 bg-health-green/10 px-3 py-1 text-sm font-medium text-health-green-dark">
+                        <span key={item} className="rounded-full border border-line bg-paper-deep/60 px-3 py-1 text-sm font-medium text-gold-ink">
                           {item}
                         </span>
                       ))}
@@ -628,7 +751,7 @@ export default function InjuryDetailPage() {
                 ) : null}
 
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-[1.5rem] border border-slate-200 bg-slate-950 p-4 text-white shadow-lg shadow-slate-900/10">
+                  <div className="rounded-2xl border border-line bg-ink p-4 text-paper shadow-lg ">
                     <div className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">{isAr ? 'التمارين المسجلة' : 'Logged exercises'}</div>
                     <div className="mt-2 text-3xl font-black">{totalExercisePlans}</div>
                     <div className="mt-2 text-sm text-white/70">
@@ -637,15 +760,15 @@ export default function InjuryDetailPage() {
                   </div>
                   <div className={injuryStatCard}>
                     <div className={injurySubtle}>{isAr ? 'مراحل التمارين' : 'Exercise phases'}</div>
-                    <div className="mt-2 text-3xl font-black text-slate-900 dark:text-white">{phasesWithExercises}</div>
-                    <div className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                    <div className="mt-2 text-3xl font-black text-ink">{phasesWithExercises}</div>
+                    <div className="mt-2 text-sm text-ink-soft dark:text-ink-soft/80">
                       {isAr ? 'مراحل فيها وصف حركي عملي' : 'Phases with actionable exercise plans'}
                     </div>
                   </div>
                   <div className={injuryStatCard}>
                     <div className={injurySubtle}>{isAr ? 'مراحل التغذية' : 'Nutrition phases'}</div>
-                    <div className="mt-2 text-3xl font-black text-slate-900 dark:text-white">{phasesWithNutrition}</div>
-                    <div className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                    <div className="mt-2 text-3xl font-black text-ink">{phasesWithNutrition}</div>
+                    <div className="mt-2 text-sm text-ink-soft dark:text-ink-soft/80">
                       {isAr ? 'مراحل فيها دعم غذائي أو مكملات' : 'Phases with nutrition or supplement guidance'}
                     </div>
                   </div>
@@ -653,9 +776,9 @@ export default function InjuryDetailPage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-[1.8rem] border border-slate-200 bg-slate-950 p-6 text-white shadow-xl shadow-slate-900/10">
+                <div className="rounded-2xl border border-line bg-ink p-6 text-paper shadow-xl ">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/60">
-                    <Sparkles className="h-4 w-4 text-health-green" />
+                    <Sparkles className="h-4 w-4 text-gold-ink" />
                     <span>{isAr ? 'المرحلة الحالية' : 'Current focus'}</span>
                   </div>
                   <div className="mt-4 text-2xl font-black">
@@ -664,7 +787,7 @@ export default function InjuryDetailPage() {
                         ? 'التغذية والمكملات'
                         : 'Nutrition and supplements'
                       : currentPhase
-                        ? normalizeCopy(currentPhase.label)
+                        ? normalizeCopy(translatePhaseLabel(currentPhase.label, isAr ? 'ar' : 'en'))
                         : ''}
                   </div>
                   <div className="mt-3 text-sm leading-7 text-white/75">
@@ -672,12 +795,16 @@ export default function InjuryDetailPage() {
                       ? isAr
                         ? 'راجع نقاط التغذية، الوجبات، والمكملات الآمنة خلال التعافي.'
                         : 'Review recovery nutrition, meal examples, and supplement safety.'
-                      : normalizeCopy(currentPhase?.focus || currentPhase?.goals[0] || '')}
+                      : isAr
+                        ? /[\u0600-\u06FF]/.test(currentPhase?.focus || '')
+                          ? normalizeCopy(currentPhase?.focus || '')
+                          : localizedOverview
+                        : normalizeCopy(currentPhase?.focus || currentPhase?.goals[0] || '')}
                   </div>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
                       to={askPhaseLink}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-health-green px-4 py-3 text-sm font-bold text-white transition hover:bg-health-green-dark"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-ink px-4 py-3 text-sm font-bold text-white transition hover:bg-ink"
                     >
                       {isAr ? 'اسأل المساعد' : 'Ask the assistant'}
                       <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
@@ -706,6 +833,31 @@ export default function InjuryDetailPage() {
             </div>
           </section>
 
+          <ConnectedRail
+            lang={lang}
+            groups={[
+              {
+                key: 'exercises',
+                title: isAr ? 'تمارين هذه المنطقة' : 'Exercises for this region',
+                links: relatedExerciseLinks.map((item) => ({label: item.label, href: item.href})),
+              },
+              {
+                key: 'muscles',
+                title: isAr ? 'العضلات المستهدفة' : 'Targeted muscles',
+                links: relatedMuscleLinks.map((item) => ({label: item.label, href: item.href})),
+              },
+              {
+                key: 'protocols',
+                title: isAr ? 'بروتوكولات مشابهة' : 'Similar protocols',
+                links: relatedInjuries.map((item) => ({
+                  label: item.name,
+                  href: navigationPaths.injuryDetail(lang, item.slug || item.id),
+                })),
+              },
+            ]}
+          />
+
+
           <section className="grid gap-6 xl:grid-cols-[0.32fr_0.68fr]">
             <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
               <div className={`${injuryPanel} p-4`}>
@@ -725,13 +877,13 @@ export default function InjuryDetailPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab(phases.length)}
-                    className={`w-full rounded-[1.5rem] border px-4 py-4 text-start transition ${
+                    className={`w-full rounded-2xl border px-4 py-4 text-start transition ${
                       isNutritionTab
                         ? 'border-amber-400 bg-amber-500 text-white shadow-lg shadow-amber-500/20'
-                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300 hover:bg-amber-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-amber-950/40'
+                        : 'border-line bg-white text-ink hover:border-amber-300 hover:bg-amber-50 dark:border-line dark:bg-[#17140f] dark:text-ink dark:hover:bg-amber-950/40'
                     }`}
                   >
-                    <div className={`text-xs font-bold uppercase tracking-[0.18em] ${isNutritionTab ? 'text-white/80' : 'text-slate-400'}`}>
+                    <div className={`text-xs font-bold uppercase tracking-[0.18em] ${isNutritionTab ? 'text-white/80' : 'text-ink-soft/80'}`}>
                       {isAr ? 'قسم إضافي' : 'Bonus section'}
                     </div>
                     <div className="mt-2 text-base font-black">{isAr ? 'التغذية والمكملات' : 'Nutrition and supplements'}</div>
@@ -744,13 +896,13 @@ export default function InjuryDetailPage() {
                   <div className={`mb-4 ${injuryHeading}`}>{isAr ? 'لمحة سريعة' : 'Quick context'}</div>
                   {symptoms.length > 0 ? (
                     <div className="mb-5">
-                      <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'الأعراض' : 'Symptoms'}</div>
+                      <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'الأعراض' : 'Symptoms'}</div>
                       {renderBulletList(symptoms.slice(0, 4), 'neutral')}
                     </div>
                   ) : null}
                   {rehabNotes.length > 0 ? (
                     <div>
-                      <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'ملاحظات التأهيل' : 'Rehab notes'}</div>
+                      <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'ملاحظات التأهيل' : 'Rehab notes'}</div>
                       {renderBulletList(rehabNotes.slice(0, 3), 'accent')}
                     </div>
                   ) : null}
@@ -765,50 +917,50 @@ export default function InjuryDetailPage() {
                     <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                       <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+                        <div className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft/80">
                           {isAr ? `المرحلة ${activeTab + 1}` : `Phase ${activeTab + 1}`}
                         </div>
-                        <h2 className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{normalizeCopy(currentPhase.label)}</h2>
+                        <h2 className="mt-2 text-2xl font-black text-ink">{normalizeCopy(translatePhaseLabel(currentPhase.label, isAr ? 'ar' : 'en'))}</h2>
                       </div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
-                        <Clock3 className="h-4 w-4 text-health-green" />
+                      <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-4 py-2 text-sm font-semibold text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
+                        <Clock3 className="h-4 w-4 text-gold-ink" />
                         <span>{normalizeCopy(currentPhase.duration)}</span>
                       </div>
                     </div>
 
                     {currentPhase.focus ? (
-                      <div className="mt-5 rounded-[1.5rem] border border-health-green/15 bg-health-green/5 p-4 text-sm leading-7 text-slate-700 dark:border-health-green/30 dark:bg-health-green/10 dark:text-slate-200">
+                      <div className="mt-5 rounded-2xl border border-line bg-paper-deep/50 p-4 text-sm leading-7 text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
                         {normalizeCopy(currentPhase.focus)}
                       </div>
                     ) : null}
 
                       <div className="mt-6 grid gap-4 md:grid-cols-3">
                       <div className={injuryPanelMuted}>
-                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
+                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
                           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                           <span>{isAr ? 'الأهداف' : 'Goals'}</span>
                         </div>
-                        {renderBulletList(currentPhase.goals.map(normalizeCopy), 'success')}
+                        {renderBulletList(currentPhase.goals.map((goal) => translateClinicalText(normalizeCopy(goal), 'goals', isAr ? 'ar' : 'en')), 'success')}
                       </div>
                       <div className={injuryPanelMuted}>
-                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
+                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
                           <AlertTriangle className="h-4 w-4 text-amber-500" />
                           <span>{isAr ? 'المحاذير' : 'Precautions'}</span>
                         </div>
                         {renderBulletList(
-                          (currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map(normalizeCopy),
+                          (currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map((item) => translateClinicalText(normalizeCopy(item), 'cautions', isAr ? 'ar' : 'en')),
                           'warning',
                         )}
                       </div>
                       <div className={injuryPanelMuted}>
-                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                          <Activity className="h-4 w-4 text-health-green" />
+                        <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
+                          <Activity className="h-4 w-4 text-gold-ink" />
                           <span>{isAr ? 'الانتقال للمرحلة التالية' : 'Progression markers'}</span>
                         </div>
                         {renderBulletList(
                           (currentPhase.progressionMarkers?.length
                             ? currentPhase.progressionMarkers
-                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map(normalizeCopy),
+                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map((item) => translateClinicalText(normalizeCopy(item), 'markers', isAr ? 'ar' : 'en')),
                           'accent',
                         )}
                       </div>
@@ -818,19 +970,25 @@ export default function InjuryDetailPage() {
                   </section>
 
                   <section className={`${injuryPanel} relative overflow-hidden`}>
-                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                      <Sparkles className="h-4 w-4 text-health-green" />
+                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-ink">
+                      <Sparkles className="h-4 w-4 text-gold-ink" />
                       <span>{isAr ? 'التمارين العلاجية' : 'Therapeutic exercises'}</span>
                     </div>
                     <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                     {currentPhase.exercisePlans?.length ? (
                       <div className="grid gap-4">
                         {currentPhase.exercisePlans.map((plan, idx) => (
-                          <ExercisePlanCard key={`${plan.label}-${idx}`} plan={plan} isAr={isAr} panelClass={injuryPanelInset} />
+                          <ExercisePlanCard
+                            key={`${plan.label}-${idx}`}
+                            plan={plan}
+                            isAr={isAr}
+                            panelClass={injuryPanelInset}
+                            libraryHref={findLibraryExerciseForPlan(plan.label, lang)?.href ?? null}
+                          />
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-[1.6rem] border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">
+                      <div className="rounded-[1.6rem] border border-dashed border-line bg-paper-deep/40 p-6 text-center text-sm text-ink-soft">
                         {isAr
                           ? 'لا توجد تمارين خاصة بهذه المرحلة — تابع تمارين المرحلة السابقة كصيانة حسب توجيهات الأخصائي.'
                           : 'No separate exercises are prescribed for this phase — continue the previous phase\u2019s exercises as maintenance, as guided by your clinician.'}
@@ -842,18 +1000,18 @@ export default function InjuryDetailPage() {
 
                   <section className="grid gap-6 lg:grid-cols-2">
                     <div className={`${injuryPanel} relative overflow-hidden`}>
-                      <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'تغذية هذه المرحلة' : 'Phase nutrition'}</div>
+                      <div className="mb-4 text-sm font-black text-ink">{isAr ? 'تغذية هذه المرحلة' : 'Phase nutrition'}</div>
                       <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                       {nutritionGoalMatches.length ? (
                         <div className="mb-5">
-                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
                             {isAr ? 'أهداف التعافي' : 'Recovery goals'}
                           </div>
                           <div className="grid gap-3">
                             {nutritionGoalMatches.map((goal) => (
                               <div key={goal.key} className={injuryPanelMuted}>
-                                <div className="font-bold text-slate-900 dark:text-white">{goal.label}</div>
-                                <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">{goal.reason}</p>
+                                <div className="font-bold text-ink">{goal.label}</div>
+                                <p className="mt-2 text-sm leading-7 text-ink-soft dark:text-ink-soft">{goal.reason}</p>
                               </div>
                             ))}
                           </div>
@@ -861,20 +1019,20 @@ export default function InjuryDetailPage() {
                       ) : null}
                       {currentPhase.nutritionFocus?.length ? (
                         <div className="mb-5">
-                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'نقاط التركيز' : 'Focus points'}</div>
-                          {renderBulletList(currentPhase.nutritionFocus.map(normalizeCopy), 'accent')}
+                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'نقاط التركيز' : 'Focus points'}</div>
+                          {renderBulletList(currentPhase.nutritionFocus.map(nt), 'accent')}
                         </div>
                       ) : null}
                       {currentPhase.recommendedFoods?.length ? (
                         <div className="mb-5">
-                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'أطعمة مقترحة' : 'Recommended foods'}</div>
-                          {renderBulletList(currentPhase.recommendedFoods.map(normalizeCopy), 'success')}
+                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'أطعمة مقترحة' : 'Recommended foods'}</div>
+                          {renderBulletList(currentPhase.recommendedFoods.map(nt), 'success')}
                         </div>
                       ) : null}
                       {currentPhase.avoidFoods?.length ? (
                         <div>
-                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'يفضل تقليل' : 'Best to reduce'}</div>
-                          {renderBulletList(currentPhase.avoidFoods.map(normalizeCopy), 'warning')}
+                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'يفضل تقليل' : 'Best to reduce'}</div>
+                          {renderBulletList(currentPhase.avoidFoods.map(nt), 'warning')}
                         </div>
                       ) : null}
                       </div>
@@ -882,35 +1040,35 @@ export default function InjuryDetailPage() {
                     </div>
 
                     <div className={`${injuryPanel} relative overflow-hidden`}>
-                      <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'الوجبات والمكملات' : 'Meals and supplements'}</div>
+                      <div className="mb-4 text-sm font-black text-ink">{isAr ? 'الوجبات والمكملات' : 'Meals and supplements'}</div>
                       <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                       <div className="grid gap-3">
                         {currentPhase.meals.breakfast ? (
-                          <div className={`${injuryPanelMuted} text-sm leading-7 text-slate-700 dark:text-slate-200`}>
-                            <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'فطور:' : 'Breakfast:'}</span> {normalizeCopy(currentPhase.meals.breakfast)}
+                          <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
+                            <span className="font-bold text-ink">{isAr ? 'فطور:' : 'Breakfast:'}</span> {nt(currentPhase.meals.breakfast)}
                           </div>
                         ) : null}
                         {currentPhase.meals.lunch ? (
-                          <div className={`${injuryPanelMuted} text-sm leading-7 text-slate-700 dark:text-slate-200`}>
-                            <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'غداء:' : 'Lunch:'}</span> {normalizeCopy(currentPhase.meals.lunch)}
+                          <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
+                            <span className="font-bold text-ink">{isAr ? 'غداء:' : 'Lunch:'}</span> {nt(currentPhase.meals.lunch)}
                           </div>
                         ) : null}
                         {currentPhase.meals.dinner ? (
-                          <div className={`${injuryPanelMuted} text-sm leading-7 text-slate-700 dark:text-slate-200`}>
-                            <span className="font-bold text-slate-900 dark:text-white">{isAr ? 'عشاء:' : 'Dinner:'}</span> {normalizeCopy(currentPhase.meals.dinner)}
+                          <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
+                            <span className="font-bold text-ink">{isAr ? 'عشاء:' : 'Dinner:'}</span> {nt(currentPhase.meals.dinner)}
                           </div>
                         ) : null}
                       </div>
 
                       {currentPhase.supplements?.length ? (
-                        <div className="mt-5 border-t border-slate-100 pt-5">
-                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{isAr ? 'مكملات داعمة' : 'Supportive supplements'}</div>
+                        <div className="mt-5 border-t border-line pt-5">
+                          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'مكملات داعمة' : 'Supportive supplements'}</div>
                           <div className="space-y-3">
                             {currentPhase.supplements.map((item) => (
                               <div key={`${item.name}-${item.dose}`} className={injuryPanelMuted}>
-                                <div className="font-bold text-slate-900 dark:text-white">{normalizeCopy(item.name)}</div>
-                                <div className="mt-1 text-sm text-slate-600">{normalizeCopy(item.dose)}</div>
-                                <div className="mt-2 text-sm leading-7 text-slate-700">{normalizeCopy(item.reason)}</div>
+                                <div className="font-bold text-ink">{nt(item.name)}</div>
+                                <div className="mt-1 text-sm text-ink-soft">{nt(item.dose)}</div>
+                                <div className="mt-2 text-sm leading-7 text-ink-soft">{nt(item.reason)}</div>
                               </div>
                             ))}
                           </div>
@@ -924,15 +1082,15 @@ export default function InjuryDetailPage() {
               ) : (
                 <section className="grid gap-6 lg:grid-cols-2">
                   <div className={`${injuryPanel} relative overflow-hidden`}>
-                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                      <Pill className="h-4 w-4 text-health-green" />
+                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-ink">
+                      <Pill className="h-4 w-4 text-gold-ink" />
                       <span>{isAr ? 'ملاحظات التغذية' : 'Nutrition notes'}</span>
                     </div>
                     <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                     {injury.pageContent?.nutritionNotes?.length ? (
-                      renderBulletList(injury.pageContent.nutritionNotes.map(normalizeCopy), 'accent')
+                      renderBulletList(injury.pageContent.nutritionNotes.map(nt), 'accent')
                     ) : (
-                      <div className={`${injuryPanelMuted} text-sm text-slate-600 dark:text-slate-300`}>
+                      <div className={`${injuryPanelMuted} text-sm text-ink-soft`}>
                         {isAr ? 'حافظ على نظام غذائي متوازن وغني بالبروتين لدعم الاستشفاء.' : 'Maintain a balanced, protein-rich diet to support recovery.'}
                       </div>
                     )}
@@ -941,23 +1099,23 @@ export default function InjuryDetailPage() {
                   </div>
 
                   <div className={`${injuryPanel} relative overflow-hidden`}>
-                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                      <ShieldAlert className="h-4 w-4 text-health-green" />
+                    <div className="mb-4 flex items-center gap-2 text-sm font-black text-ink">
+                      <ShieldAlert className="h-4 w-4 text-gold-ink" />
                       <span>{isAr ? 'السلامة الدوائية والمكملات' : 'Supplement safety'}</span>
                     </div>
                     <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                     {medicationNotes.length > 0 ? (
                       renderBulletList(medicationNotes, 'warning')
                     ) : (
-                      <div className={`${injuryPanelMuted} text-sm text-slate-600 dark:text-slate-300`}>
+                      <div className={`${injuryPanelMuted} text-sm text-ink-soft`}>
                         {isAr ? 'لا توجد ملاحظات خاصة مسجلة لهذه الإصابة.' : 'No specific safety notes are recorded for this injury.'}
                       </div>
                     )}
-                    <div className="mt-6 border-t border-slate-100 pt-6">
-                      <div className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+                    <div className="mt-6 border-t border-line pt-6">
+                      <div className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">
                         {isAr ? 'فحص سريع' : 'Quick checker'}
                       </div>
-                      <Suspense fallback={<div className="text-sm text-slate-500">Loading...</div>}>
+                      <Suspense fallback={<div className="text-sm text-ink-soft">Loading...</div>}>
                         <DrugNutrientChecker lang={lang} embedded initialQuery="" />
                       </Suspense>
                     </div>
@@ -968,12 +1126,12 @@ export default function InjuryDetailPage() {
               )}
 
               <section className={injuryPanel}>
-                <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'أسئلة شائعة' : 'FAQ'}</div>
+                <div className="mb-4 text-sm font-black text-ink">{isAr ? 'أسئلة شائعة' : 'FAQ'}</div>
                 <div className="grid gap-3 md:grid-cols-2">
                   {faqItems.map((item) => (
-                    <div key={item.q} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-                      <div className="font-bold text-slate-900 dark:text-white">{normalizeCopy(item.q)}</div>
-                      <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">{normalizeCopy(item.a)}</p>
+                    <div key={item.q} className="rounded-2xl border border-line bg-paper-deep/40 p-5">
+                      <div className="font-bold text-ink">{normalizeCopy(item.q)}</div>
+                      <p className="mt-2 text-sm leading-7 text-ink-soft dark:text-ink-soft">{normalizeCopy(item.a)}</p>
                     </div>
                   ))}
                 </div>
@@ -981,19 +1139,19 @@ export default function InjuryDetailPage() {
 
               {relatedExerciseLinks.length > 0 && (
                 <section className={injuryPanel}>
-                  <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'تمارين مرتبطة' : 'Related exercises'}</div>
+                  <div className="mb-4 text-sm font-black text-ink">{isAr ? 'تمارين مرتبطة' : 'Related exercises'}</div>
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {relatedExerciseLinks.map((item) => (
                       <Link
                         key={item.slug}
                         to={item.href}
-                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 transition hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-health-green/10"
+                        className="rounded-2xl border border-line bg-paper-deep/40 p-5 transition hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-white/5 dark:hover:bg-white/10"
                       >
-                        <div className="text-lg font-black text-slate-900 dark:text-white">{item.label}</div>
+                        <div className="text-lg font-black text-ink">{item.label}</div>
                         {item.reason ? (
-                          <p className="mixed-text mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.reason}</p>
+                          <p className="mixed-text mt-2 text-sm leading-7 text-ink-soft">{item.reason}</p>
                         ) : null}
-                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-health-green">
+                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح القسم' : 'Open section'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
                         </div>
@@ -1005,16 +1163,16 @@ export default function InjuryDetailPage() {
 
               {relatedMuscleLinks.length > 0 && (
                 <section className={injuryPanel}>
-                  <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'العضلات المعنية في المكتبة التشريحية' : 'Muscles involved (anatomy library)'}</div>
+                  <div className="mb-4 text-sm font-black text-ink">{isAr ? 'العضلات المعنية في المكتبة التشريحية' : 'Muscles involved (anatomy library)'}</div>
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {relatedMuscleLinks.map((item) => (
                       <Link
                         key={item.href}
                         to={item.href}
-                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 transition hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-health-green/10"
+                        className="rounded-2xl border border-line bg-paper-deep/40 p-5 transition hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-white/5 dark:hover:bg-white/10"
                       >
-                        <div className="text-lg font-black text-slate-900 dark:text-white">{item.label}</div>
-                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-health-green">
+                        <div className="text-lg font-black text-ink">{item.label}</div>
+                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح المكتبة التشريحية' : 'Open anatomy library'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
                         </div>
@@ -1023,12 +1181,12 @@ export default function InjuryDetailPage() {
                     {regionMuscleSlugs.length > relatedMuscleLinks.length && (
                       <Link
                         to={`/${lang}/anatomy`}
-                        className="rounded-[1.5rem] border border-dashed border-health-green/40 bg-health-green/5 p-5 transition hover:bg-health-green/10"
+                        className="rounded-2xl border border-dashed border-line bg-paper-deep/50 p-5 transition hover:bg-paper-deep/60"
                       >
-                        <div className="text-lg font-black text-health-green">
+                        <div className="text-lg font-black text-gold-ink">
                           {isAr ? `كل عضلات المنطقة (${regionMuscleSlugs.length})` : `All ${regionMuscleSlugs.length} region muscles`}
                         </div>
-                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-health-green">
+                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح المكتبة التشريحية' : 'Open anatomy library'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
                         </div>
@@ -1040,16 +1198,16 @@ export default function InjuryDetailPage() {
 
               {guidedVideoExercises.length > 0 && (
                 <section className={injuryPanel}>
-                  <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'تمارين مصورة موجهة لهذه المنطقة' : 'Guided video exercises for this region'}</div>
+                  <div className="mb-4 text-sm font-black text-ink">{isAr ? 'تمارين مصورة موجهة لهذه المنطقة' : 'Guided video exercises for this region'}</div>
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {guidedVideoExercises.map(({muscleSlug, exercise}) => (
                       <Link
                         key={exercise.id}
                         to={`/${lang}/anatomy/${muscleSlug}`}
-                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 transition hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-health-green/10"
+                        className="rounded-2xl border border-line bg-paper-deep/40 p-5 transition hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-white/5 dark:hover:bg-white/10"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                          <div className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
                             {muscleLabelBySlug.get(muscleSlug) || muscleSlug}
                           </div>
                           {exercise.youtube_id ? (
@@ -1059,8 +1217,8 @@ export default function InjuryDetailPage() {
                             </span>
                           ) : null}
                         </div>
-                        <div className="mt-3 text-lg font-black text-slate-900 dark:text-white">{isAr ? exercise.name_ar || exercise.name : exercise.name}</div>
-                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-health-green">
+                        <div className="mt-3 text-lg font-black text-ink">{isAr ? exercise.name_ar || exercise.name : exercise.name}</div>
+                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح الفيديو في صفحة العضلة' : 'Open video on the muscle page'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
                         </div>
@@ -1072,16 +1230,16 @@ export default function InjuryDetailPage() {
 
               {relatedRehabLinks.length > 0 && (
                 <section className={injuryPanel}>
-                  <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'صفحات تأهيل مرتبطة' : 'Related rehab pages'}</div>
+                  <div className="mb-4 text-sm font-black text-ink">{isAr ? 'صفحات تأهيل مرتبطة' : 'Related rehab pages'}</div>
                   <div className="grid gap-4 md:grid-cols-2">
                     {relatedRehabLinks.map((item) => (
                       <Link
                         key={item.slug}
                         to={item.href}
-                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 transition hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-health-green/10"
+                        className="rounded-2xl border border-line bg-paper-deep/40 p-5 transition hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-white/5 dark:hover:bg-white/10"
                       >
-                        <div className="text-lg font-black text-slate-900 dark:text-white">{item.label}</div>
-                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-health-green">
+                        <div className="text-lg font-black text-ink">{item.label}</div>
+                        <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح الصفحة' : 'Open page'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
                         </div>
@@ -1091,21 +1249,101 @@ export default function InjuryDetailPage() {
                 </section>
               )}
 
+              {(previousInRegion || nextInRegion) && (
+                <section className={injuryPanel}>
+                  <div className="mb-4 text-sm font-black text-ink">
+                    {isAr ? `المزيد في ${bodyRegionDisplay}` : `More in ${bodyRegionDisplay}`}
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {previousInRegion ? (
+                      <Link
+                        to={buildPath(previousInRegion.id, lang)}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper-deep/40 px-4 py-4 transition hover:border-ink/30 hover:bg-paper-deep/60"
+                      >
+                        <ArrowRight className={`h-4 w-4 shrink-0 text-ink-soft ${isAr ? '' : 'rotate-180'}`} />
+                        <div className="min-w-0 text-end">
+                          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+                            {isAr ? 'السابق' : 'Previous'}
+                          </div>
+                          <div className="mt-1 truncate font-bold text-ink">{previousInRegion.name}</div>
+                        </div>
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                    {nextInRegion ? (
+                      <Link
+                        to={buildPath(nextInRegion.id, lang)}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper-deep/40 px-4 py-4 transition hover:border-ink/30 hover:bg-paper-deep/60"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+                            {isAr ? 'التالي' : 'Next'}
+                          </div>
+                          <div className="mt-1 truncate font-bold text-ink">{nextInRegion.name}</div>
+                        </div>
+                        <ArrowRight className={`h-4 w-4 shrink-0 text-ink-soft ${isAr ? 'rotate-180' : ''}`} />
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {guidelineBasisByInjury[injury.id] && (() => {
+                const basis = guidelineBasisByInjury[injury.id];
+                const k = isAr ? 'ar' : 'en';
+                const kindLabel = {do: isAr ? 'يُوصى به' : 'Recommended', may: isAr ? 'يمكن استخدامه' : 'May be used', avoid: isAr ? 'لا يُوصى به' : 'Not recommended'};
+                return (
+                  <section className={injuryPanel} id="guideline-basis">
+                    <div className="mb-2 text-sm font-black text-ink">{isAr ? 'ما تقوله الإرشادات السريرية' : 'What the clinical guideline says'}</div>
+                    <ul className="space-y-3">
+                      {basis.items.map((item) => (
+                        <li key={item.text.en} className="text-sm leading-7 text-ink-soft">
+                          <span className="me-2 text-xs font-black uppercase tracking-[0.14em] text-ink">{kindLabel[item.kind]}</span>
+                          {item.text[k]}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-xs leading-6 text-ink-soft">
+                      <a href={basis.source.url} target="_blank" rel="noopener noreferrer" className="underline">{basis.source.label}</a>
+                      {isAr ? ' (تم التحقق ' : ' (checked '}{basis.source.verifiedOn}). {isAr ? 'تعليمي فقط. يقرر المعالج الخطة لكل مريض.' : 'Educational only. Your clinician decides the plan for you.'}
+                    </p>
+                  </section>
+                );
+              })()}
+
+              {!guidelineBasisByInjury[injury.id] && (
+                <section className={injuryPanel} id="guideline-basis">
+                  <div className="mb-2 text-sm font-black text-ink">{isAr ? 'ما تقوله الإرشادات السريرية' : 'What the clinical guideline says'}</div>
+                  <p className="text-sm leading-7 text-ink-soft">
+                    {isAr ? 'لا يوجد ملخص إرشادات سريرية لهذه الإصابة بعد. تعليمي فقط. يقرر المعالج الخطة لكل مريض.' : 'No guideline summary is available for this injury yet. Educational only. Your clinician decides the plan for you.'}
+                  </p>
+                </section>
+              )}
+
+              <p className="no-print text-sm">
+                <Link to={`/${lang}/compare?a=${injury.id.replace(/_/g, '-')}`} className="font-bold text-ink underline decoration-line underline-offset-4">
+                  {isAr ? 'قارن هذا البروتوكول ببروتوكول آخر' : 'Compare this protocol with another'}
+                </Link>
+              </p>
+
               {relatedInjuries.length > 0 && (
                 <section className={injuryPanel}>
-                  <div className="mb-4 text-sm font-black text-slate-900 dark:text-white">{isAr ? 'إصابات مشابهة' : 'Related injury pages'}</div>
+                  <div className="mb-4 text-sm font-black text-ink">{isAr ? 'إصابات مشابهة' : 'Related injury pages'}</div>
                   <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {relatedInjuries.map((item) => (
                       <Link
                         key={item.id}
                         to={buildPath(item.id, lang)}
-                        className="flex items-center justify-between rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 transition hover:border-health-green/30 hover:bg-health-green/5 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-health-green/10"
+                        className="flex items-center justify-between rounded-2xl border border-line bg-paper-deep/40 px-4 py-4 transition hover:border-line hover:bg-paper-deep/50 dark:border-line dark:bg-white/5 dark:hover:bg-white/10"
                       >
                         <div>
-                          <div className="font-bold text-slate-900 dark:text-white">{item.name}</div>
-                          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{item.category} • {item.bodyRegion}</div>
+                          <div className="font-bold text-ink">{item.name}</div>
+                          <div className="mt-1 text-xs text-ink-soft dark:text-ink-soft/80">{item.category} • {item.bodyRegion}</div>
                         </div>
-                        <ArrowRight className={`h-4 w-4 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
+                        <ArrowRight className={`h-4 w-4 text-ink-soft/80 ${isAr ? 'rotate-180' : ''}`} />
                       </Link>
                     ))}
                   </div>

@@ -91,6 +91,8 @@ export type ExerciseFinderProps = {
   enableSeo?: boolean;
   lang?: Language;
   pathMuscle?: StaticMuscleSlug | null;
+  /** Pages that already render their own <h1> pass 'h2' to keep one h1 per page. */
+  headingLevel?: 'h1' | 'h2';
 };
 
 export type Option = {value: string; label: string};

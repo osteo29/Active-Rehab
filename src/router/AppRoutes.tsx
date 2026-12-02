@@ -1,4 +1,4 @@
-import {lazy} from 'react';
+import {lazy, useEffect} from 'react';
 import {Navigate, Route, Routes, useLocation, useParams} from 'react-router-dom';
 import {getCalculatorPageBySlug, type CalculatorPageSlug} from '../services/calculatorPages';
 import {getPreferredLanguage} from '../services/languagePreference';
@@ -16,6 +16,15 @@ const ContactPage = lazy(() => import('../pages/ContactPage'));
 const ArticlePage = lazy(() => import('../pages/ArticlePage'));
 const InsightsPage = lazy(() => import('../pages/InsightsPage'));
 const InjuryProtocolsPage = lazy(() => import('../pages/InjuryProtocolsPage'));
+const SearchPage = lazy(() => import('../pages/SearchPage'));
+const BiomechanicsPage = lazy(() => import('../pages/BiomechanicsPage'));
+const SourcesPage = lazy(() => import('../pages/SourcesPage'));
+const OneRepMaxPage = lazy(() => import('../pages/OneRepMaxPage'));
+const ActivityCaloriesPage = lazy(() => import('../pages/ActivityCaloriesPage'));
+const GlossaryPage = lazy(() => import('../pages/GlossaryPage'));
+const ComparePage = lazy(() => import('../pages/ComparePage'));
+const ElectrotherapyPage = lazy(() => import('../pages/ElectrotherapyPage'));
+const BiomechanicsTopicPage = lazy(() => import('../pages/BiomechanicsTopicPage'));
 const InjuryDetailPage = lazy(() => import('../pages/InjuryDetailPage'));
 const ArticleStudioPage = lazy(() => import('../pages/ArticleStudioPage'));
 const AdminDashboardPage = lazy(() => import('../pages/AdminDashboardPage'));
@@ -37,7 +46,37 @@ const ExerciseSystemDetailPage = lazy(() => import('../pages/ExerciseSystemDetai
 const TrackingDashboardPage = lazy(() => import('../pages/TrackingDashboardPage'));
 const AuthPage = lazy(() => import('../pages/AuthPage'));
 const AuthCallbackPage = lazy(() => import('../pages/AuthCallbackPage'));
+const CalculatorsPage = lazy(() => import('../pages/CalculatorsPage'));
+const NutritionToolsPage = lazy(() => import('../pages/NutritionToolsPage'));
 const NotFound = lazy(() => import('../pages/NotFound'));
+
+/** Route chunks to warm when a link is hovered or focused. Importing a loaded module again is free. */
+const prefetchers: [RegExp, () => Promise<unknown>][] = [
+  [/^\/(en|ar)\/injuries\/[^/]+/, () => import('../pages/InjuryDetailPage')],
+  [/^\/(en|ar)\/injuries\/?$/, () => import('../pages/InjuryProtocolsPage')],
+  [/^\/(en|ar)\/exercises\/[^/]+/, () => import('../pages/ExerciseRegionPage')],
+  [/^\/(en|ar)\/anatomy/, () => import('../pages/AnatomyPage')],
+  [/^\/(en|ar)\/biomechanics\/[^/]+/, () => import('../pages/BiomechanicsTopicPage')],
+  [/^\/(en|ar)\/glossary/, () => import('../pages/GlossaryPage')],
+  [/^\/(en|ar)\/electrotherapy/, () => import('../pages/ElectrotherapyPage')],
+];
+
+function usePrefetchOnIntent() {
+  useEffect(() => {
+    const warm = (event: Event) => {
+      const link = (event.target as Element | null)?.closest?.('a[href^="/"]');
+      if (!link) return;
+      const path = (link.getAttribute('href') ?? '').split(/[?#]/)[0];
+      prefetchers.find(([re]) => re.test(path))?.[1]().catch(() => undefined);
+    };
+    document.addEventListener('pointerover', warm, {passive: true});
+    document.addEventListener('focusin', warm);
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+    };
+  }, []);
+}
 
 function RootRedirect() {
   const location = useLocation();
@@ -65,14 +104,14 @@ function AdminArticlesRedirect() {
   return <Navigate to={navigationPaths.adminArticles(lang)} replace />;
 }
 
-function CalculatorRouteRedirect({theme, onToggleTheme}: {theme: 'light' | 'dark'; onToggleTheme: () => void}) {
+function CalculatorDetailRoute() {
   const {lang = 'en', calculator} = useParams<{lang: 'en' | 'ar'; calculator: CalculatorPageSlug}>();
   const page = getCalculatorPageBySlug(calculator);
   if (!page) {
     return <Navigate to={navigationPaths.calculators(lang)} replace />;
   }
 
-  return <HomeRoute scrollToId="calculators" calculatorSlug={page.slug} theme={theme} onToggleTheme={onToggleTheme} />;
+  return <CalculatorsPage initialCalculatorId={page.calculatorId} />;
 }
 
 function LegacyExerciseSlugRedirect() {
@@ -81,12 +120,14 @@ function LegacyExerciseSlugRedirect() {
 }
 
 export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dark'; onToggleTheme: () => void}) {
+  usePrefetchOnIntent();
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
       <Route path="/:lang" element={<HomeRoute theme={theme} onToggleTheme={onToggleTheme} />} />
-      <Route path="/:lang/calculators" element={<HomeRoute scrollToId="calculators" theme={theme} onToggleTheme={onToggleTheme} />} />
-      <Route path="/:lang/calculators/:calculator" element={<CalculatorRouteRedirect theme={theme} onToggleTheme={onToggleTheme} />} />
+      <Route path="/:lang/calculators" element={<CalculatorsPage />} />
+      <Route path="/:lang/calculators/:calculator" element={<CalculatorDetailRoute />} />
+      <Route path="/:lang/tools/nutrition" element={<NutritionToolsPage />} />
 
       <Route path="/:lang/privacy" element={<PrivacyPolicy />} />
       <Route path="/:lang/terms" element={<TermsOfService />} />
@@ -98,6 +139,15 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       <Route path="/:lang/insights" element={<InsightsPage />} />
       <Route path="/:lang/injury-protocols" element={<InjuryProtocolsRedirect />} />
       <Route path="/:lang/injuries" element={<InjuryProtocolsPage />} />
+      <Route path="/:lang/search" element={<SearchPage />} />
+      <Route path="/:lang/biomechanics" element={<BiomechanicsPage />} />
+      <Route path="/:lang/biomechanics/:slug" element={<BiomechanicsTopicPage />} />
+      <Route path="/:lang/sources" element={<SourcesPage />} />
+      <Route path="/:lang/one-rep-max" element={<OneRepMaxPage />} />
+      <Route path="/:lang/activity-calories" element={<ActivityCaloriesPage />} />
+      <Route path="/:lang/glossary" element={<GlossaryPage />} />
+      <Route path="/:lang/compare" element={<ComparePage />} />
+      <Route path="/:lang/electrotherapy" element={<ElectrotherapyPage />} />
       <Route path="/:lang/injuries/:slug" element={<InjuryDetailPage />} />
       <Route path="/:lang/admin" element={<AdminDashboardPage />} />
       <Route path="/:lang/admin/content" element={<AdminContentPage />} />
@@ -129,6 +179,7 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       {[
         '/calculators',
         '/calculators/:calculator',
+        '/tools/nutrition',
         '/privacy',
         '/terms',
         '/cookies',

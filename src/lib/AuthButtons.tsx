@@ -117,8 +117,8 @@ export default function AuthButtons({
       : className;
   const cardClassName =
     variant === 'card'
-      ? 'w-full max-w-[400px] rounded-3xl border border-slate-200 bg-white p-6 shadow-sm'
-      : 'w-full rounded-3xl border border-slate-200 bg-slate-50/70 p-5';
+      ? 'w-full max-w-[400px] rounded-2xl border border-line bg-white p-6 dark:bg-[#17140f]'
+      : 'w-full rounded-2xl border border-line bg-paper-deep/40 p-5';
 
   if (user) {
     return (
@@ -131,18 +131,18 @@ export default function AuthButtons({
                 alt={profileName}
                 loading="lazy"
                 decoding="async"
-                className="h-14 w-14 rounded-full border border-slate-200 object-cover"
+                className="h-14 w-14 rounded-full border border-line object-cover"
               />
             ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-lg font-semibold text-slate-700">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-paper-deep text-lg font-semibold text-ink">
                 {profileName.charAt(0).toUpperCase()}
               </div>
             )}
 
             <div className="min-w-0">
-              <p className="text-sm text-slate-500">{isAr ? 'تم تسجيل الدخول' : 'Signed in'}</p>
-              <p className="truncate text-base font-semibold text-slate-900">{profileName}</p>
-              <p className="truncate text-sm text-slate-500">{user.email || REDIRECT_URL}</p>
+              <p className="text-sm text-ink-soft">{isAr ? 'تم تسجيل الدخول' : 'Signed in'}</p>
+              <p className="truncate text-base font-semibold text-ink">{profileName}</p>
+              <p className="truncate text-sm text-ink-soft">{user.email || REDIRECT_URL}</p>
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export default function AuthButtons({
             onClick={handleLogout}
             disabled={loggingOut}
             aria-label={isAr ? 'تسجيل الخروج' : 'Logout'}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink transition duration-200 hover:bg-paper-deep dark:bg-[#17140f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loggingOut ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
             <span>{loggingOut ? 'Loading...' : isAr ? 'تسجيل الخروج' : 'Logout'}</span>
@@ -173,10 +173,10 @@ export default function AuthButtons({
     <div className={shellClassName} aria-live="polite">
       <div className={cardClassName}>
         <div className="mb-5 text-center">
-          <h2 className="text-xl font-semibold text-slate-900">
+          <h2 className="text-xl font-semibold text-ink">
             {isAr ? 'تابع باستخدام حسابك' : 'Continue with your account'}
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-ink-soft">
             {isAr ? 'اختر مزود تسجيل الدخول المناسب لك.' : 'Choose your preferred sign-in provider.'}
           </p>
         </div>
@@ -238,7 +238,7 @@ function SocialButton({
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-70',
         isGoogle
-          ? 'border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 focus-visible:ring-slate-400'
+          ? 'border border-line bg-white text-ink hover:bg-paper-deep focus-visible:ring-ink dark:bg-[#17140f]'
           : 'border border-[#1877F2] bg-[#1877F2] text-white hover:bg-[#1669d8] focus-visible:ring-[#1877F2]',
       ].join(' ')}
     >

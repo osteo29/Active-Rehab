@@ -62,6 +62,8 @@ export function extractLangFromPath(pathname: string): Language | null {
 export const navigationPaths = {
   home: (lang: Language) => `/${lang}/`,
   calculators: (lang: Language) => `/${lang}/calculators`,
+  calculatorsDetail: (lang: Language, slug: string) => `/${lang}/calculators/${slug}`,
+  nutritionTools: (lang: Language) => `/${lang}/tools/nutrition`,
   
   // Public pages
   privacy: (lang: Language) => `/${lang}/privacy`,
@@ -69,6 +71,12 @@ export const navigationPaths = {
   cookies: (lang: Language) => `/${lang}/cookies`,
   disclaimer: (lang: Language) => `/${lang}/disclaimer`,
   attribution: (lang: Language) => `/${lang}/attribution`,
+  biomechanics: (lang: Language) => `/${lang}/biomechanics`,
+  sources: (lang: Language) => `/${lang}/sources`,
+  oneRepMax: (lang: Language) => `/${lang}/one-rep-max`,
+  activityCalories: (lang: Language) => `/${lang}/activity-calories`,
+  glossary: (lang: Language) => `/${lang}/glossary`,
+  electrotherapy: (lang: Language) => `/${lang}/electrotherapy`,
   about: (lang: Language) => `/${lang}/about`,
   contact: (lang: Language) => `/${lang}/contact`,
   diets: (lang: Language) => `/${lang}/diets`,

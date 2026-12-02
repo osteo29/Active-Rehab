@@ -26,14 +26,14 @@ export default function MarkdownMessage({text}: {text: string}) {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-health-green underline underline-offset-2"
+              className="font-semibold text-gold-ink underline underline-offset-2"
             >
               {children}
             </a>
           ),
           code: ({children, className}) =>
             className ? (
-              <code className="block overflow-x-auto rounded-xl bg-slate-900 p-3 text-xs text-slate-100">
+              <code className="block overflow-x-auto rounded-xl bg-[#12100b] p-3 text-xs text-slate-100">
                 {children}
               </code>
             ) : (
@@ -42,7 +42,7 @@ export default function MarkdownMessage({text}: {text: string}) {
               </code>
             ),
           blockquote: ({children}) => (
-            <blockquote className="border-s-2 border-health-green/50 ps-3 text-slate-600 dark:text-slate-300">
+            <blockquote className="border-s-2 border-ink/50 ps-3 text-ink-soft">
               {children}
             </blockquote>
           ),
@@ -51,9 +51,9 @@ export default function MarkdownMessage({text}: {text: string}) {
               <table className="w-full border-collapse text-xs">{children}</table>
             </div>
           ),
-          th: ({children}) => <th className="border border-slate-300 px-2 py-1 text-start font-bold dark:border-slate-600">{children}</th>,
-          td: ({children}) => <td className="border border-slate-300 px-2 py-1 dark:border-slate-600">{children}</td>,
-          hr: () => <hr className="border-slate-200 dark:border-slate-700" />,
+          th: ({children}) => <th className="border border-line px-2 py-1 text-start font-bold dark:border-slate-600">{children}</th>,
+          td: ({children}) => <td className="border border-line px-2 py-1 dark:border-slate-600">{children}</td>,
+          hr: () => <hr className="border-line" />,
         }}
       >
         {text}

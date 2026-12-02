@@ -263,7 +263,7 @@ export default function AdminInjuryManager() {
     return (
       <PageLayout title="Admin">
         <Seo title="Admin" description="Loading admin access" canonicalPath="/admin/injuries" />
-        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
+        <div className="rounded-3xl border border-line bg-paper p-6 text-sm text-ink-soft">
           {isAr ? 'جار التحقق من صلاحية الإدارة...' : 'Checking admin access...'}
         </div>
       </PageLayout>
@@ -354,13 +354,13 @@ export default function AdminInjuryManager() {
         canManageExercises={canEdit}
         canManageUsers={false}
       >
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-3xl border border-line bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft">
                 {isAr ? 'مصدر القراءة الحالي' : 'Current read source'}
               </div>
-              <div className="mt-2 text-lg font-black text-slate-900">
+              <div className="mt-2 text-lg font-black text-ink">
                 {source === 'supabase'
                   ? isAr
                     ? 'Supabase مباشر'
@@ -369,7 +369,7 @@ export default function AdminInjuryManager() {
                     ? 'Fallback من JSON'
                     : 'JSON fallback'}
               </div>
-              <div className="mt-1 text-sm text-slate-500">
+              <div className="mt-1 text-sm text-ink-soft">
                 {isAr
                   ? `${protocols.length} بروتوكول ظاهر في لوحة الإدارة الآن.`
                   : `${protocols.length} protocols are visible in admin right now.`}
@@ -380,7 +380,7 @@ export default function AdminInjuryManager() {
               <button
                 type="button"
                 onClick={() => void loadProtocols(selectedProtocolId)}
-                className="rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700"
+                className="rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft"
               >
                 <RefreshCcw className="mr-2 inline h-4 w-4" />
                 {isAr ? 'تحديث' : 'Refresh'}
@@ -416,17 +416,17 @@ export default function AdminInjuryManager() {
         </section>
 
         <div className="grid gap-6 xl:grid-cols-[280px,minmax(0,1fr)]">
-          <aside className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50 p-4">
+          <aside className="space-y-4 rounded-3xl border border-line bg-paper p-4">
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={isAr ? 'ابحث عن بروتوكول...' : 'Search protocols...'}
-              className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-health-green"
+              className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-health-green"
             />
 
             <div className="space-y-2">
               {loading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-500">
+                <div className="rounded-2xl border border-line bg-white p-4 text-sm text-ink-soft">
                   {isAr ? 'جار التحميل...' : 'Loading...'}
                 </div>
               ) : (
@@ -438,12 +438,12 @@ export default function AdminInjuryManager() {
                     className={`w-full rounded-2xl border p-4 text-left transition ${
                       selectedProtocol?.id === protocol.id
                         ? 'border-health-green bg-white shadow-sm'
-                        : 'border-slate-200 bg-white/70'
+                        : 'border-line bg-white/70'
                     }`}
                   >
-                    <div className="text-xs text-slate-400">{protocol.category}</div>
-                    <div className="font-bold text-slate-900">{protocol.name}</div>
-                    <div className="mt-1 text-xs text-slate-500">{getRehabProtocolSlug(protocol.name)}</div>
+                    <div className="text-xs text-ink-soft">{protocol.category}</div>
+                    <div className="font-bold text-ink">{protocol.name}</div>
+                    <div className="mt-1 text-xs text-ink-soft">{getRehabProtocolSlug(protocol.name)}</div>
                   </button>
                 ))
               )}
@@ -453,11 +453,11 @@ export default function AdminInjuryManager() {
           <section className="space-y-6">
             {selectedProtocol && protocolDraft ? (
               <>
-                <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <section className="rounded-3xl border border-line bg-white p-6 shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <div className="text-2xl font-black text-slate-900">{selectedProtocol.name}</div>
-                      <div className="mt-1 text-sm text-slate-500">{getRehabProtocolSlug(selectedProtocol.name)}</div>
+                      <div className="text-2xl font-black text-ink">{selectedProtocol.name}</div>
+                      <div className="mt-1 text-sm text-ink-soft">{getRehabProtocolSlug(selectedProtocol.name)}</div>
                     </div>
 
                     <div className="flex flex-wrap gap-3">
@@ -465,7 +465,7 @@ export default function AdminInjuryManager() {
                         to={`/${uiLang}/injuries/${getRehabProtocolSlug(protocolDraft.name)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700"
+                        className="rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft"
                       >
                         {isAr ? 'معاينة الصفحة' : 'Preview page'}
                       </Link>
@@ -500,38 +500,38 @@ export default function AdminInjuryManager() {
 
                   <div className="mt-5 grid gap-4 md:grid-cols-2">
                     <label className="space-y-2">
-                      <span className="text-sm font-bold text-slate-700">{isAr ? 'اسم البروتوكول' : 'Protocol name'}</span>
+                      <span className="text-sm font-bold text-ink-soft">{isAr ? 'اسم البروتوكول' : 'Protocol name'}</span>
                       <input
                         value={protocolDraft.name}
                         onChange={(event) => setProtocolDraft({...protocolDraft, name: event.target.value})}
-                        className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                        className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                       />
                     </label>
                     <label className="space-y-2">
-                      <span className="text-sm font-bold text-slate-700">{isAr ? 'التصنيف/المنطقة' : 'Category / region'}</span>
+                      <span className="text-sm font-bold text-ink-soft">{isAr ? 'التصنيف/المنطقة' : 'Category / region'}</span>
                       <input
                         value={protocolDraft.category}
                         onChange={(event) => setProtocolDraft({...protocolDraft, category: event.target.value})}
-                        className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                        className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                       />
                     </label>
                   </div>
 
                   <label className="mt-4 block space-y-2">
-                    <span className="text-sm font-bold text-slate-700">{isAr ? 'وصف مختصر' : 'Short description'}</span>
+                    <span className="text-sm font-bold text-ink-soft">{isAr ? 'وصف مختصر' : 'Short description'}</span>
                     <textarea
                       rows={4}
                       value={protocolDraft.description}
                       onChange={(event) => setProtocolDraft({...protocolDraft, description: event.target.value})}
-                      className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
+                      className="w-full rounded-2xl border border-line px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
                     />
                   </label>
                 </section>
 
                 <section className="grid gap-6 xl:grid-cols-[260px,minmax(0,1fr)]">
-                  <aside className="space-y-3 rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                  <aside className="space-y-3 rounded-3xl border border-line bg-paper p-4">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="text-sm font-black text-slate-900">{isAr ? 'المراحل' : 'Phases'}</div>
+                      <div className="text-sm font-black text-ink">{isAr ? 'المراحل' : 'Phases'}</div>
                       <button
                         type="button"
                         onClick={async () => {
@@ -552,7 +552,7 @@ export default function AdminInjuryManager() {
                             setNotice(getSupabaseActionErrorMessage(error, uiLang, 'save'));
                           }
                         }}
-                        className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700"
+                        className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-ink-soft"
                       >
                         <Plus className="mr-1 inline h-3.5 w-3.5" />
                         {isAr ? 'إضافة' : 'Add'}
@@ -567,14 +567,14 @@ export default function AdminInjuryManager() {
                         className={`w-full rounded-2xl border p-3 text-left transition ${
                           selectedPhase?.id === phase.id
                             ? 'border-health-green bg-white shadow-sm'
-                            : 'border-slate-200 bg-white/70'
+                            : 'border-line bg-white/70'
                         }`}
                       >
-                        <div className="text-xs text-slate-400">
+                        <div className="text-xs text-ink-soft">
                           {isAr ? `مرحلة ${phase.phase_number}` : `Phase ${phase.phase_number}`}
                         </div>
-                        <div className="font-bold text-slate-900">{phase.title}</div>
-                        <div className="mt-1 text-xs text-slate-500">{phase.timeline || (isAr ? 'بدون توقيت' : 'No timeline')}</div>
+                        <div className="font-bold text-ink">{phase.title}</div>
+                        <div className="mt-1 text-xs text-ink-soft">{phase.timeline || (isAr ? 'بدون توقيت' : 'No timeline')}</div>
                       </button>
                     ))}
                   </aside>
@@ -582,9 +582,9 @@ export default function AdminInjuryManager() {
                   <div className="space-y-6">
                     {selectedPhase && phaseDraft ? (
                       <>
-                        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <section className="rounded-3xl border border-line bg-white p-6 shadow-sm">
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="text-xl font-black text-slate-900">
+                            <div className="text-xl font-black text-ink">
                               {isAr ? `تحرير المرحلة ${selectedPhase.phase_number}` : `Edit phase ${selectedPhase.phase_number}`}
                             </div>
                             <div className="flex flex-wrap gap-3">
@@ -619,57 +619,57 @@ export default function AdminInjuryManager() {
 
                           <div className="mt-5 grid gap-4 md:grid-cols-2">
                             <label className="space-y-2">
-                              <span className="text-sm font-bold text-slate-700">{isAr ? 'عنوان المرحلة' : 'Phase title'}</span>
+                              <span className="text-sm font-bold text-ink-soft">{isAr ? 'عنوان المرحلة' : 'Phase title'}</span>
                               <input
                                 value={phaseDraft.title}
                                 onChange={(event) => setPhaseDraft({...phaseDraft, title: event.target.value})}
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                                className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                               />
                             </label>
                             <label className="space-y-2">
-                              <span className="text-sm font-bold text-slate-700">{isAr ? 'التوقيت' : 'Timeline'}</span>
+                              <span className="text-sm font-bold text-ink-soft">{isAr ? 'التوقيت' : 'Timeline'}</span>
                               <input
                                 value={phaseDraft.timeline}
                                 onChange={(event) => setPhaseDraft({...phaseDraft, timeline: event.target.value})}
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                                className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                               />
                             </label>
                           </div>
 
                           <div className="mt-4 grid gap-4 md:grid-cols-3">
                             <label className="space-y-2">
-                              <span className="text-sm font-bold text-slate-700">{isAr ? 'الأهداف' : 'Goals'}</span>
+                              <span className="text-sm font-bold text-ink-soft">{isAr ? 'الأهداف' : 'Goals'}</span>
                               <textarea
                                 rows={8}
                                 value={phaseDraft.goals}
                                 onChange={(event) => setPhaseDraft({...phaseDraft, goals: event.target.value})}
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
+                                className="w-full rounded-2xl border border-line px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
                               />
                             </label>
                             <label className="space-y-2">
-                              <span className="text-sm font-bold text-slate-700">{isAr ? 'المحاذير' : 'Precautions'}</span>
+                              <span className="text-sm font-bold text-ink-soft">{isAr ? 'المحاذير' : 'Precautions'}</span>
                               <textarea
                                 rows={8}
                                 value={phaseDraft.precautions}
                                 onChange={(event) => setPhaseDraft({...phaseDraft, precautions: event.target.value})}
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
+                                className="w-full rounded-2xl border border-line px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
                               />
                             </label>
                             <label className="space-y-2">
-                              <span className="text-sm font-bold text-slate-700">{isAr ? 'معايير التقدم' : 'Criteria to progress'}</span>
+                              <span className="text-sm font-bold text-ink-soft">{isAr ? 'معايير التقدم' : 'Criteria to progress'}</span>
                               <textarea
                                 rows={8}
                                 value={phaseDraft.criteriaToProgress}
                                 onChange={(event) => setPhaseDraft({...phaseDraft, criteriaToProgress: event.target.value})}
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
+                                className="w-full rounded-2xl border border-line px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
                               />
                             </label>
                           </div>
                         </section>
 
-                        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <section className="rounded-3xl border border-line bg-white p-6 shadow-sm">
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="text-xl font-black text-slate-900">{isAr ? 'تمارين المرحلة' : 'Phase exercises'}</div>
+                            <div className="text-xl font-black text-ink">{isAr ? 'تمارين المرحلة' : 'Phase exercises'}</div>
                             <button
                               type="button"
                               onClick={async () => {
@@ -687,7 +687,7 @@ export default function AdminInjuryManager() {
                                   setNotice(getSupabaseActionErrorMessage(error, uiLang, 'save'));
                                 }
                               }}
-                              className="rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700"
+                              className="rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft"
                             >
                               <Plus className="mr-2 inline h-4 w-4" />
                               {isAr ? 'إضافة تمرين' : 'Add exercise'}
@@ -697,11 +697,11 @@ export default function AdminInjuryManager() {
                           <div className="mt-5 space-y-4">
                             {exerciseDrafts.length ? (
                               exerciseDrafts.map((exercise) => (
-                                <div key={exercise.id} className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                                <div key={exercise.id} className="rounded-3xl border border-line bg-paper p-4">
                                   <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr),180px]">
                                     <div className="space-y-4">
                                       <label className="space-y-2 block">
-                                        <span className="text-sm font-bold text-slate-700">{isAr ? 'اسم التمرين' : 'Exercise name'}</span>
+                                        <span className="text-sm font-bold text-ink-soft">{isAr ? 'اسم التمرين' : 'Exercise name'}</span>
                                         <input
                                           value={exercise.name}
                                           onChange={(event) =>
@@ -711,12 +711,12 @@ export default function AdminInjuryManager() {
                                               ),
                                             )
                                           }
-                                          className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                                          className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                                         />
                                       </label>
 
                                       <label className="space-y-2 block">
-                                        <span className="text-sm font-bold text-slate-700">{isAr ? 'الجرعة / الوصف' : 'Dose / parameters'}</span>
+                                        <span className="text-sm font-bold text-ink-soft">{isAr ? 'الجرعة / الوصف' : 'Dose / parameters'}</span>
                                         <input
                                           value={exercise.parameters}
                                           onChange={(event) =>
@@ -726,12 +726,12 @@ export default function AdminInjuryManager() {
                                               ),
                                             )
                                           }
-                                          className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green"
+                                          className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green"
                                         />
                                       </label>
 
                                       <label className="space-y-2 block">
-                                        <span className="text-sm font-bold text-slate-700">{isAr ? 'ملاحظة تنفيذية' : 'Clinical cue'}</span>
+                                        <span className="text-sm font-bold text-ink-soft">{isAr ? 'ملاحظة تنفيذية' : 'Clinical cue'}</span>
                                         <textarea
                                           rows={3}
                                           value={exercise.clinicalCueRationale}
@@ -744,7 +744,7 @@ export default function AdminInjuryManager() {
                                               ),
                                             )
                                           }
-                                          className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
+                                          className="w-full rounded-2xl border border-line px-4 py-3 text-sm leading-6 outline-none focus:border-health-green"
                                         />
                                       </label>
                                     </div>
@@ -791,7 +791,7 @@ export default function AdminInjuryManager() {
                                 </div>
                               ))
                             ) : (
-                              <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
+                              <div className="rounded-2xl border border-dashed border-line bg-paper p-6 text-sm text-ink-soft">
                                 {isAr ? 'لا توجد تمارين في هذه المرحلة بعد.' : 'No exercises in this phase yet.'}
                               </div>
                             )}
@@ -799,7 +799,7 @@ export default function AdminInjuryManager() {
                         </section>
                       </>
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+                      <div className="rounded-2xl border border-dashed border-line bg-paper p-6 text-sm text-ink-soft">
                         {isAr ? 'اختر مرحلة من القائمة.' : 'Select a phase from the list.'}
                       </div>
                     )}
@@ -807,7 +807,7 @@ export default function AdminInjuryManager() {
                 </section>
               </>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+              <div className="rounded-2xl border border-dashed border-line bg-paper p-6 text-sm text-ink-soft">
                 {isAr ? 'اختر بروتوكولًا من القائمة.' : 'Select a protocol from the list.'}
               </div>
             )}

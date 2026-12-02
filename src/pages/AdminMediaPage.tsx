@@ -206,29 +206,29 @@ export default function AdminMediaPage() {
         >
           <div className="space-y-6">
             <div className="grid min-w-0 gap-6 xl:grid-cols-[360px,minmax(0,1fr)]">
-              <section className="rounded-3xl border border-slate-200 bg-white p-5">
-                <div className="mb-4 flex items-center gap-2 text-lg font-black text-slate-900">
+              <section className="rounded-3xl border border-line bg-white p-5">
+                <div className="mb-4 flex items-center gap-2 text-lg font-black text-ink">
                   <UploadCloud className="h-5 w-5 text-health-green" />
                   {isAr ? 'رفع أصل جديد' : 'Upload new asset'}
                 </div>
                 <div className="space-y-4">
-                  <label className="block space-y-2 text-sm font-bold text-slate-700">
+                  <label className="block space-y-2 text-sm font-bold text-ink-soft">
                     <span>{isAr ? 'الصورة' : 'Image file'}</span>
-                    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(event) => setSelectedFile(event.target.files?.[0] || null)} className="min-w-0 w-full rounded-2xl border border-slate-300 px-2 py-3 text-xs" />
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(event) => setSelectedFile(event.target.files?.[0] || null)} className="min-w-0 w-full rounded-2xl border border-line px-2 py-3 text-xs" />
                   </label>
-                  <label className="block space-y-2 text-sm font-bold text-slate-700">
+                  <label className="block space-y-2 text-sm font-bold text-ink-soft">
                     <span>{isAr ? 'المجلد' : 'Folder'}</span>
-                    <input value={folder} onChange={(event) => setFolder(event.target.value)} placeholder="articles/hero" className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green" />
+                    <input value={folder} onChange={(event) => setFolder(event.target.value)} placeholder="articles/hero" className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green" />
                   </label>
-                  <label className="block space-y-2 text-sm font-bold text-slate-700">
+                  <label className="block space-y-2 text-sm font-bold text-ink-soft">
                     <span>{isAr ? 'النص البديل' : 'Alt text'}</span>
-                    <textarea value={altText} onChange={(event) => setAltText(event.target.value)} rows={3} className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green" />
+                    <textarea value={altText} onChange={(event) => setAltText(event.target.value)} rows={3} className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green" />
                   </label>
                   <button type="button" onClick={() => void handleUpload()} disabled={uploading} className="w-full rounded-2xl bg-health-green px-5 py-3 font-bold text-white disabled:opacity-60">
                     <ImagePlus className="mr-2 inline h-4 w-4" />
                     {uploading ? (isAr ? 'جار الرفع...' : 'Uploading...') : isAr ? 'رفع وحفظ الأصل' : 'Upload and index asset'}
                   </button>
-                  <p className="text-xs leading-6 text-slate-500">
+                  <p className="text-xs leading-6 text-ink-soft">
                     {isAr
                       ? 'JPEG أو PNG أو WebP أو GIF، حتى 10 ميجابايت و40 ميجابكسل. تُحوّل الصور إلى WebP ثابت مع صورة مصغرة قبل التخزين.'
                       : 'JPEG, PNG, WebP or GIF, up to 10 MB and 40 megapixels. Images are compressed into static WebP with a thumbnail before storage.'}
@@ -236,41 +236,41 @@ export default function AdminMediaPage() {
                 </div>
               </section>
 
-              <section className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-5">
+              <section className="min-w-0 space-y-4 rounded-3xl border border-line bg-white p-5">
                 <div className="flex flex-wrap items-center gap-3">
-                  <input aria-label={isAr ? 'البحث في الوسائط' : 'Search media'} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={isAr ? 'ابحث بالاسم أو المجلد...' : 'Search by file or folder...'} className="min-w-0 w-full basis-full sm:basis-0 flex-1 rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green" />
-                  <label className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">
+                  <input aria-label={isAr ? 'البحث في الوسائط' : 'Search media'} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={isAr ? 'ابحث بالاسم أو المجلد...' : 'Search by file or folder...'} className="min-w-0 w-full basis-full sm:basis-0 flex-1 rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green" />
+                  <label className="inline-flex items-center gap-2 rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft">
                     <input type="checkbox" checked={showUnusedOnly} onChange={(event) => setShowUnusedOnly(event.target.checked)} />
                     <span>{isAr ? 'غير المستخدم فقط' : 'Unused only'}</span>
                   </label>
-                  <button type="button" onClick={() => void handleSyncUsages()} disabled={syncing} className="rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 disabled:opacity-60">
+                  <button type="button" onClick={() => void handleSyncUsages()} disabled={syncing} className="rounded-2xl border border-line px-4 py-3 text-sm font-bold text-ink-soft disabled:opacity-60">
                     <RefreshCw className={`mr-2 inline h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
                     {isAr ? 'تحديث المراجع' : 'Refresh references'}
                   </button>
                 </div>
 
-                {filteredAssets.length > visibleCount && <button type="button" onClick={() => setVisibleCount(count => count + 12)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold">{isAr ? `عرض 12 ملفًا آخر (${Math.min(visibleCount, filteredAssets.length)} / ${filteredAssets.length})` : `Show 12 more assets (${Math.min(visibleCount, filteredAssets.length)} / ${filteredAssets.length})`}</button>}
+                {filteredAssets.length > visibleCount && <button type="button" onClick={() => setVisibleCount(count => count + 12)} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{isAr ? `عرض 12 ملفًا آخر (${Math.min(visibleCount, filteredAssets.length)} / ${filteredAssets.length})` : `Show 12 more assets (${Math.min(visibleCount, filteredAssets.length)} / ${filteredAssets.length})`}</button>}
 
-                {message ? <div role="status" aria-live="polite" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">{message}</div> : null}
+                {message ? <div role="status" aria-live="polite" className="rounded-2xl border border-health-green/30 bg-health-green/10 px-4 py-3 text-sm font-medium text-gold-ink">{message}</div> : null}
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
                   <div className="min-w-0 space-y-3">
                     {loading ? (
-                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">{isAr ? 'جار تحميل المكتبة...' : 'Loading media library...'}</div>
+                      <div className="rounded-2xl border border-line bg-paper p-4 text-sm text-ink-soft">{isAr ? 'جار تحميل المكتبة...' : 'Loading media library...'}</div>
                     ) : filteredAssets.length ? (
                       filteredAssets.slice(0, visibleCount).map((asset) => {
                         const usageCount = usageMap.get(asset.id)?.length || 0;
                         return (
-                          <button key={asset.id} type="button" disabled={mutating} onClick={() => setSelectedId(asset.id)} className={`grid w-full gap-4 rounded-3xl border p-4 text-start md:grid-cols-[120px,minmax(0,1fr)] ${selectedAsset?.id === asset.id ? 'border-health-green bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'}`}>
+                          <button key={asset.id} type="button" disabled={mutating} onClick={() => setSelectedId(asset.id)} className={`grid w-full gap-4 rounded-3xl border p-4 text-start md:grid-cols-[120px,minmax(0,1fr)] ${selectedAsset?.id === asset.id ? 'border-health-green bg-health-green/10/40' : 'border-line bg-paper/60'}`}>
                             <img loading="lazy" decoding="async" src={asset.public_url} alt={asset.alt_text || asset.file_name} className="h-28 w-full rounded-2xl object-cover" />
                             <div className="space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="break-all font-bold text-slate-900">{asset.file_name}</div>
-                                <div className="rounded-full bg-slate-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-600">{asset.processing_status}</div>
+                                <div className="break-all font-bold text-ink">{asset.file_name}</div>
+                                <div className="rounded-full bg-paper-deep px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{asset.processing_status}</div>
                               </div>
-                              <div className="break-all text-xs text-slate-500">{asset.folder || 'uploads'}</div>
-                              <div className="text-sm text-slate-600">{asset.alt_text || (isAr ? 'بدون Alt Text' : 'No alt text yet')}</div>
-                              <div className="text-xs text-slate-400">
+                              <div className="break-all text-xs text-ink-soft">{asset.folder || 'uploads'}</div>
+                              <div className="text-sm text-ink-soft">{asset.alt_text || (isAr ? 'بدون Alt Text' : 'No alt text yet')}</div>
+                              <div className="text-xs text-ink-soft">
                                 {asset.width || '-'} x {asset.height || '-'} • {Math.round(asset.file_size / 1024)} KB • {usageCount} {isAr ? 'استخدام' : 'usages'}
                               </div>
                             </div>
@@ -278,28 +278,28 @@ export default function AdminMediaPage() {
                         );
                       })
                     ) : (
-                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">{isAr ? 'لا توجد ملفات مطابقة.' : 'No matching assets found.'}</div>
+                      <div className="rounded-2xl border border-line bg-paper p-4 text-sm text-ink-soft">{isAr ? 'لا توجد ملفات مطابقة.' : 'No matching assets found.'}</div>
                     )}
                   </div>
 
-                  <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="rounded-3xl border border-line bg-paper p-4">
                     {selectedAsset ? (
                       <div className="space-y-4">
                         <img loading="lazy" decoding="async" src={selectedAsset.public_url} alt={selectedAsset.alt_text || selectedAsset.file_name} className="h-48 w-full rounded-2xl object-cover" />
-                        <label className="block space-y-2 text-sm font-bold text-slate-700">
+                        <label className="block space-y-2 text-sm font-bold text-ink-soft">
                           <span>{isAr ? 'المجلد' : 'Folder'}</span>
-                          <input value={selectedAsset.folder || ''} onChange={(event) => setAssets((current) => current.map((asset) => (asset.id === selectedAsset.id ? {...asset, folder: event.target.value} : asset)))} className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green" />
+                          <input value={selectedAsset.folder || ''} onChange={(event) => setAssets((current) => current.map((asset) => (asset.id === selectedAsset.id ? {...asset, folder: event.target.value} : asset)))} className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green" />
                         </label>
-                        <label className="block space-y-2 text-sm font-bold text-slate-700">
+                        <label className="block space-y-2 text-sm font-bold text-ink-soft">
                           <span>{isAr ? 'النص البديل' : 'Alt text'}</span>
-                          <textarea value={selectedAsset.alt_text || ''} onChange={(event) => setAssets((current) => current.map((asset) => (asset.id === selectedAsset.id ? {...asset, alt_text: event.target.value} : asset)))} rows={3} className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-health-green" />
+                          <textarea value={selectedAsset.alt_text || ''} onChange={(event) => setAssets((current) => current.map((asset) => (asset.id === selectedAsset.id ? {...asset, alt_text: event.target.value} : asset)))} rows={3} className="w-full rounded-2xl border border-line px-4 py-3 outline-none focus:border-health-green" />
                         </label>
-                        <div className="grid gap-2 text-xs text-slate-500">
+                        <div className="grid gap-2 text-xs text-ink-soft">
                           <div>{selectedAsset.public_url}</div>
                           <div>{selectedAsset.storage_path}</div>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <button type="button" disabled={mutating} onClick={() => void handleSaveMetadata()} className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white">
+                          <button type="button" disabled={mutating} onClick={() => void handleSaveMetadata()} className="rounded-2xl bg-ink px-4 py-3 text-sm font-bold text-white">
                             {isAr ? 'حفظ البيانات' : 'Save metadata'}
                           </button>
                           <button type="button" disabled={mutating} onClick={() => void handleDelete()} className="rounded-2xl border border-rose-200 px-4 py-3 text-sm font-bold text-rose-600">
@@ -308,25 +308,25 @@ export default function AdminMediaPage() {
                           </button>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                          <div className="mb-2 font-bold text-slate-900">{isAr ? 'أماكن الاستخدام' : 'Usage references'}</div>
+                        <div className="rounded-2xl border border-line bg-white p-4">
+                          <div className="mb-2 font-bold text-ink">{isAr ? 'أماكن الاستخدام' : 'Usage references'}</div>
                           {selectedUsages.length ? (
                             <div className="space-y-2">
                               {selectedUsages.map((usage) => (
-                                <div key={usage.id} className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-600">
-                                  <div className="font-bold text-slate-900">{usage.content_type}</div>
+                                <div key={usage.id} className="rounded-2xl border border-line p-3 text-sm text-ink-soft">
+                                  <div className="font-bold text-ink">{usage.content_type}</div>
                                   <div>{usage.content_key}</div>
-                                  <div className="text-xs text-slate-400">{usage.field_name}</div>
+                                  <div className="text-xs text-ink-soft">{usage.field_name}</div>
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <div className="text-sm text-slate-500">{isAr ? 'غير مستخدم حاليًا.' : 'Currently unused.'}</div>
+                            <div className="text-sm text-ink-soft">{isAr ? 'غير مستخدم حاليًا.' : 'Currently unused.'}</div>
                           )}
                         </div>
                       </div>
                     ) : (
-                      <div className="text-sm text-slate-500">{isAr ? 'اختر ملفًا لعرض تفاصيله.' : 'Select an asset to view details.'}</div>
+                      <div className="text-sm text-ink-soft">{isAr ? 'اختر ملفًا لعرض تفاصيله.' : 'Select an asset to view details.'}</div>
                     )}
                   </div>
                 </div>

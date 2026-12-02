@@ -1,8 +1,8 @@
 import {type FormEvent, useEffect, useState} from 'react';
 import {Link, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
-import {LoaderCircle, LockKeyhole, Moon, Sun} from 'lucide-react';
+import {LoaderCircle, LockKeyhole} from 'lucide-react';
 import Seo from '../components/seo/Seo';
-import BrandLogo from '../components/common/BrandLogo';
+import SiteHeader from '../components/layout/SiteHeader';
 import usePreferredLang from './usePreferredLang';
 import AuthButtons from '../lib/AuthButtons';
 import {
@@ -179,8 +179,8 @@ export default function AuthPage({
 
   if (checkingSession) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-soft-blue px-4">
-        <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-4 text-slate-600 dark:text-slate-300 shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-paper px-4 dark:bg-[#0e0c09]">
+        <div className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-5 py-4 text-sm text-ink-soft dark:bg-[#17140f]">
           <LoaderCircle className="h-4 w-4 animate-spin" />
           <span>{isAr ? 'جارٍ التحقق من الجلسة' : 'Checking session'}</span>
         </div>
@@ -191,7 +191,7 @@ export default function AuthPage({
   if (user) return null;
 
   return (
-    <div className="min-h-screen bg-soft-blue">
+    <div className="min-h-screen bg-paper dark:bg-[#0e0c09]">
       <Seo
         title={isAr ? 'تسجيل الدخول | Active Rehab' : 'Login | Active Rehab'}
         description={
@@ -203,33 +203,19 @@ export default function AuthPage({
         noIndex
       />
 
-      <nav className="sticky top-0 z-50 border-b border-slate-100 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 px-3 backdrop-blur-md sm:px-6 lg:px-8">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3">
-          <Link to="/" className="group">
-            <BrandLogo imageClassName="transition-transform group-hover:scale-105" />
-          </Link>
+      <SiteHeader lang={lang} theme={theme} onToggleTheme={onToggleTheme} />
 
-          <button
-            onClick={onToggleTheme}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-700 dark:text-slate-200 transition-all hover:border-health-green/30"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-        </div>
-      </nav>
-
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-[1fr_0.95fr]">
-          <div className="rounded-[2rem] border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 p-6 shadow-sm sm:p-8">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-health-green/20 bg-health-green/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-health-green">
-              <LockKeyhole className="h-4 w-4" />
+          <div className="rounded-2xl border border-line bg-white p-6 dark:bg-[#17140f] sm:p-8">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-ink">
+              <LockKeyhole className="h-3.5 w-3.5" />
               <span>{isAr ? 'مساحة آمنة' : 'Secure access'}</span>
             </div>
-            <h1 className="text-3xl font-black text-slate-900 dark:text-white sm:text-4xl">
+            <h1 className="text-[28px] font-black leading-tight tracking-tight text-ink sm:text-4xl">
               {isAr ? 'احفظ نتائجك داخل حسابك' : 'Save your results inside your account'}
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-ink-soft sm:text-base">
               {isAr
                 ? 'أنشئ حسابًا أو سجّل الدخول لحفظ القياسات، مراجعة السجل الزمني، والحفاظ على متابعتك مستمرة على نفس الجهاز وبعد كل تحديث للصفحة.'
                 : 'Create an account or sign in to save assessments, review history, and keep your session active after refreshes on the same device.'}
@@ -250,26 +236,26 @@ export default function AuthPage({
                   desc: isAr ? 'يبقى دخولك محفوظًا على نفس الجهاز.' : 'Your login stays active on the same device.',
                 },
               ].map((item) => (
-                <div key={item.title} className="rounded-[1.5rem] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4">
-                  <div className="font-bold text-slate-900 dark:text-white">{item.title}</div>
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.desc}</p>
+                <div key={item.title} className="card-flat p-4">
+                  <div className="text-sm font-bold text-ink">{item.title}</div>
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-xl shadow-slate-200/50 sm:p-8">
+          <div className="rounded-2xl border border-line bg-white p-6 dark:bg-[#17140f] sm:p-8">
             {!isSupabaseConfigured ? (
               <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-600">
                 {getSupabaseConfigurationMessage(lang)}
               </div>
             ) : (
               <>
-                <div className="mb-6 flex gap-2 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-1">
+                <div className="mb-6 flex gap-1 rounded-full border border-line bg-paper-deep/60 p-1 dark:bg-white/5">
                   <button
                     onClick={() => setMode('signin')}
                     className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                      mode === 'signin' ? 'bg-white text-health-green shadow-sm' : 'text-slate-500'
+                      mode === 'signin' ? 'bg-white text-ink shadow-sm dark:bg-[#221d15]' : 'text-ink-soft'
                     }`}
                   >
                     {isAr ? 'تسجيل الدخول' : 'Sign in'}
@@ -277,7 +263,7 @@ export default function AuthPage({
                   <button
                     onClick={() => setMode('signup')}
                     className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                      mode === 'signup' ? 'bg-white text-health-green shadow-sm' : 'text-slate-500'
+                      mode === 'signup' ? 'bg-white text-ink shadow-sm dark:bg-[#221d15]' : 'text-ink-soft'
                     }`}
                   >
                     {isAr ? 'إنشاء حساب' : 'Create account'}
@@ -289,11 +275,11 @@ export default function AuthPage({
                 </div>
 
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-slate-200" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <div className="h-px flex-1 bg-line" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
                     {isAr ? 'أو' : 'or'}
                   </span>
-                  <div className="h-px flex-1 bg-slate-200" />
+                  <div className="h-px flex-1 bg-line" />
                 </div>
 
                 <form className="space-y-4" onSubmit={handleSubmit}>
@@ -305,7 +291,7 @@ export default function AuthPage({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder={isAr ? 'الاسم الكامل' : 'Full name'}
-                      className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 px-4 py-3 outline-none focus:ring-2 focus:ring-health-green/30"
+                      className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-ink dark:bg-[#221d15]"
                     />
                   ) : null}
 
@@ -316,7 +302,7 @@ export default function AuthPage({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={isAr ? 'البريد الإلكتروني' : 'Email address'}
-                    className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 px-4 py-3 outline-none focus:ring-2 focus:ring-health-green/30"
+                    className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-ink dark:bg-[#221d15]"
                     required
                   />
 
@@ -327,14 +313,14 @@ export default function AuthPage({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={isAr ? 'كلمة المرور' : 'Password'}
-                    className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 px-4 py-3 outline-none focus:ring-2 focus:ring-health-green/30"
+                    className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-ink dark:bg-[#221d15]"
                     required
                     minLength={6}
                   />
 
                   <button
                     disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-health-green px-5 py-3 font-bold text-white transition-all hover:bg-health-green-dark disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
                     <span>
@@ -359,7 +345,7 @@ export default function AuthPage({
               <div
                 className={`mt-4 rounded-2xl border px-4 py-3 text-sm ${
                   status === 'success'
-                    ? 'border-health-green/20 bg-health-green/10 text-health-green-dark'
+                    ? 'border-line bg-paper-deep/60 text-gold-ink'
                     : 'border-rose-200 bg-rose-50 text-rose-600'
                 }`}
               >

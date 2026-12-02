@@ -22,3 +22,23 @@ export function downloadRecoveryCsv(journey:RecoveryJourney,lang:'en'|'ar'){
  const url=URL.createObjectURL(new Blob([buildRecoveryCsv(journey,lang)],{type:'text/csv;charset=utf-8'}));
  const anchor=document.createElement('a');anchor.href=url;anchor.download='active-rehab-recovery-log.csv';document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+/** Plain-text summary a person can paste into a message to their clinician. Built on the device, nothing is sent. */
+export function buildClinicianSummary(journey:RecoveryJourney,lang:'en'|'ar'='en'):string {
+ const ar=lang==='ar';
+ const name=ar?(journey.injuryNameAr||journey.injuryName):journey.injuryName;
+ const day=(iso:string)=>iso.slice(0,10);
+ const pain=journey.painHistory.slice(-10);
+ const lines=[
+  ar?'ملخص تعافٍ شخصي (سجّلته بنفسي، وليس تقييمًا طبيًا)':'Personal recovery summary (self-logged, not a clinical assessment)',
+  `${ar?'الإصابة':'Condition'}: ${name}`,
+  `${ar?'بدأت المتابعة':'Tracking since'}: ${day(journey.startedAt)}`,
+  `${ar?'المرحلة المسجلة':'Recorded phase'}: ${journey.currentPhase}/${journey.totalPhases}`,
+  '',
+  ar?'درجة الألم (0-10)، آخر القراءات:':'Self-reported pain (0-10), latest readings:',
+  ...pain.map(e=>`- ${day(e.date)}: ${e.level}`),
+ ];
+ const notes=journey.notes.slice(-5);
+ if(notes.length) lines.push('',ar?'ملاحظات:':'Notes:',...notes.map(n=>`- ${day(n.date)}: ${n.text}`));
+ return lines.join('\n');
+}

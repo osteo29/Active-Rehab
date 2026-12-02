@@ -18,5 +18,5 @@ describe('navigation accessibility',()=>{
   first.focus();fireEvent.keyDown(window,{key:'Tab',shiftKey:true});expect(document.activeElement).toBe(last);
   fireEvent.keyDown(window,{key:'Escape'});await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());expect(document.activeElement).toBe(opener);expect(document.body.style.overflow).not.toBe('hidden');
  });
- it('uses the light logo text on the dark header',()=>{const {container}=render(<Harness/>);expect(container.querySelector('header .brand-metal-text')).not.toBeNull()});
+ it('renders the shared brand link in the header',()=>{const {container}=render(<Harness/>);expect(container.querySelector('header a[aria-label="Active Rehab"]')).not.toBeNull()});
 });

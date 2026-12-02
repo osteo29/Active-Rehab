@@ -169,14 +169,14 @@ export default function AdminHomepagePage() {
           canManageExercises={access.canManageExercises}
           canManageUsers={access.canManageUsers}
         >
-          <div className="rounded-3xl border border-slate-200 bg-white p-6">
+          <div className="rounded-3xl border border-line bg-white p-6">
             <div className="flex flex-wrap gap-3">
               {(['ar', 'en'] as const).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setActiveLang(lang)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold ${activeLang === lang ? 'bg-health-green text-white' : 'bg-slate-100 text-slate-700'}`}
+                  className={`rounded-full px-4 py-2 text-sm font-bold ${activeLang === lang ? 'bg-health-green text-white' : 'bg-paper-deep text-ink-soft'}`}
                 >
                   {lang === 'ar' ? 'العربية' : 'English'}
                 </button>
@@ -184,55 +184,55 @@ export default function AdminHomepagePage() {
             </div>
 
             {loading ? (
-              <p className="mt-6 text-sm text-slate-500">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
+              <p className="mt-6 text-sm text-ink-soft">{isAr ? 'جار التحميل...' : 'Loading...'}</p>
             ) : (
               <div className="mt-6 grid gap-4">
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'شارة الـ hero' : 'Hero badge'}</span>
-                  <input value={draft.hero_badge || ''} onChange={(event) => updateDraft('hero_badge', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'شارة الـ hero' : 'Hero badge'}</span>
+                  <input value={draft.hero_badge || ''} onChange={(event) => updateDraft('hero_badge', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'عنوان الـ hero' : 'Hero title'}</span>
-                  <input value={draft.hero_title || ''} onChange={(event) => updateDraft('hero_title', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'عنوان الـ hero' : 'Hero title'}</span>
+                  <input value={draft.hero_title || ''} onChange={(event) => updateDraft('hero_title', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'وصف الـ hero' : 'Hero description'}</span>
-                  <textarea value={draft.hero_description || ''} onChange={(event) => updateDraft('hero_description', event.target.value)} rows={4} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'وصف الـ hero' : 'Hero description'}</span>
+                  <textarea value={draft.hero_description || ''} onChange={(event) => updateDraft('hero_description', event.target.value)} rows={4} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="space-y-2 text-sm">
-                    <span className="font-bold text-slate-700">{isAr ? 'نص الزر' : 'CTA label'}</span>
-                    <input value={draft.hero_cta_label || ''} onChange={(event) => updateDraft('hero_cta_label', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'نص الزر' : 'CTA label'}</span>
+                    <input value={draft.hero_cta_label || ''} onChange={(event) => updateDraft('hero_cta_label', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                   <label className="space-y-2 text-sm">
-                    <span className="font-bold text-slate-700">{isAr ? 'رابط الزر' : 'CTA href'}</span>
-                    <input value={draft.hero_cta_href || ''} onChange={(event) => updateDraft('hero_cta_href', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'رابط الزر' : 'CTA href'}</span>
+                    <input value={draft.hero_cta_href || ''} onChange={(event) => updateDraft('hero_cta_href', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                 </div>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'المقالات المميزة (slug لكل سطر)' : 'Featured post slugs (one per line)'}</span>
-                  <textarea value={listToText(draft.featured_post_slugs)} onChange={(event) => updateDraft('featured_post_slugs', textToList(event.target.value))} rows={4} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'المقالات المميزة (slug لكل سطر)' : 'Featured post slugs (one per line)'}</span>
+                  <textarea value={listToText(draft.featured_post_slugs)} onChange={(event) => updateDraft('featured_post_slugs', textToList(event.target.value))} rows={4} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <label className="space-y-2 text-sm">
-                  <span className="font-bold text-slate-700">{isAr ? 'ترتيب الأقسام (one per line)' : 'Section order (one per line)'}</span>
-                  <textarea value={listToText(draft.section_order)} onChange={(event) => updateDraft('section_order', textToList(event.target.value))} rows={4} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                  <span className="font-bold text-ink-soft">{isAr ? 'ترتيب الأقسام (one per line)' : 'Section order (one per line)'}</span>
+                  <textarea value={listToText(draft.section_order)} onChange={(event) => updateDraft('section_order', textToList(event.target.value))} rows={4} className="w-full rounded-2xl border border-line px-4 py-3" />
                 </label>
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="space-y-2 text-sm md:col-span-2">
-                    <span className="font-bold text-slate-700">{isAr ? 'عنوان البنر' : 'Banner title'}</span>
-                    <input value={draft.banner_title || ''} onChange={(event) => updateDraft('banner_title', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'عنوان البنر' : 'Banner title'}</span>
+                    <input value={draft.banner_title || ''} onChange={(event) => updateDraft('banner_title', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                   <label className="space-y-2 text-sm md:col-span-2">
-                    <span className="font-bold text-slate-700">{isAr ? 'نص البنر' : 'Banner body'}</span>
-                    <textarea value={draft.banner_body || ''} onChange={(event) => updateDraft('banner_body', event.target.value)} rows={3} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'نص البنر' : 'Banner body'}</span>
+                    <textarea value={draft.banner_body || ''} onChange={(event) => updateDraft('banner_body', event.target.value)} rows={3} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                   <label className="space-y-2 text-sm">
-                    <span className="font-bold text-slate-700">{isAr ? 'زر البنر' : 'Banner CTA label'}</span>
-                    <input value={draft.banner_cta_label || ''} onChange={(event) => updateDraft('banner_cta_label', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'زر البنر' : 'Banner CTA label'}</span>
+                    <input value={draft.banner_cta_label || ''} onChange={(event) => updateDraft('banner_cta_label', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                   <label className="space-y-2 text-sm">
-                    <span className="font-bold text-slate-700">{isAr ? 'رابط البنر' : 'Banner CTA href'}</span>
-                    <input value={draft.banner_cta_href || ''} onChange={(event) => updateDraft('banner_cta_href', event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3" />
+                    <span className="font-bold text-ink-soft">{isAr ? 'رابط البنر' : 'Banner CTA href'}</span>
+                    <input value={draft.banner_cta_href || ''} onChange={(event) => updateDraft('banner_cta_href', event.target.value)} className="w-full rounded-2xl border border-line px-4 py-3" />
                   </label>
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function AdminHomepagePage() {
               </button>
             </div>
 
-            {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">{notice}</p> : null}
+            {notice ? <p role="status" aria-live="polite" className="mt-4 text-sm text-ink-soft">{notice}</p> : null}
           </div>
         </AdminShell>
       </AdminAccessBoundary>

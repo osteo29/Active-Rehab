@@ -375,7 +375,7 @@ export const ClinicalCalculators = {
 export function statusToTextClass(status: StatusColor): string {
   switch (status) {
     case 'success':
-      return 'text-health-green';
+      return 'text-gold-ink';
     case 'warning':
       return 'text-amber-500';
     case 'danger':

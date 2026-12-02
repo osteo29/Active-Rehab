@@ -1,0 +1,884 @@
+{
+  "terms": {
+    "range": {
+      "ar": "مدى",
+      "g": "m"
+    },
+    "rom": {
+      "ar": "مدى الحركة",
+      "g": "m"
+    },
+    "active rom": {
+      "ar": "مدى حركة نشط",
+      "g": "m"
+    },
+    "passive rom": {
+      "ar": "مدى حركة سلبي",
+      "g": "m"
+    },
+    "near full rom": {
+      "ar": "مدى حركة شبه كامل",
+      "g": "m"
+    },
+    "pain-free range": {
+      "ar": "مدى بدون ألم",
+      "g": "m"
+    },
+    "functional range": {
+      "ar": "مدى وظيفي",
+      "g": "m"
+    },
+    "movement": {
+      "ar": "حركة",
+      "g": "f"
+    },
+    "active movement": {
+      "ar": "حركة نشطة",
+      "g": "f"
+    },
+    "mobility": {
+      "ar": "حركية",
+      "g": "f"
+    },
+    "flexibility": {
+      "ar": "مرونة",
+      "g": "f"
+    },
+    "stiffness": {
+      "ar": "تيبس",
+      "g": "m"
+    },
+    "strength": {
+      "ar": "قوة",
+      "g": "f"
+    },
+    "power": {
+      "ar": "قدرة",
+      "g": "f"
+    },
+    "grip": {
+      "ar": "قبض",
+      "g": "m"
+    },
+    "grip strength": {
+      "ar": "قوة القبض",
+      "g": "f"
+    },
+    "grip power": {
+      "ar": "قدرة القبض",
+      "g": "f"
+    },
+    "endurance": {
+      "ar": "تحمل",
+      "g": "m"
+    },
+    "core endurance": {
+      "ar": "تحمل عضلات الجذع",
+      "g": "m"
+    },
+    "postural endurance": {
+      "ar": "تحمل وضعي",
+      "g": "m"
+    },
+    "agility": {
+      "ar": "رشاقة",
+      "g": "f"
+    },
+    "speed": {
+      "ar": "سرعة",
+      "g": "f"
+    },
+    "bulk": {
+      "ar": "كتلة",
+      "g": "f"
+    },
+    "muscle bulk": {
+      "ar": "الكتلة العضلية",
+      "g": "f"
+    },
+    "tendon bulk": {
+      "ar": "كتلة الوتر",
+      "g": "f"
+    },
+    "muscle activation": {
+      "ar": "تنشيط العضلات",
+      "g": "m"
+    },
+    "activations": {
+      "ar": "تنشيط",
+      "g": "m"
+    },
+    "stabilization": {
+      "ar": "تثبيت",
+      "g": "m"
+    },
+    "stability": {
+      "ar": "ثبات",
+      "g": "m"
+    },
+    "core stability": {
+      "ar": "ثبات الجذع",
+      "g": "m"
+    },
+    "scapular stability": {
+      "ar": "ثبات لوح الكتف",
+      "g": "m"
+    },
+    "lateral ankle stability": {
+      "ar": "ثبات الكاحل الجانبي",
+      "g": "m"
+    },
+    "control": {
+      "ar": "تحكم",
+      "g": "m"
+    },
+    "scapular control": {
+      "ar": "تحكم لوح الكتف",
+      "g": "m"
+    },
+    "motor function": {
+      "ar": "وظيفة حركية",
+      "g": "f"
+    },
+    "function": {
+      "ar": "وظيفة",
+      "g": "f"
+    },
+    "hand/wrist function": {
+      "ar": "وظيفة اليد والرسغ",
+      "g": "f"
+    },
+    "pain": {
+      "ar": "ألم",
+      "g": "m"
+    },
+    "focal pain": {
+      "ar": "ألم موضعي",
+      "g": "m"
+    },
+    "joint pain": {
+      "ar": "ألم المفصل",
+      "g": "m"
+    },
+    "tendon pain": {
+      "ar": "ألم الوتر",
+      "g": "m"
+    },
+    "night pain": {
+      "ar": "ألم ليلي",
+      "g": "m"
+    },
+    "pain at rest": {
+      "ar": "ألم وقت الراحة",
+      "g": "m"
+    },
+    "pain with load": {
+      "ar": "ألم مع الحمل",
+      "g": "m"
+    },
+    "pain with running": {
+      "ar": "ألم عند الجري",
+      "g": "m"
+    },
+    "pain with jumping": {
+      "ar": "ألم عند القفز",
+      "g": "m"
+    },
+    "pain and inflammation": {
+      "ar": "الألم والالتهاب",
+      "g": "m"
+    },
+    "pain/swelling": {
+      "ar": "الألم والتورم",
+      "g": "m"
+    },
+    "swelling": {
+      "ar": "تورم",
+      "g": "m"
+    },
+    "effusion": {
+      "ar": "ارتشاح",
+      "g": "m"
+    },
+    "inflammation": {
+      "ar": "التهاب",
+      "g": "m"
+    },
+    "oedema": {
+      "ar": "وذمة",
+      "g": "f"
+    },
+    "hematoma": {
+      "ar": "ورم دموي",
+      "g": "m"
+    },
+    "haematoma and pain": {
+      "ar": "الورم الدموي والألم",
+      "g": "m"
+    },
+    "symptoms": {
+      "ar": "أعراض",
+      "g": "f"
+    },
+    "hyperalgesia": {
+      "ar": "فرط الحس الألمي",
+      "g": "m"
+    },
+    "recurrence": {
+      "ar": "تكرار",
+      "g": "m"
+    },
+    "recurring instability": {
+      "ar": "عدم استقرار متكرر",
+      "g": "m"
+    },
+    "recurring fluid": {
+      "ar": "سائل متكرر",
+      "g": "m"
+    },
+    "locking": {
+      "ar": "انحباس",
+      "g": "m"
+    },
+    "joint catching": {
+      "ar": "انحباس المفصل",
+      "g": "m"
+    },
+    "fear of movement": {
+      "ar": "الخوف من الحركة",
+      "g": "m"
+    },
+    "healing": {
+      "ar": "التئام",
+      "g": "m"
+    },
+    "fracture healing": {
+      "ar": "التئام الكسر",
+      "g": "m"
+    },
+    "wound healing": {
+      "ar": "التئام الجرح",
+      "g": "m"
+    },
+    "union confirmed": {
+      "ar": "تأكد الالتئام",
+      "g": "m"
+    },
+    "recovery": {
+      "ar": "تعافٍ",
+      "g": "m"
+    },
+    "tendon capacity": {
+      "ar": "قدرة الوتر",
+      "g": "f"
+    },
+    "labral repair": {
+      "ar": "إصلاح الشفا",
+      "g": "m"
+    },
+    "surgical repair": {
+      "ar": "الإصلاح الجراحي",
+      "g": "m"
+    },
+    "surgical correction": {
+      "ar": "التصحيح الجراحي",
+      "g": "m"
+    },
+    "surgical hardware": {
+      "ar": "المثبتات الجراحية",
+      "g": "f"
+    },
+    "incision": {
+      "ar": "الشق الجراحي",
+      "g": "m"
+    },
+    "the surgical scar": {
+      "ar": "الندبة الجراحية",
+      "g": "f"
+    },
+    "scar": {
+      "ar": "ندبة",
+      "g": "f"
+    },
+    "muscle resilience": {
+      "ar": "مقاومة العضلة",
+      "g": "f"
+    },
+    "calf atrophy": {
+      "ar": "ضمور السمانة",
+      "g": "m"
+    },
+    "quad tone": {
+      "ar": "توتر العضلة الرباعية",
+      "g": "m"
+    },
+    "neural tension": {
+      "ar": "توتر عصبي",
+      "g": "m"
+    },
+    "neural mobility": {
+      "ar": "حركية الأعصاب",
+      "g": "f"
+    },
+    "signs of tendon rupture": {
+      "ar": "علامات تمزق الوتر",
+      "g": "f"
+    },
+    "posterior chain": {
+      "ar": "السلسلة الخلفية",
+      "g": "f"
+    },
+    "posterior capsule": {
+      "ar": "المحفظة الخلفية",
+      "g": "f"
+    },
+    "collateral ligaments": {
+      "ar": "الأربطة الجانبية",
+      "g": "f"
+    },
+    "management": {
+      "ar": "إدارة",
+      "g": "f"
+    },
+    "life participation": {
+      "ar": "مشاركة في الحياة",
+      "g": "f"
+    },
+    "life": {
+      "ar": "الحياة",
+      "g": "f"
+    },
+    "return to life": {
+      "ar": "العودة للحياة",
+      "g": "f"
+    },
+    "social return": {
+      "ar": "العودة الاجتماعية",
+      "g": "f"
+    },
+    "athletic confidence": {
+      "ar": "الثقة الرياضية",
+      "g": "f"
+    },
+    "disability": {
+      "ar": "عجز",
+      "g": "m"
+    },
+    "independence": {
+      "ar": "استقلالية",
+      "g": "f"
+    },
+    "walking tolerance": {
+      "ar": "تحمل المشي",
+      "g": "m"
+    },
+    "impact tolerance": {
+      "ar": "تحمل التأثير",
+      "g": "m"
+    },
+    "wb tolerance": {
+      "ar": "تحمل تحميل الوزن",
+      "g": "m"
+    },
+    "weight bearing pain-free": {
+      "ar": "تحميل الوزن بدون ألم",
+      "g": "m"
+    },
+    "gait": {
+      "ar": "مشية",
+      "g": "f"
+    },
+    "gait symmetry": {
+      "ar": "تماثل المشية",
+      "g": "m"
+    },
+    "range of motion": {
+      "ar": "مدى الحركة",
+      "g": "m"
+    },
+    "mileage": {
+      "ar": "مسافة الجري",
+      "g": "f"
+    },
+    "respiratory capacity": {
+      "ar": "سعة تنفسية",
+      "g": "f"
+    },
+    "jogging": {
+      "ar": "هرولة",
+      "g": "f"
+    },
+    "sprint capacity": {
+      "ar": "سعة السرعة القصوى",
+      "g": "f"
+    },
+    "headache frequency": {
+      "ar": "تكرار الصداع",
+      "g": "m"
+    },
+    "prolonged sitting on hard surfaces": {
+      "ar": "الجلوس الطويل على أسطح صلبة",
+      "g": "m"
+    },
+    "barefoot on hard floors": {
+      "ar": "المشي حافيًا على أرضيات صلبة",
+      "g": "m"
+    },
+    "provocative postures": {
+      "ar": "الوضعيات المهيّجة",
+      "g": "f"
+    },
+    "ergonomics": {
+      "ar": "الوضعيات الصحيحة",
+      "g": "f"
+    },
+    "posture habit": {
+      "ar": "عادة وضعية",
+      "g": "f"
+    },
+    "muscle habit": {
+      "ar": "عادة عضلية",
+      "g": "f"
+    },
+    "load habit": {
+      "ar": "عادة تحميل",
+      "g": "f"
+    },
+    "care habit": {
+      "ar": "عادة العناية",
+      "g": "f"
+    },
+    "extensor habit": {
+      "ar": "عادة استخدام الباسطات",
+      "g": "f"
+    },
+    "movement rituals": {
+      "ar": "طقوس الحركة",
+      "g": "f"
+    },
+    "high impact": {
+      "ar": "التأثير العالي",
+      "g": "m"
+    },
+    "heavy impact": {
+      "ar": "التأثير العالي",
+      "g": "m"
+    },
+    "impact": {
+      "ar": "تأثير",
+      "g": "m"
+    },
+    "contact": {
+      "ar": "احتكاك",
+      "g": "m"
+    },
+    "heavy carry": {
+      "ar": "الحمل الثقيل",
+      "g": "m"
+    },
+    "heavy gripping": {
+      "ar": "القبض القوي",
+      "g": "m"
+    },
+    "heavy overhead lifting": {
+      "ar": "رفع الأثقال فوق الرأس",
+      "g": "m"
+    },
+    "load spikes": {
+      "ar": "الزيادات المفاجئة في الحمل",
+      "g": "f"
+    },
+    "deep lunges": {
+      "ar": "الطعن العميق",
+      "g": "m"
+    },
+    "deep squats": {
+      "ar": "القرفصاء العميق",
+      "g": "m"
+    },
+    "aggressive stretching": {
+      "ar": "التمدد العنيف",
+      "g": "m"
+    },
+    "excessive pronation": {
+      "ar": "الكب الزائد للقدم",
+      "g": "m"
+    },
+    "pacing": {
+      "ar": "تنظيم الوتيرة",
+      "g": "m"
+    },
+    "seasonal pacing": {
+      "ar": "تنظيم وتيرة الموسم",
+      "g": "m"
+    },
+    "season play": {
+      "ar": "مشاركة في الموسم",
+      "g": "f"
+    },
+    "seasonal participation": {
+      "ar": "مشاركة في الموسم",
+      "g": "f"
+    },
+    "restrictions": {
+      "ar": "قيود",
+      "g": "f"
+    },
+    "return to play": {
+      "ar": "العودة للملاعب",
+      "g": "f"
+    },
+    "return to sport": {
+      "ar": "العودة للرياضة",
+      "g": "f"
+    },
+    "sport": {
+      "ar": "رياضة",
+      "g": "f"
+    },
+    "sport-specific agility": {
+      "ar": "رشاقة خاصة بالرياضة",
+      "g": "f"
+    },
+    "pain-free sport participation": {
+      "ar": "مشاركة رياضية بدون ألم",
+      "g": "f"
+    },
+    "hop tests": {
+      "ar": "اختبارات الحجل",
+      "g": "f"
+    },
+    "lower limb power": {
+      "ar": "قدرة الطرف السفلي",
+      "g": "f"
+    },
+    "lower limb strength": {
+      "ar": "قوة الطرف السفلي",
+      "g": "f"
+    },
+    "upper limb resistance": {
+      "ar": "مقاومة الطرف العلوي",
+      "g": "f"
+    },
+    "strength return": {
+      "ar": "عودة القوة",
+      "g": "f"
+    },
+    "flexion": {
+      "ar": "ثني",
+      "g": "m"
+    },
+    "extension": {
+      "ar": "بسط",
+      "g": "m"
+    },
+    "active extension": {
+      "ar": "بسط نشط",
+      "g": "m"
+    },
+    "active elbow extension": {
+      "ar": "بسط نشط للمرفق",
+      "g": "m"
+    },
+    "digital flexion": {
+      "ar": "ثني الأصابع",
+      "g": "m"
+    },
+    "full extension": {
+      "ar": "بسط كامل",
+      "g": "m"
+    },
+    "full passive extension": {
+      "ar": "بسط سلبي كامل",
+      "g": "m"
+    },
+    "pain-free extension": {
+      "ar": "بسط بدون ألم",
+      "g": "m"
+    },
+    "dorsiflexion rom": {
+      "ar": "مدى حركة ثني الكاحل",
+      "g": "m"
+    },
+    "ankle rom": {
+      "ar": "مدى حركة الكاحل",
+      "g": "m"
+    },
+    "wrist rom": {
+      "ar": "مدى حركة الرسغ",
+      "g": "m"
+    },
+    "thumb rom": {
+      "ar": "مدى حركة الإبهام",
+      "g": "m"
+    },
+    "digital rom": {
+      "ar": "مدى حركة الأصابع",
+      "g": "m"
+    },
+    "mobilization": {
+      "ar": "تحريك",
+      "g": "m"
+    },
+    "controlled gliding": {
+      "ar": "انزلاق متحكم به",
+      "g": "m"
+    },
+    "winging in push-up": {
+      "ar": "جناح لوح الكتف في تمرين الضغط",
+      "g": "m"
+    },
+    "scapular tilt": {
+      "ar": "ميل لوح الكتف",
+      "g": "m"
+    },
+    "scapular flow": {
+      "ar": "انسيابية لوح الكتف",
+      "g": "f"
+    },
+    "the injury site": {
+      "ar": "موضع الإصابة",
+      "g": "m"
+    },
+    "for fatigue based shrugging": {
+      "ar": "رفع الكتف الناتج عن الإجهاد",
+      "g": "m"
+    },
+    "hsr weekly": {
+      "ar": "تمارين HSR أسبوعيًا",
+      "g": "f"
+    },
+    "the poorly vascularized zone": {
+      "ar": "المنطقة ضعيفة التروية",
+      "g": "f"
+    },
+    "peak bone mineral density": {
+      "ar": "ذروة كثافة العظم المعدنية",
+      "g": "f"
+    },
+    "intrinsic foot mobility": {
+      "ar": "حركية القدم الداخلية",
+      "g": "f"
+    },
+    "symphysis pain": {
+      "ar": "ألم الارتفاق",
+      "g": "m"
+    },
+    "anterior pain": {
+      "ar": "ألم أمامي",
+      "g": "m"
+    },
+    "localised neck pain": {
+      "ar": "ألم موضعي في الرقبة",
+      "g": "m"
+    },
+    "arm pain": {
+      "ar": "ألم الذراع",
+      "g": "m"
+    },
+    "ulnar nerve irritation": {
+      "ar": "تهيّج العصب الزندي",
+      "g": "m"
+    },
+    "ulnar nerve glide": {
+      "ar": "انزلاق العصب الزندي",
+      "g": "m"
+    },
+    "median nerve compression": {
+      "ar": "ضغط العصب المتوسط",
+      "g": "m"
+    },
+    "neural excursion": {
+      "ar": "انزلاق العصب",
+      "g": "m"
+    },
+    "elbow and wrist weakness": {
+      "ar": "ضعف المرفق والرسغ",
+      "g": "m"
+    },
+    "capsular extensibility": {
+      "ar": "مطاطية المحفظة",
+      "g": "f"
+    },
+    "muscle flares": {
+      "ar": "نوبات العضلة",
+      "g": "f"
+    },
+    "stiffness and pain": {
+      "ar": "التيبس والألم",
+      "g": "m"
+    },
+    "multi-planar range": {
+      "ar": "مدى متعدد المستويات",
+      "g": "m"
+    },
+    "closure": {
+      "ar": "إغلاق",
+      "g": "m"
+    },
+    "care": {
+      "ar": "عناية",
+      "g": "f"
+    },
+    "fibers": {
+      "ar": "الألياف",
+      "g": "f"
+    },
+    "length": {
+      "ar": "الطول",
+      "g": "m"
+    },
+    "movement patterns": {
+      "ar": "أنماط الحركة",
+      "g": "f"
+    },
+    "cortical mapping": {
+      "ar": "الخريطة القشرية",
+      "g": "f"
+    },
+    "sport return": {
+      "ar": "العودة للرياضة",
+      "g": "f"
+    },
+    "proprioception": {
+      "ar": "حس عميق",
+      "g": "m"
+    },
+    "edema management": {
+      "ar": "إدارة الوذمة",
+      "g": "f"
+    },
+    "activation": {
+      "ar": "تنشيط",
+      "g": "m"
+    },
+    "wellness": {
+      "ar": "عافية عامة",
+      "g": "f"
+    },
+    "adl power": {
+      "ar": "قدرة أنشطة الحياة اليومية",
+      "g": "f"
+    },
+    "higher power": {
+      "ar": "قدرة أعلى",
+      "g": "f"
+    },
+    "lifetime management": {
+      "ar": "إدارة طويلة المدى",
+      "g": "f"
+    },
+    "fracture union": {
+      "ar": "التئام الكسر",
+      "g": "m"
+    },
+    "global power": {
+      "ar": "قدرة عامة",
+      "g": "f"
+    },
+    "cuff strength": {
+      "ar": "قوة الكفة المدورة",
+      "g": "f"
+    },
+    "normal gait": {
+      "ar": "مشية طبيعية",
+      "g": "f"
+    },
+    "return to drills": {
+      "ar": "العودة للتدريبات",
+      "g": "f"
+    },
+    "social tasks": {
+      "ar": "مهام اجتماعية",
+      "g": "f"
+    },
+    "heavy loading": {
+      "ar": "تحميل ثقيل",
+      "g": "m"
+    },
+    "reactive stability": {
+      "ar": "ثبات تفاعلي",
+      "g": "m"
+    },
+    "activity modification": {
+      "ar": "تعديل النشاط",
+      "g": "m"
+    },
+    "prevention of relapse": {
+      "ar": "الوقاية من الانتكاس",
+      "g": "f"
+    },
+    "contact sports": {
+      "ar": "رياضات الاحتكاك",
+      "g": "f"
+    },
+    "pelvic stability": {
+      "ar": "ثبات الحوض",
+      "g": "m"
+    },
+    "prevention of progression": {
+      "ar": "منع التطور",
+      "g": "m"
+    },
+    "agility drills": {
+      "ar": "تدريبات الرشاقة",
+      "g": "f"
+    },
+    "load tolerance": {
+      "ar": "تحمل الحمل",
+      "g": "m"
+    },
+    "competition": {
+      "ar": "المنافسة",
+      "g": "f"
+    },
+    "bony healing": {
+      "ar": "التئام العظم",
+      "g": "m"
+    },
+    "isotonic strength": {
+      "ar": "قوة متساوية التوتر",
+      "g": "f"
+    },
+    "rom restoration": {
+      "ar": "استعادة مدى الحركة",
+      "g": "f"
+    },
+    "jump mechanics": {
+      "ar": "ميكانيكا القفز",
+      "g": "f"
+    },
+    "running re-integration": {
+      "ar": "إعادة إدماج الجري",
+      "g": "f"
+    },
+    "low impact activity": {
+      "ar": "نشاط منخفض التأثير",
+      "g": "m"
+    },
+    "eccentric strength": {
+      "ar": "قوة لامركزية",
+      "g": "f"
+    },
+    "plyometrics": {
+      "ar": "تمارين بليومترية",
+      "g": "f"
+    },
+    "running mileage": {
+      "ar": "مسافة الجري",
+      "g": "f"
+    },
+    "protection": {
+      "ar": "حماية",
+      "g": "f"
+    },
+    "higher load deadlifts": {
+      "ar": "الرفعة الأرضية بأحمال أعلى",
+      "g": "f"
+    },
+    "activity": {
+      "ar": "نشاط",
+      "g": "m"
+    }
+  }
+}

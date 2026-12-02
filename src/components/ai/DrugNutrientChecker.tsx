@@ -93,13 +93,13 @@ export default function DrugNutrientChecker({
         ? {bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-800', icon: AlertTriangle}
         : result?.status === 'Safe'
           ? {bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-800', icon: CheckCircle2}
-          : {bg: 'bg-slate-50', border: 'border-slate-200', text: 'text-slate-700', icon: AlertTriangle};
+          : {bg: 'bg-paper-deep/40', border: 'border-line', text: 'text-ink-soft', icon: AlertTriangle};
 
   const Icon = cardTone.icon;
   const Wrapper = embedded ? 'div' : 'section';
 
   return (
-    <Wrapper id="drug-nutrient-checker" className={embedded ? '' : 'bg-slate-50 py-24'}>
+    <Wrapper id="drug-nutrient-checker" className={embedded ? '' : 'bg-paper-deep/40 py-24'}>
       <div className={embedded ? '' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
         <div className="mb-8 flex items-end justify-between gap-6">
           <div>
@@ -107,10 +107,10 @@ export default function DrugNutrientChecker({
               <Pill className="h-3.5 w-3.5" />
               <span>{isAr ? 'أداة أمان مهمة' : 'High-value safety tool'}</span>
             </div>
-            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-black text-ink">
               {isAr ? 'فحص أمان الدواء مع الغذاء والمكملات' : 'Medication, food, and supplement safety check'}
             </h2>
-            <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
+            <p className="mt-2 max-w-2xl text-ink-soft">
               {isAr
                 ? 'الأداة تبحث أولًا في قاعدة بيانات ثابتة للتداخلات الشائعة، ولو مفيش تطابق واضح تستخدم الذكاء الاصطناعي كمساعد إضافي بحذر.'
                 : 'The tool checks a fixed database of common interactions first, then uses AI carefully when there is no clear direct match.'}
@@ -118,9 +118,9 @@ export default function DrugNutrientChecker({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm md:p-8">
-          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
-            <strong className="block text-slate-900 dark:text-white">
+        <div className="rounded-3xl border border-line bg-white dark:bg-[#17140f] p-6 shadow-sm md:p-8">
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-7 text-ink-soft">
+            <strong className="block text-ink">
               {isAr ? 'مهم للمستخدم العادي أيضًا' : 'Important for everyday users too'}
             </strong>
             <span>
@@ -137,7 +137,7 @@ export default function DrugNutrientChecker({
                 disabled={isLoading}
                 type="button"
                 onClick={() => {setQuery(example);setResult(null);setError(null);}}
-                className="rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-medical-blue hover:text-medical-blue"
+                className="rounded-full border border-line bg-paper-deep/40 dark:bg-white/5 px-3 py-2 text-xs font-bold text-ink-soft hover:border-medical-blue hover:text-medical-blue"
               >
                 {example}
               </button>
@@ -146,7 +146,7 @@ export default function DrugNutrientChecker({
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 rtl:left-auto rtl:right-4" />
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-soft/80 rtl:left-auto rtl:right-4" />
               <input
                 aria-label={isAr ? 'الدواء أو المكمل والطعام المراد فحصهما' : 'Medication or supplement and food to check'}
                 disabled={isLoading}
@@ -157,21 +157,21 @@ export default function DrugNutrientChecker({
                     ? 'مثال: وارفارين وفيتامين K أو الميتفورمين وفيتامين B12'
                     : 'Example: Warfarin and vitamin K, or metformin and B12'
                 }
-                className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 py-4 pl-12 pr-4 outline-none focus:ring-2 focus:ring-medical-blue/30 rtl:pl-4 rtl:pr-12"
+                className="w-full rounded-2xl border border-line py-4 pl-12 pr-4 outline-none focus:ring-2 focus:ring-medical-blue/30 rtl:pl-4 rtl:pr-12"
               />
             </div>
             <button
               onClick={run}
               disabled={!canSearch}
               className={`rounded-2xl px-6 py-4 font-black transition-all ${
-                canSearch ? 'bg-medical-blue text-white hover:bg-medical-blue/90' : 'bg-slate-100 text-slate-400'
+                canSearch ? 'bg-medical-blue text-white hover:bg-medical-blue/90' : 'bg-paper-deep/60 text-ink-soft/80'
               }`}
             >
               {isLoading ? (isAr ? 'جار الفحص...' : 'Checking...') : isAr ? 'افحص الآن' : 'Run check'}
             </button>
           </div>
 
-          <div className="mt-4 text-[11px] text-slate-500">
+          <div className="mt-4 text-[11px] text-ink-soft">
             {isAr
               ? 'هذه الأداة للتوعية السريعة فقط، وليست بديلًا عن مراجعة الصيدلي أو الطبيب.'
               : 'This tool is for quick educational screening only and does not replace a pharmacist or physician review.'}
@@ -198,7 +198,7 @@ export default function DrugNutrientChecker({
               <div className={`flex items-start gap-3 ${cardTone.text}`}>
                 <Icon className="mt-0.5 h-6 w-6 shrink-0" />
                 <div className="flex-1">
-                  {result.title ? <div className="mb-1 text-base font-black text-slate-900 dark:text-white">{result.title}</div> : null}
+                  {result.title ? <div className="mb-1 text-base font-black text-ink">{result.title}</div> : null}
                   <div className="text-sm font-black uppercase tracking-widest">
                     {result.status === 'Danger'
                       ? isAr
@@ -216,7 +216,7 @@ export default function DrugNutrientChecker({
                             ? 'غير واضح'
                             : 'Unclear'}
                   </div>
-                  <div className="mt-2 inline-flex rounded-full bg-white/70 dark:bg-slate-900/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                  <div className="mt-2 inline-flex rounded-full bg-white/70 dark:bg-[#17140f]/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
                     {result.source === 'database'
                       ? isAr
                         ? 'قاعدة بيانات ثابتة'
@@ -225,16 +225,16 @@ export default function DrugNutrientChecker({
                         ? 'مساعدة بالذكاء الاصطناعي'
                         : 'AI-assisted'}
                   </div>
-                  <div className="mt-2 text-sm text-slate-800 dark:text-slate-100">{result.summary}</div>
+                  <div className="mt-2 text-sm text-ink">{result.summary}</div>
                 </div>
               </div>
 
               {result.interactions.length > 0 ? (
                 <div className="mt-5">
-                  <div className="mb-2 text-xs font-black uppercase tracking-widest text-slate-500">
+                  <div className="mb-2 text-xs font-black uppercase tracking-widest text-ink-soft">
                     {isAr ? 'التداخلات المحتملة' : 'Potential interactions'}
                   </div>
-                  <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft">
                     {result.interactions.map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -244,10 +244,10 @@ export default function DrugNutrientChecker({
 
               {result.practicalAdvice.length > 0 ? (
                 <div className="mt-5">
-                  <div className="mb-2 text-xs font-black uppercase tracking-widest text-slate-500">
+                  <div className="mb-2 text-xs font-black uppercase tracking-widest text-ink-soft">
                     {isAr ? 'نصائح عملية' : 'Practical advice'}
                   </div>
-                  <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft">
                     {result.practicalAdvice.map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
