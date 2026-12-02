@@ -142,3 +142,157 @@ export function RollGlideDiagram({isAr}: DiagramProps) {
     </figure>
   );
 }
+
+const DEG = Math.PI / 180;
+
+/** Perpendicular distance from a point to the line through a and b. */
+function perpendicularDistance(
+  point: {x: number; y: number},
+  a: {x: number; y: number},
+  b: {x: number; y: number},
+) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = Math.hypot(dx, dy) || 1;
+  return Math.abs(dy * (point.x - a.x) - dx * (point.y - a.y)) / length;
+}
+
+/**
+ * Coronal abduction at three angles. The geometry is drawn from the bone and
+ * tendon positions only; the lever is shown in the drawing's own units, never
+ * as a millimetre value.
+ */
+export function ShoulderAbductionDiagram({isAr}: DiagramProps) {
+  const [angle, setAngle] = useState(90);
+  const armLength = 130;
+  const joint = {x: 160, y: 150};
+  const humerusEnd = {
+    x: joint.x + armLength * Math.sin(angle * DEG),
+    y: joint.y + armLength * Math.cos(angle * DEG),
+  };
+  const deltoidOrigin = {x: joint.x - 10, y: joint.y - 32};
+  const tuberosity = {
+    x: joint.x + armLength * 0.5 * Math.sin(angle * DEG),
+    y: joint.y + armLength * 0.5 * Math.cos(angle * DEG),
+  };
+  const dx = tuberosity.x - deltoidOrigin.x;
+  const dy = tuberosity.y - deltoidOrigin.y;
+  const t = ((joint.x - deltoidOrigin.x) * dx + (joint.y - deltoidOrigin.y) * dy) / (dx * dx + dy * dy || 1);
+  const foot = {x: deltoidOrigin.x + t * dx, y: deltoidOrigin.y + t * dy};
+  const mid = {x: (joint.x + foot.x) / 2, y: (joint.y + foot.y) / 2};
+  const labelSide = mid.x > joint.x ? 1 : -1;
+
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'ذراع عزم الدالية الوسطى في البسط الجانبي' : 'Middle deltoid moment arm in coronal abduction'} className="mx-auto w-full max-w-md">
+          <line x1={joint.x} y1={joint.y} x2={humerusEnd.x} y2={humerusEnd.y} stroke="currentColor" strokeWidth="12" strokeLinecap="round" opacity="0.65" />
+          <line x1={deltoidOrigin.x} y1={deltoidOrigin.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent-fill)" strokeWidth="3" />
+          <line x1={joint.x} y1={joint.y} x2={foot.x} y2={foot.y} stroke="var(--brand-accent-fill)" strokeWidth="3" strokeDasharray="6 4" />
+          <circle cx={joint.x} cy={joint.y} r="6" fill="currentColor" />
+          <circle cx={foot.x} cy={foot.y} r="3.5" fill="currentColor" />
+          <text x={joint.x - 10} y={joint.y + 20} textAnchor="end" fontSize="10" fill="currentColor" opacity="0.75">
+            {isAr ? 'مركز المفصل' : 'joint centre'}
+          </text>
+          <text x={deltoidOrigin.x - 8} y={deltoidOrigin.y - 10} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.75">
+            {isAr ? 'الدالية' : 'deltoid'}
+          </text>
+          <text x={mid.x + labelSide * 12} y={mid.y - 8} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize="10" fill="currentColor" opacity="0.8">
+            {isAr ? 'ذراع القوة' : 'moment arm'}
+          </text>
+          <text x={160} y={290} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
+            {isAr ? `بسط ${angle}°` : `abduction ${angle}\u00b0`}
+          </text>
+        </svg>
+        <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
+          {isAr ? 'زاوية البسط الجانبي' : 'Coronal abduction angle'}
+          <input
+            type="range"
+            min={0}
+            max={140}
+            value={angle}
+            onChange={(event) => setAngle(Number(event.target.value))}
+            className="mt-2 w-full accent-current"
+            aria-label={isAr ? 'زاوية البسط الجانبي' : 'Coronal abduction angle'}
+          />
+        </label>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'الخط المتقطع هو المسافة العمودية من مركز المفصل إلى خط شد الدالية: ذراع القوة. الرسم يوضح الهندسة فقط ولا يمثل منحنى مقاسًا؛ ذروة الذراع قرب منتصف المدى مذكورة في المصادر بأرقامها.'
+          : 'The dashed line is the perpendicular distance from the joint centre to the deltoid line of pull: the moment arm. The drawing shows the geometry only and is not a measured curve; the mid-range peak is quoted with its numbers in the sources.'}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function KneeExtensorDiagram({isAr}: DiagramProps) {
+  const [flexion, setFlexion] = useState(45);
+
+  // Lateral view: thigh up and to the left, shank hanging down, front of the knee to the right.
+  const axis = {x: 150, y: 140};
+  const femurStart = {x: 44, y: 96};
+  const tibiaLength = 104;
+  const anterior = {x: 36, y: -2}; // patella offset from the joint centre, towards the front
+  const patella = {x: axis.x + anterior.x, y: axis.y + anterior.y};
+  const shankDir = {x: Math.sin(flexion * DEG), y: Math.cos(flexion * DEG)};
+  const tuberosityOffset = {x: -shankDir.y * 9, y: shankDir.x * 9};
+  const tuberosity = {
+    x: axis.x + tibiaLength * 0.86 * shankDir.x + tuberosityOffset.x,
+    y: axis.y + tibiaLength * 0.86 * shankDir.y + tuberosityOffset.y,
+  };
+  const tibiaEnd = {x: axis.x + tibiaLength * shankDir.x, y: axis.y + tibiaLength * shankDir.y};
+  const lever = perpendicularDistance(axis, patella, tuberosity);
+  const dx = tuberosity.x - patella.x;
+  const dy = tuberosity.y - patella.y;
+  const t = ((axis.x - patella.x) * dx + (axis.y - patella.y) * dy) / (dx * dx + dy * dy || 1);
+  const foot = {x: patella.x + t * dx, y: patella.y + t * dy};
+  const quadricepsStart = {x: patella.x - 26, y: patella.y - 74};
+  const midLever = {x: (axis.x + foot.x) / 2, y: (axis.y + foot.y) / 2};
+
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'جهاز بسط الركبة وذراع عزم وتر الرضفة' : 'Knee extensor mechanism and patellar tendon moment arm'} className="mx-auto w-full max-w-md">
+          <line x1={femurStart.x} y1={femurStart.y} x2={axis.x} y2={axis.y} stroke="currentColor" strokeWidth="10" strokeLinecap="round" opacity="0.65" />
+          <line x1={axis.x} y1={axis.y} x2={tibiaEnd.x} y2={tibiaEnd.y} stroke="currentColor" strokeWidth="9" strokeLinecap="round" opacity="0.65" />
+          <line x1={quadricepsStart.x} y1={quadricepsStart.y} x2={patella.x} y2={patella.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" />
+          <line x1={patella.x} y1={patella.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" />
+          <ellipse cx={patella.x} cy={patella.y} rx="10" ry="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
+          <line x1={axis.x} y1={axis.y} x2={foot.x} y2={foot.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" strokeDasharray="6 4" opacity="0.9" />
+          <circle cx={axis.x} cy={axis.y} r="4" fill="currentColor" />
+          <circle cx={foot.x} cy={foot.y} r="3" fill="currentColor" />
+          <text x={midLever.x + 8} y={midLever.y + 4} fontSize="9" fill="currentColor" opacity="0.7">
+            {isAr ? 'ذراع' : 'lever'}
+          </text>
+          <text x={quadricepsStart.x - 4} y={quadricepsStart.y - 8} fontSize="9" fill="currentColor" opacity="0.7">
+            {isAr ? 'رباعية' : 'quadriceps'}
+          </text>
+          <text x={axis.x - 78} y={axis.y + 22} fontSize="9" fill="currentColor" opacity="0.7">
+            {isAr ? 'محور' : 'axis'}
+          </text>
+          <text x={160} y={288} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
+            {isAr ? `ثني ${flexion}° · ذراع ${lever.toFixed(0)}` : `flexion ${flexion}\u00b0 \u00b7 lever ${lever.toFixed(0)}`}
+          </text>
+        </svg>
+        <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
+          {isAr ? 'زاوية ثني الركبة' : 'Knee flexion angle'}
+          <input
+            type="range"
+            min={0}
+            max={75}
+            value={flexion}
+            onChange={(event) => setFlexion(Number(event.target.value))}
+            className="mt-2 w-full accent-current"
+            aria-label={isAr ? 'زاوية ثني الركبة' : 'Knee flexion angle'}
+          />
+        </label>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'حرّك الزاوية: تتغير المسافة العمودية من محور الركبة إلى خط وتر الرضفة. الشكل هندسة توضيحية بوحدات الرسم، وليس قياسًا لركبة بعينها.'
+          : 'Move the angle: the perpendicular distance from the knee axis to the patellar tendon line changes. The figure is illustrative geometry in the drawing\u2019s own units, not a measurement of any knee.'}
+      </figcaption>
+    </figure>
+  );
+}

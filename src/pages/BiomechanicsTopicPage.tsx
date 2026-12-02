@@ -3,7 +3,13 @@ import {Link, Navigate, useParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
-import {LeverDiagram, PlanesDiagram, RollGlideDiagram} from '../components/biomechanics/Diagrams';
+import {
+  KneeExtensorDiagram,
+  LeverDiagram,
+  PlanesDiagram,
+  RollGlideDiagram,
+  ShoulderAbductionDiagram,
+} from '../components/biomechanics/Diagrams';
 import JointModel from '../components/biomechanics/JointModel';
 import RelatedContent from '../components/biomechanics/RelatedContent';
 import SourceReferences from '../components/biomechanics/SourceReferences';
@@ -12,7 +18,13 @@ import {biomechanicsTopics, getBiomechanicsTopic} from '../services/biomechanics
 import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs} from '../utils/langUrlHelper';
 
-const DIAGRAMS = {planes: PlanesDiagram, lever: LeverDiagram, rollGlide: RollGlideDiagram};
+const DIAGRAMS = {
+  planes: PlanesDiagram,
+  lever: LeverDiagram,
+  rollGlide: RollGlideDiagram,
+  shoulderAbduction: ShoulderAbductionDiagram,
+  kneeExtensor: KneeExtensorDiagram,
+};
 
 export default function BiomechanicsTopicPage() {
   const {slug = ''} = useParams();

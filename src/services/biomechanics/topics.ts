@@ -1,7 +1,7 @@
 export type BiomechanicsSection = {
   heading: {en: string; ar: string};
   body: {en: string; ar: string}[];
-  diagram?: 'planes' | 'lever' | 'rollGlide';
+  diagram?: 'planes' | 'lever' | 'rollGlide' | 'shoulderAbduction' | 'kneeExtensor';
   interactive?: 'joint' | 'leverLab';
 };
 
@@ -266,6 +266,7 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
             ar: 'تُظهر البيانات المقاسة أن ذروة ذراع عزم الدالية الوسطى كمُبعِد تقع قرب منتصف المدى، بمتوسط 26.8 ± 1.7 مم في ثلاث دراسات، مع دراسة واحدة على الأقل أبلغت عن زيادة مستمرة بدلًا من ذروة. الاثنان مذكوران في المصادر أدناه كما وردا. والفكرة العملية ليست المليمترات الدقيقة: بل أن الكتف لا ينتج العزم بالتساوي خلال المدى، وأن أضعف نقطة في الرافعة قريبة من البداية.',
           },
         ],
+        diagram: 'shoulderAbduction',
       },
       {
         heading: {en: 'The plane changes the answer', ar: 'المستوى يغيّر الإجابة'},
@@ -315,6 +316,7 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
             ar: 'أظهر قياس داخل الجسم أثناء بسط الركبة الطوعي في 34 مشاركًا أن ذراع عزم وتر الرضفة يزيد بوجه عام من 20 إلى 50 مم خلال الحركة. هذا متوسط مجموعة في مهمة واحدة بقياس التصوير سريع التباين الطوري، وليس منحنى نقطة بنقطة يمكن تطبيقه على ركبة واحدة. لكنه يثبت الاتجاه: رافعة جهاز البسط أقل قرب البسط الكامل منها في الثني الأعمق.',
           },
         ],
+        diagram: 'kneeExtensor',
       },
       {
         heading: {en: 'What changes the number', ar: 'ما الذي يغيّر الرقم'},
