@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {FEMUR} from './anatomy';
 import {AnatomyDefs, PelvisRing} from './AnatomyArt';
-import {FEMUR_FRONT, FOOT_LATERAL, HAND_DORSAL, HIP_BONE, PELVIS_FRONT} from './boneArt';
+import {FEMUR_FRONT, FOOT_LATERAL, HAND_DORSAL, HIP_BONE, PELVIS_FRONT, SKULL_LATERAL} from './boneArt';
 
 type DiagramProps = {isAr: boolean};
 type Pt = {x: number; y: number};
@@ -61,6 +61,43 @@ function Belly({from, to, width, gold = false, bulge = 0}: {from: [number, numbe
   return <path d={d} fill={gold ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'} stroke={gold ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="1.1" opacity="0.95" />;
 }
 
+
+/** A muscle with a belly that swells in the middle and thins to a tendon at each end. */
+function Muscle({from, to, width, gold = false}: {from: [number, number]; to: [number, number]; width: number; gold?: boolean}) {
+  const [x0, y0] = from;
+  const [x1, y1] = to;
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const half = width / 2;
+  const hw = (t: number) => {
+    if (t < 0.16) return 1.4 + (half - 1.4) * (t / 0.16);
+    if (t > 0.84) return 1.4 + (half - 1.4) * ((1 - t) / 0.16);
+    return half * (1 + 0.16 * Math.sin((Math.PI * (t - 0.16)) / 0.68));
+  };
+  const left: Pt[] = [];
+  const right: Pt[] = [];
+  for (let i = 0; i <= 10; i++) {
+    const t = i / 10;
+    const cx = x0 + dx * t;
+    const cy = y0 + dy * t;
+    const w = hw(t);
+    left.push({x: cx + nx * w, y: cy + ny * w});
+    right.push({x: cx - nx * w, y: cy - ny * w});
+  }
+  const d = smoothPath([...left, ...right.reverse()]) + 'Z';
+  return (
+    <path
+      d={d}
+      fill={gold ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'}
+      stroke={gold ? 'var(--brand-accent)' : 'var(--muscle-edge)'}
+      strokeWidth="0.9"
+      opacity="0.95"
+    />
+  );
+}
 
 /**
  * The lateral foot skeleton traced from Gray 291. Units are 1000 to the foot's
@@ -513,19 +550,15 @@ function VertebraShape({v, fill = 'var(--bone-fill)', opacity = 1}: {v: Vertebra
 }
 
 /** A lateral skull, face to the right. */
+const SKULL_K = 0.0365;
+
 function Skull({x, y}: Pt) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <path
-        d={`M0 ${-17} C9 ${-17} 15.5 ${-12} 16.5 ${-5} C17.2 ${-1} 16.4 2 17.4 4.4 L21 8.4 L16.2 10.4 C17 12.4 16.2 14.4 15 16.4 C13.6 18.6 10.6 20.6 6.8 20.6 C2 20.6 -2.6 17 -4.6 11.4 C-6.6 5.8 -6.6 -5.4 -3.6 -11.6 C-2.6 -14.6 -1.4 -17 0 -17 Z`}
-        fill="var(--bone-fill)"
-        stroke="var(--bone-edge)"
-        strokeWidth="1.1"
-        strokeLinejoin="round"
-      />
-      <circle cx={8} cy={-5} r="3.2" fill="none" stroke="var(--bone-edge)" strokeWidth="0.9" />
-      <path d={`M5 8 C8.4 9 11.6 8 12.8 5.4`} fill="none" stroke="var(--bone-edge)" strokeWidth="0.8" opacity="0.7" />
-      <path d={`M-2 -13 C2 -9 4 -2 3 6`} fill="none" stroke="var(--bone-edge)" strokeWidth="0.7" opacity="0.35" />
+    <g transform={`translate(${x - 500 * SKULL_K + 2} ${y - 19}) scale(${SKULL_K})`}>
+      {/* lateral skull traced from Gray's plate 188; orbit and ear canal marked */}
+      <path d={SKULL_LATERAL} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth={1.1 / SKULL_K} strokeLinejoin="round" />
+      <ellipse cx={298} cy={391} rx={62} ry={56} fill="none" stroke="var(--bone-edge)" strokeWidth={0.9 / SKULL_K} />
+      <circle cx={182} cy={413} r={10} fill="var(--bone-edge)" opacity="0.55" />
     </g>
   );
 }
@@ -550,7 +583,7 @@ export function SpineCurveDiagram({isAr}: DiagramProps) {
           {verts.map((v, i) => (
             <VertebraShape key={i} v={v} />
           ))}
-          <Belly from={[skull.x - 9, skull.y + 12]} to={[c7.x - 8, c7.y + 1]} width={9} gold={offset > 14} bulge={1} />
+          <Muscle from={[skull.x - 13, skull.y + 8]} to={[c7.x - 8, c7.y + 1]} width={9} gold={offset > 14} />
           <Skull x={skull.x} y={skull.y} />
           <line x1={skull.x} y1={skull.y + 16} x2={skull.x} y2={armY + 66} stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" markerEnd="url(#spine-arrow)" />
           <line x1={base.x} y1={armY} x2={skull.x} y2={armY} stroke="var(--brand-accent)" strokeWidth="1.6" strokeDasharray="4 3" opacity="0.9" />
@@ -560,7 +593,7 @@ export function SpineCurveDiagram({isAr}: DiagramProps) {
           <text x={skull.x + 10} y={armY + 68} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'وزن الرأس' : 'head weight'}
           </text>
-          <text x={skull.x + 22} y={skull.y - 8} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
+          <text x={skull.x + 26} y={skull.y - 10} textAnchor={isAr ? 'end' : 'start'} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
             {isAr ? 'باسطات الرقبة' : 'neck extensors'}
           </text>
           <line x1={170} y1={84} x2={atlas.x + 4} y2={76} stroke="currentColor" strokeWidth="0.7" opacity="0.4" />
@@ -624,7 +657,6 @@ export function LumbarMomentDiagram({isAr}: DiagramProps) {
           <line x1={26} y1={214} x2={276} y2={214} stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
           <path d={`M${pivot.x - 12} ${pivot.y - 5} L${pivot.x + 6} ${pivot.y - 5} C${pivot.x + 4} ${pivot.y + 2} ${pivot.x + 2} ${pivot.y + 9} ${pivot.x} ${pivot.y + 15} C${pivot.x - 3} ${pivot.y + 9} ${pivot.x - 8} ${pivot.y + 2} ${pivot.x - 12} ${pivot.y - 5} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" strokeLinejoin="round" />
           <g transform={`rotate(${flex} ${pivot.x} ${pivot.y})`}>
-            <path d={`M${pivot.x - 17} ${pivot.y - 8} C${pivot.x - 24} ${pivot.y - 42} ${pivot.x - 23} ${pivot.y - 80} ${pivot.x - 14} ${pivot.y - 102} C${pivot.x - 3} ${pivot.y - 112} ${pivot.x + 16} ${pivot.y - 110} ${pivot.x + 21} ${pivot.y - 99} C${pivot.x + 26} ${pivot.y - 68} ${pivot.x + 21} ${pivot.y - 28} ${pivot.x + 15} ${pivot.y - 8} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1" opacity="0.7" />
             {[0, 1, 2, 3, 4].map((i) => {
               const y = pivot.y - 52 - i * 12;
               return <path key={i} d={`M${pivot.x - 4} ${y} Q${pivot.x + 16} ${y - 7} ${pivot.x + 20} ${y + 12}`} fill="none" stroke="var(--bone-edge)" strokeWidth="1.1" opacity="0.45" />;
@@ -636,7 +668,7 @@ export function LumbarMomentDiagram({isAr}: DiagramProps) {
             {tho.map((v, i) => (
               <VertebraShape key={`t${i}`} v={v} />
             ))}
-            <Belly from={[pivot.x - 8, pivot.y + 1]} to={[pivot.x - 11, pivot.y - 52]} width={9} gold={flex > 34} bulge={1} />
+            <Muscle from={[pivot.x - 8, pivot.y + 1]} to={[pivot.x - 11, pivot.y - 52]} width={11} gold={flex > 34} />
             <circle cx={pivot.x + 14} cy={pivot.y - 98} r="3.4" fill="var(--bone-edge)" opacity="0.55" />
           </g>
           <path d={`M${shoulder.x} ${shoulder.y} Q${shoulder.x + perp.x * 16 + dir.x * 4} ${shoulder.y + perp.y * 16 + dir.y * 4} ${hands.x} ${hands.y}`} fill="none" stroke="var(--bone-edge)" strokeWidth="3.6" strokeLinecap="round" opacity="0.55" />
