@@ -1,6 +1,7 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
 import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, Printer, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
+import {translateNutritionText} from '../services/injuryI18n/translateNutrition';
 import Seo from '../components/seo/Seo';
 import {getCurrentUser, isSupabaseConfigured, onSupabaseAuthChange, type User} from '../lib/supabase';
 import type {InjuryPhase, InjuryProtocol} from '../services/injuryDatabase';
@@ -423,7 +424,8 @@ export default function InjuryDetailPage() {
   const commonIn = (injury.commonIn || [])
     .map((item) => translateActivityContext(normalizeCopy(item), lang))
     .filter(Boolean);
-  const medicationNotes = [...normalizeStringList(injury.safetyNotes?.medications), ...normalizeStringList(injury.safetyNotes?.supplements)];
+  const nt = (value: string) => normalizeCopy(translateNutritionText(normalizeCopy(value), isAr ? 'ar' : 'en'));
+  const medicationNotes = [...normalizeStringList(injury.safetyNotes?.medications), ...normalizeStringList(injury.safetyNotes?.supplements)].map(nt);
   const symptoms = normalizeStringList(injury.pageContent?.symptoms);
   const rehabNotes = normalizeStringList(injury.pageContent?.rehabNotes);
   const isNutritionTab = activeTab === phases.length;
@@ -1017,19 +1019,19 @@ export default function InjuryDetailPage() {
                       {currentPhase.nutritionFocus?.length ? (
                         <div className="mb-5">
                           <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'نقاط التركيز' : 'Focus points'}</div>
-                          {renderBulletList(currentPhase.nutritionFocus.map(normalizeCopy), 'accent')}
+                          {renderBulletList(currentPhase.nutritionFocus.map(nt), 'accent')}
                         </div>
                       ) : null}
                       {currentPhase.recommendedFoods?.length ? (
                         <div className="mb-5">
                           <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'أطعمة مقترحة' : 'Recommended foods'}</div>
-                          {renderBulletList(currentPhase.recommendedFoods.map(normalizeCopy), 'success')}
+                          {renderBulletList(currentPhase.recommendedFoods.map(nt), 'success')}
                         </div>
                       ) : null}
                       {currentPhase.avoidFoods?.length ? (
                         <div>
                           <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'يفضل تقليل' : 'Best to reduce'}</div>
-                          {renderBulletList(currentPhase.avoidFoods.map(normalizeCopy), 'warning')}
+                          {renderBulletList(currentPhase.avoidFoods.map(nt), 'warning')}
                         </div>
                       ) : null}
                       </div>
@@ -1042,17 +1044,17 @@ export default function InjuryDetailPage() {
                       <div className="grid gap-3">
                         {currentPhase.meals.breakfast ? (
                           <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
-                            <span className="font-bold text-ink">{isAr ? 'فطور:' : 'Breakfast:'}</span> {normalizeCopy(currentPhase.meals.breakfast)}
+                            <span className="font-bold text-ink">{isAr ? 'فطور:' : 'Breakfast:'}</span> {nt(currentPhase.meals.breakfast)}
                           </div>
                         ) : null}
                         {currentPhase.meals.lunch ? (
                           <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
-                            <span className="font-bold text-ink">{isAr ? 'غداء:' : 'Lunch:'}</span> {normalizeCopy(currentPhase.meals.lunch)}
+                            <span className="font-bold text-ink">{isAr ? 'غداء:' : 'Lunch:'}</span> {nt(currentPhase.meals.lunch)}
                           </div>
                         ) : null}
                         {currentPhase.meals.dinner ? (
                           <div className={`${injuryPanelMuted} text-sm leading-7 text-ink-soft`}>
-                            <span className="font-bold text-ink">{isAr ? 'عشاء:' : 'Dinner:'}</span> {normalizeCopy(currentPhase.meals.dinner)}
+                            <span className="font-bold text-ink">{isAr ? 'عشاء:' : 'Dinner:'}</span> {nt(currentPhase.meals.dinner)}
                           </div>
                         ) : null}
                       </div>
@@ -1063,9 +1065,9 @@ export default function InjuryDetailPage() {
                           <div className="space-y-3">
                             {currentPhase.supplements.map((item) => (
                               <div key={`${item.name}-${item.dose}`} className={injuryPanelMuted}>
-                                <div className="font-bold text-ink">{normalizeCopy(item.name)}</div>
-                                <div className="mt-1 text-sm text-ink-soft">{normalizeCopy(item.dose)}</div>
-                                <div className="mt-2 text-sm leading-7 text-ink-soft">{normalizeCopy(item.reason)}</div>
+                                <div className="font-bold text-ink">{nt(item.name)}</div>
+                                <div className="mt-1 text-sm text-ink-soft">{nt(item.dose)}</div>
+                                <div className="mt-2 text-sm leading-7 text-ink-soft">{nt(item.reason)}</div>
                               </div>
                             ))}
                           </div>
@@ -1085,7 +1087,7 @@ export default function InjuryDetailPage() {
                     </div>
                     <div className={showLockedOverlay ? 'pointer-events-none select-none blur-[5px]' : ''}>
                     {injury.pageContent?.nutritionNotes?.length ? (
-                      renderBulletList(injury.pageContent.nutritionNotes.map(normalizeCopy), 'accent')
+                      renderBulletList(injury.pageContent.nutritionNotes.map(nt), 'accent')
                     ) : (
                       <div className={`${injuryPanelMuted} text-sm text-ink-soft`}>
                         {isAr ? 'حافظ على نظام غذائي متوازن وغني بالبروتين لدعم الاستشفاء.' : 'Maintain a balanced, protein-rich diet to support recovery.'}
