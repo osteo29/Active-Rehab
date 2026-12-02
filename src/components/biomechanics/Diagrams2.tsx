@@ -1,8 +1,12 @@
 import {useState} from 'react';
 import {FEMUR} from './anatomy';
 import {AnatomyDefs, PelvisRing} from './AnatomyArt';
+import {FOOT_LATERAL, HIP_BONE} from './boneArt';
 
 type DiagramProps = {isAr: boolean};
+type Pt = {x: number; y: number};
+const fmt = (p: Pt) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+const Defs = AnatomyDefs;
 
 const LABEL = {
   stroke: 'var(--paper-halo)',
@@ -11,7 +15,7 @@ const LABEL = {
   strokeLinejoin: 'round' as const,
 };
 
-function Slider({label, min, max, value, onChange}: {label: string; min: number; max: number; value: number; onChange: (v: number) => void}) {
+function Slider({label, min, max, value, onChange}: {label: string; min: number; max: number; value: number; onChange: (v: number) => void; isAr?: boolean}) {
   return (
     <label className="mt-6 block text-center text-xs font-bold text-ink-soft">
       {label}
@@ -39,6 +43,23 @@ function Belly({from, to, width, gold = false, bulge = 0}: {from: [number, numbe
   const ny = (dx / len) * (width / 2 + bulge);
   const d = `M${from[0]} ${from[1]} Q${mx + nx} ${my + ny} ${to[0]} ${to[1]} Q${mx - nx} ${my - ny} ${from[0]} ${from[1]} Z`;
   return <path d={d} fill={gold ? 'var(--brand-accent-fill)' : 'var(--muscle-fill)'} stroke={gold ? 'var(--brand-accent)' : 'var(--muscle-edge)'} strokeWidth="1.1" opacity="0.95" />;
+}
+
+
+/**
+ * The lateral foot skeleton traced from Gray 291. Units are 1000 to the foot's
+ * length with the heel at the origin, so `k` is pixels per foot length; the
+ * traced foot faces -x and is mirrored to face the direction of travel.
+ * `rotate` turns the foot about `pivot`, given in pixels from the heel.
+ */
+function Foot({x, y, k = 0.15, rotate = 0, pivot = {x: 0, y: 0}}: {x: number; y: number; k?: number; rotate?: number; pivot?: {x: number; y: number}}) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rotate} ${pivot.x} ${pivot.y}) scale(${-k} ${k})`}>
+      {FOOT_LATERAL.map((d, i) => (
+        <path key={i} d={d} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="4.2" strokeLinejoin="round" />
+      ))}
+    </g>
+  );
 }
 
 /* ============================================================ load curve ==== */
@@ -125,44 +146,47 @@ export function LoadToleranceDiagram({isAr}: DiagramProps) {
 
 /* ================================================================ balance ==== */
 
-/** Centre of mass over the base of support, with the sway loop it makes while you stand. */
+/** The centre of mass steering over the base of support, on the foot skeleton. */
 export function BalanceDiagram({isAr}: DiagramProps) {
   const [sway, setSway] = useState(6);
-  const cx = 150;
-  const floor = 196;
-  const com = {x: cx + sway, y: 96};
-  const cop = {x: cx + sway * 0.6, y: floor};
-  const loop: Pt[] = Array.from({length: 13}, (_, i) => {
+  const heel = 40;
+  const k = 0.225;
+  const length = 1000 * k;
+  const floor = 202;
+  const ball = heel + length * 0.72;
+  const mid = heel + length * 0.46;
+  const com = {x: mid + sway, y: 108};
+  const cop = {x: mid + sway * 0.55, y: floor - 4};
+  const loop = Array.from({length: 13}, (_, i) => {
     const t = (i / 12) * Math.PI * 2;
-    return {x: cx + Math.cos(t) * sway * 1.6, y: 88 + Math.sin(t * 2) * sway};
+    return {x: mid + Math.cos(t) * sway * 1.7, y: 102 + Math.sin(t * 2) * sway};
   });
   const loopPath = loop.map((p, i) => `${i === 0 ? 'M' : 'L'}${fmt(p)}`).join(' ');
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 236" role="img" aria-label={isAr ? 'مركز الكتلة فوق قاعدة الارتكاز' : 'Centre of mass over the base of support'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 300 250" role="img" aria-label={isAr ? 'مركز الكتلة فوق قاعدة الارتكاز' : 'Centre of mass over the base of support'} className="mx-auto w-full max-w-md">
           <Defs id="bal" />
-          <line x1={40} y1={floor} x2={260} y2={floor} stroke="currentColor" strokeWidth="1.2" opacity="0.45" />
-          <path d={`M${cx - 46} ${floor} L${cx + 46} ${floor}`} stroke="var(--brand-accent-fill)" strokeWidth="5" opacity="0.55" strokeLinecap="round" />
-          <text x={cx} y={floor + 18} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+          <line x1={24} y1={floor} x2={282} y2={floor} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+          <Foot x={heel} y={floor} k={k} />
+
+          <path d={`M${heel + 2} ${floor + 6} L${ball} ${floor + 6}`} stroke="var(--brand-accent-fill)" strokeWidth="6" opacity="0.6" strokeLinecap="round" />
+          <text x={heel - 4} y={floor + 38} fontSize="9" fill="currentColor" opacity="0.72" {...LABEL}>
             {isAr ? 'قاعدة الارتكاز' : 'base of support'}
           </text>
 
-          <path d={loopPath} fill="none" stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.7" />
-          <circle cx={com.x} cy={com.y} r="6" fill="currentColor" opacity="0.85" />
-          <line x1={com.x} y1={com.y} x2={cop.x} y2={cop.y} stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" opacity="0.5" />
+          <path d={loopPath} fill="none" stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.65" />
+          <line x1={com.x} y1={com.y} x2={cop.x} y2={cop.y} stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" opacity="0.45" />
+          <circle cx={com.x} cy={com.y} r="5.5" fill="currentColor" opacity="0.85" />
           <circle cx={cop.x} cy={cop.y} r="3.4" fill="var(--brand-accent)" />
-          <text x={com.x + 10} y={com.y - 6} fontSize="9" fill="currentColor" {...LABEL}>
+          <text x={com.x + 9} y={com.y - 4} fontSize="9" fill="currentColor" {...LABEL}>
             {isAr ? 'مركز الكتلة' : 'centre of mass'}
           </text>
-          <text x={cop.x + 10} y={cop.y - 8} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+          <text x={cop.x + 9} y={floor + 22} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? 'مركز الضغط' : 'centre of pressure'}
           </text>
-          <text x={44} y={40} fontSize="9" fill="currentColor" opacity="0.75" {...LABEL}>
-            {isAr ? `التمايل ${sway}` : `sway ${sway}`}
-          </text>
         </svg>
-        <Slider isAr={isAr} label={isAr ? 'مقدار التمايل' : 'Sway'} min={1} max={30} value={sway} onChange={setSway} />
+        <Slider isAr={isAr} label={isAr ? 'مقدار التمايل' : 'Sway'} min={1} max={26} value={sway} onChange={setSway} />
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
@@ -233,7 +257,7 @@ export function HipAbductorDiagram({isAr}: DiagramProps) {
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 240" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 300 250" role="img" aria-label={isAr ? 'قوة المُبعِدات مقابل وزن الجسم' : 'Abductor force against body weight'} className="mx-auto w-full max-w-md">
           <Defs id="hip" />
           {/* pelvis: two wings and a bar between the hips */}
           <path d={`M${swing.x - 6} ${swing.y - 26} C${swing.x + 8} ${swing.y - 44} ${swing.x + 30} ${swing.y - 42} ${swing.x + 36} ${swing.y - 22} L${crest.x + 16} ${crest.y + 8} C${crest.x + 10} ${crest.y - 10} ${crest.x - 12} ${crest.y - 12} ${crest.x - 18} ${crest.y + 6} Z`} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.5" strokeLinejoin="round" />
@@ -283,33 +307,47 @@ export function HipAbductorDiagram({isAr}: DiagramProps) {
 
 /* =================================================================== foot ==== */
 
-/** The three rockers of the foot through stance. */
+/** The three rockers, drawn on the foot skeleton as it rolls over each point. */
 export function FootRockerDiagram({isAr}: DiagramProps) {
   const [phase, setPhase] = useState(0);
-  const labels = isAr ? ['محور الكعب', 'محور الكاحل', 'محور مشط القدم'] : ['heel rocker', 'ankle rocker', 'forefoot rocker'];
-  const pivot = [{x: 78, y: 190}, {x: 150, y: 190}, {x: 214, y: 190}][phase];
-  const tilt = [12, 0, -16][phase];
+  const labels = isAr
+    ? ['محور الكعب', 'محور الكاحل', 'محور مشط القدم']
+    : ['heel rocker', 'ankle rocker', 'forefoot rocker'];
+  const notes = isAr
+    ? ['الكعب يلمس أولًا، والقدم تدور حوله حتى تنزل المشطية الأولى.',
+       'القدم تدور حول الكاحل والجسم يمر فوقها.',
+       'المشطية الأولى محور ثابت، والكعب يرتفع حتى الدفع.']
+    : ['The heel lands first and the foot rolls over it until the forefoot comes down.',
+       'The foot rolls over the ankle while the body passes over it.',
+       'The first metatarsal head stays fixed while the heel lifts into push-off.'];
+  const heel = 34;
+  const k = 0.235;
+  const length = 1000 * k;
+  const floor = 208;
+  const ankle = heel + length * 0.3;
+  const ball = heel + length * 0.72;
+  const toe = heel + length;
+  const pivot = [{x: heel, y: floor}, {x: ankle, y: floor}, {x: ball, y: floor}][phase];
+  const turn = [{x: heel, y: floor}, {x: ankle, y: floor}, {x: toe, y: floor - 9}][phase];
+  const tilt = [-13, 0, 12][phase];
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 300 216" role="img" aria-label={isAr ? 'محاور دوران القدم الثلاثة' : 'The three rockers of the foot'} className="mx-auto w-full max-w-md">
+        <svg viewBox="0 0 300 250" role="img" aria-label={isAr ? 'محاور دوران القدم الثلاثة' : 'The three rockers of the foot'} className="mx-auto w-full max-w-md">
           <Defs id="foot" />
-          <line x1={30} y1={190} x2={272} y2={190} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
-          <g transform={`rotate(${tilt} ${pivot.x} ${pivot.y})`}>
-            <path d="M72 186 C76 172 96 166 120 168 C150 170 176 176 202 178 C220 180 228 186 224 190 L76 190 Z" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M120 168 C128 146 140 132 150 130 L158 160" fill="none" stroke="var(--bone-edge)" strokeWidth="6" strokeLinecap="round" opacity="0.45" />
-            <path d="M204 178 C216 176 224 180 226 186" fill="none" stroke="var(--bone-edge)" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
-          </g>
-          <circle cx={pivot.x} cy={pivot.y} r="4" fill="var(--brand-accent)" />
-          <line x1={pivot.x} y1={pivot.y} x2={pivot.x} y2={150} stroke="var(--brand-accent)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
-          <text x={150} y={30} textAnchor="middle" fontSize="10" fill="currentColor" {...LABEL}>
+          <line x1={20} y1={floor} x2={284} y2={floor} stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+          <Foot x={heel} y={floor} k={k} rotate={tilt} pivot={turn} />
+          <circle cx={pivot.x} cy={pivot.y} r="4.2" fill="var(--brand-accent)" />
+          <line x1={pivot.x} y1={pivot.y} x2={pivot.x} y2={pivot.y - 30} stroke="var(--brand-accent)" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
+          <text x={150} y={26} textAnchor="middle" fontSize="11" fill="currentColor" {...LABEL}>
             {labels[phase]}
           </text>
-          <text x={150} y={210} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
+          <text x={150} y={228} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.7" {...LABEL}>
             {isAr ? `${phase + 1} من 3` : `${phase + 1} of 3`}
           </text>
         </svg>
         <Slider isAr={isAr} label={isAr ? 'مرحلة الارتكاز' : 'Stance phase'} min={0} max={2} value={phase} onChange={setPhase} />
+        <p className="mx-auto mt-3 max-w-sm text-center text-xs text-ink-soft">{notes[phase]}</p>
       </div>
       <figcaption className="mt-3 text-center text-xs text-ink-soft">
         {isAr
