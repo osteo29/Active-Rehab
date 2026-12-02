@@ -341,6 +341,58 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
     referenceIds: ['sheehan-2007-patellar-tendon-moment-arm'],
   },
   {
+    slug: 'muscle-action-and-force',
+    track: 'foundations',
+    title: {en: 'Muscle action: length, velocity and force', ar: 'عمل العضلة: الطول والسرعة والقوة'},
+    summary: {
+      en: 'The same muscle produces different force depending on how long it is and how fast it is changing length. That single fact explains most of what makes a strength program progress.',
+      ar: 'تنتج العضلة نفسها قوة مختلفة حسب طولها وحسب سرعة تغيّر طولها. وهذه الحقيقة وحدها تفسر معظم ما يجعل برنامج القوة يتقدم.',
+    },
+    sections: [
+      {
+        heading: {en: 'Three kinds of action', ar: 'ثلاثة أنواع من العمل'},
+        body: [
+          {
+            en: 'An isometric action produces force without changing length: pushing a wall that does not move. A concentric action produces force while shortening: standing up out of a chair. An eccentric action produces force while lengthening: sitting down under control. The joint movement is the same in the last two; what differs is which way the muscle length is changing while it pulls.',
+            ar: 'العمل الثابت ينتج قوة دون تغيّر في الطول: كالدفع في حائط لا يتحرك. والعمل التقريبي ينتج قوة مع تقصّر العضلة: كالنهوض من الكرسي. والعمل الإطالي ينتج قوة مع استطالة العضلة: كالجلوس بتحكم. حركة المفصل واحدة في الأخيرين، والفرق في اتجاه تغيّر طول العضلة وهي تشد.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Length changes the force', ar: 'الطول يغيّر القوة'},
+        body: [
+          {
+            en: 'Force depends on overlap between the filaments inside the muscle. At a very short or a very long length, fewer cross-bridges can form and the force the muscle can produce drops. In the middle of the range it can produce the most. This is one reason a joint is hardest to control at its end ranges, and why exercises are often chosen to work in the middle of the range before the ends.',
+            ar: 'تعتمد القوة على مقدار التداخل بين الخيوط داخل العضلة. في الطول القصير جدًا أو الطويل جدًا يتكوّن عدد أقل من الجسور العرضية فتنخفض القوة الممكنة. وفي منتصف المدى تنتج العضلة أقصى قوة. ولهذا يكون التحكم في المفصل أصعب عند نهايات المدى، ولهذا تُختار التمارين غالبًا للعمل في منتصف المدى قبل الطرفين.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Velocity changes the force too', ar: 'السرعة تغيّر القوة أيضًا'},
+        body: [
+          {
+            en: 'A muscle shortens slower as the load gets heavier, and the faster it shortens the less force it can produce. Eccentric actions reverse the picture: a lengthening muscle can hold more than it can lift at the same speed. That is why a person can lower a weight they cannot lift, and why lowering slowly is a way to load tissue without needing to lift the same load.',
+            ar: 'تقصّر العضلة أبطأ كلما زاد الحمل، وكلما زادت سرعة تقصّرها قلّت القوة التي تنتجها. أما العمل الإطالي فيعكس الصورة: العضلة المستطيلة تتحمل أكثر مما تستطيع رفعه بالسرعة نفسها. لهذا يستطيع الشخص إنزال وزن لا يستطيع رفعه، ولهذا يكون الإنزال البطيء طريقة لتحميل الأنسجة دون الحاجة لرفع الحمل نفسه.',
+          },
+          {
+            en: 'Worked example. A 10 kg load needs about 98 N to hold still, since force equals mass times gravitational acceleration, 10 times 9.8. Lift it quickly and the muscle must produce more than 98 N to accelerate it; lower it slowly and the muscle produces slightly less than 98 N while lengthening. The load never changed. The demand did.',
+            ar: 'مثال محسوب. حمل 10 كجم يحتاج نحو 98 نيوتن ليبقى ساكنًا، لأن القوة = الكتلة × تسارع الجاذبية، أي 10 × 9.8. ورفعه بسرعة يتطلب من العضلة أكثر من 98 نيوتن لتعطيه تسارعًا، وإنزاله ببطء يجعل العضلة تنتج أقل قليلًا من 98 نيوتن وهي تستطيل. الحمل لم يتغيّر، والذي تغيّر هو المطلوب من العضلة.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What this means for a program', ar: 'ماذا يعني هذا للبرنامج'},
+        body: [
+          {
+            en: 'Because force depends on length and velocity, changing the range, the tempo or the load changes the stimulus even when the exercise name stays the same. A slow eccentric phase in the middle of the range is not the same exercise as a fast lift through the whole range, and progress can come from any of those changes rather than from adding weight alone.',
+            ar: 'لأن القوة تعتمد على الطول والسرعة، فإن تغيير المدى أو الإيقاع أو الحمل يغيّر المثير حتى لو بقي اسم التمرين واحدًا. فالطور الإطالي البطيء في منتصف المدى ليس التمرين نفسه الذي يُرفع بسرعة عبر المدى كله، والتقدم قد يأتي من أي من هذه التغييرات لا من زيادة الوزن وحدها.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['knee', 'shoulder'],
+  },
+  {
     slug: 'interactive-joint-and-lever-model',
     track: 'foundations',
     title: {en: 'Try it: joint angle, moment arm and torque', ar: 'جرّبها: زاوية المفصل وذراع القوة والعزم'},
