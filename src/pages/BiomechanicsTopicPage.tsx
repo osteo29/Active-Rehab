@@ -120,9 +120,12 @@ export default function BiomechanicsTopicPage() {
                   /* the user closed the share sheet */
                 }
               }}
-              className="rounded-xl border border-line bg-white/70 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:text-ink"
+              className="no-print rounded-xl border border-line bg-white/70 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:text-ink"
             >
               {isAr ? 'شارك الدرس' : 'Share lesson'}
+            </button>
+            <button type="button" onClick={() => window.print()} className="no-print rounded-xl border border-line bg-white/70 px-3.5 py-2 text-xs font-bold text-ink-soft transition hover:text-ink">
+              {isAr ? 'اطبع أو احفظ PDF' : 'Print or save as PDF'}
             </button>
           </div>
 

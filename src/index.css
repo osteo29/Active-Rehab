@@ -842,3 +842,24 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   display: inline-block;
   white-space: nowrap;
 }
+
+@media print {
+  header.sticky,
+  footer.mt-auto,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  section,
+  figure,
+  svg {
+    break-inside: avoid;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75em;
+  }
+}
