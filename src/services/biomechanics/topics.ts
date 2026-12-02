@@ -1,7 +1,7 @@
 export type BiomechanicsSection = {
   heading: {en: string; ar: string};
   body: {en: string; ar: string}[];
-  diagram?: 'planes' | 'lever' | 'rollGlide' | 'shoulderAbduction' | 'kneeExtensor';
+  diagram?: 'planes' | 'lever' | 'rollGlide' | 'shoulderAbduction' | 'kneeExtensor' | 'elbowCarry';
   interactive?: 'joint' | 'leverLab';
 };
 
@@ -437,6 +437,64 @@ export const biomechanicsTopics: BiomechanicsTopic[] = [
       'hik-ackland-2018-shoulder-moment-arms',
       'ackland-2008-shoulder-moment-arms',
     ],
+  },
+  {
+    slug: 'elbow-carrying-angle-and-forearm-rotation',
+    track: 'regional',
+    title: {en: 'Elbow: carrying angle and forearm rotation', ar: 'الكوع: الزاوية الحاملة ودوران الساعد'},
+    summary: {
+      en: 'Why the arm is not a straight line from shoulder to hand, what the tilt does to the load, and why turning the palm over is not a simple spin.',
+      ar: 'لماذا لا يكون الذراع خطًا مستقيمًا من الكتف إلى اليد، وما تفعله هذه الزاوية بالحمل، ولماذا ليس تدوير الكف دورانًا بسيطًا.',
+    },
+    sections: [
+      {
+        heading: {en: 'A hinge with a tilt', ar: 'مفصل مفصلي بميل'},
+        body: [
+          {
+            en: 'The elbow is described as a hinge, and it does flex and extend like one, but the two bones it joins are not in line. The trochlea, the spool the ulna wraps around, has a medial ridge that stands out more than the lateral one, so the ulna sits a few degrees off the humeral axis. Add that to the shape of the distal humerus and you get the carrying angle: with the arm hanging and the palm forward, the forearm leaves the upper arm at an angle instead of continuing straight down.',
+            ar: 'يوصف الكوع بأنه مفصل مفصلي، وهو فعلًا يثني ويتمدد كذلك، لكن العظمين اللذين يربطهما ليسا على استقامة واحدة. فبكرة العضد، وهي المجرى الذي يلتف حوله الزند، حافتها الإنسية أبرز من الوحشية، لذا يستقر الزند على بعد درجات من محور العضد. أضف إلى ذلك شكل الطرف السفلي للعضد فتحصل على الزاوية الحاملة: عندما تكون الذراع منسدلة والكف إلى الأمام، يخرج الساعد من العضد بزاوية بدلًا من أن يكمل نزولًا باستقامة.',
+          },
+          {
+            en: 'The review cited below puts the carrying angle at roughly 10 to 15 degrees in men and 15 to 20 degrees in women, and explains part of it through the tilt of the trochlea: 6 to 8 degrees of valgus at the ulnohumeral joint. It also points out that the flexion-extension axis is internally rotated by about 14 degrees because the capitellum is flexed forward, which is why the angle you measure in extension is not quite the angle you measure in flexion.',
+            ar: 'تذكر المراجعة المذكورة أدناه أن الزاوية الحاملة تتراوح نحو 10 إلى 15 درجة في الرجال و15 إلى 20 درجة في النساء، وتفسر جزءًا منها بميل البكرة: من 6 إلى 8 درجات أروحية عند المفصل الزندي العضدي. وتشير أيضًا إلى أن محور الثني والتمديد يدور داخليًا بنحو 14 درجة لأن الرؤيس مائل للأمام، ولهذا تختلف الزاوية التي تقيسها في التمديد عن الزاوية التي تقيسها في الثني.',
+          },
+        ],
+        diagram: 'elbowCarry',
+      },
+      {
+        heading: {en: 'What the tilt does to the load', ar: 'ما تفعله هذه الزاوية بالحمل'},
+        body: [
+          {
+            en: 'The angle means the forearm is a lever set at an angle to the upper arm, and a load through the hand therefore produces a sideways moment at the elbow, not only a bending one. That is the mechanical reason a valgus load puts tension on the medial side of the joint and compression on the lateral side, and it is why the medial structures of a throwing elbow and the lateral structures of a working elbow fail for different reasons.',
+            ar: 'تعني هذه الزاوية أن الساعد رافعة تقف بزاوية على العضد، ولذلك ينتج الحمل المار عبر اليد عزمًا جانبيًا عند الكوع، لا عزمًا للثني فقط. هذا هو السبب الميكانيكي لأن يضع الحمل الأروحي شدًا على الجانب الإنسي وضغطًا على الجانب الوحشي، ولهذا تفشل البنى الإنسية في كوع الرامي والبنى الوحشية في كوع العامل لأسباب مختلفة.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'Turning the palm over is two joints, not one', ar: 'تدوير الكف مفصلان لا مفصل واحد'},
+        body: [
+          {
+            en: 'Pronation and supination look like the radius spinning in place. It is not. The radius rotates around the ulna at both ends at once: at the wrist through the distal radioulnar joint, and at the elbow through the proximal one, where the radial head turns inside the ring of the annular ligament.',
+            ar: 'يبدو الكب والبسط كأن الكعبرة تدور في مكانها. الأمر ليس كذلك. تدور الكعبرة حول الزند عند الطرفين في الوقت نفسه: عند الرسغ عبر المفصل الكعبري الزندي البعيد، وعند الكوع عبر المفصل القريب، حيث يدور رأس الكعبرة داخل حلقة الرباط الحلقي.',
+          },
+          {
+            en: 'The radial head is not a cylinder. The review describes it as elliptical, with the part that meets the capitellum offset from its centre, so the head shifts forward in pronation and backward in supination. Each shift tightens a different part of the annular ligament. Rotation is therefore a translation as well as a turn, which matters when the forearm is stiff after an injury: getting the turn back means getting the glide back too.',
+            ar: 'رأس الكعبرة ليس أسطوانة. تصفه المراجعة بأنه بيضاوي، والجزء الذي يلاقي الرؤيس غير متمركز، لذا ينتقل الرأس للأمام في الكب وإلى الخلف في البسط. وكل انتقال يشد جزءًا مختلفًا من الرباط الحلقي. لذلك فالتدوير انتقال مكاني إلى جانب الدوران، وهذا مهم عندما يكون الساعد متيبسًا بعد إصابة: عودة الدوران تعني عودة الانزلاق أيضًا.',
+          },
+        ],
+      },
+      {
+        heading: {en: 'What this does not tell you', ar: 'ما لا تخبرك به هذه الأرقام'},
+        body: [
+          {
+            en: 'A carrying angle is an average, measured in a described position, and it differs with sex, build and how the measurement was taken. The ranges here are for understanding the shape of the joint, not a target to chase in a patient, and nothing on this page says how much range or strength a particular elbow should reach.',
+            ar: 'الزاوية الحاملة قيمة متوسطة، تُقاس في وضع محدد، وتختلف بالجنس والبنية وطريقة القياس. والنطاقات المذكورة هنا لفهم شكل المفصل، وليست هدفًا يُطارَد في مريض، ولا تقول هذه الصفحة مقدار المدى أو القوة الذي يجب أن يصل إليه كوع بعينه.',
+          },
+        ],
+      },
+    ],
+    relatedRegions: ['elbow'],
+    referenceIds: ['chin-2021-elbow-anatomy-biomechanics'],
   },
 ];
 

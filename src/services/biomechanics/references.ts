@@ -64,6 +64,19 @@ export const biomechanicsReferences: BiomechanicsReference[] = [
     },
     verifiedOn: '2026-12-02',
   },
+  {
+    id: 'chin-2021-elbow-anatomy-biomechanics',
+    short: 'Chin 2021',
+    citation:
+      'Chin K, Hussain S, Mazis G, Arya A. Clinical anatomy and biomechanics of the elbow. Review article, 2021. PMC8258984.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/',
+    kind: 'systematic-review',
+    claim: {
+      en: 'The medial ridge of the trochlea is more prominent than the lateral ridge, which the review gives as 6 to 8 degrees of valgus tilt at the ulnohumeral articulation. Because the capitellum is flexed forward about 40 degrees, the flexion-extension axis is internally rotated about 14 degrees, which is why the carrying angle differs between flexion and extension. The review gives the carrying angle as about 10 to 15 degrees in men and 15 to 20 degrees in women. It also describes the radial head as elliptical, with the fovea offset, so the head translates anteriorly in pronation and posteriorly in supination rather than spinning in one place. These are review figures summarising published measurements, not values from one sample, and not targets for a patient.',
+      ar: 'الحافة الإنسية لبكرة العضد أبرز من الحافة الوحشية، ويذكر المقال أن ذلك ينتج عنه ميل أروحي من 6 إلى 8 درجات عند المفصل الزندي العضدي. ولأن الرؤيس مائل للأمام بنحو 40 درجة، فإن محور الثني والتمديد يدور داخليًا بنحو 14 درجة، ولهذا تختلف الزاوية الحاملة بين الثني والتمديد. ويذكر المقال أن الزاوية الحاملة تتراوح نحو 10 إلى 15 درجة في الرجال و15 إلى 20 درجة في النساء. ويصف رأس الكعبرة بأنه بيضاوي الشكل وبؤرته غير مركزية، لذا ينتقل الرأس للأمام في الكب وإلى الخلف في البسط بدلًا من الدوران في مكان واحد. هذه أرقام مراجعة تلخص قياسات منشورة، وليست قيمًا من عينة واحدة، ولا أهدافًا لعلاج مريض.',
+    },
+    verifiedOn: '2026-12-02',
+  },
 ];
 
 export const getBiomechanicsReference = (id: string) =>

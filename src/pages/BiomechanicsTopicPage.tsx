@@ -4,6 +4,7 @@ import Seo from '../components/seo/Seo';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 import {
+  ElbowCarryDiagram,
   KneeExtensorDiagram,
   LeverDiagram,
   PlanesDiagram,
@@ -24,6 +25,7 @@ const DIAGRAMS = {
   rollGlide: RollGlideDiagram,
   shoulderAbduction: ShoulderAbductionDiagram,
   kneeExtensor: KneeExtensorDiagram,
+  elbowCarry: ElbowCarryDiagram,
 };
 
 export default function BiomechanicsTopicPage() {

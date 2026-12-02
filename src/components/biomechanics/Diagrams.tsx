@@ -296,3 +296,140 @@ export function KneeExtensorDiagram({isAr}: DiagramProps) {
     </figure>
   );
 }
+
+export function ElbowCarryDiagram({isAr}: DiagramProps) {
+  const [view, setView] = useState<'carry' | 'rotate'>('carry');
+  const [carryAngle, setCarryAngle] = useState(15);
+  const [rotation, setRotation] = useState(0);
+
+  const shoulder = {x: 160, y: 34};
+  const elbow = {x: 160, y: 150};
+  const forearmLength = 108;
+  const hand = {
+    x: elbow.x + forearmLength * Math.sin(carryAngle * DEG),
+    y: elbow.y + forearmLength * Math.cos(carryAngle * DEG),
+  };
+  const arcRadius = 46;
+  const arcEnd = {
+    x: elbow.x + arcRadius * Math.sin(carryAngle * DEG),
+    y: elbow.y + arcRadius * Math.cos(carryAngle * DEG),
+  };
+
+  const ulnaCentre = {x: 160, y: 100};
+  const orbit = 34;
+  const radialHead = {
+    x: ulnaCentre.x + orbit * Math.cos(rotation * DEG),
+    y: ulnaCentre.y + orbit * Math.sin(rotation * DEG) * 0.6 + Math.sin(rotation * DEG) * 5,
+  };
+
+  return (
+    <figure className="my-8">
+      <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
+        <div className="mb-4 flex flex-wrap justify-center gap-2">
+          {([
+            {id: 'carry' as const, en: 'Carrying angle', ar: 'الزاوية الحاملة'},
+            {id: 'rotate' as const, en: 'Forearm rotation', ar: 'دوران الساعد'},
+          ]).map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => setView(option.id)}
+              className={`rounded-full border px-4 py-2 text-xs font-bold transition ${view === option.id ? 'border-ink bg-ink text-paper' : 'border-line text-ink-soft hover:border-ink/30'}`}
+            >
+              {isAr ? option.ar : option.en}
+            </button>
+          ))}
+        </div>
+
+        {view === 'carry' ? (
+          <>
+            <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'الزاوية الحاملة للكوع' : 'The carrying angle of the elbow'} className="mx-auto w-full max-w-md">
+              <line x1={shoulder.x} y1={shoulder.y} x2={elbow.x} y2={elbow.y} stroke="currentColor" strokeWidth="12" strokeLinecap="round" opacity="0.65" />
+              <line x1={elbow.x} y1={elbow.y} x2={hand.x} y2={hand.y} stroke="currentColor" strokeWidth="10" strokeLinecap="round" opacity="0.45" />
+              <line x1={elbow.x} y1={elbow.y} x2={elbow.x} y2={elbow.y + arcRadius} stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.5" />
+              <path
+                d={`M ${elbow.x} ${elbow.y + arcRadius} A ${arcRadius} ${arcRadius} 0 0 1 ${arcEnd.x} ${arcEnd.y}`}
+                fill="none"
+                stroke="var(--brand-accent-fill)"
+                strokeWidth="2.5"
+              />
+              <circle cx={shoulder.x} cy={shoulder.y} r="5" fill="currentColor" opacity="0.6" />
+              <circle cx={elbow.x} cy={elbow.y} r="6" fill="currentColor" />
+              <circle cx={hand.x} cy={hand.y} r="7" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.7" />
+              <text x={shoulder.x + 12} y={shoulder.y + 4} fontSize="10" fill="currentColor" opacity="0.75">
+                {isAr ? 'الكتف' : 'shoulder'}
+              </text>
+              <text x={elbow.x + 12} y={elbow.y + 4} fontSize="10" fill="currentColor" opacity="0.75">
+                {isAr ? 'الكوع' : 'elbow'}
+              </text>
+              <text x={arcEnd.x + 8} y={arcEnd.y + 4} fontSize="11" fill="currentColor" opacity="0.85">
+                {isAr ? `${carryAngle}°` : `${carryAngle}\u00b0`}
+              </text>
+              <text x={160} y={288} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
+                {isAr ? 'محور العضد مقابل محور الزند' : 'humeral axis against ulnar axis'}
+              </text>
+            </svg>
+            <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
+              {isAr ? 'الزاوية الحاملة' : 'Carrying angle'}
+              <input
+                type="range"
+                min={0}
+                max={25}
+                value={carryAngle}
+                onChange={(event) => setCarryAngle(Number(event.target.value))}
+                className="mt-2 w-full accent-current"
+                aria-label={isAr ? 'الزاوية الحاملة' : 'Carrying angle'}
+              />
+            </label>
+          </>
+        ) : (
+          <>
+            <svg viewBox="0 0 320 196" role="img" aria-label={isAr ? 'رأس الكعبرة يدور حول الزند' : 'The radial head turning around the ulna'} className="mx-auto w-full max-w-md">
+              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r={orbit} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
+              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r="20" fill="currentColor" opacity="0.15" />
+              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r="20" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.6" />
+              <line x1={ulnaCentre.x} y1={ulnaCentre.y} x2={radialHead.x} y2={radialHead.y} stroke="currentColor" strokeWidth="2" opacity="0.35" />
+              <ellipse cx={radialHead.x} cy={radialHead.y} rx="13" ry="11" fill="var(--brand-accent-fill)" opacity="0.85" />
+              <text x={ulnaCentre.x} y={ulnaCentre.y + 4} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
+                {isAr ? 'الزند' : 'ulna'}
+              </text>
+              <text x={radialHead.x} y={radialHead.y - 26} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.85">
+                {isAr ? 'رأس الكعبرة' : 'radial head'}
+              </text>
+              <text x={160} y={180} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
+                {rotation === 0
+                  ? isAr
+                    ? 'وضع محايد'
+                    : 'neutral'
+                  : rotation > 0
+                    ? isAr
+                      ? 'بسط: الرأس ينتقل للخلف'
+                      : 'supination: head shifts back'
+                    : isAr
+                      ? 'كب: الرأس ينتقل للأمام'
+                      : 'pronation: head shifts forward'}
+              </text>
+            </svg>
+            <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
+              {isAr ? 'الكب والبسط' : 'Pronation and supination'}
+              <input
+                type="range"
+                min={-90}
+                max={90}
+                value={rotation}
+                onChange={(event) => setRotation(Number(event.target.value))}
+                className="mt-2 w-full accent-current"
+                aria-label={isAr ? 'الكب والبسط' : 'Pronation and supination'}
+              />
+            </label>
+          </>
+        )}
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-soft">
+        {isAr
+          ? 'الرسم يوضح الهندسة فقط. الزاوية الحاملة ومقدار ميل البكرة مذكوران في المصادر بأرقامهما، والنطاقات هناك متوسطات من مراجعة وليست أهدافًا لعلاج.'
+          : 'The drawing shows the geometry only. The carrying angle and the trochlear tilt are quoted with their numbers in the sources, and those ranges are review averages, not treatment targets.'}
+      </figcaption>
+    </figure>
+  );
+}
