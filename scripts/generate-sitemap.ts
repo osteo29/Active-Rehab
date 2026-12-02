@@ -68,6 +68,7 @@ const staticRoutes: RouteEntry[] = [
   {path: '/injuries', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
   {path: '/insights', changefreq: 'weekly', priority: '0.8', lastmod: GENERATED_LASTMOD},
   {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', lastmod: GENERATED_LASTMOD},
+  {path: '/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
   ...biomechanicsTopics.map((topic) => ({
     path: `/biomechanics/${topic.slug}`,
     changefreq: 'monthly' as const,

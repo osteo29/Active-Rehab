@@ -14,6 +14,7 @@ import {INJURY_CANONICAL_PARENT_MAP, normalizeExerciseUrlSlug} from './src/servi
 import {buildAbsoluteUrl, getSiteUrl} from './src/services/site';
 import {TRAINING_SYSTEMS} from './src/components/common/exercise-finder/data/training-systems';
 import {biomechanicsTopics} from './src/services/biomechanics/topics';
+import {biomechanicsReferences} from './src/services/biomechanics/references';
 import musclesLibraryData from './json/muscles_library.json';
 import muscleExercisesIndex from './json/muscle_exercises_index.json';
 import videoPublishDates from './json/video-publish-dates.json';
@@ -1521,6 +1522,38 @@ function biomechanicsTopicRoute(lang: Lang, topic: (typeof biomechanicsTopics)[n
   };
 }
 
+
+function sourcesRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/sources`,
+    lang,
+    title: isAr ? 'المصادر والمراجع' : 'Sources and references',
+    description: isAr
+      ? 'كل مصدر يُستخدم في الميكانيكا الحيوية، مع الرقم الذي يدعمه وحدود ما يقيسه وتاريخ التحقق من الرابط.'
+      : 'Every source used in the biomechanics section, the number it supports, the limit of what it measures, and the date its link was checked.',
+    body: layout(
+      lang,
+      isAr ? 'المصادر' : 'Sources',
+      isAr ? 'المصادر والمراجع' : 'Sources and references',
+      isAr
+        ? 'لا يُذكر هنا مصدر لم يُفتح ويُقرأ. كل مدخل يوضح الرقم أو الفكرة التي يدعمها المصدر وحدود ما يقيسه.'
+        : 'Nothing is listed here unless it was opened and read. Each entry states the number or idea the source supports and the limit of what it measures.',
+      [
+        section(
+          isAr ? 'الدراسات' : 'Studies',
+          `<ul class="link-list">${biomechanicsReferences
+            .map(
+              (reference) =>
+                `<li><a href="${escapeHtml(reference.url)}">${text(reference.citation)}</a><br/>${text(reference.claim[lang])}<br/><em>${text(reference.verifiedOn)}</em></li>`,
+            )
+            .join('')}</ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
 const staticRoutes: RouteDefinition[] = [
   ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
     homeRoute(lang),
@@ -1535,6 +1568,7 @@ const staticRoutes: RouteDefinition[] = [
     ...dietRegimensCatalog.map((diet) => dietDetailRoute(lang, diet)),
     ...(['about', 'contact', 'privacy', 'terms', 'cookies', 'disclaimer', 'attribution'] as const).map((page) => infoPageRoute(lang, page)),
     biomechanicsIndexRoute(lang),
+    sourcesRoute(lang),
     ...biomechanicsTopics.map((topic) => biomechanicsTopicRoute(lang, topic)),
     exercisesRoute(lang),
     ...EXERCISE_FINDER_STATIC_SLUGS.map((slug) => exercisesRoute(lang, slug)),

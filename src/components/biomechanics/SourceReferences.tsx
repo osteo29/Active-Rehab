@@ -1,4 +1,5 @@
 import {ExternalLink} from 'lucide-react';
+import {Link} from 'react-router-dom';
 import {
   biomechanicsConceptReference,
   resolveBiomechanicsReferences,
@@ -60,6 +61,12 @@ export default function SourceReferences({isAr, ids}: Props) {
       <p className="mt-4 text-xs leading-6 text-ink-soft">
         {biomechanicsConceptReference.short}: {biomechanicsConceptReference.note[isAr ? 'ar' : 'en']}
       </p>
+      <Link
+        to={`/${isAr ? 'ar' : 'en'}/sources`}
+        className="mt-3 inline-flex text-xs font-bold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+      >
+        {isAr ? 'كل المصادر وتاريخ التحقق' : 'All sources and when each was checked'}
+      </Link>
     </section>
   );
 }
