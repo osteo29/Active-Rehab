@@ -11,6 +11,7 @@ import type {Article} from '../services/articles';
 import {buildAbsoluteUrl} from '../services/site';
 import {navigationPaths} from '../utils/langUrlHelper';
 import type {Language} from '../services/translations';
+import ReadingProgress from '../components/common/ReadingProgress';
 
 type ArticleBlock =
   | {type: 'paragraph'; text: string}
@@ -392,6 +393,7 @@ export default function ArticlePage() {
 
   return (
     <>
+      <ReadingProgress label={lang === 'en' ? 'Article reading progress' : 'نسبة قراءة المقال'} />
       <ManagedSeo
         pageKey="article_detail"
         lang={lang}
