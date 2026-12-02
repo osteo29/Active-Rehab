@@ -1,7 +1,7 @@
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 import Seo from '../components/seo/Seo';
-import {electroModalities, electroSources, electroPending} from '../services/electrotherapy';
+import {electroModalities, electroSources, electroPending, electroByCondition} from '../services/electrotherapy';
 import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
 
 export default function ElectrotherapyPage() {
@@ -60,6 +60,22 @@ export default function ElectrotherapyPage() {
             </section>
           ))}
         </div>
+        <section className="mt-12" id="by-condition">
+          <h2 className="text-2xl font-black text-ink">{isAr ? 'ما تقوله إرشادات الحالات' : 'What condition guidelines say'}</h2>
+          <p className="mt-2 text-sm leading-7 text-ink-soft">
+            {isAr ? 'الإرشادات الخاصة بكل حالة تتقدم على الأرقام العامة أعلاه. بعض الحالات لا يُوصى فيها بهذه الوسائل أصلاً.' : 'A condition-specific guideline outranks the general numbers above. For some conditions these agents are not recommended at all.'}
+          </p>
+          <div className="mt-4 space-y-5">
+            {electroByCondition.map((c) => (
+              <div key={c.condition.en}>
+                <h3 className="text-sm font-black text-ink">{c.condition[k]} <span className="text-xs font-normal text-ink-soft">[{srcById.get(c.sourceId)?.n}]</span></h3>
+                <ul className="mt-1 list-disc space-y-1 ps-5 text-sm leading-7 text-ink-soft">
+                  {c.lines.map((l) => <li key={l.en}>{l[k]}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
         <section className="mt-12">
           <h2 className="text-lg font-black text-ink">{isAr ? 'لم تُضف بعد' : 'Not covered yet'}</h2>
           <p className="mt-2 text-sm leading-7 text-ink-soft">

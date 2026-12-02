@@ -68,6 +68,27 @@ export const electroSources: ElectroSource[] = [
       ar: 'يذكر مدى شدة الموجات فوق الصوتية غير المركّزة في العلاج الطبيعي، وأن فائدة التسخين لهذه الإصابات محل جدل.',
     },
   },
+  {
+    id: 'cpg-pfp-2019',
+    label: 'Patellofemoral Pain: Clinical Practice Guidelines, JOSPT 2019',
+    url: 'https://www.jospt.org/doi/10.2519/jospt.2019.0302',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Recommends against biophysical agents, including electrical stimulation, for patellofemoral pain.', ar: 'توصي بعدم استخدام الوسائل الفيزيائية، ومنها التحفيز الكهربائي، في ألم الرضفة والفخذ.'},
+  },
+  {
+    id: 'cpg-ankle-2021',
+    label: 'Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021, JOSPT 2021',
+    url: 'https://www.jospt.org/doi/full/10.2519/jospt.2021.0302',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Statements on shortwave diathermy, laser and ultrasound for acute lateral ankle sprain.', ar: 'توصيات عن الموجات القصيرة والليزر والموجات فوق الصوتية في التواء الكاحل الجانبي الحاد.'},
+  },
+  {
+    id: 'cpg-heel-2023',
+    label: 'Heel Pain - Plantar Fasciitis: Revision 2023, JOSPT 2023',
+    url: 'https://www.jospt.org/doi/10.2519/jospt.2023.0303',
+    verifiedOn: '2026-12-02',
+    claim: {en: 'Statements on laser, ultrasound, iontophoresis, interferential current and phonophoresis for plantar heel pain.', ar: 'توصيات عن الليزر والموجات فوق الصوتية والأيونتوفوريسيس والتيار التداخلي والفونوفوريسيس في ألم الكعب الأخمصي.'},
+  },
 ];
 
 export const electroModalities: ElectroModality[] = [
@@ -196,3 +217,30 @@ export const electroModalities: ElectroModality[] = [
 
 /** Modalities not yet covered because no source with their parameters has been read. */
 export const electroPending = ['Shortwave diathermy', 'High-voltage pulsed current', 'Iontophoresis', 'Low-level laser'];
+
+/** What condition-specific guidelines say about these agents. Each line is a statement in a guideline that was read. */
+export const electroByCondition: {condition: Bi; lines: Bi[]; sourceId: string}[] = [
+  {
+    condition: {en: 'Patellofemoral pain', ar: 'ألم الرضفة والفخذ'},
+    sourceId: 'cpg-pfp-2019',
+    lines: [{en: 'Not recommended: ultrasound, cryotherapy, phonophoresis, iontophoresis, electrical stimulation and therapeutic laser.', ar: 'لا يُوصى بها: الموجات فوق الصوتية، والتبريد، والفونوفوريسيس، والأيونتوفوريسيس، والتحفيز الكهربائي، والليزر العلاجي.'}],
+  },
+  {
+    condition: {en: 'Acute lateral ankle sprain', ar: 'التواء الكاحل الجانبي الحاد'},
+    sourceId: 'cpg-ankle-2021',
+    lines: [
+      {en: 'Pulsating shortwave diathermy can be used to reduce swelling and gait deviations.', ar: 'يمكن استخدام الموجات القصيرة النابضة لتقليل التورم واضطرابات المشي.'},
+      {en: 'Low-level laser therapy may be used to reduce pain in the first phase.', ar: 'يمكن استخدام الليزر منخفض الشدة لتخفيف الألم في المرحلة الأولى.'},
+      {en: 'Ultrasound should not be used.', ar: 'لا ينبغي استخدام الموجات فوق الصوتية.'},
+    ],
+  },
+  {
+    condition: {en: 'Plantar fasciitis (heel pain)', ar: 'التهاب اللفافة الأخمصية (ألم الكعب)'},
+    sourceId: 'cpg-heel-2023',
+    lines: [
+      {en: 'Low-level laser therapy should be used as part of rehabilitation to reduce pain in the short term.', ar: 'ينبغي استخدام الليزر منخفض الشدة ضمن التأهيل لتخفيف الألم على المدى القصير.'},
+      {en: 'Manual therapy, stretching and orthoses may be used instead of electrotherapy. Iontophoresis or premodulated interferential current can be a second line of treatment.', ar: 'يمكن استخدام العلاج اليدوي والإطالة والنعل الطبي بدلاً من العلاج الكهربائي. ويمكن أن يكون الأيونتوفوريسيس أو التيار التداخلي المعدَّل مسبقاً خط علاج ثانياً.'},
+      {en: 'Ultrasound should not be used to add to the benefit of stretching.', ar: 'لا ينبغي استخدام الموجات فوق الصوتية لإضافة فائدة إلى الإطالة.'},
+    ],
+  },
+];

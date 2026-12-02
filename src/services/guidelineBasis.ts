@@ -47,4 +47,82 @@ export const guidelineBasisByInjury: Record<string, GuidelineBasis> = {
       }},
     ],
   },
+  plantar_fasciitis: {
+    source: {
+      label: 'Heel Pain - Plantar Fasciitis: Revision 2023, Clinical Practice Guidelines, JOSPT 2023',
+      url: 'https://www.jospt.org/doi/10.2519/jospt.2023.0303',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'Plantar fascia-specific stretching and calf (gastrocnemius and soleus) stretching, for short- and long-term pain and function.',
+        ar: 'تمارين إطالة موجهة للفافة الأخمصية، وإطالة عضلات السمانة (التوأمية والنعلية)، لتخفيف الألم وتحسين الوظيفة على المدى القصير والطويل.',
+      }},
+      {kind: 'do', text: {
+        en: 'Therapeutic exercise that includes resistance training for the foot and ankle muscles.',
+        ar: 'تمارين علاجية تشمل تدريب المقاومة لعضلات القدم والكاحل.',
+      }},
+      {kind: 'do', text: {
+        en: 'Manual therapy for the joints and soft tissues of the lower limb, to address joint and flexibility restrictions.',
+        ar: 'علاج يدوي لمفاصل الطرف السفلي وأنسجته الرخوة، لمعالجة قيود المفاصل والمرونة.',
+      }},
+      {kind: 'do', text: {
+        en: 'Foot taping, rigid or elastic, alongside other treatment, for short-term improvement in pain and function.',
+        ar: 'لصق القدم، بشريط صلب أو مرن، مع بقية العلاج، لتحسين الألم والوظيفة على المدى القصير.',
+      }},
+      {kind: 'do', text: {
+        en: 'A 1 to 3 month program of night splints for people who consistently have pain with the first step in the morning.',
+        ar: 'برنامج جبيرة ليلية من شهر إلى 3 أشهر لمن يعانون باستمرار من الألم عند أول خطوة في الصباح.',
+      }},
+      {kind: 'do', text: {
+        en: 'Low-level laser therapy as part of a rehabilitation program, to reduce pain in the short term.',
+        ar: 'العلاج بالليزر منخفض الشدة ضمن برنامج التأهيل، لتخفيف الألم على المدى القصير.',
+      }},
+      {kind: 'do', text: {
+        en: 'Dry needling of trigger points in the calf and foot muscles, for short- and long-term pain reduction and better function (where it is within the clinician\'s scope of practice).',
+        ar: 'الإبر الجافة لنقاط الزناد في عضلات السمانة والقدم، لتخفيف الألم وتحسين الوظيفة على المدى القصير والطويل (حيث تدخل ضمن نطاق ممارسة المعالج).',
+      }},
+      {kind: 'may', text: {
+        en: 'Foot orthoses, prefabricated or custom, when combined with other treatments.',
+        ar: 'نعل طبي، جاهز أو مفصّل، عند دمجه مع علاجات أخرى.',
+      }},
+      {kind: 'may', text: {
+        en: 'Manual therapy, stretching and orthoses can be used instead of electrotherapy. Iontophoresis or premodulated interferential current can be a second line of treatment. Phonophoresis with ketoprofen gel may reduce pain.',
+        ar: 'يمكن استخدام العلاج اليدوي والإطالة والنعل الطبي بدلاً من العلاج الكهربائي. ويمكن أن يكون الأيونتوفوريسيس أو التيار التداخلي المعدَّل مسبقاً خط علاج ثانياً. وقد يخفف الفونوفوريسيس بجل الكيتوبروفين الألم.',
+      }},
+      {kind: 'avoid', text: {
+        en: 'Not recommended: orthoses as the only treatment for short-term pain relief, and ultrasound added to stretching.',
+        ar: 'لا يُوصى بـ: النعل الطبي كعلاج وحيد لتخفيف الألم على المدى القصير، ولا الموجات فوق الصوتية كإضافة للإطالة.',
+      }},
+    ],
+  },
+  ankle_instability: {
+    source: {
+      label: 'Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021, Clinical Practice Guidelines, JOSPT 2021 (chronic ankle instability recommendations)',
+      url: 'https://www.jospt.org/doi/full/10.2519/jospt.2021.0302',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'Proprioceptive and neuromuscular therapeutic exercise to improve dynamic postural stability and the patient\'s sense of stability during function.',
+        ar: 'تمارين علاجية للحس العميق والتحكم العصبي العضلي لتحسين الثبات الديناميكي للوضعية وإحساس المريض بالثبات أثناء الأداء.',
+      }},
+      {kind: 'do', text: {
+        en: 'Manual therapy such as graded joint mobilization and mobilization with movement, to improve weight-bearing ankle dorsiflexion and dynamic balance in the short term.',
+        ar: 'علاج يدوي مثل تحريك المفصل المتدرج والتحريك مع الحركة، لتحسين ثني الكاحل لأعلى أثناء حمل الوزن والتوازن الديناميكي على المدى القصير.',
+      }},
+      {kind: 'may', text: {
+        en: 'Dry needling of the fibularis muscles together with a proprioceptive training program, to reduce pain and improve function. Several interventions can be combined over the episode of care to supplement balance training.',
+        ar: 'الإبر الجافة للعضلات الشظوية مع برنامج تدريب الحس العميق، لتخفيف الألم وتحسين الوظيفة. ويمكن الجمع بين عدة تدخلات خلال فترة الرعاية لدعم تدريب التوازن.',
+      }},
+      {kind: 'may', text: {
+        en: 'Psychologically informed techniques such as motivational interviewing can support self-efficacy.',
+        ar: 'يمكن أن تدعم الأساليب المراعية للجانب النفسي، مثل المقابلة التحفيزية، الثقة بالنفس.',
+      }},
+      {kind: 'avoid', text: {
+        en: 'Braces or taping should not be the only intervention used to improve balance and postural stability in chronic ankle instability.',
+        ar: 'لا ينبغي أن تكون الدعامات أو اللصق التدخل الوحيد لتحسين التوازن وثبات الوضعية في عدم ثبات الكاحل المزمن.',
+      }},
+    ],
+  },
 };
