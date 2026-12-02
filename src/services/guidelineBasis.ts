@@ -125,4 +125,41 @@ export const guidelineBasisByInjury: Record<string, GuidelineBasis> = {
       }},
     ],
   },
+  low_back_pain: {
+    source: {
+      label: 'Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021, Clinical Practice Guidelines, JOSPT 2021',
+      url: 'https://www.jospt.org/doi/10.2519/jospt.2021.0304',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'Chronic low back pain: exercise training. This includes trunk strengthening and endurance, multimodal exercise, specific trunk muscle activation, aerobic exercise, aquatic exercise and general exercise. Older adults with chronic pain should use general exercise training.',
+        ar: 'ألم أسفل الظهر المزمن: التمارين العلاجية. وتشمل تقوية الجذع وتحمله، والتمارين متعددة الأنماط، وتنشيط عضلات الجذع المحددة، والتمارين الهوائية، وتمارين الماء، والتمارين العامة. وينبغي لكبار السن المصابين بألم مزمن استخدام التمارين العامة.',
+      }},
+      {kind: 'do', text: {
+        en: 'Acute low back pain: exercise training, including specific trunk muscle activation, can be used.',
+        ar: 'ألم أسفل الظهر الحاد: يمكن استخدام التمارين العلاجية، ومنها تنشيط عضلات الجذع المحددة.',
+      }},
+      {kind: 'do', text: {
+        en: 'Thrust or non-thrust joint mobilization to reduce pain and disability, in acute and in chronic low back pain.',
+        ar: 'تحريك المفاصل، بالدفع أو دونه، لتخفيف الألم والعجز، في ألم أسفل الظهر الحاد والمزمن.',
+      }},
+      {kind: 'do', text: {
+        en: 'Chronic low back pain: pain neuroscience education alongside other treatment such as exercise or manual therapy. Active treatments (yoga, stretching, Pilates, strength training) should be used instead of education on its own.',
+        ar: 'ألم أسفل الظهر المزمن: تثقيف علم الألم العصبي إلى جانب علاج آخر مثل التمارين أو العلاج اليدوي. وينبغي استخدام العلاجات النشطة (اليوغا، الإطالة، البيلاتس، تمارين القوة) بدلاً من التثقيف وحده.',
+      }},
+      {kind: 'may', text: {
+        en: 'Chronic low back pain: movement control or trunk mobility exercise; soft tissue mobilization or massage together with other treatments for short-term benefit; dry needling together with other treatments for short-term benefit.',
+        ar: 'ألم أسفل الظهر المزمن: تمارين التحكم في الحركة أو حركة الجذع؛ تحريك الأنسجة الرخوة أو التدليك مع علاجات أخرى لفائدة قصيرة المدى؛ الإبر الجافة مع علاجات أخرى لفائدة قصيرة المدى.',
+      }},
+      {kind: 'may', text: {
+        en: 'Acute low back pain: active education (one-on-one teaching about the contributors to pain and self-management such as staying active and pacing) rather than handing out materials only.',
+        ar: 'ألم أسفل الظهر الحاد: تثقيف نشط (شرح فردي لعوامل الألم وللإدارة الذاتية مثل البقاء نشيطاً وتنظيم الجهد) بدلاً من الاكتفاء بتسليم مواد مكتوبة.',
+      }},
+      {kind: 'avoid', text: {
+        en: 'Mechanical traction is not recommended for chronic low back pain with leg pain, because it adds no benefit to other treatment.',
+        ar: 'لا يُوصى بالشد الميكانيكي في ألم أسفل الظهر المزمن المصحوب بألم في الساق، لأنه لا يضيف فائدة إلى العلاجات الأخرى.',
+      }},
+    ],
+  },
 };
