@@ -226,16 +226,16 @@ export function HipAbductorDiagram({isAr}: DiagramProps) {
             {isAr ? 'وزن الجسم' : 'body weight'}
           </text>
           <line x1={troch.x + 26} y1={troch.y + 20} x2={stance.x + 4} y2={stance.y + 4} stroke="var(--brand-accent-fill)" strokeWidth="2.4" markerEnd="url(#hip-arrow-gold)" />
-          <text x={troch.x + 30} y={troch.y + 34} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+          <text x={troch.x + 34} y={troch.y - 14} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? 'المُبعِدات' : 'abductors'}
           </text>
 
           <line x1={stance.x} y1={stance.y + 34} x2={com.x} y2={stance.y + 34} stroke="currentColor" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.55" />
           <line x1={stance.x} y1={stance.y + 34} x2={troch.x} y2={stance.y + 34} stroke="var(--brand-accent)" strokeWidth="1.4" strokeDasharray="4 3" opacity="0.75" />
-          <text x={stance.x - 4} y={stance.y + 50} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
+          <text x={stance.x - 4} y={stance.y + 46} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.8" {...LABEL}>
             {isAr ? 'ذراع الوزن' : 'weight arm'}
           </text>
-          <text x={stance.x + 18} y={stance.y + 50} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
+          <text x={stance.x + 26} y={stance.y + 70} fontSize="9" fill="var(--brand-accent)" {...LABEL}>
             {isAr ? 'ذراع المُبعِدات' : 'abductor arm'}
           </text>
 
