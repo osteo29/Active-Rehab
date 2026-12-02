@@ -1,5 +1,5 @@
-import {HelpCircle, Info, Plus, Search, Trash2, X, Calculator as CalculatorIcon} from 'lucide-react';
-import {lazy, Suspense} from 'react';
+import {Check, Copy, HelpCircle, Info, Plus, Search, Trash2, X, Calculator as CalculatorIcon} from 'lucide-react';
+import {lazy, Suspense, useState} from 'react';
 import {Link} from 'react-router-dom';
 import type {CalculatorWorkspaceController} from '../../hooks/useCalculatorWorkspace';
 import {statusToTextClass} from '../../logic/physioNutritionLogic';
@@ -105,6 +105,74 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
   } = controller;
 
   const objectResult = result as Record<string, any> | null;
+  const [copiedResult, setCopiedResult] = useState(false);
+
+  /**
+   * A plain-text version of what is on screen, so a result can be pasted into
+   * a message or a patient note. Built from the same values the card renders.
+   */
+  const buildResultText = () => {
+    if (result === null) return '';
+    const unit =
+      activeCalculator === 'Water'
+        ? lang === 'en'
+          ? ' ml'
+          : ' مل'
+        : activeCalculator === 'IdealWeight'
+          ? lang === 'en'
+            ? ' kg'
+            : ' كجم'
+          : lang === 'en'
+            ? ' kcal'
+            : ' سعرة';
+    const value =
+      typeof result === 'object'
+        ? activeCalculator === 'WHtR'
+          ? [objectResult?.ratio, objectResult?.category].filter(Boolean).join(' - ')
+          : activeCalculator === 'Macros'
+            ? `${lang === 'en' ? 'Protein' : 'بروتين'} ${objectResult?.protein}g, ${lang === 'en' ? 'carbs' : 'كارب'} ${objectResult?.carbs}g, ${lang === 'en' ? 'fat' : 'دهون'} ${objectResult?.fats}g, ${objectResult?.totalCalories} kcal`
+            : activeCalculator === 'Deficit'
+              ? `${objectResult?.deficit}${unit}`
+              : ''
+        : activeCalculator === 'BodyFat'
+          ? `${String(result)}%`
+          : activeCalculator === 'BMI'
+            ? String(result)
+            : `${String(result)}${unit}`;
+
+    const lines = [`${t.results.yourResult}: ${value}`];
+    if (healthInterpretation?.message) lines.push(String(healthInterpretation.message));
+    if (practicalGuide) {
+      lines.push('', practicalGuide.title);
+      practicalGuide.items.forEach((item) => lines.push(`- ${item}`));
+    }
+    return lines.join('\n');
+  };
+
+  const copyResult = async () => {
+    const text = buildResultText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedResult(true);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        setCopiedResult(true);
+      } catch {
+        /* nothing else to try */
+      }
+      document.body.removeChild(area);
+    }
+    window.setTimeout(() => setCopiedResult(false), 2000);
+  };
 
   return (
     <>
@@ -700,6 +768,15 @@ export default function CalculatorSection({assessmentSnapshot, controller, lang,
                       <Link to={`/${lang}/dashboard`} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-all hover:border-line">
                         {lang === 'en' ? 'Open tracking dashboard' : 'افتح لوحة المتابعة'}
                       </Link>
+                      <button
+                        type="button"
+                        onClick={copyResult}
+                        aria-live="polite"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-ink-soft transition-all hover:border-line"
+                      >
+                        {copiedResult ? <Check className="h-4 w-4 text-gold-ink" /> : <Copy className="h-4 w-4" />}
+                        {copiedResult ? (lang === 'en' ? 'Copied' : 'تم النسخ') : lang === 'en' ? 'Copy result' : 'انسخ النتيجة'}
+                      </button>
                     </div>
                     <Suspense fallback={<div className="rounded-2xl border border-line bg-paper-deep/40 p-6 text-sm text-ink-soft">{lang === 'en' ? 'Loading save and AI tools...' : 'جارٍ تحميل أدوات الحفظ والذكاء الاصطناعي...'}</div>}>
                       <ResultAssistantPanel
