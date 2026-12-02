@@ -1314,6 +1314,15 @@ export default function InjuryDetailPage() {
                 );
               })()}
 
+              {!guidelineBasisByInjury[injury.id] && (
+                <section className={injuryPanel} id="guideline-basis">
+                  <div className="mb-2 text-sm font-black text-ink">{isAr ? 'ما تقوله الإرشادات السريرية' : 'What the clinical guideline says'}</div>
+                  <p className="text-sm leading-7 text-ink-soft">
+                    {isAr ? 'لا يوجد ملخص إرشادات سريرية لهذه الإصابة بعد. تعليمي فقط. يقرر المعالج الخطة لكل مريض.' : 'No guideline summary is available for this injury yet. Educational only. Your clinician decides the plan for you.'}
+                  </p>
+                </section>
+              )}
+
               {relatedInjuries.length > 0 && (
                 <section className={injuryPanel}>
                   <div className="mb-4 text-sm font-black text-ink">{isAr ? 'إصابات مشابهة' : 'Related injury pages'}</div>
