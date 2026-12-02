@@ -86,11 +86,12 @@ export default function ProtocolPrintSheet({injury, displayName, plans, lang, so
 
               {exercisePlans.length > 0 ? (
                 <table className="mt-3 w-full border-collapse text-left text-xs">
-                  <thead>
+                  <caption className="sr-only">{isAr ? 'تمارين هذه المرحلة وجرعاتها' : 'Exercises and doses in this phase'}</caption>
+                <thead>
                     <tr className="border-b border-ink/20 text-[10px] uppercase tracking-wider text-ink-soft">
-                      <th className="py-1 pr-2 font-bold">{isAr ? 'التمرين' : 'Exercise'}</th>
-                      <th className="py-1 pr-2 font-bold">{isAr ? 'الجرعة' : 'Dose'}</th>
-                      {hasNotes ? <th className="py-1 font-bold">{isAr ? 'ملاحظات' : 'Notes'}</th> : null}
+                      <th scope="col" className="py-1 pr-2 font-bold">{isAr ? 'التمرين' : 'Exercise'}</th>
+                      <th scope="col" className="py-1 pr-2 font-bold">{isAr ? 'الجرعة' : 'Dose'}</th>
+                      {hasNotes ? <th scope="col" className="py-1 font-bold">{isAr ? 'ملاحظات' : 'Notes'}</th> : null}
                     </tr>
                   </thead>
                   <tbody>

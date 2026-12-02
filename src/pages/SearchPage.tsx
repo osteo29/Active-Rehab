@@ -72,9 +72,24 @@ export default function SearchPage() {
             }}
             placeholder={isAr ? 'مثال: تمزق الرباط الصليبي، قرفصاء، حاسبة البروتين' : 'e.g. ACL tear, squat, protein calculator'}
             className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-soft/70"
+            type="search"
+            enterKeyHint="search"
             aria-label={isAr ? 'بحث' : 'Search'}
+            aria-describedby="search-result-count"
           />
         </form>
+
+        <p id="search-result-count" role="status" aria-live="polite" className="text-xs font-bold text-ink-soft">
+          {query.trim().length >= 2 && ready
+            ? isAr
+              ? hits.length === 0
+                ? 'لا نتائج'
+                : `${hits.length} نتيجة`
+              : hits.length === 0
+                ? 'No results'
+                : `${hits.length} result${hits.length === 1 ? '' : 's'}`
+            : ''}
+        </p>
 
         {query.trim().length < 2 ? (
           <p className="text-sm text-ink-soft">
