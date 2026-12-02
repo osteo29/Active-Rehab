@@ -42,6 +42,17 @@
     --brand-accent-fill: #c49a42;
     --brand-shadow: rgba(22, 19, 14, 0.06);
     --brand-card: #ffffff;
+    /* Anatomy figures: bone, muscle and tendon tones, light theme. */
+    --bone-fill: #efe6d2;
+    --bone-fill-muted: #e2d7bf;
+    --bone-edge: #8a7a5e;
+    --bone-hi: rgba(255, 255, 255, 0.78);
+    --bone-lo: rgba(92, 72, 40, 0.22);
+    --muscle-fill: #a9553d;
+    --muscle-edge: #7d3a28;
+    --muscle-hi: rgba(255, 255, 255, 0.34);
+    --muscle-lo: rgba(60, 20, 10, 0.3);
+    --tendon-fill: #e8dcc6;
   }
 
   html {
@@ -132,6 +143,16 @@
     --brand-accent-fill: #c49a42;
     --brand-shadow: rgba(0, 0, 0, 0.4);
     --brand-card: #17140f;
+    --bone-fill: #2a2419;
+    --bone-fill-muted: #221d15;
+    --bone-edge: #7b7059;
+    --bone-hi: rgba(255, 255, 255, 0.1);
+    --bone-lo: rgba(0, 0, 0, 0.45);
+    --muscle-fill: #7e3d2c;
+    --muscle-edge: #b06a52;
+    --muscle-hi: rgba(255, 255, 255, 0.12);
+    --muscle-lo: rgba(0, 0, 0, 0.4);
+    --tendon-fill: #6f6552;
   }
 
   .dark body {

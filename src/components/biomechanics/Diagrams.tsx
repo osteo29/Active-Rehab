@@ -1,6 +1,112 @@
 import {useState} from 'react';
+import {FEMUR, FOREARM, HUMERUS, PATELLA, TIBIA} from './anatomy';
 
 type DiagramProps = {isAr: boolean};
+type Pt = {x: number; y: number};
+
+const DEG = Math.PI / 180;
+
+/** Rotate a point about the origin. */
+function rotatePoint(point: Pt, angleDeg: number): Pt {
+  const a = angleDeg * DEG;
+  return {
+    x: point.x * Math.cos(a) - point.y * Math.sin(a),
+    y: point.x * Math.sin(a) + point.y * Math.cos(a),
+  };
+}
+
+/**
+ * A point given in bone units (1000 units = the bone's reference length, origin
+ * at its joint) placed into the figure: rotated about the joint, then scaled.
+ */
+function placeJoint(origin: Pt, angleDeg: number, pxPerUnit: number, local: Pt): Pt {
+  const p = rotatePoint(local, angleDeg);
+  return {x: origin.x + (p.x / 1000) * pxPerUnit, y: origin.y + (p.y / 1000) * pxPerUnit};
+}
+
+const fmt = (point: Pt) => `${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+
+/** A muscle belly: a spindle from its origin tendon to its insertion tendon. */
+function spindlePath(from: Pt, to: Pt, width: number): string {
+  const mx = (from.x + to.x) / 2;
+  const my = (from.y + to.y) / 2;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  return [
+    `M${fmt(from)}`,
+    `Q${fmt({x: mx + nx * width * 2, y: my + ny * width * 2})} ${fmt(to)}`,
+    `Q${fmt({x: mx - nx * width * 2, y: my - ny * width * 2})} ${fmt(from)}`,
+    'Z',
+  ].join(' ');
+}
+
+/** A fan-shaped muscle: a broad origin narrowing onto one insertion. */
+function fanPath(a: Pt, b: Pt, tip: Pt, bulge: number, away: Pt): string {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = tip.x - mx;
+  const dy = tip.y - my;
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len;
+  let ny = dx / len;
+  if ((mx - away.x) * nx + (my - away.y) * ny < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const m1 = {x: (a.x + tip.x) / 2 + nx * bulge, y: (a.y + tip.y) / 2 + ny * bulge};
+  const m2 = {x: (b.x + tip.x) / 2 + nx * bulge, y: (b.y + tip.y) / 2 + ny * bulge};
+  return `M${fmt(a)} Q${fmt(m1)} ${fmt(tip)} Q${fmt(m2)} ${fmt(b)} Z`;
+}
+
+/** A tendon: a short band running from a to a + (b - a) * fraction. */
+function tendonPath(from: Pt, to: Pt, fraction: number, width: number): string {
+  const dx = (to.x - from.x) * fraction;
+  const dy = (to.y - from.y) * fraction;
+  const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+  const nx = (-(to.y - from.y) / len) * width;
+  const ny = ((to.x - from.x) / len) * width;
+  const a = from;
+  const b = {x: from.x + dx, y: from.y + dy};
+  return `M${fmt({x: a.x + nx, y: a.y + ny})} L${fmt({x: b.x + nx * 0.6, y: b.y + ny * 0.6})} L${fmt({x: b.x - nx * 0.6, y: b.y - ny * 0.6})} L${fmt({x: a.x - nx, y: a.y - ny})} Z`;
+}
+
+/** Shading gradients shared by the bone figures. */
+function BoneDefs({id}: {id: string}) {
+  return (
+    <defs>
+      <linearGradient id={`${id}-bone`} x1="0.1" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stopColor="var(--bone-hi)" />
+        <stop offset="52%" stopColor="var(--bone-hi)" stopOpacity="0.06" />
+        <stop offset="100%" stopColor="var(--bone-lo)" />
+      </linearGradient>
+      <linearGradient id={`${id}-muscle`} x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stopColor="var(--muscle-hi)" />
+        <stop offset="60%" stopColor="var(--muscle-hi)" stopOpacity="0.05" />
+        <stop offset="100%" stopColor="var(--muscle-lo)" />
+      </linearGradient>
+      <marker id={`${id}-arrow`} markerWidth="7" markerHeight="7" refX="5.5" refY="2.6" orient="auto">
+        <path d="M0,0 L6,2.6 L0,5.2 z" fill="currentColor" />
+      </marker>
+      <marker id={`${id}-arrow-gold`} markerWidth="7" markerHeight="7" refX="5.5" refY="2.6" orient="auto">
+        <path d="M0,0 L6,2.6 L0,5.2 z" fill="var(--brand-accent-fill)" />
+      </marker>
+    </defs>
+  );
+}
+
+/** A bone: fill, a cortex line, and a soft light from the upper left. */
+function Bone({d, transform, gradient, muted = false}: {d: string; transform?: string; gradient: string; muted?: boolean}) {
+  return (
+    <g transform={transform}>
+      <path d={d} fill={muted ? 'var(--bone-fill-muted)' : 'var(--bone-fill)'} stroke="var(--bone-edge)" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d={d} fill={`url(#${gradient})`} />
+      <path d={d} fill="none" stroke="var(--bone-edge)" strokeWidth="0.8" opacity="0.5" strokeLinejoin="round" />
+    </g>
+  );
+}
 
 /** Sagittal / frontal / transverse planes, clickable to highlight one at a time. */
 export function PlanesDiagram({isAr}: DiagramProps) {
@@ -143,65 +249,96 @@ export function RollGlideDiagram({isAr}: DiagramProps) {
   );
 }
 
-const DEG = Math.PI / 180;
-
 /** Perpendicular distance from a point to the line through a and b. */
-function perpendicularDistance(
-  point: {x: number; y: number},
-  a: {x: number; y: number},
-  b: {x: number; y: number},
-) {
+function perpendicularDistance(point: Pt, a: Pt, b: Pt) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const length = Math.hypot(dx, dy) || 1;
   return Math.abs(dy * (point.x - a.x) - dx * (point.y - a.y)) / length;
 }
 
+/** Foot of the perpendicular from a point to the line through a and b. */
+function perpendicularFoot(point: Pt, a: Pt, b: Pt): Pt {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const t = ((point.x - a.x) * dx + (point.y - a.y) * dy) / (dx * dx + dy * dy || 1);
+  return {x: a.x + t * dx, y: a.y + t * dy};
+}
+
+const SCAPULA =
+  'M150 132 C140 142 130 154 122 168 C114 184 108 202 104 216 C100 228 90 238 78 240 C64 242 52 230 46 210 C40 188 40 154 46 126 C52 98 64 76 80 66 C94 58 110 60 122 72 C130 82 136 96 141 112 C144 121 147 127 150 132 Z';
+const ACROMION = 'M122 72 C134 60 154 56 170 62 C180 66 180 76 170 78 C156 81 142 88 134 98 C128 106 122 104 121 96 C120 88 120 78 122 72 Z';
+const CORACOID = 'M128 100 C135 106 139 114 136 120 C133 126 126 125 124 119 C122 112 124 105 128 100 Z';
+/** Gray's plates draw the long bones slender; widen the shaft so it reads at figure size. */
+const HUMERUS_WIDEN = 1;
+
 /**
- * Coronal abduction at three angles. The geometry is drawn from the bone and
- * tendon positions only; the lever is shown in the drawing's own units, never
- * as a millimetre value.
+ * Coronal abduction at three angles, on the humerus and scapula from Gray's
+ * plates. The geometry is drawn from the bone and tendon positions only; the
+ * lever is shown in the drawing's own units, never as a millimetre value.
  */
 export function ShoulderAbductionDiagram({isAr}: DiagramProps) {
-  const [angle, setAngle] = useState(90);
-  const armLength = 130;
-  const joint = {x: 160, y: 150};
-  const humerusEnd = {
-    x: joint.x + armLength * Math.sin(angle * DEG),
-    y: joint.y + armLength * Math.cos(angle * DEG),
-  };
-  const deltoidOrigin = {x: joint.x - 10, y: joint.y - 32};
-  const tuberosity = {
-    x: joint.x + armLength * 0.5 * Math.sin(angle * DEG),
-    y: joint.y + armLength * 0.5 * Math.cos(angle * DEG),
-  };
-  const dx = tuberosity.x - deltoidOrigin.x;
-  const dy = tuberosity.y - deltoidOrigin.y;
-  const t = ((joint.x - deltoidOrigin.x) * dx + (joint.y - deltoidOrigin.y) * dy) / (dx * dx + dy * dy || 1);
-  const foot = {x: deltoidOrigin.x + t * dx, y: deltoidOrigin.y + t * dy};
+  const [angle, setAngle] = useState(60);
+  const joint = {x: 150, y: 128};
+  const armLength = 132;
+  const s = armLength / 1000;
+  const deltoidA = {x: 119, y: 96};
+  const deltoidB = {x: 164, y: 98};
+  const tuberosity = placeJoint(joint, -angle, armLength, {x: 40 * HUMERUS_WIDEN, y: 421});
+  const foot = perpendicularFoot(joint, deltoidB, tuberosity);
+  const lever = perpendicularDistance(joint, deltoidB, tuberosity);
   const mid = {x: (joint.x + foot.x) / 2, y: (joint.y + foot.y) / 2};
   const labelSide = mid.x > joint.x ? 1 : -1;
+  const arcRadius = 46;
 
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'ذراع عزم الدالية الوسطى في البسط الجانبي' : 'Middle deltoid moment arm in coronal abduction'} className="mx-auto w-full max-w-md">
-          <line x1={joint.x} y1={joint.y} x2={humerusEnd.x} y2={humerusEnd.y} stroke="currentColor" strokeWidth="12" strokeLinecap="round" opacity="0.65" />
-          <line x1={deltoidOrigin.x} y1={deltoidOrigin.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent-fill)" strokeWidth="3" />
-          <line x1={joint.x} y1={joint.y} x2={foot.x} y2={foot.y} stroke="var(--brand-accent-fill)" strokeWidth="3" strokeDasharray="6 4" />
-          <circle cx={joint.x} cy={joint.y} r="6" fill="currentColor" />
-          <circle cx={foot.x} cy={foot.y} r="3.5" fill="currentColor" />
-          <text x={joint.x - 10} y={joint.y + 20} textAnchor="end" fontSize="10" fill="currentColor" opacity="0.75">
+        <svg viewBox="16 28 296 254" role="img" aria-label={isAr ? 'ذراع عزم الدالية الوسطى في البسط الجانبي' : 'Middle deltoid moment arm in coronal abduction'} className="mx-auto w-full max-w-md">
+          <BoneDefs id="shoulder" />
+          <g transform="translate(150 132) scale(0.62) translate(-150 -132)">
+            <path d={SCAPULA} fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d={SCAPULA} fill="url(#shoulder-bone)" opacity="0.85" />
+            <path d="M84 68 C106 74 126 82 146 92" fill="none" stroke="var(--bone-edge)" strokeWidth="1" opacity="0.45" />
+            <path d={ACROMION} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d={CORACOID} fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.1" strokeLinejoin="round" />
+            <ellipse cx="147" cy="128" rx="6.5" ry="11" fill="var(--bone-fill-muted)" stroke="var(--bone-edge)" strokeWidth="1.1" transform="rotate(-20 147 128)" />
+          </g>
+
+          <Bone d={HUMERUS} transform={`translate(${joint.x} ${joint.y}) rotate(${-angle}) scale(${s * HUMERUS_WIDEN} ${s})`} gradient="shoulder-bone" />
+
+          <g>
+            <path d={fanPath(deltoidA, deltoidB, tuberosity, 22, joint)} fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.1" opacity="0.92" />
+            <path d={tendonPath(deltoidB, tuberosity, 0.16, 5)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
+            <path d={tendonPath(tuberosity, deltoidB, 0.14, 3.2)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
+          </g>
+
+          <line x1={deltoidB.x} y1={deltoidB.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent)" strokeWidth="1.1" strokeDasharray="5 3" opacity="0.8" />
+          <line x1={joint.x} y1={joint.y} x2={foot.x} y2={foot.y} stroke="currentColor" strokeWidth="1.7" strokeDasharray="4 3" opacity="0.7" />
+          <circle cx={joint.x} cy={joint.y} r="3.2" fill="currentColor" />
+          <circle cx={foot.x} cy={foot.y} r="2.5" fill="var(--brand-accent)" />
+          <circle cx={tuberosity.x} cy={tuberosity.y} r="2.4" fill="currentColor" opacity="0.75" />
+
+          <path
+            d={`M ${joint.x} ${joint.y + arcRadius} A ${arcRadius} ${arcRadius} 0 ${angle > 180 ? 1 : 0} 1 ${joint.x + arcRadius * Math.sin(angle * DEG)} ${joint.y + arcRadius * Math.cos(angle * DEG)}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+            opacity="0.4"
+          />
+
+          <text x={deltoidB.x + 4} y={deltoidB.y - 8} fontSize="9" fill="currentColor" opacity="0.8">
+            {isAr ? 'الأخرمية' : 'acromion'}
+          </text>
+          <text x={joint.x - 9} y={joint.y + 17} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.7">
             {isAr ? 'مركز المفصل' : 'joint centre'}
           </text>
-          <text x={deltoidOrigin.x - 8} y={deltoidOrigin.y - 10} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.75">
-            {isAr ? 'الدالية' : 'deltoid'}
+          <text x={foot.x + 6} y={foot.y + 14} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize="9" fill="currentColor" opacity="0.85">
+            {isAr ? `ذراع القوة ${lever.toFixed(0)}` : `moment arm ${lever.toFixed(0)}`}
           </text>
-          <text x={mid.x + labelSide * 12} y={mid.y - 8} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize="10" fill="currentColor" opacity="0.8">
-            {isAr ? 'ذراع القوة' : 'moment arm'}
-          </text>
-          <text x={160} y={290} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
-            {isAr ? `بسط ${angle}°` : `abduction ${angle}\u00b0`}
+          <text x={164} y={276} textAnchor="middle" fontSize="10.5" fill="currentColor" opacity="0.8">
+            {isAr ? `بسط ${angle}°` : `abduction ${angle}°`}
           </text>
         </svg>
         <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
@@ -226,53 +363,76 @@ export function ShoulderAbductionDiagram({isAr}: DiagramProps) {
   );
 }
 
+/**
+ * Knee extensor mechanism in a lateral view, on the femur, tibia and patella
+ * taken from Gray's sagittal section of the knee.
+ */
 export function KneeExtensorDiagram({isAr}: DiagramProps) {
   const [flexion, setFlexion] = useState(45);
-
-  // Lateral view: thigh up and to the left, shank hanging down, front of the knee to the right.
-  const axis = {x: 150, y: 140};
-  const femurStart = {x: 44, y: 96};
-  const tibiaLength = 104;
-  const anterior = {x: 36, y: -2}; // patella offset from the joint centre, towards the front
-  const patella = {x: axis.x + anterior.x, y: axis.y + anterior.y};
-  const shankDir = {x: Math.sin(flexion * DEG), y: Math.cos(flexion * DEG)};
-  const tuberosityOffset = {x: -shankDir.y * 9, y: shankDir.x * 9};
-  const tuberosity = {
-    x: axis.x + tibiaLength * 0.86 * shankDir.x + tuberosityOffset.x,
-    y: axis.y + tibiaLength * 0.86 * shankDir.y + tuberosityOffset.y,
-  };
-  const tibiaEnd = {x: axis.x + tibiaLength * shankDir.x, y: axis.y + tibiaLength * shankDir.y};
-  const lever = perpendicularDistance(axis, patella, tuberosity);
-  const dx = tuberosity.x - patella.x;
-  const dy = tuberosity.y - patella.y;
-  const t = ((axis.x - patella.x) * dx + (axis.y - patella.y) * dy) / (dx * dx + dy * dy || 1);
-  const foot = {x: patella.x + t * dx, y: patella.y + t * dy};
-  const quadricepsStart = {x: patella.x - 26, y: patella.y - 74};
+  const axis = {x: 148, y: 190};
+  const pxPerUnit = 88;
+  const s = pxPerUnit / 1000;
+  const femurT = `translate(${axis.x} ${axis.y}) scale(${s})`;
+  const tibiaT = `translate(${axis.x} ${axis.y + 3}) rotate(${flexion}) scale(${s})`;
+  const patellaCentre = placeJoint(axis, 0, pxPerUnit, {x: 638, y: -224});
+  const patellaTop = placeJoint(axis, 0, pxPerUnit, {x: 620, y: -470});
+  const patellaBottom = placeJoint(axis, 0, pxPerUnit, {x: 660, y: 20});
+  const tuberosity = placeJoint(axis, flexion, pxPerUnit, {x: 400, y: 600});
+  const quadA = {x: 178, y: 16};
+  const quadB = {x: 212, y: 16};
+  const lever = perpendicularDistance(axis, patellaCentre, tuberosity);
+  const foot = perpendicularFoot(axis, patellaCentre, tuberosity);
   const midLever = {x: (axis.x + foot.x) / 2, y: (axis.y + foot.y) / 2};
 
   return (
     <figure className="my-8">
       <div className="rounded-[1.8rem] border border-line bg-white/70 p-6">
-        <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'جهاز بسط الركبة وذراع عزم وتر الرضفة' : 'Knee extensor mechanism and patellar tendon moment arm'} className="mx-auto w-full max-w-md">
-          <line x1={femurStart.x} y1={femurStart.y} x2={axis.x} y2={axis.y} stroke="currentColor" strokeWidth="10" strokeLinecap="round" opacity="0.65" />
-          <line x1={axis.x} y1={axis.y} x2={tibiaEnd.x} y2={tibiaEnd.y} stroke="currentColor" strokeWidth="9" strokeLinecap="round" opacity="0.65" />
-          <line x1={quadricepsStart.x} y1={quadricepsStart.y} x2={patella.x} y2={patella.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" />
-          <line x1={patella.x} y1={patella.y} x2={tuberosity.x} y2={tuberosity.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" />
-          <ellipse cx={patella.x} cy={patella.y} rx="10" ry="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
-          <line x1={axis.x} y1={axis.y} x2={foot.x} y2={foot.y} stroke="var(--brand-accent-fill)" strokeWidth="2.5" strokeDasharray="6 4" opacity="0.9" />
-          <circle cx={axis.x} cy={axis.y} r="4" fill="currentColor" />
-          <circle cx={foot.x} cy={foot.y} r="3" fill="currentColor" />
-          <text x={midLever.x + 8} y={midLever.y + 4} fontSize="9" fill="currentColor" opacity="0.7">
-            {isAr ? 'ذراع' : 'lever'}
+        <svg viewBox="-38 4 274 358" role="img" aria-label={isAr ? 'جهاز بسط الركبة وذراع عزم وتر الرضفة' : 'Knee extensor mechanism and patellar tendon moment arm'} className="mx-auto w-full max-w-md">
+          <BoneDefs id="knee" />
+          <Bone d={TIBIA} transform={tibiaT} gradient="knee-bone" />
+          <g transform={tibiaT} fill="none" stroke="var(--bone-edge)" opacity="0.28">
+            <path d="M-230 545 C-100 495 110 495 250 545" strokeWidth="13" />
+          </g>
+
+          <Bone d={FEMUR} transform={femurT} gradient="knee-bone" />
+          <g transform={femurT} fill="none" stroke="var(--bone-edge)" opacity="0.26">
+            <path d="M-400 250 A 372 352 0 0 1 330 240" strokeWidth="12" />
+            <path d="M175 -980 C215 -720 255 -430 300 -70" strokeWidth="10" />
+          </g>
+          <Bone d={PATELLA} transform={femurT} gradient="knee-bone" />
+
+          <g>
+            <path d={spindlePath(quadA, patellaTop, 17)} fill="var(--muscle-fill)" stroke="var(--muscle-edge)" strokeWidth="1.1" />
+            <path d={spindlePath(quadA, patellaTop, 17)} fill="url(#knee-muscle)" />
+            <path d={tendonPath({x: patellaTop.x, y: patellaTop.y - 30}, patellaTop, 1, 5)} fill="var(--tendon-fill)" stroke="var(--bone-edge)" strokeWidth="0.6" />
+          </g>
+
+          <path d={tendonPath(patellaBottom, tuberosity, 1, 3.4)} fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="0.9" opacity="0.95" />
+
+          <line x1={axis.x} y1={axis.y} x2={foot.x} y2={foot.y} stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" />
+          <circle cx={axis.x} cy={axis.y} r="3.2" fill="currentColor" />
+          <circle cx={foot.x} cy={foot.y} r="2.5" fill="var(--brand-accent)" />
+          <circle cx={tuberosity.x} cy={tuberosity.y} r="2.3" fill="currentColor" opacity="0.7" />
+          <path
+            d={`M ${axis.x + 28} ${axis.y} A 28 28 0 0 0 ${axis.x + 28 * Math.cos(flexion * DEG)} ${axis.y + 28 * Math.sin(flexion * DEG)}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+            opacity="0.4"
+          />
+
+          <text x={midLever.x + 6} y={midLever.y + 3} fontSize="8.5" fill="currentColor" opacity="0.8">
+            {isAr ? `ذراع ${lever.toFixed(0)}` : `lever ${lever.toFixed(0)}`}
           </text>
-          <text x={quadricepsStart.x - 4} y={quadricepsStart.y - 8} fontSize="9" fill="currentColor" opacity="0.7">
+          <text x={quadA.x - 6} y={quadA.y + 6} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.8">
             {isAr ? 'رباعية' : 'quadriceps'}
           </text>
-          <text x={axis.x - 78} y={axis.y + 22} fontSize="9" fill="currentColor" opacity="0.7">
+          <text x={axis.x - 9} y={axis.y + 3} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.75">
             {isAr ? 'محور' : 'axis'}
           </text>
-          <text x={160} y={288} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
-            {isAr ? `ثني ${flexion}° · ذراع ${lever.toFixed(0)}` : `flexion ${flexion}\u00b0 \u00b7 lever ${lever.toFixed(0)}`}
+          <text x={100} y={352} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
+            {isAr ? `ثني ${flexion}° · ذراع ${lever.toFixed(0)}` : `flexion ${flexion}° · lever ${lever.toFixed(0)}`}
           </text>
         </svg>
         <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
@@ -297,29 +457,27 @@ export function KneeExtensorDiagram({isAr}: DiagramProps) {
   );
 }
 
+/** Carrying angle and forearm rotation, on the humerus and forearm bones. */
 export function ElbowCarryDiagram({isAr}: DiagramProps) {
   const [view, setView] = useState<'carry' | 'rotate'>('carry');
   const [carryAngle, setCarryAngle] = useState(15);
   const [rotation, setRotation] = useState(0);
 
-  const shoulder = {x: 160, y: 34};
-  const elbow = {x: 160, y: 150};
-  const forearmLength = 108;
-  const hand = {
-    x: elbow.x + forearmLength * Math.sin(carryAngle * DEG),
-    y: elbow.y + forearmLength * Math.cos(carryAngle * DEG),
-  };
-  const arcRadius = 46;
+  const shoulder = {x: 150, y: 18};
+  const elbow = {x: 150, y: 122};
+  const upperLength = 102;
+  const foreLength = 88;
+  const arcRadius = 44;
   const arcEnd = {
     x: elbow.x + arcRadius * Math.sin(carryAngle * DEG),
     y: elbow.y + arcRadius * Math.cos(carryAngle * DEG),
   };
 
-  const ulnaCentre = {x: 160, y: 100};
+  const ulnaCentre = {x: 160, y: 96};
   const orbit = 34;
   const radialHead = {
     x: ulnaCentre.x + orbit * Math.cos(rotation * DEG),
-    y: ulnaCentre.y + orbit * Math.sin(rotation * DEG) * 0.6 + Math.sin(rotation * DEG) * 5,
+    y: ulnaCentre.y + orbit * Math.sin(rotation * DEG) * 0.62,
   };
 
   return (
@@ -343,30 +501,32 @@ export function ElbowCarryDiagram({isAr}: DiagramProps) {
 
         {view === 'carry' ? (
           <>
-            <svg viewBox="0 0 320 300" role="img" aria-label={isAr ? 'الزاوية الحاملة للكوع' : 'The carrying angle of the elbow'} className="mx-auto w-full max-w-md">
-              <line x1={shoulder.x} y1={shoulder.y} x2={elbow.x} y2={elbow.y} stroke="currentColor" strokeWidth="12" strokeLinecap="round" opacity="0.65" />
-              <line x1={elbow.x} y1={elbow.y} x2={hand.x} y2={hand.y} stroke="currentColor" strokeWidth="10" strokeLinecap="round" opacity="0.45" />
-              <line x1={elbow.x} y1={elbow.y} x2={elbow.x} y2={elbow.y + arcRadius} stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.5" />
+            <svg viewBox="108 4 102 222" role="img" aria-label={isAr ? 'الزاوية الحاملة للكوع' : 'The carrying angle of the elbow'} className="mx-auto w-full max-w-md">
+              <BoneDefs id="elbow" />
+              <Bone d={HUMERUS} transform={`translate(${shoulder.x} ${shoulder.y}) scale(${(upperLength * HUMERUS_WIDEN) / 1000} ${upperLength / 1000})`} gradient="elbow-bone" />
+              <Bone d={FOREARM} transform={`translate(${elbow.x} ${elbow.y}) rotate(${-carryAngle}) scale(${foreLength / 1000})`} gradient="elbow-bone" />
+
+              {/* humeral axis against the forearm axis */}
+              <line x1={elbow.x} y1={elbow.y} x2={elbow.x} y2={elbow.y + arcRadius} stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.5" />
               <path
                 d={`M ${elbow.x} ${elbow.y + arcRadius} A ${arcRadius} ${arcRadius} 0 0 1 ${arcEnd.x} ${arcEnd.y}`}
                 fill="none"
                 stroke="var(--brand-accent-fill)"
-                strokeWidth="2.5"
+                strokeWidth="2"
               />
-              <circle cx={shoulder.x} cy={shoulder.y} r="5" fill="currentColor" opacity="0.6" />
-              <circle cx={elbow.x} cy={elbow.y} r="6" fill="currentColor" />
-              <circle cx={hand.x} cy={hand.y} r="7" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.7" />
-              <text x={shoulder.x + 12} y={shoulder.y + 4} fontSize="10" fill="currentColor" opacity="0.75">
+              <circle cx={elbow.x} cy={elbow.y} r="3.4" fill="currentColor" />
+
+              <text x={shoulder.x + 12} y={shoulder.y + 12} fontSize="4.4" fill="currentColor" opacity="0.75">
                 {isAr ? 'الكتف' : 'shoulder'}
               </text>
-              <text x={elbow.x + 12} y={elbow.y + 4} fontSize="10" fill="currentColor" opacity="0.75">
+              <text x={elbow.x + 10} y={elbow.y + 2} fontSize="4.4" fill="currentColor" opacity="0.75">
                 {isAr ? 'الكوع' : 'elbow'}
               </text>
-              <text x={arcEnd.x + 8} y={arcEnd.y + 4} fontSize="11" fill="currentColor" opacity="0.85">
-                {isAr ? `${carryAngle}°` : `${carryAngle}\u00b0`}
+              <text x={arcEnd.x + 7} y={arcEnd.y + 4} fontSize="4.8" fill="currentColor" opacity="0.85">
+                {`${carryAngle}\u00b0`}
               </text>
-              <text x={160} y={288} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
-                {isAr ? 'محور العضد مقابل محور الزند' : 'humeral axis against ulnar axis'}
+              <text x={elbow.x + 6} y={elbow.y + 96} fontSize="4.2" fill="currentColor" opacity="0.7">
+                {isAr ? 'الرسغ' : 'wrist'}
               </text>
             </svg>
             <label className="mt-4 block text-center text-xs font-bold text-ink-soft">
@@ -385,18 +545,20 @@ export function ElbowCarryDiagram({isAr}: DiagramProps) {
         ) : (
           <>
             <svg viewBox="0 0 320 196" role="img" aria-label={isAr ? 'رأس الكعبرة يدور حول الزند' : 'The radial head turning around the ulna'} className="mx-auto w-full max-w-md">
-              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r={orbit} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r="20" fill="currentColor" opacity="0.15" />
-              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r="20" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.6" />
-              <line x1={ulnaCentre.x} y1={ulnaCentre.y} x2={radialHead.x} y2={radialHead.y} stroke="currentColor" strokeWidth="2" opacity="0.35" />
-              <ellipse cx={radialHead.x} cy={radialHead.y} rx="13" ry="11" fill="var(--brand-accent-fill)" opacity="0.85" />
-              <text x={ulnaCentre.x} y={ulnaCentre.y + 4} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
+              <BoneDefs id="elbowrot" />
+              <circle cx={ulnaCentre.x} cy={ulnaCentre.y} r={orbit} fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.4" />
+              {/* ulna in cross-section: shaft with the olecranon behind */}
+              <path d="M160 62 C176 62 188 76 188 96 C188 116 176 130 160 130 C150 130 142 124 138 114 C146 110 150 104 150 96 C150 88 146 82 138 78 C142 68 150 62 160 62 Z" fill="var(--bone-fill)" stroke="var(--bone-edge)" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M160 62 C176 62 188 76 188 96 C188 116 176 130 160 130 C150 130 142 124 138 114 C146 110 150 104 150 96 C150 88 146 82 138 78 C142 68 150 62 160 62 Z" fill="url(#elbowrot-bone)" />
+              <line x1={ulnaCentre.x} y1={ulnaCentre.y} x2={radialHead.x} y2={radialHead.y} stroke="currentColor" strokeWidth="1.4" opacity="0.35" />
+              <ellipse cx={radialHead.x} cy={radialHead.y} rx="13" ry="11" fill="var(--brand-accent-fill)" stroke="var(--brand-accent)" strokeWidth="1.2" />
+              <text x={ulnaCentre.x} y={ulnaCentre.y + 4} textAnchor="middle" fontSize="9.5" fill="currentColor" opacity="0.8">
                 {isAr ? 'الزند' : 'ulna'}
               </text>
-              <text x={radialHead.x} y={radialHead.y - 26} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.85">
+              <text x={radialHead.x} y={radialHead.y - 24} textAnchor="middle" fontSize="9.5" fill="currentColor" opacity="0.85">
                 {isAr ? 'رأس الكعبرة' : 'radial head'}
               </text>
-              <text x={160} y={180} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">
+              <text x={160} y={180} textAnchor="middle" fontSize="10" fill="currentColor" opacity="0.8">
                 {rotation === 0
                   ? isAr
                     ? 'وضع محايد'
