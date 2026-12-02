@@ -74,6 +74,7 @@ export const navigationPaths = {
   biomechanics: (lang: Language) => `/${lang}/biomechanics`,
   sources: (lang: Language) => `/${lang}/sources`,
   glossary: (lang: Language) => `/${lang}/glossary`,
+  electrotherapy: (lang: Language) => `/${lang}/electrotherapy`,
   about: (lang: Language) => `/${lang}/about`,
   contact: (lang: Language) => `/${lang}/contact`,
   diets: (lang: Language) => `/${lang}/diets`,
