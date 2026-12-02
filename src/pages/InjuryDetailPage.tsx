@@ -428,6 +428,13 @@ export default function InjuryDetailPage() {
     .filter((item) => item.category === categoryDisplay || item.bodyRegion === bodyRegionDisplay)
     .slice(0, 6);
 
+  // Previous and next inside the same body region, in catalog order.
+  const regionSiblings = catalogInjuries.filter((item) => item.bodyRegion === bodyRegionDisplay);
+  const siblingIndex = regionSiblings.findIndex((item) => item.id === injury.id);
+  const previousInRegion = siblingIndex > 0 ? regionSiblings[siblingIndex - 1] : null;
+  const nextInRegion =
+    siblingIndex >= 0 && siblingIndex < regionSiblings.length - 1 ? regionSiblings[siblingIndex + 1] : null;
+
   const relatedExerciseLinks = getInjuryExerciseLinks({
     injuryId: injury.id,
     bodyRegion: injury.bodyRegion,
@@ -1216,6 +1223,48 @@ export default function InjuryDetailPage() {
                         </div>
                       </Link>
                     ))}
+                  </div>
+                </section>
+              )}
+
+              {(previousInRegion || nextInRegion) && (
+                <section className={injuryPanel}>
+                  <div className="mb-4 text-sm font-black text-ink">
+                    {isAr ? `المزيد في ${bodyRegionDisplay}` : `More in ${bodyRegionDisplay}`}
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {previousInRegion ? (
+                      <Link
+                        to={buildPath(previousInRegion.id, lang)}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper-deep/40 px-4 py-4 transition hover:border-ink/30 hover:bg-paper-deep/60"
+                      >
+                        <ArrowRight className={`h-4 w-4 shrink-0 text-ink-soft ${isAr ? '' : 'rotate-180'}`} />
+                        <div className="min-w-0 text-end">
+                          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+                            {isAr ? 'السابق' : 'Previous'}
+                          </div>
+                          <div className="mt-1 truncate font-bold text-ink">{previousInRegion.name}</div>
+                        </div>
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                    {nextInRegion ? (
+                      <Link
+                        to={buildPath(nextInRegion.id, lang)}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper-deep/40 px-4 py-4 transition hover:border-ink/30 hover:bg-paper-deep/60"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+                            {isAr ? 'التالي' : 'Next'}
+                          </div>
+                          <div className="mt-1 truncate font-bold text-ink">{nextInRegion.name}</div>
+                        </div>
+                        <ArrowRight className={`h-4 w-4 shrink-0 text-ink-soft ${isAr ? 'rotate-180' : ''}`} />
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
                   </div>
                 </section>
               )}
