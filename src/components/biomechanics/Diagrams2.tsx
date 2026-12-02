@@ -171,7 +171,7 @@ export function BalanceDiagram({isAr}: DiagramProps) {
           <Foot x={heel} y={floor} k={k} />
 
           <path d={`M${heel + 2} ${floor + 6} L${ball} ${floor + 6}`} stroke="var(--brand-accent-fill)" strokeWidth="6" opacity="0.6" strokeLinecap="round" />
-          <text x={heel - 4} y={floor + 38} fontSize="9" fill="currentColor" opacity="0.72" {...LABEL}>
+          <text x={heel + length * 0.3} y={floor + 38} textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.72" {...LABEL}>
             {isAr ? 'قاعدة الارتكاز' : 'base of support'}
           </text>
 
