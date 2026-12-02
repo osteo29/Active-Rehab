@@ -19,6 +19,7 @@ const InjuryProtocolsPage = lazy(() => import('../pages/InjuryProtocolsPage'));
 const SearchPage = lazy(() => import('../pages/SearchPage'));
 const BiomechanicsPage = lazy(() => import('../pages/BiomechanicsPage'));
 const SourcesPage = lazy(() => import('../pages/SourcesPage'));
+const GlossaryPage = lazy(() => import('../pages/GlossaryPage'));
 const BiomechanicsTopicPage = lazy(() => import('../pages/BiomechanicsTopicPage'));
 const InjuryDetailPage = lazy(() => import('../pages/InjuryDetailPage'));
 const ArticleStudioPage = lazy(() => import('../pages/ArticleStudioPage'));
@@ -109,6 +110,7 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       <Route path="/:lang/biomechanics" element={<BiomechanicsPage />} />
       <Route path="/:lang/biomechanics/:slug" element={<BiomechanicsTopicPage />} />
       <Route path="/:lang/sources" element={<SourcesPage />} />
+      <Route path="/:lang/glossary" element={<GlossaryPage />} />
       <Route path="/:lang/injuries/:slug" element={<InjuryDetailPage />} />
       <Route path="/:lang/admin" element={<AdminDashboardPage />} />
       <Route path="/:lang/admin/content" element={<AdminContentPage />} />
