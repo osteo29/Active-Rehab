@@ -9,6 +9,7 @@ import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
+import SkeletonCards from '../components/common/SkeletonCards';
 
 /** Anatomical regions only: some catalogue rows carry a category-like string in bodyRegion. */
 const BODY_REGION_KEYS = [
@@ -270,7 +271,12 @@ export default function InjuryProtocolsPage() {
               </div>
             </div>
 
-            {filtered.length === 0 && !loading ? (
+            {loading ? (
+              <SkeletonCards
+                count={6}
+                label={isAr ? 'جارٍ تحميل البروتوكولات' : 'Loading protocols'}
+              />
+            ) : filtered.length === 0 ? (
               <div className="card-flat p-10 text-center">
                 <div className="text-lg font-black text-ink">{isAr ? lib.noResults : 'No matching protocols'}</div>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
