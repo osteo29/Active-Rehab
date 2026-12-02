@@ -1,6 +1,7 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
 import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, Printer, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
+import {guidelineBasisByInjury} from '../services/guidelineBasis';
 import {translateNutritionText} from '../services/injuryI18n/translateNutrition';
 import Seo from '../components/seo/Seo';
 import {getCurrentUser, isSupabaseConfigured, onSupabaseAuthChange, type User} from '../lib/supabase';
@@ -1289,6 +1290,29 @@ export default function InjuryDetailPage() {
                   </div>
                 </section>
               )}
+
+              {guidelineBasisByInjury[injury.id] && (() => {
+                const basis = guidelineBasisByInjury[injury.id];
+                const k = isAr ? 'ar' : 'en';
+                const kindLabel = {do: isAr ? 'يُوصى به' : 'Recommended', may: isAr ? 'يمكن استخدامه' : 'May be used', avoid: isAr ? 'لا يُوصى به' : 'Not recommended'};
+                return (
+                  <section className={injuryPanel} id="guideline-basis">
+                    <div className="mb-2 text-sm font-black text-ink">{isAr ? 'ما تقوله الإرشادات السريرية' : 'What the clinical guideline says'}</div>
+                    <ul className="space-y-3">
+                      {basis.items.map((item) => (
+                        <li key={item.text.en} className="text-sm leading-7 text-ink-soft">
+                          <span className="me-2 text-xs font-black uppercase tracking-[0.14em] text-ink">{kindLabel[item.kind]}</span>
+                          {item.text[k]}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-xs leading-6 text-ink-soft">
+                      <a href={basis.source.url} target="_blank" rel="noopener noreferrer" className="underline">{basis.source.label}</a>
+                      {isAr ? ' (تم التحقق ' : ' (checked '}{basis.source.verifiedOn}). {isAr ? 'تعليمي فقط. يقرر المعالج الخطة لكل مريض.' : 'Educational only. Your clinician decides the plan for you.'}
+                    </p>
+                  </section>
+                );
+              })()}
 
               {relatedInjuries.length > 0 && (
                 <section className={injuryPanel}>
