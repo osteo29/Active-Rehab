@@ -1,4 +1,5 @@
 import phrases from './clinicalPhrases.ar.json';
+import {composeClinical} from './composeClinical';
 
 type PhraseBase = {
   goals: Record<string, string>;
@@ -53,6 +54,10 @@ export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'e
     const match = cleaned.match(rule.test);
     if (match) return rule.build(match);
   }
+  // Short goals, cautions and criteria are built from a reviewed term plus a fixed
+  // frame ("Avoid X", "Full X", "Zero X"); anything the frames do not cover stays English.
+  const composed = composeClinical(cleaned);
+  if (composed) return composed;
   // Composite lines are written as segments separated by a middle dot or a bullet.
   // Translate the segments we know and keep the rest in English.
   const separator = cleaned.includes(' · ') ? ' · ' : cleaned.includes(' • ') ? ' • ' : null;
