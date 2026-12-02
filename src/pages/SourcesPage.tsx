@@ -25,6 +25,9 @@ const AR_MONTHS = [
 /** ISO date to something a reader can parse in either language. */
 const ANATOMY_PLATES: {file: string; use: {en: string; ar: string}}[] = [
   {file: 'Gray188', use: {en: 'lateral skull, in the cervical spine figure', ar: 'الجمجمة من الجانب، في رسم العمود الفقري العنقي'}},
+  {file: 'Gray207', use: {en: 'left humerus, anterior view', ar: 'العضد الأيسر، منظر أمامي'}},
+  {file: 'Gray213', use: {en: 'bones of the left forearm, anterior view', ar: 'عظام الساعد الأيسر، منظر أمامي'}},
+  {file: 'Gray350', use: {en: 'sagittal section of the right knee joint', ar: 'مقطع سهمي في مفصل الركبة الأيمن'}},
   {file: 'Gray219', use: {en: 'bones of the hand, proportions for the hand figure', ar: 'عظام اليد، أبعاد رسم اليد'}},
   {file: 'Gray220', use: {en: 'bones of the hand, proportions for the hand figure', ar: 'عظام اليد، أبعاد رسم اليد'}},
   {file: 'Gray236', use: {en: 'right hip bone, lateral view', ar: 'عظمة الحوض اليمنى من الجانب'}},
@@ -177,56 +180,6 @@ export default function SourcesPage() {
             <p className="mt-1 text-sm leading-7">
               {biomechanicsConceptReference.note[isAr ? 'ar' : 'en']}
             </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-ink">{isAr ? 'لوحات التشريح' : 'Anatomy plates'}</h2>
-            <p className="text-sm leading-7">
-              {isAr
-                ? 'حدود العظام في رسومات الميكانيكا الحيوية منقولة أو معاد رسمها من لوحات كتاب تشريح جراي (هنري جراي، رسوم هنري فاندايك كارتر، طبعة 1918). هذه اللوحات في الملك العام، ولا يُنقل أي شكل من كتاب مدرسي محمي بحقوق النشر.'
-                : 'The bone outlines in the biomechanics figures are traced or redrawn from plates in Gray\u2019s Anatomy (Henry Gray; drawings by Henry Vandyke Carter, 1918 edition). Those plates are in the public domain. No figure is traced from a copyrighted textbook.'}
-            </p>
-            <ul className="space-y-3">
-              {[
-                {
-                  plate: 'Gray207',
-                  url: 'https://commons.wikimedia.org/wiki/File:Gray207.png',
-                  en: 'Left humerus, anterior view',
-                  ar: 'العضد الأيسر، منظر أمامي',
-                },
-                {
-                  plate: 'Gray213',
-                  url: 'https://commons.wikimedia.org/wiki/File:Gray213.png',
-                  en: 'Radius and ulna, anterior view',
-                  ar: 'الكعبرة والزند، منظر أمامي',
-                },
-                {
-                  plate: 'Gray350',
-                  url: 'https://commons.wikimedia.org/wiki/File:Gray350.png',
-                  en: 'Sagittal section of the right knee joint',
-                  ar: 'مقطع سهمي في مفصل الركبة الأيمن',
-                },
-              ].map((entry) => (
-                <li key={entry.plate} className="rounded-2xl border border-line bg-white/70 p-4">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-sm font-black text-ink">{entry.plate}</span>
-                    <span className="rounded-full bg-paper-deep px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-                      {isAr ? 'الملك العام' : 'Public domain'}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm leading-7 text-ink/85">{isAr ? entry.ar : entry.en}</p>
-                  <a
-                    href={entry.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                  >
-                    {isAr ? 'افتح اللوحة' : 'Open the plate'}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section>

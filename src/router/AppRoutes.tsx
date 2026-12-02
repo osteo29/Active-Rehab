@@ -1,4 +1,4 @@
-import {lazy} from 'react';
+import {lazy, useEffect} from 'react';
 import {Navigate, Route, Routes, useLocation, useParams} from 'react-router-dom';
 import {getCalculatorPageBySlug, type CalculatorPageSlug} from '../services/calculatorPages';
 import {getPreferredLanguage} from '../services/languagePreference';
@@ -49,6 +49,34 @@ const CalculatorsPage = lazy(() => import('../pages/CalculatorsPage'));
 const NutritionToolsPage = lazy(() => import('../pages/NutritionToolsPage'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
+/** Route chunks to warm when a link is hovered or focused. Importing a loaded module again is free. */
+const prefetchers: [RegExp, () => Promise<unknown>][] = [
+  [/^\/(en|ar)\/injuries\/[^/]+/, () => import('../pages/InjuryDetailPage')],
+  [/^\/(en|ar)\/injuries\/?$/, () => import('../pages/InjuryProtocolsPage')],
+  [/^\/(en|ar)\/exercises\/[^/]+/, () => import('../pages/ExerciseRegionPage')],
+  [/^\/(en|ar)\/anatomy/, () => import('../pages/AnatomyPage')],
+  [/^\/(en|ar)\/biomechanics\/[^/]+/, () => import('../pages/BiomechanicsTopicPage')],
+  [/^\/(en|ar)\/glossary/, () => import('../pages/GlossaryPage')],
+  [/^\/(en|ar)\/electrotherapy/, () => import('../pages/ElectrotherapyPage')],
+];
+
+function usePrefetchOnIntent() {
+  useEffect(() => {
+    const warm = (event: Event) => {
+      const link = (event.target as Element | null)?.closest?.('a[href^="/"]');
+      if (!link) return;
+      const path = (link.getAttribute('href') ?? '').split(/[?#]/)[0];
+      prefetchers.find(([re]) => re.test(path))?.[1]().catch(() => undefined);
+    };
+    document.addEventListener('pointerover', warm, {passive: true});
+    document.addEventListener('focusin', warm);
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+    };
+  }, []);
+}
+
 function RootRedirect() {
   const location = useLocation();
   return <Navigate to={`/${getPreferredLanguage()}/${location.search}${location.hash}`} replace />;
@@ -91,6 +119,7 @@ function LegacyExerciseSlugRedirect() {
 }
 
 export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dark'; onToggleTheme: () => void}) {
+  usePrefetchOnIntent();
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />

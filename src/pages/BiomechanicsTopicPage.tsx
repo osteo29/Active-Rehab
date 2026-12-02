@@ -2,6 +2,7 @@ import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {Link, Navigate, useParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import PageLayout from './PageLayout';
+import ZoomFrame from '../components/biomechanics/ZoomFrame';
 import usePreferredLang from './usePreferredLang';
 import {
   ElbowCarryDiagram,
@@ -138,7 +139,7 @@ export default function BiomechanicsTopicPage() {
                   {section.body.map((paragraph) => (
                     <p key={paragraph.en} className="text-base leading-9 text-ink/85">{paragraph[lang]}</p>
                   ))}
-                  {Diagram ? <Diagram isAr={isAr} /> : null}
+                  {Diagram ? <ZoomFrame isAr={isAr}>{() => <Diagram isAr={isAr} />}</ZoomFrame> : null}
                   {section.interactive === 'joint' ? <JointModel isAr={isAr} /> : null}
                   {section.interactive === 'leverLab' ? <LeverLab isAr={isAr} /> : null}
                 </section>
