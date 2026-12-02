@@ -187,4 +187,61 @@ export const guidelineBasisByInjury: Record<string, GuidelineBasis> = {
       }},
     ],
   },
+  lateral_ankle_sprain_grade_i_ii: {
+    source: {
+      label: 'Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021, Clinical Practice Guidelines, JOSPT 2021 (acute lateral ankle sprain recommendations)',
+      url: 'https://www.jospt.org/doi/full/10.2519/jospt.2021.0302',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'External support such as a brace or taping, and progressive weight bearing on the injured limb. The type of support depends on the severity, the phase of healing and the level of protection needed.',
+        ar: 'دعم خارجي مثل الدعامة أو اللصق، مع حمل الوزن تدريجياً على الطرف المصاب. ويعتمد نوع الدعم على شدة الإصابة ومرحلة الشفاء ومستوى الحماية المطلوب.',
+      }},
+      {kind: 'do', text: {
+        en: 'A structured therapeutic exercise program: protected active range of motion, stretching, neuromuscular training, postural re-education and balance training, in the clinic and at home.',
+        ar: 'برنامج تمارين علاجية منظم: مدى حركة نشط محمي، وإطالة، وتدريب عصبي عضلي، وإعادة تأهيل الوضعية، وتدريب التوازن، في العيادة وفي البيت.',
+      }},
+      {kind: 'do', text: {
+        en: 'Manual therapy within pain-free movement, such as lymphatic drainage, soft-tissue and joint mobilization, alongside exercise, to reduce swelling and improve pain-free mobility.',
+        ar: 'علاج يدوي ضمن حركة غير مؤلمة، مثل التصريف اللمفاوي وتحريك الأنسجة الرخوة والمفاصل، إلى جانب التمارين، لتقليل التورم وتحسين الحركة دون ألم.',
+      }},
+      {kind: 'may', text: {
+        en: 'Repeated short applications of ice together with the exercise program. Pulsating shortwave diathermy can be used to reduce swelling and gait deviations. Low-level laser may reduce pain in the first phase.',
+        ar: 'تطبيقات متكررة قصيرة من الثلج مع برنامج التمارين. ويمكن استخدام الموجات القصيرة النابضة لتقليل التورم واضطرابات المشي. وقد يخفف الليزر منخفض الشدة الألم في المرحلة الأولى.',
+      }},
+      {kind: 'may', text: {
+        en: 'Non-steroidal anti-inflammatory medication, as practice acts allow, to reduce pain and swelling. This is a medicine decision for a clinician.',
+        ar: 'مضادات الالتهاب غير الستيرويدية، بحسب ما تسمح به قوانين الممارسة، لتخفيف الألم والتورم. وهذا قرار دوائي يعود للطبيب.',
+      }},
+      {kind: 'avoid', text: {
+        en: 'Ultrasound is not recommended for acute ankle sprains.',
+        ar: 'لا يُوصى بالموجات فوق الصوتية في التواء الكاحل الحاد.',
+      }},
+    ],
+  },
+  non_specific_low_back_pain_acute: {
+    source: {
+      label: 'Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021, Clinical Practice Guidelines, JOSPT 2021 (acute low back pain recommendations)',
+      url: 'https://www.jospt.org/doi/10.2519/jospt.2021.0304',
+      verifiedOn: '2026-12-02',
+    },
+    items: [
+      {kind: 'do', text: {
+        en: 'Thrust or non-thrust joint mobilization to reduce pain and disability.',
+        ar: 'تحريك المفاصل، بالدفع أو دونه، لتخفيف الألم والعجز.',
+      }},
+      {kind: 'do', text: {
+        en: 'Exercise training, including specific trunk muscle activation, can be used. With leg pain, trunk strengthening and endurance exercise may also be used.',
+        ar: 'يمكن استخدام التمارين العلاجية، ومنها تنشيط عضلات الجذع المحددة. ومع وجود ألم في الساق يمكن استخدام تمارين تقوية الجذع وتحمله.',
+      }},
+      {kind: 'may', text: {
+        en: 'Active education (one-on-one teaching about the contributors to pain and self-management such as staying active, pacing and back-protection techniques) rather than handing out materials only.',
+        ar: 'تثقيف نشط (شرح فردي لعوامل الألم وللإدارة الذاتية مثل البقاء نشيطاً وتنظيم الجهد وطرق حماية الظهر) بدلاً من الاكتفاء بتسليم مواد مكتوبة.',
+      }},
+    ],
+  },
 };
+
+// The protocol page id comes from the protocol name (for example patellofemoral_pain_syndrome_pfps), so the same block is keyed under both ids.
+guidelineBasisByInjury.patellofemoral_pain_syndrome_pfps = guidelineBasisByInjury.patellofemoral_pain;
