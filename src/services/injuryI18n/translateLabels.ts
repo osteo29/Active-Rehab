@@ -47,3 +47,23 @@ export function translatePhaseLabel(label: string, lang: 'en' | 'ar'): string {
 export function hasReviewedTerms() {
   return Object.keys(base.nouns).length + Object.keys(base.phases).length > 0;
 }
+
+const AR_MONTH_NAMES = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+/**
+ * Phase timing such as "Week 0–2", "Month 4–9" or "Week 6" in Arabic, keeping the
+ * numeric range left-to-right inside the isolate.
+ */
+export function translatePhaseDuration(duration: string, lang: 'en' | 'ar'): string {
+  if (lang !== 'ar' || !duration) return duration;
+  const cleaned = duration.trim().replace(/\s+/g, ' ');
+  const week = /^Weeks?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
+  if (week) return `الأسبوع \u2066${week[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
+  const month = /^Months?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
+  if (month) return `الشهر \u2066${month[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
+  const day = /^Days?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
+  if (day) return `اليوم \u2066${day[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
+  return duration;
+}
+
+export {AR_MONTH_NAMES};

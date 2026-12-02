@@ -10,7 +10,11 @@ import {getVideoExercisesForMuscles} from '../services/exerciseBiomechanicsServi
 import {getNutritionGoalMatches} from '../services/injuryNutritionMatcher';
 import {getInjuryRehabLinks} from '../services/injuryRehabLinks';
 import {getRehabStagePlans} from '../services/injuryRehabProtocols';
-import {translateExerciseLabel, translatePhaseLabel} from '../services/injuryI18n/translateLabels';
+import {
+  translateExerciseLabel,
+  translatePhaseDuration,
+  translatePhaseLabel,
+} from '../services/injuryI18n/translateLabels';
 import {translateClinicalText} from '../services/injuryI18n/translateClinicalText';
 import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
@@ -229,6 +233,19 @@ function PhaseSummaryCard({
   locked: boolean;
   onClick: () => void;
 }) {
+  const summaryLine = (() => {
+    const goalText = normalizeCopy(phase.goals[0] || '');
+    if (!isAr) return phase.focus ? normalizeCopy(phase.focus) : goalText;
+    const raw = normalizeCopy(phase.focus || phase.goals[0] || '');
+    if (/[\u0600-\u06FF]/.test(raw)) return raw;
+    const translated = translateClinicalText(raw, 'markers', 'ar');
+    if (translated !== raw) return translated;
+    const goal = translateClinicalText(goalText, 'goals', 'ar');
+    // No reviewed Arabic for this line yet: leave it out rather than repeat the
+    // protocol overview on every card.
+    return goal !== goalText ? goal : '';
+  })();
+
   return (
     <button
       type="button"
@@ -245,13 +262,15 @@ function PhaseSummaryCard({
         </div>
         <div className="flex items-center gap-2">
           {locked ? <LockKeyhole className={`h-3.5 w-3.5 ${active ? 'text-white/80' : 'text-amber-500'}`} /> : null}
-          <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>{normalizeCopy(phase.duration)}</div>
+          <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>
+            {normalizeCopy(translatePhaseDuration(phase.duration, isAr ? 'ar' : 'en'))}
+          </div>
         </div>
       </div>
       <div className="mt-2 text-base font-black">{normalizeCopy(translatePhaseLabel(phase.label, isAr ? 'ar' : 'en'))}</div>
-      <div className={`mt-2 text-sm leading-6 ${active ? 'text-white/90' : 'text-ink-soft'}`}>
-        {phase.focus ? normalizeCopy(phase.focus) : normalizeCopy(phase.goals[0] || '')}
-      </div>
+      {summaryLine ? (
+        <div className={`mt-2 text-sm leading-6 ${active ? 'text-white/90' : 'text-ink-soft'}`}>{summaryLine}</div>
+      ) : null}
     </button>
   );
 }
