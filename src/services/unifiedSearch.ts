@@ -49,14 +49,25 @@ function normalize(value: string) {
     .trim();
 }
 
+/** Arabic words are often typed with the definite article or without it; try both. */
+function tokenVariants(token: string) {
+  const variants = [token];
+  if (/^[\u0600-\u06FF]{5,}$/.test(token) && token.startsWith('ال')) {
+    variants.push(token.slice(2));
+  }
+  return variants;
+}
+
 function scoreText(haystack: string, tokens: string[], titleBonus: boolean) {
   const text = normalize(haystack);
   if (!text) return 0;
   let score = 0;
   for (const token of tokens) {
     if (!token) continue;
-    const index = text.indexOf(token);
-    if (index === -1) continue;
+    const index = tokenVariants(token)
+      .map((variant) => text.indexOf(variant))
+      .find((position) => position !== -1);
+    if (index === undefined) continue;
     score += token.length >= 4 ? 2 : 1;
     if (index === 0) score += 1;
     if (titleBonus) score += 1;

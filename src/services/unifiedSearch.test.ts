@@ -28,3 +28,15 @@ describe('searchSite', () => {
     Object.values(counts).forEach((count) => expect(count).toBeLessThanOrEqual(2));
   });
 });
+
+describe('arabic definite article', () => {
+  it('finds a protocol when the query carries the article and the text does not, or the reverse', async () => {
+    const {searchSite} = await import('./unifiedSearch');
+    const withArticle = searchSite('الرباط الصليبي', 'ar', 6);
+    const withoutArticle = searchSite('رباط صليبي', 'ar', 6);
+    expect(withArticle.length).toBeGreaterThan(0);
+    expect(withoutArticle.length).toBeGreaterThan(0);
+    expect(withArticle[0].href).toContain('/injuries/');
+    expect(withoutArticle[0].href).toContain('/injuries/');
+  });
+});
