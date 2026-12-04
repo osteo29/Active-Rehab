@@ -6,10 +6,13 @@ import {
   inferBodyRegionFromProtocolRegion,
   translateActivityContext,
   translateBodyRegion,
+  toCanonicalBodyRegion,
+  protocolRegionValues,
+  matchesProtocolRegion,
   translateCategory,
 } from './taxonomy';
 
-export {translateCategory, translateBodyRegion, translateActivityContext, inferBodyRegionFromProtocolRegion};
+export {translateCategory, translateBodyRegion, translateActivityContext, inferBodyRegionFromProtocolRegion, toCanonicalBodyRegion, protocolRegionValues, matchesProtocolRegion};
 export {PROTOCOL_TRANSLATIONS, PROTOCOL_TRANSLATION_COUNT} from './protocolDictionary.generated';
 export * from './uiStrings';
 

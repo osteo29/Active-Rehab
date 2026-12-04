@@ -2,13 +2,35 @@ import {useEffect, useMemo, useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import type {InjuryCatalogEntry} from '../../services/injuryService';
-import {translateBodyRegion} from '../../services/injuryI18n';
+import {toCanonicalBodyRegion, translateBodyRegion} from '../../services/injuryI18n';
 import type {Language} from '../../services/translations';
 import useReveal from '../../hooks/useReveal';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
-/** Canonical English keys, so a region link keeps working when the language changes. */
-const REGION_KEYS = ['Knee', 'Shoulder', 'Back', 'Neck', 'Ankle', 'Hip', 'Wrist', 'Elbow'];
+/** Anatomical order for the cards; unknown regions fall to the end. */
+const REGION_ORDER = [
+  'Knee',
+  'Shoulder',
+  'Hip',
+  'Spine',
+  'Ankle & Foot',
+  'Elbow & Wrist',
+  'Upper Limb',
+  'Neck',
+  'Back',
+  'Ankle',
+  'Foot',
+  'Elbow',
+  'Wrist',
+  'Hand',
+  'Jaw',
+  'Chest',
+  'Pelvis',
+  'Thigh',
+  'Arm',
+  'Whole body',
+  'Lower Limb',
+];
 
 export default function InjuryProtocolsHighlight({lang}: {lang: Language}) {
   const isAr = lang === 'ar';
@@ -28,15 +50,24 @@ export default function InjuryProtocolsHighlight({lang}: {lang: Language}) {
     };
   }, [lang]);
 
-  const regions = useMemo(
-    () =>
-      REGION_KEYS.map((key) => ({
-        key,
-        label: translateBodyRegion(key, lang),
-        count: injuries.filter((injury) => injury.bodyRegion === translateBodyRegion(key, lang)).length,
-      })).filter((region) => region.count > 0),
-    [injuries, lang],
-  );
+  // Cards come from the catalogue itself, so a region only appears when it has protocols and
+  // the count and the link target always agree with what the library page will show.
+  const regions = useMemo(() => {
+    const counts = new Map<string, number>();
+    injuries.forEach((injury) => {
+      if (!injury.bodyRegion) return;
+      counts.set(injury.bodyRegion, (counts.get(injury.bodyRegion) ?? 0) + 1);
+    });
+    const rank = (value: string) => {
+      const index = REGION_ORDER.indexOf(toCanonicalBodyRegion(value, lang));
+      return index === -1 ? REGION_ORDER.length : index;
+    };
+    return [...counts.entries()]
+      .map(([label, count]) => ({key: toCanonicalBodyRegion(label, lang), label, count}))
+      // `General` is a fallback bucket in the catalogue, not a body region.
+      .filter((region) => REGION_ORDER.includes(region.key))
+      .sort((a, b) => rank(a.key) - rank(b.key));
+  }, [injuries, lang]);
 
   return (
     <section className="border-b border-line bg-paper-deep/40 dark:bg-[#0b0906]">
@@ -72,7 +103,7 @@ export default function InjuryProtocolsHighlight({lang}: {lang: Language}) {
                   style={{transitionDelay: isIn ? `${index * 45}ms` : undefined}}
                 >
                   <div>
-                    <div className="text-sm font-bold text-ink">{region.label}</div>
+                    <div className="text-sm font-bold text-ink">{translateBodyRegion(region.label, lang)}</div>
                     <div className="mt-0.5 text-xs font-semibold text-ink-soft">
                       {isAr ? `${region.count} بروتوكول` : `${region.count} protocols`}
                     </div>

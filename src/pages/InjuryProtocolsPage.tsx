@@ -3,7 +3,7 @@ import {ArrowRight, ClipboardList, Search, X} from 'lucide-react';
 import {Link, useSearchParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {getCatalogInjuries, type InjuryCatalogEntry} from '../services/injuryService';
-import {translateBodyRegion} from '../services/injuryI18n';
+import {matchesProtocolRegion, toCanonicalBodyRegion, translateBodyRegion} from '../services/injuryI18n';
 import {injuryUiStrings} from '../services/injuryI18n/uiStrings';
 import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
@@ -101,11 +101,35 @@ export default function InjuryProtocolsPage() {
   }, [injuries, lang]);
   const hasActiveFilters = Boolean(category || bodyRegion || deferredQuery.trim());
 
+  // Regions that actually have protocols, so an empty region can point somewhere useful.
+  const regionOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    injuries.forEach((injury) => {
+      if (!injury.bodyRegion) return;
+      counts.set(injury.bodyRegion, (counts.get(injury.bodyRegion) ?? 0) + 1);
+    });
+    const rank = (value: string) => {
+      const index = BODY_REGION_KEYS.indexOf(toCanonicalBodyRegion(value, lang));
+      return index === -1 ? BODY_REGION_KEYS.length : index;
+    };
+    return [...counts.entries()]
+      .map(([label, count]) => ({label, key: toCanonicalBodyRegion(label, lang), count}))
+      // Keep the offered regions in step with the filter chips, which skip non-anatomical buckets.
+      .filter((option) => BODY_REGION_KEYS.includes(option.key))
+      .sort((a, b) => rank(a.key) - rank(b.key));
+  }, [injuries, lang]);
+
+  // A region link can point at a region the catalogue has no protocols for yet.
+  const regionHasProtocols = useMemo(
+    () => !bodyRegion || injuries.some((injury) => matchesProtocolRegion(injury.bodyRegion, bodyRegion, lang)),
+    [injuries, bodyRegion, lang],
+  );
+
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
     return injuries.filter((injury) => {
       const byCategory = !category || injury.category === category;
-      const byRegion = !bodyRegion || injury.bodyRegion === bodyRegion;
+      const byRegion = matchesProtocolRegion(injury.bodyRegion, bodyRegion, lang);
       const byQuery =
         !q ||
         injury.name.toLowerCase().includes(q) ||
@@ -219,7 +243,7 @@ export default function InjuryProtocolsPage() {
                     key={item}
                     type="button"
                     onClick={() => setBodyRegion((prev) => (prev === item ? '' : item))}
-                    className={`chip shrink-0 ${bodyRegion === item ? 'chip-active' : ''}`}
+                    className={`chip shrink-0 ${matchesProtocolRegion(item, bodyRegion, lang) ? 'chip-active' : ''}`}
                   >
                     {item}
                   </button>
@@ -277,15 +301,43 @@ export default function InjuryProtocolsPage() {
                 label={isAr ? 'جارٍ تحميل البروتوكولات' : 'Loading protocols'}
               />
             ) : filtered.length === 0 ? (
-              <div className="card-flat p-10 text-center">
-                <div className="text-lg font-black text-ink">{isAr ? lib.noResults : 'No matching protocols'}</div>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                  {isAr ? lib.tryFilters : 'Try clearing one of the filters or using a shorter search phrase.'}
-                </p>
-                <button type="button" onClick={clearFilters} className="btn btn-outline mt-4">
-                  {isAr ? lib.clearFilters : 'Clear filters'}
-                </button>
-              </div>
+              regionHasProtocols ? (
+                <div className="card-flat p-10 text-center">
+                  <div className="text-lg font-black text-ink">{isAr ? lib.noResults : 'No matching protocols'}</div>
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                    {isAr ? lib.tryFilters : 'Try clearing one of the filters or using a shorter search phrase.'}
+                  </p>
+                  <button type="button" onClick={clearFilters} className="btn btn-outline mt-4">
+                    {isAr ? lib.clearFilters : 'Clear filters'}
+                  </button>
+                </div>
+              ) : (
+                <div className="card-flat p-10 text-center">
+                  <div className="text-lg font-black text-ink">
+                    {isAr ? `لا توجد بروتوكولات لمنطقة ${bodyRegion} بعد` : `No protocols for ${bodyRegion} yet`}
+                  </div>
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                    {isAr
+                      ? 'المكتبة متاحة في المناطق دي، وكل بروتوكول فيها مقسّم لمراحل بمعايير انتقال.'
+                      : 'The library covers these regions instead, each with phased exercises and progression criteria.'}
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    {regionOptions.map((option) => (
+                      <Link
+                        key={option.key}
+                        to={`${navigationPaths.injuries(lang)}?region=${encodeURIComponent(option.key)}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-ink transition hover:border-ink"
+                      >
+                        {translateBodyRegion(option.label, lang)}
+                        <span className="text-ink-soft">{option.count}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <button type="button" onClick={clearFilters} className="btn btn-outline mt-5">
+                    {isAr ? 'كل البروتوكولات' : 'Show all protocols'}
+                  </button>
+                </div>
+              )
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {filtered.map((injury) => (

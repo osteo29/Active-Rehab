@@ -132,6 +132,42 @@ export function translateBodyRegion(region: string, lang: Language): string {
   return region;
 }
 
+/**
+ * Catalogue rows store body regions as `Spine`, `Ankle & Foot` and `Elbow & Wrist`, while the
+ * body map and the hero chips link with single-joint keys. Without this bridge, a joint link
+ * lands on the protocol list with an exact-match filter and shows an empty result.
+ */
+const PROTOCOL_REGION_ALIASES: Record<string, string[]> = {
+  Back: ['Spine'],
+  Neck: ['Spine'],
+  Ankle: ['Ankle & Foot', 'Foot'],
+  Wrist: ['Elbow & Wrist', 'Hand'],
+  Elbow: ['Elbow & Wrist'],
+};
+
+/** Resolve a region label in either language back to the canonical English key. */
+export function toCanonicalBodyRegion(region: string, lang: Language = 'en'): string {
+  const trimmed = region.trim();
+  if (BODY_REGION_LABELS[trimmed as BodyRegionKey]) return trimmed;
+  const keys = Object.keys(BODY_REGION_LABELS) as BodyRegionKey[];
+  const match = keys.find((key) => BODY_REGION_LABELS[key][lang] === trimmed);
+  return match ?? trimmed;
+}
+
+/** Every catalogue region value a link for this region should match. */
+export function protocolRegionValues(region: string, lang: Language = 'en'): string[] {
+  const canonical = toCanonicalBodyRegion(region, lang);
+  return [canonical, ...(PROTOCOL_REGION_ALIASES[canonical] ?? [])];
+}
+
+/** True when a catalogue row's bodyRegion belongs to the region a link asked for. */
+export function matchesProtocolRegion(injuryRegion: string, selected: string, lang: Language = 'en'): boolean {
+  if (!selected.trim()) return true;
+  const values = protocolRegionValues(selected, lang);
+  const actual = toCanonicalBodyRegion(injuryRegion, lang);
+  return values.includes(actual);
+}
+
 export function translateActivityContext(item: string, lang: Language): string {
   if (lang !== 'ar') return item;
   return ACTIVITY_LABELS[item]?.ar || item;
