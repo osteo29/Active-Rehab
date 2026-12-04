@@ -1,4 +1,5 @@
 import {resolveArticleLink} from '../services/articleLinks';
+import {articleCategoryLabel} from '../services/articleCategoryLabels';
 import {ArrowRight, Compass, Sparkles, Stethoscope} from 'lucide-react';
 import {Fragment, type ReactNode} from 'react';
 import {Link, useParams} from 'react-router-dom';
@@ -420,7 +421,7 @@ export default function ArticlePage() {
 
           <header className="border-b border-line pb-6">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-gold-ink">
-              <span>{article.category}</span>
+              <span>{articleCategoryLabel(article.category, lang)}</span>
               <span aria-hidden="true">•</span>
               <span className="text-ink-soft">{article.date}</span>
               <span aria-hidden="true">•</span>
@@ -483,7 +484,7 @@ export default function ArticlePage() {
                       >
                         <div>
                           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-                            {entry.category} • {entry.date}
+                            {articleCategoryLabel(entry.category, lang)} • {entry.date}
                           </div>
                           <h3 className="mt-1 text-base font-bold text-ink transition group-hover:text-gold-ink">
                             {entry.title}

@@ -12,6 +12,7 @@ const labels: Record<string,string> = {
  'Training Basics':'أساسيات التدريب',
  'Cardio & Performance':'التمارين الهوائية والأداء',
  'Training Fundamentals':'مبادئ التدريب',
+ 'Training Recovery':'الاستشفاء والتدريب',
 };
 export function articleCategoryLabel(category:string,lang:'en'|'ar'):string {
  return lang==='ar' ? labels[category] || category : category;
