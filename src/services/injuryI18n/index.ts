@@ -7,12 +7,13 @@ import {
   translateActivityContext,
   translateBodyRegion,
   toCanonicalBodyRegion,
+  isKnownBodyRegion,
   protocolRegionValues,
   matchesProtocolRegion,
   translateCategory,
 } from './taxonomy';
 
-export {translateCategory, translateBodyRegion, translateActivityContext, inferBodyRegionFromProtocolRegion, toCanonicalBodyRegion, protocolRegionValues, matchesProtocolRegion};
+export {translateCategory, translateBodyRegion, translateActivityContext, inferBodyRegionFromProtocolRegion, toCanonicalBodyRegion, isKnownBodyRegion, protocolRegionValues, matchesProtocolRegion};
 export {PROTOCOL_TRANSLATIONS, PROTOCOL_TRANSLATION_COUNT} from './protocolDictionary.generated';
 export * from './uiStrings';
 
@@ -119,7 +120,11 @@ export function translateInjury(
     (hasArabicText(input.nameEn) ? input.nameEn : formatConditionName(input.nameEn, 'ar'));
 
   const categoryAr = translateCategory(categoryRaw, 'ar');
-  const bodyRegionAr = protocolEntry?.regionAr || translateBodyRegion(bodyRegionKey, 'ar');
+  // A dictionary entry can carry a non-region string (a category name, for example) in regionAr.
+  // Fall back to the inferred region so an Arabic page never shows an untranslated region value.
+  const bodyRegionAr = isKnownBodyRegion(protocolEntry?.regionAr)
+    ? (protocolEntry?.regionAr as string)
+    : translateBodyRegion(bodyRegionKey, 'ar');
 
   const overview =
     (input.overviewEn && hasArabicText(input.overviewEn) ? input.overviewEn : null) ||

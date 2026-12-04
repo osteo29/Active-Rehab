@@ -154,6 +154,14 @@ export function toCanonicalBodyRegion(region: string, lang: Language = 'en'): st
   return match ?? trimmed;
 }
 
+/** True when a string is one of the body-region labels, in either language. */
+export function isKnownBodyRegion(region: string | undefined): boolean {
+  const trimmed = (region ?? '').trim();
+  if (!trimmed) return false;
+  if (BODY_REGION_LABELS[trimmed as BodyRegionKey]) return true;
+  return Object.values(BODY_REGION_LABELS).some((entry) => entry.en === trimmed || entry.ar === trimmed);
+}
+
 /** Every catalogue region value a link for this region should match. */
 export function protocolRegionValues(region: string, lang: Language = 'en'): string[] {
   const canonical = toCanonicalBodyRegion(region, lang);
