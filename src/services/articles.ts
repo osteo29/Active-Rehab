@@ -21,6 +21,67 @@ export const getArticles = (lang: Language): Article[] => {
   if (lang === 'ar') {
     return [
       {
+          id: 18,
+          slug: 'isometric-exercise-for-pain-what-the-evidence-shows',
+          title: 'الانقباض الثابت لعلاج الألم: ماذا يقول الدليل فعلًا؟',
+          excerpt:
+            'الانقباض الثابت انتشر كوسيلة لإطفاء ألم الوتر في دقائق، لكن الدراسة التي بدأت الفكرة كانت على ستة لاعبين فقط، والدراسات الأكبر جاءت بنتائج أقل حماسًا. ماذا يدعمه الدليل وماذا لا يدعمه؟',
+          content: `الانقباض الثابت انتشر في التأهيل كأنه زر لإطفاء ألم الوتر في دقائق. الفكرة جاءت من دراسة حقيقية، لكن ما جاء بعدها هو الجزء الذي لا يُذكر عادة.
+
+## ما هو الانقباض الثابت؟
+الانقباض الثابت هو أن تعمل العضلة بطول ثابت دون أن تتحرك المفصل: دفع الحائط، أو الثبات في منتصف القرفصاء، أو الضغط بالساق على حزام ثابت بزاوية معينة. ميزته في التأهيل عملية: يُحمَّل الوتر دون حركة، فتتحكم في الجرعة، ولا تحتاج أدوات تقريبًا.
+
+## الدراسة التي بدأت الفكرة
+في 2015 نشر فريق بقيادة إيبوني ريو تجربة عشوائية متقاطعة في British Journal of Sports Medicine، شارك فيها ستة لاعبين من الكرة الطائرة يعانون اعتلال وتر الرضفة. أدوا جلسة واحدة من انقباضات ثابتة للعضلة الرباعية، وجلسة أخرى من انقباضات متحركة.
+
+انخفض الألم أثناء القرفصاء على ساق واحدة من 7.0 من 10 إلى 0.17 بعد الانقباض الثابت، ومن 6.33 إلى 3.75 بعد الانقباض المتحرك. واستمر تسكين الألم بعد الانقباض الثابت 45 دقيقة، بينما لم يستمر بعد المتحرك. وزادت قوة العضلة الرباعية 18.7%، وتغيرت بالتوازي قراءة للتثبيط القشري في المسار الحركي، ووصفها الباحثون كاحتمال مفسّر لا كسبب مثبت.
+
+هذه النتيجة سبب انتشار الانقباض الثابت بهذه السرعة. لكن انظر إلى حجم العينة: ستة أشخاص، جلسة واحدة لكل منهم، ولا مجموعة مقارنة غير نوع الانقباض الآخر.
+
+## ماذا وجدت الدراسات الأكبر؟
+اختبرت دراسات لاحقة الفكرة على عدد أكبر ومتابعة أطول، فصارت الصورة أقل ترتيبًا.
+
+* تجربة عشوائية داخل الموسم على 20 لاعبًا قافزًا قارنت أربعة أسابيع من الثبات عند 80% من أقصى قوة ثابتة مع تدريب متحرك عند 80% من أقصى وزن لثمانية تكرارات، مع تساوي زمن الحمل. أعطى الثابت تسكينًا فوريًا أكبر، وكان حجم الاستجابة في الأسبوع الأول مرتبطًا بتحسن مقياس VISA-P للوتر بعد أربعة أسابيع. البرنامجان قللا الألم، والفرق كان في سرعة وصول الراحة.
+* تجربة متقاطعة عشوائية على 21 شخصًا قارنت جلسة ثابتة عالية الحمل بجلسة ديناميكية. انخفض الألم 0.9 درجة من 10 بعد التمرين مباشرة، وهو انخفاض صغير، وزال التأثير عند 45 دقيقة. ولم يظهر فرق بين النوعين.
+* تجربة شبه عشوائية على 91 شخصًا باعتلال وتر أخيل المزمن في الجزء الأوسط قارنت رفع السمانة الثابت في وضعين للكاحل، ورفع السمانة المتحرك، والراحة. لم يحدث انخفاض فوري في الألم أثناء اختبار عشر نطّات في أي مجموعة، ولا فروق بين المجموعات. وقال الباحثون صراحة إنهم لا ينصحون بالانقباض الثابت إذا كان الهدف تسكينًا فوريًا.
+
+## ماذا تقول المراجعات المنهجية؟
+مراجعة منهجية بتحليل تلوي في 2020 نشرتها BMJ Open Sport and Exercise Medicine جمعت عشر تجارب عشوائية شملت أوتار الرضفة والكفة المدورة والمرفق الوحشي وأخيل والألوية. ثلاث تجارب بجودة جيدة وسبع ضعيفة. لم يتفوق الانقباض الثابت على المتحرك في الاعتلال المزمن، لا بعد العلاج مباشرة ولا حتى 12 أسبوعًا. وفي اعتلال الكفة المدورة الحاد لم يكن أفضل من الثلج. ورغم ذلك خلص الباحثون إلى أنه يمكن استخدامه داخل برنامج تحميل متدرج وقد يناسب مرضى بعينهم.
+
+وسألت مراجعة أخرى في 2021 سؤالًا مختلفًا: هل ينتج عن الانقباض الثابت تسكين ناتج عن التمرين عند من لديهم ألم موضعي في الجهاز الحركي؟ على 13 دراسة و346 مشاركًا، كانت النتيجة غير ثابتة. وهذا يختلف عن الأصحاء، حيث تشير المراجعة نفسها إلى أن التسكين يظهر بانتظام، وعن حالات مثل الألم الليفي العضلي، حيث قد يزيد العمل الثابت الحساسية بدلًا من أن يقللها.
+
+## إذن هل هو بلا فائدة؟
+لا، لكن الدعاية سبقت الدليل. الخلاصة الأمينة:
+
+* الانقباض الثابت طريقة مشروعة لتحميل الوتر. تحمّل المشاركون الجلسات جيدًا، ولا يحتاج أدوات، ويسمح بتدريب منطقة مؤلمة بجرعة مضبوطة.
+* ليس زرًا موثوقًا لإطفاء الألم. عند بعض الناس ينخفض الألم في دقائق، وعند آخرين لا يتحرك، ويبدو أن نوع الانقباض ليس السبب الرئيسي في الحالتين.
+* التأثير، حين يظهر، قصير. التجارب التي قاسته وجدت راحة عند 45 دقيقة أو لم تجد شيئًا، وليست تغيرًا دائمًا من جلسة واحدة.
+* النتائج على المدى الأطول متقاربة مع طرق التحميل الأخرى. لم تجد المراجعة أفضلية على التدريب المتحرك حتى 12 أسبوعًا.
+
+## كيف تستخدمه بشكل معقول
+إذا استخدمت الانقباض الثابت لوتر مؤلم، فاعتبره أداة داخل برنامج تحميل، لا علاجًا منفصلًا.
+
+* اختر حملًا تستطيع الثبات عليه مع تنفس طبيعي، وألم يبقى في مستوى تقبله أثناء الثبات.
+* التجربة التي وجدت تأثيرًا مسكنًا استخدمت ثباتًا عند نحو 80% من أقصى قوة ثابتة، أربع مرات أسبوعيًا، مع راحة بين المجموعات.
+* ثبّت الجرعة أسبوعًا أو أسبوعين، واحكم عليها على مدى أيام لا من الجلسة الأولى.
+* إذا زاد الألم في اليوم التالي وبقي مرتفعًا، فالجرعة كبيرة؛ قللها بدل أن تتجاوزها.
+* لا تستبدل تدريب القوة بالانقباض الثابت إلى الأبد. الوتر يتكيف مع الحمل المتدرج، وهذا يعني في النهاية حركة عبر المدى تحت حمل.
+
+## الخلاصة
+الانقباض الثابت طريقة مفيدة وقليلة الخطورة لتحميل وتر مؤلم، وعند بعض الناس يخفف حدّة الألم لفترة قصيرة. لكنه ليس مسكنًا مضمونًا، وليس أفضل بوضوح من طرق التحميل الأخرى، وجلسة واحدة لا تغير وترًا. الموقف المعقول هو ما وصلت إليه مراجعة 2020: استخدمه داخل تحميل متدرج، والتزم بجرعة صادقة، واحكم على استجابة الشخص أمامك بدلًا من أن تعده بآلية.
+
+## المصادر
+* Rio E, Kidgell D, Purdam C, et al. Isometric exercise induces analgesia and reduces inhibition in patellar tendinopathy. Br J Sports Med 2015;49(19):1277-1283. doi:10.1136/bjsports-2014-094386
+* Isometric Contractions Are More Analgesic Than Isotonic Contractions for Patellar Tendon Pain: An In-Season Randomized Clinical Trial. Clin J Sport Med 2017. doi:10.1097/JSM.0000000000000364
+* Isometric exercise and pain in patellar tendinopathy: a randomized crossover trial. J Sci Med Sport 2020. doi:10.1016/j.jsams.2019.09.015
+* Isometric exercises do not provide immediate pain relief in Achilles tendinopathy: a quasi-randomized clinical trial. Scand J Med Sci Sports 2020. doi:10.1111/sms.13728
+* Clifford C, Challoumas D, Paul L, et al. Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials. BMJ Open Sport Exerc Med 2020;6:e000760. doi:10.1136/bmjsem-2020-000760
+* Does isometric exercise result in exercise induced hypoalgesia in people with local musculoskeletal pain? A systematic review. Phys Ther Sport 2021. doi:10.1016/j.ptsp.2020.09.008`,
+          category: 'Movement & Rehab',
+          date: '2026-12-03',
+          icon: 'Activity',
+      },
+      {
         id: 16,
         slug: 'sleep-and-recovery-training-adaptation',
         title: 'النوم والاستشفاء: لماذا يحدث التقدم الحقيقي أثناء نومك؟',
@@ -897,6 +958,67 @@ TDEE أو إجمالي الطاقة اليومية هو مجموع ما يحرق
   }
 
   return [
+    {
+        id: 18,
+        slug: 'isometric-exercise-for-pain-what-the-evidence-shows',
+        title: 'Isometric exercise for pain: what the evidence actually shows',
+        excerpt:
+          'Isometric holds became popular as a way to switch off tendon pain within minutes. The early study behind the idea was small, and the larger trials since have been less generous. What the evidence supports, and what it does not.',
+        content: `Isometric exercise has become one of the most repeated claims in rehab: hold a contraction, keep the joint still, and tendon pain drops within minutes. The claim came from a real study. What happened afterwards is the part that rarely gets mentioned.
+
+## What is an isometric contraction?
+An isometric contraction is a muscle working while its length stays the same and the joint does not move. Pushing against a wall, holding a squat halfway down, or pressing the leg into a fixed strap at a set knee angle are all isometric. In rehab the appeal is practical: the tendon is loaded without movement, so the dose can be controlled and the exercise needs almost no equipment.
+
+## The study that started it
+In 2015 a group led by Ebonie Rio published a randomised crossover trial in the British Journal of Sports Medicine. Six volleyball players with patellar tendinopathy did a single bout of isometric quadriceps contractions and, on a separate occasion, a bout of isotonic contractions.
+
+Pain during a single-leg decline squat fell from 7.0 out of 10 to 0.17 after the isometric bout. After the isotonic bout it fell from 6.33 to 3.75. The relief after isometrics was still there 45 minutes later; after isotonic work it was not. Quadriceps strength rose 18.7% after the isometric bout, and a measure of cortical inhibition in the motor pathway changed in parallel, which the authors described as a potential mechanism rather than a proven one.
+
+That result is why isometrics were adopted so fast. It is also worth reading the sample: six people, one session each, no control group beyond the other contraction type.
+
+## What the bigger trials found
+Later studies tested the same idea with more people and longer follow-up, and the picture became less tidy.
+
+* An in-season randomised trial in 20 jumping athletes compared four weeks of isometric holds at 80% of maximal isometric strength with isotonic exercise at 80% of an eight-repetition maximum, with time under load matched. Isometric work gave greater immediate pain relief, and the size of the week-one response correlated with the improvement in the VISA-P tendon score at four weeks. Both programs reduced pain; the difference was in how fast relief arrived.
+* A randomised crossover trial in 21 people with patellar tendinopathy compared one high-load isometric session with one dynamic session. Pain fell by 0.9 points out of 10 immediately after exercise, which is small, and the effect was gone at 45 minutes. There was no difference between the two modes.
+* A quasi-randomised trial in 91 people with chronic mid-portion Achilles tendinopathy compared isometric calf raises in two ankle positions, isotonic calf raises, and rest. None of the four arms produced an immediate drop in pain during a ten-hop test, and there were no differences between groups. The authors stated plainly that they do not recommend isometrics when the goal is immediate pain relief.
+
+## What the reviews conclude
+A 2020 systematic review and meta-analysis in BMJ Open Sport and Exercise Medicine pooled ten randomised trials covering patellar, rotator cuff, lateral elbow, Achilles and gluteal tendinopathy. Three were rated good quality and seven poor. Isometric exercise was not superior to isotonic exercise for chronic tendinopathy, either immediately after treatment or up to twelve weeks later. In acute rotator cuff tendinopathy it was no better than ice. The authors still concluded that isometric exercise can be used inside a progressive loading program and may suit selected patients.
+
+A 2021 systematic review asked a different question: does isometric exercise produce exercise-induced hypoalgesia in people who already have local musculoskeletal pain? Across thirteen studies and 346 participants the answer was inconsistent. That differs from healthy people, where the same review notes hypoalgesia is reliably produced, and from conditions such as fibromyalgia, where isometric work may raise sensitivity instead of lowering it.
+
+## So is it useless?
+No, but the marketing outran the evidence. The honest summary:
+
+* Isometrics are a legitimate way to load a tendon. They were well tolerated in the trials, they need no equipment, and they let a person train a painful area with a controlled dose.
+* They are not a reliable pain switch. In some people pain drops within minutes; in others it does not move, and contraction type does not seem to be the main reason either way.
+* The effect, when it appears, is short. The trials that measured it found relief at 45 minutes or not at all, not a lasting change from one session.
+* Long-term outcomes look similar to other loading methods. The review found no advantage over isotonic training up to twelve weeks.
+
+## How to use them sensibly
+If you use isometrics for a painful tendon, treat them as one tool inside a loading program, not as a separate cure.
+
+* Pick a load you can hold while breathing normally, with pain staying at a level you would accept during the hold.
+* The trial that found an analgesic effect used holds around 80% of maximal isometric strength, four times a week, with rest between sets.
+* Keep the dose stable for a week or two and judge it over days, not by the first session.
+* If pain is higher the next day and stays higher, the dose was too much; reduce it instead of pushing through.
+* Do not replace strength work with isometrics forever. A tendon adapts to progressive load, which eventually means moving through range under load.
+
+## The bottom line
+Isometrics are a useful, low-risk way to load a painful tendon, and in some people they take the edge off pain for a short while. They are not a guaranteed painkiller, they are not clearly better than other forms of loading, and one session does not change a tendon. The reasonable position is the one the 2020 review reached: use them as part of progressive loading, keep the dose honest, and judge the response in the person in front of you instead of promising a mechanism.
+
+## Sources
+* Rio E, Kidgell D, Purdam C, et al. Isometric exercise induces analgesia and reduces inhibition in patellar tendinopathy. Br J Sports Med 2015;49(19):1277-1283. doi:10.1136/bjsports-2014-094386
+* Isometric Contractions Are More Analgesic Than Isotonic Contractions for Patellar Tendon Pain: An In-Season Randomized Clinical Trial. Clin J Sport Med 2017. doi:10.1097/JSM.0000000000000364
+* Isometric exercise and pain in patellar tendinopathy: a randomized crossover trial. J Sci Med Sport 2020. doi:10.1016/j.jsams.2019.09.015
+* Isometric exercises do not provide immediate pain relief in Achilles tendinopathy: a quasi-randomized clinical trial. Scand J Med Sci Sports 2020. doi:10.1111/sms.13728
+* Clifford C, Challoumas D, Paul L, et al. Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials. BMJ Open Sport Exerc Med 2020;6:e000760. doi:10.1136/bmjsem-2020-000760
+* Does isometric exercise result in exercise induced hypoalgesia in people with local musculoskeletal pain? A systematic review. Phys Ther Sport 2021. doi:10.1016/j.ptsp.2020.09.008`,
+        category: 'Movement & Rehab',
+        date: '2026-12-03',
+        icon: 'Activity',
+    },
     {
       id: 16,
       slug: 'sleep-and-recovery-training-adaptation',
