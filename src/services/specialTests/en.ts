@@ -134,6 +134,61 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'Localised pain over the AC joint.',
     note: 'Not reliably available. The Hegedus 2008 review covered AC joint tests but I could not pull a figure from it that could be stated with confidence.',
   },
+  'E-01': {
+    goal: 'Lateral elbow tendinopathy (tennis elbow, extensor carpi radialis brevis).',
+    method:
+      "The elbow is extended or nearly extended and the forearm pronated. The patient extends the wrist against the examiner's resistance.",
+    pos: 'Pain at the lateral epicondyle.',
+    note: 'The J Hand Ther 2021 review found only two studies of the physical tests and all of them at high risk of bias. Sn 91% from the review, and 84% from Saroja 2014 as cited in another article. The figures come from small samples, so treat them as indicative.',
+  },
+  'E-02': {
+    goal: 'Lateral epicondylitis with extensor digitorum communis involvement.',
+    method: "The elbow extended. The patient extends the middle finger against the examiner's resistance.",
+    pos: 'Pain at the lateral epicondyle.',
+    note: 'From Saroja 2014 as cited by the article published in PMC8190485. One study, and specificity is not presented here. Not reliably available for specificity.',
+  },
+  'E-03': {
+    goal: 'Lateral epicondylitis.',
+    method:
+      'The elbow and wrist extended. The examiner passively pronates with wrist flexion and stretches the extensors.',
+    pos: 'Pain at the lateral epicondyle.',
+    note: 'The same source as Maudsley (Saroja 2014, one study). Sensitivity is relatively weak, and specificity is not reliably available.',
+  },
+  'E-04': {
+    goal: 'Medial epicondylalgia (flexor-pronator).',
+    method:
+      "The elbow extended and the forearm supinated. The patient performs wrist flexion against the examiner's resistance.",
+    pos: 'Pain at the medial epicondyle.',
+    note: 'Not reliably available. I found no source with figures.',
+  },
+  'E-05': {
+    goal: 'Tear or laxity of the medial (ulnar) collateral ligament.',
+    method:
+      'The elbow at 20 to 30° flexion (to free the olecranon). The examiner stabilises the humerus and applies a valgus force to the forearm.',
+    pos: 'Pain or excess laxity or absence of a clear end-point compared with the unaffected side.',
+    note: 'Not reliably available. The only study that was read (moving valgus) is very small, see the next test.',
+  },
+  'E-06': {
+    goal: 'Medial collateral ligament injury (especially in javelin and baseball throwers).',
+    method:
+      'The shoulder at 90° abduction. The examiner applies a constant valgus to the fully flexed elbow and then extends the elbow quickly while maintaining the pressure.',
+    pos: 'Pain on the medial aspect of the elbow between roughly 120° and 70° flexion, with maximum pain at 90°.',
+    note: 'A very small sample (21 patients, and specificity from 4 cases). These figures are illustrative only; do not treat them as real precision.',
+  },
+  'E-07': {
+    goal: 'Laxity of the lateral collateral ligament complex.',
+    method:
+      'The elbow at 20 to 30° flexion. The examiner stabilises the humerus and applies a varus force to the forearm.',
+    pos: 'Excess laxity or pain compared with the unaffected side.',
+    note: 'Not reliably available.',
+  },
+  'E-08': {
+    goal: 'Ulnar nerve compression at the elbow (cubital tunnel syndrome).',
+    method:
+      'Full elbow flexion with wrist extension for about 60 seconds. And Tinel: tapping the ulnar nerve in the groove behind the medial epicondyle.',
+    pos: 'Tingling or pins and needles in the little and ring fingers (ulnar distribution).',
+    note: 'Not reliably available.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
