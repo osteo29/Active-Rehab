@@ -192,9 +192,9 @@ export default function SpecialTestDetailPage() {
                 <div className="mt-2 space-y-2 text-sm leading-relaxed">
                   {sources.map((source) => (
                     <div key={source.key}>
-                      <span className="font-bold text-ink">{source.key}</span>{' '}
-                      <span dir="ltr" style={{unicodeBidi: 'isolate'}} className="text-ink-soft">
-                        {source.title}
+                      <span dir="ltr" style={{unicodeBidi: 'isolate'}}>
+                        <span className="font-bold text-ink">{source.key}</span>{' '}
+                        <span className="text-ink-soft">{source.title}</span>
                       </span>{' '}
                       <a
                         href={source.url}
