@@ -189,6 +189,82 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'Tingling or pins and needles in the little and ring fingers (ulnar distribution).',
     note: 'Not reliably available.',
   },
+  'W-01': {
+    goal: 'Carpal tunnel syndrome (median nerve compression).',
+    method:
+      'The patient presses the backs of both hands together in 90° wrist flexion (reverse prayer) for about 60 seconds.',
+    pos: 'Tingling or pins and needles in the median nerve distribution (thumb, index, middle and half the ring finger).',
+    note: 'Median of 48 studies, and the two bounds are Q1 and Q3 (not a confidence interval). The variation between studies is large.',
+  },
+  'W-02': {
+    goal: 'Carpal tunnel syndrome.',
+    method:
+      'The examiner taps lightly on the median nerve at the carpal tunnel (over the wrist on the palmar side).',
+    pos: 'Tingling or an electric shock in the median nerve distribution.',
+    note: 'Median of 45 studies (Q1-Q3). Sensitivity is relatively weak.',
+  },
+  'W-03': {
+    goal: 'Carpal tunnel syndrome.',
+    method:
+      'Pressure with both thumbs directly on the transverse carpal ligament for about 30 seconds, with the wrist in a neutral position.',
+    pos: 'Onset of tingling in the median nerve distribution.',
+    note: 'Median of 21 studies (Q1-Q3).',
+  },
+  'W-04': {
+    goal: 'Carpal tunnel syndrome (and peripheral nerve compression in general).',
+    method:
+      'The patient resists external rotation of both shoulders and the examiner presses. The examiner scratches lightly over the carpal tunnel and repeats the resistance.',
+    pos: 'Momentary loss (collapse) of the external rotation resistance on the scratched side.',
+    note: 'Median of only 7 studies. Sensitivity is weak, and the test itself is disputed between researchers.',
+  },
+  'W-05': {
+    goal: 'Loss of sensation due to median nerve injury.',
+    method:
+      "The examiner touches the fingertip with two points (with a device or a clip) and the patient's eyes are closed. The distance between them is varied.",
+    pos: 'Inability to distinguish two points at a distance greater than normal (usually greater than 5 mm at the fingertip).',
+    note: 'Median of 6 studies (Q1-Q3). A small number.',
+  },
+  'W-06': {
+    goal: 'Loss of light touch sensation in the median nerve.',
+    method:
+      "The examiner touches points in the nerve distribution with monofilaments of different sizes and the patient's eyes are closed.",
+    pos: 'Failure to feel a monofilament larger than the normal threshold.',
+    note: 'Median of 11 studies (Q1-Q3). Weak sensitivity and large variation.',
+  },
+  'W-07': {
+    goal: "de Quervain's tenosynovitis (inflammation of the first dorsal compartment tendons).",
+    method:
+      'The patient places the thumb inside a fist, and the examiner passively ulnar-deviates the wrist.',
+    pos: 'Sharp pain over the radial styloid above the APL and EPB tendons.',
+    note: 'The only available study was done on healthy people and had no patients, so there is no Sn. The study also compared Eichhoff (the next test) and found Finkelstein more suitable because it has fewer false positives. Not reliably available for sensitivity.',
+  },
+  'W-08': {
+    goal: "de Quervain's tenosynovitis (another version).",
+    method:
+      'The patient holds the thumb in a fist, and the examiner ulnar-deviates with traction on the thumb.',
+    pos: 'Pain over the radial styloid.',
+    note: 'The same study. Eichhoff gives more false positives than Finkelstein (8 of the healthy people versus zero), so the study recommends Finkelstein. Not reliably available for sensitivity.',
+  },
+  'W-09': {
+    goal: 'Scapholunate ligament tear.',
+    method:
+      'The examiner holds the wrist and presses with the thumb on the scaphoid tubercle on the palmar side, and moves the wrist from ulnar deviation to radial deviation.',
+    pos: 'Pain or a clunk or sound or subluxation at the dorsal scaphoid.',
+    note: 'A study of 447 patients with arthroscopy as the reference. The study says: a single test has limited value, with higher sensitivity in severe injuries (Geissler 3 and 4: Sn 0.66).',
+  },
+  'W-10': {
+    goal: 'Weakness of the adductor pollicis (ulnar nerve injury).',
+    method: 'The patient holds a piece of paper between the thumb and index finger and the examiner pulls it.',
+    pos: 'The patient compensates with flexion of the IP joint of the thumb (flexor pollicis longus).',
+    note: 'Not reliably available.',
+  },
+  'W-11': {
+    goal: 'Assessing blood flow in the radial and ulnar arteries of the hand.',
+    method:
+      'The patient clenches the fist firmly. The examiner presses on both arteries. The hand is opened and then one artery is released while the return of colour is watched.',
+    pos: 'A delay in the return of colour of more than 5 to 10 seconds means inadequate flow from the artery that was released.',
+    note: 'Not reliably available.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
