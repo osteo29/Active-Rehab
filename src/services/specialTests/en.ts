@@ -29,6 +29,111 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: "Appearance or increase of pain or tingling that radiates into the arm, matching the patient's complaint (not neck pain alone).",
     note: 'The figures are a range across several studies (Wainner, Viikari-Juntura and Tong). The Shah study reported Sn 90%, but the reviewers recalculated it and it came out at about Sn 53% and Sp 94%. So: weak sensitivity, which means a negative does not rule it out, and a positive supports the diagnosis.',
   },
+  'S-01': {
+    goal: 'Subacromial impingement syndrome (and tendinopathy).',
+    method:
+      'The patient is seated or standing. The examiner flexes the shoulder to 90° and the elbow to 90°, then passively internally rotates the shoulder.',
+    pos: 'Pain under the acromion.',
+    note: 'These figures come from Gismervik 2017 (two high-quality studies). The older Hegedus 2008 review gave Sn 79/Sp 59, and the 2012 update gave a DOR of 5.18. So the figures disagree between sources, and everyone agrees the test cannot discriminate on its own.',
+  },
+  'S-02': {
+    goal: 'Subacromial impingement syndrome.',
+    method:
+      'The examiner stabilises the scapula and passively raises the arm, held in internal rotation, in the scapular plane to end range.',
+    pos: 'Pain at end range.',
+    note: 'From Gismervik 2017. Hegedus 2008 gave Sn 79/Sp 53, which is different figures. Both agree: limited diagnostic value.',
+  },
+  'S-03': {
+    goal: 'Subacromial impingement and rotator cuff tendinopathy.',
+    method:
+      'The patient actively raises the arm in the scapular plane or abduction slowly to overhead and then lowers it.',
+    pos: 'Pain between roughly 60° and 120° of elevation.',
+    note: 'The Hegedus 2012 review found that Hawkins-Kennedy, Neer and the painful arc do not discriminate strongly, none of them. Not reliably available.',
+  },
+  'S-04': {
+    goal: 'Rotator cuff tear (especially supraspinatus).',
+    method:
+      'The arm is at 90° scaption (30° in front of the body) with internal rotation and the thumb pointing down. The examiner presses down and the patient resists.',
+    pos: 'Weakness (some count pain as well). In the stronger studies, weakness is the criterion.',
+    note: 'From Gismervik 2017 (two studies). It has the highest DOR in the review (9.24), but an LR+ of 3.22 means a relatively small change in probability. The review warns that the criterion for a positive (pain or weakness) changes the result.',
+  },
+  'S-05': {
+    goal: 'Large tear of the supraspinatus/rotator cuff.',
+    method:
+      'The examiner raises the arm to 90° abduction. The patient tries to lower it slowly to the side.',
+    pos: 'Inability to lower it smoothly (it drops), or severe pain.',
+    note: 'Studied in more than one study, but the Hegedus 2008 review found that none of the 9 rotator cuff tests gave an LR that consistently changed the probability by a moderate or large amount. Not reliably available.',
+  },
+  'S-06': {
+    goal: 'Subscapularis tear.',
+    method:
+      'The patient places the back of the hand on the lower back (internal rotation). They are asked to lift the hand away from the back, and the examiner resists or lets go.',
+    pos: 'Inability to lift the hand away from the back, or clear weakness.',
+    note: 'An earlier review cited in Gismervik 2017 suggested that a positive result may help confirm a subscapularis tear, but the figures were not presented in the source that was read. Not reliably available.',
+  },
+  'S-07': {
+    goal: 'Subscapularis tear (an alternative to Lift-Off when internal rotation is limited).',
+    method:
+      'The patient places the palm on the abdomen with the elbow in front of the body. They press on the abdomen and the examiner watches the elbow and the wrist.',
+    pos: 'The elbow moves back, or the wrist flexes, to compensate for subscapularis weakness.',
+    note: 'Not reliably available. I found no reliable figures for it in the sources that were read.',
+  },
+  'S-08': {
+    goal: 'Anterior shoulder instability.',
+    method:
+      'Supine. The shoulder at 90° abduction and the elbow at 90°, and the examiner applies gradual external rotation.',
+    pos: "The patient's feeling of apprehension, or that the shoulder is about to dislocate. Pain alone is not enough.",
+    note: 'Hegedus 2012 found that apprehension, relocation and surprise were all good with high specificity, and apprehension had the highest DOR and the highest LR+ (only two studies). The Surprise test Sn 81.8% (69.1 to 90.9). The exact Sn/Sp figures for the test itself are not reliably available.',
+  },
+  'S-09': {
+    goal: 'Confirming anterior instability after apprehension.',
+    method:
+      'The same position as apprehension, and the examiner applies a posterior force to the front of the humeral head.',
+    pos: 'Disappearance or reduction of the apprehension or pain with the posterior force.',
+    note: 'Good for specificity according to Hegedus 2012 for diagnosing anterior instability (not reliably available as single Sn/Sp figures). If it is used as a test for SLAP: Sn 61% and Sp 47% only (LR+ 1.15), meaning it does not work for that.',
+  },
+  'S-10': {
+    goal: 'Long head of biceps inflammation, and SLAP lesion (questionable).',
+    method:
+      'The elbow is extended and the forearm supinated, with the shoulder at 90° flexion. The examiner presses down and the patient resists.',
+    pos: 'Pain in the bicipital groove.',
+    note: 'Both agreed the test is very weak for SLAP (DOR below 1, and the confidence interval crosses 1 in Hegedus 2008, meaning no proven diagnostic usefulness).',
+  },
+  'S-11': {
+    goal: 'Long head of biceps disorder or SLAP.',
+    method:
+      "The elbow at 90° and the forearm pronated. The patient supinates and externally rotates against the examiner's resistance.",
+    pos: 'Pain in the bicipital groove or the tendon slipping.',
+    note: 'From Gismervik 2017 (3 studies). A positive changes the probability by a small amount, and a negative is of no use.',
+  },
+  'S-12': {
+    goal: 'SLAP lesion (and AC joint problems).',
+    method:
+      'The shoulder at 90° flexion and 10 to 15° adduction. Once with internal rotation (thumb down) and once with supination. The examiner presses down.',
+    pos: 'Deep pain inside the shoulder in the internal rotation position that decreases or disappears in the supination position.',
+    note: 'From Gismervik 2017 (3 studies after excluding the original study because it was an outlier). The LR is about 1, meaning the test does not change the probability. Very famous in exams, but the recent figures are weak.',
+  },
+  'S-13': {
+    goal: 'SLAP lesion and labral tear.',
+    method:
+      'The shoulder at 160° elevation in the scapular plane. The examiner applies axial compression with internal and external rotation.',
+    pos: 'Pain with a click or catching.',
+    note: 'From Gismervik 2017. Hegedus 2012: DOR 5.81 but the confidence interval (0.47 to 71.5) is wide enough to make it unreliable.',
+  },
+  'S-14': {
+    goal: 'SLAP lesion and labral tear.',
+    method:
+      'Supine. The shoulder at 90° abduction and the elbow at 90°. The examiner applies axial compression to the humeral head and rotates.',
+    pos: 'Pain or a click or catching in the shoulder.',
+    note: 'The highest DOR among the SLAP tests in Gismervik 2017 (6.36), but from only two studies. Even so, the LR+ is under 5.',
+  },
+  'S-15': {
+    goal: 'Pain in the AC joint.',
+    method:
+      'The shoulder at 90° flexion and the examiner passively horizontally adducts the arm across the chest.',
+    pos: 'Localised pain over the AC joint.',
+    note: 'Not reliably available. The Hegedus 2008 review covered AC joint tests but I could not pull a figure from it that could be stated with confidence.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
