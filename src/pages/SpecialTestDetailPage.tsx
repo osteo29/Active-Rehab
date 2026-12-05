@@ -7,6 +7,7 @@ import {
   chipForLang,
   chipIsNotAvailable,
   getSpecialTest,
+  isolateFigures,
   parseSourceRefs,
   regionLabel,
   resolveSources,
@@ -78,10 +79,10 @@ export default function SpecialTestDetailPage() {
   const secondaryName = isAr ? test.en : test.ar;
   const region = regionLabel(test.regionKey, lang);
 
-  const goal = isAr ? test.goalAr : english?.goal;
-  const method = isAr ? test.methodAr : english?.method;
-  const positive = isAr ? test.posAr : english?.pos;
-  const note = isAr ? test.noteAr : english?.note;
+  const goal = isAr ? isolateFigures(test.goalAr) : english?.goal;
+  const method = isAr ? isolateFigures(test.methodAr) : english?.method;
+  const positive = isAr ? isolateFigures(test.posAr) : english?.pos;
+  const note = isAr ? isolateFigures(test.noteAr) : english?.note;
 
   const seoDescription = (goal ?? copy.description).slice(0, 155);
 

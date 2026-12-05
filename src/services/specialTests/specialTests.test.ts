@@ -19,6 +19,7 @@ import {
 } from './index';
 import {SPECIAL_TEST_EN_BODY} from './en';
 import {compareEntry} from './parity';
+import {isolateFigures} from './index';
 
 describe('special test slugs', () => {
   it('builds one unique, code-first slug for every test', () => {
@@ -168,5 +169,17 @@ describe('Arabic and English parity', () => {
     const missing = SPECIAL_TEST_RECORDS.filter((record) => !SPECIAL_TEST_EN_BODY[record.code]);
     expect(missing.map((record) => record.code)).toEqual([]);
     expect(Object.keys(SPECIAL_TEST_EN_BODY)).toHaveLength(94);
+  });
+});
+
+describe('isolateFigures', () => {
+  it('wraps figure-plus-sign tokens in an LTR isolate without changing them', () => {
+    const input = 'الركبة 90° flexion والكوع 60° و120° مع 5%';
+    const out = isolateFigures(input);
+    expect(out).toContain('\u206690°\u2069');
+    expect(out).toContain('\u206660°\u2069');
+    expect(out).toContain('\u2066120°\u2069');
+    expect(out).toContain('\u20665%\u2069');
+    expect(out.replace(/[\u2066\u2069]/g, '')).toBe(input);
   });
 });

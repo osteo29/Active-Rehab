@@ -227,3 +227,11 @@ export function searchTests(query: string, lang: SpecialTestLang): SpecialTestRe
       .includes(q),
   );
 }
+
+// Arabic prose interleaves Arabic words with Latin figures. A figure followed by a
+// degree or percent sign can be reordered by the bidi algorithm (90° drawing as °90),
+// so each figure-plus-sign token is wrapped in an LTR isolate. Direction only: the
+// characters and the numbers themselves are untouched.
+export function isolateFigures(text: string): string {
+  return text.replace(/(\d+(?:[.,]\d+)?\s?[°%])/g, (match) => `\u2066${match}\u2069`);
+}
