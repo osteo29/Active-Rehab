@@ -586,6 +586,75 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'Any positive criterion: radiographs are required. If all are negative, a fracture is unlikely.',
     note: 'Pooled from 15 studies (8560 patients). The article mentions other reviews with Sn 97 to 99% (Bachmann and Beckenkamp). The variation between studies is large, and specificity is low, so it is examined and confirmed. The description of the criteria here is standard teaching text.',
   },
+  'C-02': {
+    goal: 'Confirming cervical radiculopathy (symptoms ease when the pressure on the root decreases).',
+    method:
+      'The patient lies supine. The examiner holds the chin and the back of the head and pulls the head gradually upwards (traction) with light force.',
+    pos: 'Easing or disappearance of the arm symptoms.',
+    note: 'Only two studies (Wainner: Sn 44/Sp 90, and Viikari-Juntura: Sn 44/Sp 97), and the samples are small. Useful for confirming more than for ruling out.',
+  },
+  'C-03': {
+    goal: 'Suspicion of cervical radiculopathy (roughly C5-C7) by tensioning the nervous system.',
+    method:
+      'Supine. Shoulder depression, shoulder abduction to about 110° with external rotation, elbow extension, supination, wrist and finger extension, then lateral flexion of the neck to the opposite side as a sensitising manoeuvre.',
+    pos: "Reproduction of the patient's symptoms, or a difference in symptoms with neck movement (increases to the opposite side and decreases to the same side), or a clear difference in elbow extension range between the two sides.",
+    note: 'The figure is from Wainner (according to the criterion for a positive in that study). The Quintner study gave Sn 83/Sp 11 with a different reference. High sensitivity and very weak specificity: a negative rules out radiculopathy well, but a positive alone does not establish anything.',
+  },
+  'C-04': {
+    goal: 'Suspicion of cervical radiculopathy (mostly C4-C6).',
+    method:
+      'The patient is seated. They raise the affected hand and place it on the head (shoulder abduction). The examiner asks: have the symptoms changed?',
+    pos: 'Clear easing of the arm pain (relief).',
+    note: 'Very large variation across 3 studies depending on study quality and the reference used, so there is no single figure to rely on.',
+  },
+  'C-05': {
+    goal: 'Suspicion of nerve root compression (a rise in pressure inside the canal).',
+    method:
+      'The patient takes a deep breath and pushes with the mouth closed (as if trying to breathe out) without letting the air out.',
+    pos: 'Increase or appearance of radicular pain in the neck and arm.',
+    note: 'The review described the test as low to moderate sensitivity and high specificity (one study), and no figures were presented that could be relied on. Not reliably available.',
+  },
+  'C-06': {
+    goal: 'Favouring cervical radiculopathy instead of relying on a single test.',
+    method:
+      'The items known in the cluster: a positive ULTT A, a positive Spurling, a positive distraction, and cervical rotation of less than 60° towards the affected side.',
+    pos: 'All four items positive strongly favours the diagnosis (a very high LR+).',
+    note: 'The confidence intervals are very wide (only 82 patients, and 19 cases), and the cluster needs confirmation in other studies. Note: the abstract that was read states 4 items and an LR+ of 30.3 and names ULTT A as the best test for ruling out; the names of the four items come from the well-known teaching of the cluster and are not quoted verbatim from the page.',
+  },
+  'C-07': {
+    goal: 'Suspicion of cervical spondylotic myelopathy (an UMN sign in the upper limb).',
+    method:
+      'The patient is relaxed with the hand resting. The examiner holds the middle finger and flicks the nail quickly (flexion and then release).',
+    pos: 'Involuntary flexion of the thumb and index finger.',
+    note: '10 studies with enormous variation, and the review itself said the validity of the results is unconfirmed because of poor quality. Not a figure to put in a report.',
+  },
+  'C-08': {
+    goal: 'Suspicion of an UMN lesion (myelopathy).',
+    method:
+      'The patient is supine. The examiner strokes the lateral side of the sole of the foot from the heel upwards with the tip of a blunt object.',
+    pos: 'Extension of the big toe (dorsiflexion) with fanning of the toes.',
+    note: 'The review (7 studies) gave the first range, and the JOSPT study gave the LR. High specificity and weak sensitivity: a positive draws attention and a negative does not rule out.',
+  },
+  'C-09': {
+    goal: 'Suspicion of myelopathy at the C5-C6 level.',
+    method: 'A light tap with the hammer on the brachioradialis tendon (at the distal radius).',
+    pos: 'An inverted response: the fingers flex with absent or weak normal forearm flexion.',
+    note: 'The range is from a review of 5 studies, and the LR+ from a cluster study (249 patients), with a very wide confidence interval. Note: the sign itself is uncommon, so a positive helps and a negative does not rule out.',
+  },
+  'C-10': {
+    goal: 'Suspicion of an UMN lesion (myelopathy).',
+    method:
+      'The patient is supine with the knee slightly flexed. The examiner performs a quick, sudden dorsiflexion of the ankle and holds it.',
+    pos: 'Repeated rhythmic beats (clonic beats) as long as the pressure continues (usually 3 beats or more).',
+    note: 'Only 4 studies. Very high specificity and very weak sensitivity.',
+  },
+  'C-11': {
+    goal: 'Favouring or ruling out cervical spine myelopathy from a set of signs instead of a single sign.',
+    method:
+      'The five items: gait deviation, positive Hoffmann, positive inverted supinator, positive Babinski, and age over 45 years.',
+    pos: '3 of 5 positive favours the condition, and at least 1 of 5 must be present for ruling out.',
+    note: 'Based on 249 patients with a clinical diagnosis as the reference with imaging confirmation. It needs validation. And the JOSPT 2009 study found that clustering the tests did not improve accuracy over a single test, so the matter is still disputed.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
