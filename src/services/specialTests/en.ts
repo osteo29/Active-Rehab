@@ -338,6 +338,80 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'The pain is present at rest and decreases or disappears when the muscles activate (lifting the legs).',
     note: 'Not reliably available.',
   },
+  'H-01': {
+    goal: 'Femoroacetabular impingement (FAI) and labral tear.',
+    method: 'Supine. The hip at 90° flexion, then passive adduction and internal rotation.',
+    pos: 'Reproduction of the usual groin pain.',
+    note: 'The range comes from 7 studies in a 2025 review with different references (MRI, MRA, injection and others). The variation is very large, meaning you cannot state a single figure. Sensitivity is usually relatively high and specificity varies.',
+  },
+  'H-02': {
+    goal: 'Hip or SIJ pain (labral tear, FAI and SIJ).',
+    method:
+      'Supine. The ankle on the opposite knee (flexion-abduction-external rotation). The examiner stabilises the opposite ASIS and presses the knee down.',
+    pos: 'Groin pain or SIJ pain, or a restriction in range compared with the other side.',
+    note: 'The range comes from studies (Mitchell, Maslowski, Troelsen, Martin and Tijssen) with different references. It varies with which pain location counts as positive (groin or SIJ).',
+  },
+  'H-03': {
+    goal: 'Labral tear and intra-articular pathology.',
+    method:
+      'Supine. Hip flexion and adduction, then the examiner moves through an arc and applies axial compression.',
+    pos: 'Pain or catching or a restriction in range.',
+    note: 'One study (Maslowski) with an intra-articular injection as the reference. Poor accuracy.',
+  },
+  'H-04': {
+    goal: 'FAI and labral tear.',
+    method:
+      'Supine. The hip and knee flexed, and the examiner applies internal rotation with axial compression through the knee.',
+    pos: 'The usual hip pain.',
+    note: 'One study (Maslowski). High sensitivity but very weak specificity.',
+  },
+  'H-05': {
+    goal: 'Hip flexor tightness (rectus femoris and iliopsoas), and also labral tear.',
+    method:
+      'Supine at the edge of the bed. The opposite knee to the chest and the tested leg hangs. The position of the thigh and knee is noted.',
+    pos: 'The thigh does not drop to the level of the bed (iliopsoas tightness), or the knee does not flex 80° or more (rectus femoris). And for labral tear: a click or pain.',
+    note: 'One study for labral tear (Narvani) with MRA as the reference. This figure is for labral tear only and not for measuring muscle tightness. For measuring tightness it is not reliably available.',
+  },
+  'H-06': {
+    goal: 'Fracture (especially occult hip fracture) in the hip and pelvis.',
+    method:
+      'The patient is supine. The examiner places a stethoscope on the pubic symphysis and taps the patellae alternately and compares the sound.',
+    pos: 'A weaker or different sound on the affected side.',
+    note: 'Pooled from the BJSM 2013 review, and it is the only test the review considered supported as a single test. It is mainly useful for occult fractures (it does not differentiate FAI).',
+  },
+  'H-07': {
+    goal: 'Weakness of the gluteus medius (or the hip abductors), or pain, or hip instability.',
+    method:
+      'The patient stands on one leg (the affected leg) for about 30 seconds. The examiner watches the pelvis from behind.',
+    pos: 'Drop of the pelvis on the opposite side (the raised side).',
+    note: 'Not reliably available. For GTPS there is a JOSPT 2023 review, but it was not read in this work.',
+  },
+  'H-08': {
+    goal: 'Intra-articular hip problem or fracture.',
+    method: 'Supine. The examiner passively rotates the femur internally and externally without moving the hip.',
+    pos: 'Pain or a click or a restriction, because it moves the joint without stretching the muscles.',
+    note: 'Not reliably available.',
+  },
+  'H-09': {
+    goal: 'Iliotibial band / tensor fasciae latae tightness.',
+    method:
+      'The patient lies on their side. The lower hip is flexed. The examiner abducts and extends the upper hip and then lets it drop into adduction.',
+    pos: 'The leg does not drop below the level of the body (IT band tightness).',
+    note: 'Not reliably available.',
+  },
+  'H-10': {
+    goal: 'Symptomatic hip osteoarthritis.',
+    method: 'The patient performs a full squat.',
+    pos: 'Hip pain during the squat.',
+    note: 'From the Sutlive 2008 study as presented in the Reiman 2013 review (reference: radiography). The sample is small (72), and the confidence interval is wide.',
+  },
+  'H-11': {
+    goal: 'Symptomatic hip osteoarthritis.',
+    method:
+      'A set of 5 clinical variables (one of them pain with abduction or adduction with the patient supine). The positive ones are counted.',
+    pos: '3 or more positive variables make OA more likely.',
+    note: 'From the Sutlive 2008 study as presented in Reiman 2013, the same small sample. The names of all five items were not read in the source, so see the original paper. For comparison: pain with abduction or adduction alone Sn 33%/Sp 94%.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
