@@ -265,6 +265,79 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'A delay in the return of colour of more than 5 to 10 seconds means inadequate flow from the artery that was released.',
     note: 'Not reliably available.',
   },
+  'L-01': {
+    goal: 'Lumbar disc herniation with radiculopathy (mostly L5-S1).',
+    method:
+      'The patient is supine. The examiner passively raises the straight leg with optional dorsiflexion for sensitising. The angle is noted.',
+    pos: 'Radicular pain below the knee (not posterior thigh pain alone) between roughly 30° and 70°.',
+    note: 'Pooled from Cochrane 2010 in surgical patients (high prevalence, 58 to 98%). With imaging as the reference, sensitivity is lower. Very sensitive, not specific: a negative is useful for ruling out in surgical patients. Generalising it to primary care is uncertain.',
+  },
+  'L-02': {
+    goal: 'Lumbar disc herniation (the most specific test).',
+    method: 'The same as SLR but the unaffected leg is raised.',
+    pos: 'Appearance of pain in the affected (other) leg.',
+    note: 'Pooled from Cochrane 2010. High specificity and weak sensitivity: a positive supports disc herniation relatively strongly.',
+  },
+  'L-03': {
+    goal: 'Nerve sensitivity (neural tension) in lumbar radiculopathy.',
+    method:
+      'The patient sits on the edge of the bed. They slump (spinal flexion), then neck flexion, then knee extension, then ankle dorsiflexion.',
+    pos: "Reproduction of the patient's symptoms, and their change with lifting the neck (release).",
+    note: 'Cochrane 2010 mentioned that the slump is among the tests whose performance is somewhat better, but the number of studies is small. Not reliably available.',
+  },
+  'L-04': {
+    goal: 'Compression of the upper roots (L2-L4).',
+    method: 'The patient lies prone. The examiner flexes the knee and then performs hip extension.',
+    pos: 'Anterior thigh pain that extends over the anterior region.',
+    note: 'Not reliably available.',
+  },
+  'L-05': {
+    goal: 'Sacroiliac joint pain (SIJ pain).',
+    method:
+      "The tests used: distraction, thigh thrust, compression, sacral thrust, Gaenslen's (right and left). Each one tries to reproduce the patient's usual pain.",
+    pos: '3 or more of 6 tests reproducing the usual pain: SIJ is more likely. If all of them are negative, it is ruled out.',
+    note: 'Only 48 patients, with an intra-articular anaesthetic injection as the reference. The article says that if all six tests do not reproduce the usual pain, the joint can be excluded as the source of the current pain. It needs replication.',
+  },
+  'L-06': {
+    goal: 'Sacroiliac joint pain.',
+    method:
+      'Supine. The hip and knee at 90° flexion with slight adduction. The examiner applies axial pressure to the femur posteriorly.',
+    pos: "Reproduction of the patient's pain in the sacroiliac region.",
+    note: 'Part of the sacroiliac cluster (L-05). Individual figures are not reliably available in the source that was read.',
+  },
+  'L-07': {
+    goal: 'Sacroiliac joint pain.',
+    method: 'Supine. The examiner presses on the ASIS outward and backward with both hands.',
+    pos: 'Reproduction of the usual pain in the SIJ region.',
+    note: 'Part of the cluster (L-05). Individual figures are not reliably available.',
+  },
+  'L-08': {
+    goal: 'Sacroiliac joint pain.',
+    method: 'The patient lies on their side. The examiner presses down on the iliac crest.',
+    pos: 'Reproduction of the usual pain.',
+    note: 'Part of the cluster (L-05). Individual figures are not reliably available.',
+  },
+  'L-09': {
+    goal: 'Sacroiliac joint pain, and hip problems.',
+    method:
+      'Supine at the edge of the bed. The opposite hip is flexed to the chest. The leg on the edge drops (extension) and the examiner presses.',
+    pos: 'Reproduction of the usual pain in the SIJ.',
+    note: 'Part of the cluster (L-05). Individual figures are not reliably available.',
+  },
+  'L-10': {
+    goal: 'Sacroiliac joint pain.',
+    method:
+      'The patient lies prone. The examiner presses on the sacrum with the palm of the hand anteriorly.',
+    pos: 'Reproduction of the usual pain.',
+    note: 'Part of the cluster (L-05). Individual figures are not reliably available.',
+  },
+  'L-11': {
+    goal: 'Suspicion of lumbar segmental instability.',
+    method:
+      'The patient lies prone with the legs off the bed. The examiner applies PA pressure to the vertebrae and notes the pain, then the patient lifts the legs and the examiner repeats the pressure.',
+    pos: 'The pain is present at rest and decreases or disappears when the muscles activate (lifting the legs).',
+    note: 'Not reliably available.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
