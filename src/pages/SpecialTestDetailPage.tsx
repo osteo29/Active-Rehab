@@ -133,8 +133,10 @@ export default function SpecialTestDetailPage() {
             <h1 className="mt-3 text-[26px] font-black leading-tight tracking-tight text-ink sm:text-[36px]">
               {displayName}
             </h1>
-            <p className="mt-1 text-sm font-semibold text-ink-soft" dir={isAr ? 'ltr' : 'rtl'}>
-              {secondaryName}
+            <p className="mt-1 text-sm font-semibold text-ink-soft">
+              <span dir={isAr ? 'ltr' : 'rtl'} className="inline-block">
+                {secondaryName}
+              </span>
             </p>
             {!isAr ? <p className="mt-2 text-xs font-semibold text-ink-soft">{copy.translatedNote}</p> : null}
           </header>

@@ -20,19 +20,43 @@ export type SpecialTestLang = 'en' | 'ar';
 export {SPECIAL_TEST_NA_AR, SPECIAL_TEST_NA_EN, SPECIAL_TEST_RECORDS, SPECIAL_TEST_TEACHING_AR};
 export type {SpecialTestRecord, SpecialTestRegion, SpecialTestRegionKey};
 
-/** URL slug for a test: the reference code in lower case, e.g. "C-01" -> "c-01". */
-export function specialTestSlug(code: string): string {
-  return code.trim().toLowerCase();
+/**
+ * URL slug for a test: the reference code first, then the English name, e.g.
+ * "C-01" + "Spurling's Test" -> "c-01-spurling-test". The code keeps the page
+ * tied to the reference and the name is what people actually search for.
+ * The bare code ("c-01") stays a valid lookup so a shorter link still resolves.
+ */
+export function slugifyTestName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/['\u2019]s\b/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+const BY_CODE = new Map<string, SpecialTestRecord>(
+  SPECIAL_TEST_RECORDS.map((record) => [record.code.trim().toUpperCase(), record]),
+);
+
+export function specialTestSlug(recordOrCode: SpecialTestRecord | string): string {
+  const record =
+    typeof recordOrCode === 'string' ? BY_CODE.get(recordOrCode.trim().toUpperCase()) : recordOrCode;
+  if (!record) {
+    return typeof recordOrCode === 'string' ? recordOrCode.trim().toLowerCase() : '';
+  }
+  const name = slugifyTestName(record.en);
+  return name ? `${record.code.toLowerCase()}-${name}` : record.code.toLowerCase();
 }
 
 const BY_SLUG = new Map<string, SpecialTestRecord>(
-  SPECIAL_TEST_RECORDS.map((record) => [specialTestSlug(record.code), record]),
+  SPECIAL_TEST_RECORDS.map((record) => [specialTestSlug(record), record]),
 );
 
 export const SPECIAL_TESTS = SPECIAL_TEST_RECORDS;
 
 export function getSpecialTest(slug: string): SpecialTestRecord | undefined {
-  return BY_SLUG.get(slug.trim().toLowerCase());
+  const key = slug.trim().toLowerCase();
+  return BY_SLUG.get(key) ?? BY_CODE.get(key.toUpperCase());
 }
 
 export function getRegion(key: SpecialTestRegionKey): SpecialTestRegion {
