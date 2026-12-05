@@ -503,6 +503,89 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: 'Meeting the criteria of one of the two clusters.',
     note: '279 patients (75 PFPS), a review article. It needs external confirmation. The article notes that the reliability of individual tests is weak and that clustering is better.',
   },
+  'A-01': {
+    goal: 'Tear of the anterior talofibular ligament (ATFL).',
+    method:
+      'The ankle at 10 to 20° plantarflexion. The examiner stabilises the tibia with one hand and pulls the heel forward with the other.',
+    pos: 'Excess translation of the talus compared with the unaffected side, or a dimple/sulcus in front of the lateral malleolus.',
+    note: 'Pooled from 6 studies (885 observations). Large variation between studies (I2 94% for sensitivity). Accuracy is better when the examination is done 2 to 7 days after the injury, and when mild laxity is counted as negative.',
+  },
+  'A-02': {
+    goal: 'Calcaneofibular ligament (CFL) and ATFL injury.',
+    method:
+      'The ankle neutral (or slight dorsiflexion). The examiner stabilises the tibia and inverts the calcaneus.',
+    pos: 'Greater tilt of the talus compared with the unaffected side.',
+    note: 'One small study (Hertel, 20 people, reference stress fluoroscopy). The confidence intervals are very wide.',
+  },
+  'A-03': {
+    goal: 'Acute lateral ankle ligament injury.',
+    method:
+      'Palpation of the ligament along the course of the ATFL (in front of and below the lateral malleolus) and the CFL.',
+    pos: 'Localised pain at the ligament.',
+    note: 'A range from 6 studies for each ligament. High sensitivity for the ATFL but very weak specificity. Meaning it does not confirm the injury, but a negative rules it out somewhat.',
+  },
+  'A-04': {
+    goal: 'High ankle sprain (syndesmosis injury).',
+    method: 'The examiner squeezes the tibia and fibula together at the mid-calf.',
+    pos: 'Pain at the distal tibiofibular syndesmosis.',
+    note: 'One study (de Cesar, 56 patients). Very weak sensitivity.',
+  },
+  'A-05': {
+    goal: 'Syndesmosis and deltoid injury.',
+    method:
+      'The knee at 90° flexion and the ankle neutral. The examiner stabilises the leg and externally rotates the foot.',
+    pos: 'Pain at the syndesmosis or the deltoid.',
+    note: 'Two studies (de Cesar and Beumer). Very weak sensitivity, and high specificity but from a study without Sn (Beumer).',
+  },
+  'A-06': {
+    goal: 'Syndesmosis injury.',
+    method: 'The examiner stabilises the tibia and moves the talus laterally (lateral translation).',
+    pos: 'Excess movement of the talus compared with the unaffected side.',
+    note: 'One study (Beumer, 28 ankles). Not reliably available for specificity.',
+  },
+  'A-07': {
+    goal: 'Syndesmosis injury.',
+    method: 'The examiner holds the fibula and moves it anteriorly and posteriorly relative to the tibia.',
+    pos: 'Excess movement or pain compared with the other side.',
+    note: 'One large study (Beumer, 322 ankles). The best performance among the syndesmosis tests in the review, but from one study.',
+  },
+  'A-08': {
+    goal: 'Anterior ankle impingement.',
+    method: 'The ankle is forcibly dorsiflexed (usually the examiner presses).',
+    pos: 'Anterior ankle pain.',
+    note: 'One study (Molloy, 73 people, reference arthroscopy). The figures are excellent but from one study, so treat them with caution.',
+  },
+  'A-09': {
+    goal: 'Complete tear of the Achilles tendon.',
+    method: 'The patient lies prone with the foot off the bed. The examiner squeezes the calf muscle.',
+    pos: 'Absence of plantarflexion (the foot does not move).',
+    note: 'One study (Maffulli, 161 patients). Strong results but from one study.',
+  },
+  'A-10': {
+    goal: 'Achilles tendon tear.',
+    method: 'The patient lies prone. They flex both knees to 90° and the position of the feet is watched.',
+    pos: 'The affected foot stays in dorsiflexion or a neutral position (less plantarflexion than the unaffected side).',
+    note: 'One study (Maffulli, 105 patients).',
+  },
+  'A-11': {
+    goal: 'Achilles tendon tear.',
+    method: 'The examiner palpates the tendon along its length.',
+    pos: 'A gap or discontinuity that can be felt.',
+    note: 'The same Maffulli study (161 patients).',
+  },
+  'A-12': {
+    goal: 'Tarsal tunnel syndrome (compression of the posterior tibial nerve).',
+    method: 'Tapping on the posterior tibial nerve behind the medial malleolus.',
+    pos: 'Tingling or pins and needles in the sole of the foot.',
+    note: 'One study (Oloff, 19 feet). Not reliably available for specificity.',
+  },
+  'A-13': {
+    goal: 'Ruling out a fracture before requesting radiographs after an acute sprain.',
+    method:
+      'Radiographs are required if there is pain in the ankle/midfoot region with: bone pain at the edge or tip of the malleolus (the posterior 6 cm), or at the base of the fifth metatarsal or the navicular, or inability to bear weight for 4 steps.',
+    pos: 'Any positive criterion: radiographs are required. If all are negative, a fracture is unlikely.',
+    note: 'Pooled from 15 studies (8560 patients). The article mentions other reviews with Sn 97 to 99% (Bachmann and Beckenkamp). The variation between studies is large, and specificity is low, so it is examined and confirmed. The description of the criteria here is standard teaching text.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
