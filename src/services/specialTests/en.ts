@@ -412,6 +412,97 @@ export const SPECIAL_TEST_EN_BODY: Record<string, SpecialTestEnglishBody> = {
     pos: '3 or more positive variables make OA more likely.',
     note: 'From the Sutlive 2008 study as presented in Reiman 2013, the same small sample. The names of all five items were not read in the source, so see the original paper. For comparison: pain with abduction or adduction alone Sn 33%/Sp 94%.',
   },
+  'K-01': {
+    goal: 'ACL tear.',
+    method:
+      'The knee at 20 to 30° flexion. The examiner stabilises the femur with one hand and pulls the tibia forward with the other.',
+    pos: 'Excess translation of the tibia with a soft or absent end-point compared with the unaffected side.',
+    note: 'Pooled from 28 studies (meta-analysis, JOSPT 2006). The best test for diagnosing the ACL according to the review.',
+  },
+  'K-02': {
+    goal: 'ACL tear.',
+    method: 'The knee at 90° flexion with the foot fixed. The examiner pulls the tibia forward.',
+    pos: 'Excess translation of the tibia compared with the unaffected side.',
+    note: 'From the same review: good in chronic cases, but not in acute ones (pain, swelling and hamstring spasm).',
+  },
+  'K-03': {
+    goal: 'ACL insufficiency (rotational instability).',
+    method:
+      'The knee extended with internal rotation of the tibia and valgus. The examiner flexes the knee gradually.',
+    pos: 'A slip or clunk of the tibia (reduction) between 20 and 40° flexion.',
+    note: 'From the same review. Very high specificity and weak sensitivity (because it is difficult with an awake patient and needs full relaxation). A positive confirms, and a negative does not rule out.',
+  },
+  'K-04': {
+    goal: 'PCL tear.',
+    method: 'The knee at 90° flexion. The examiner pushes the tibia posteriorly and notes the step-off.',
+    pos: 'Excess posterior translation or absence of the tibial step-off.',
+    note: 'Not reliably available. I found no review that was read with reliable figures.',
+  },
+  'K-05': {
+    goal: 'MCL injury.',
+    method: 'The examiner applies a valgus force once at 0° and once at 30° flexion.',
+    pos: 'Excess opening on the medial side or pain. Laxity at 0° means a more severe injury (involving the PCL/capsule).',
+    note: 'Not reliably available.',
+  },
+  'K-06': {
+    goal: 'LCL injury.',
+    method: 'The examiner applies a varus force once at 0° and once at 30° flexion.',
+    pos: 'Excess opening on the lateral side or pain.',
+    note: 'Not reliably available.',
+  },
+  'K-07': {
+    goal: 'Meniscus tear.',
+    method: 'Palpation of the medial and lateral joint line with the knee at 90° flexion.',
+    pos: 'Localised pain on the joint line.',
+    note: 'Pooled from the JOSPT 2007 review, but the studies vary. A second review (Clin Rehabil 2008) found it the best of the common tests (DOR 10.98). Overall result: no single test is accurate.',
+  },
+  'K-08': {
+    goal: 'Meniscus tear.',
+    method:
+      'Supine. The knee fully flexed, the examiner rotates the tibia (internal rotation for the lateral, external rotation for the medial) with varus/valgus, then extends the knee gradually.',
+    pos: 'A click or pain or locking on the joint line.',
+    note: 'Pooled from the JOSPT 2007 review with large variation, and the NIHR HTA 2015 found a diagnostic accuracy of 54% in primary care. DOR = 3.99 in the second review.',
+  },
+  'K-09': {
+    goal: 'Meniscus tear.',
+    method: 'Prone. The knee at 90° flexion. The examiner presses down on the heel and rotates.',
+    pos: 'Pain or a click on the joint line.',
+    note: 'Pooled from JOSPT 2007. DOR = 2.2 in the second review (the lowest of the three). Its usefulness is weak.',
+  },
+  'K-10': {
+    goal: 'Meniscus tear.',
+    method:
+      'The patient stands on one leg with the knee at 20° flexion. They rotate the body to the right and left 3 times and the examiner supports them.',
+    pos: 'Pain on the joint line or a feeling of locking/catching.',
+    note: 'From the large NIHR HTA 2015 study with MRI as the reference. Older studies (Clin Rehabil 2008) reported DOR = 227 but with very small samples. The conflict is very large: the newer and larger study did not establish Thessaly as superior to the other tests.',
+  },
+  'K-11': {
+    goal: 'Patellofemoral pain syndrome.',
+    method:
+      'The knee extended. The examiner presses the patella down and asks the patient to tighten the quadriceps.',
+    pos: 'Pain behind the patella and inability to hold the contraction.',
+    note: 'Not reliably available. The review that was read says the PFPS tests alone should not be relied on and that reliability is weak.',
+  },
+  'K-12': {
+    goal: 'Patellar instability (patellar dislocation).',
+    method: 'The knee at 20 to 30° flexion. The examiner pushes the patella sideways.',
+    pos: 'Apprehension or a quadriceps contraction to prevent dislocation.',
+    note: 'Not reliably available.',
+  },
+  'K-13': {
+    goal: 'Presence of fluid inside the knee joint (effusion).',
+    method:
+      'The knee extended. The examiner sweeps the fluid upwards from the medial side and then taps or sweeps the lateral side.',
+    pos: 'A fluid wave appearing on the medial side.',
+    note: 'Not reliably available.',
+  },
+  'K-14': {
+    goal: 'Patellofemoral pain syndrome by combining history and examination.',
+    method:
+      'Cluster 1: under 40 years old with isolated anterior pain or pain on palpation of the medial patellar facet. Cluster 2: age 40 to 58 with anterior or diffuse pain, difficulty going down stairs, pain on the medial patellar facet, and full passive knee extension.',
+    pos: 'Meeting the criteria of one of the two clusters.',
+    note: '279 patients (75 PFPS), a review article. It needs external confirmation. The article notes that the reliability of individual tests is weak and that clustering is better.',
+  },
 };
 
 export function englishBodyFor(code: string): SpecialTestEnglishBody | undefined {
