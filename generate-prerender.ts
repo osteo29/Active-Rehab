@@ -8,6 +8,18 @@ import {
   translateInjury,
 } from './src/services/injuryI18n';
 import {decodeMojibake} from './src/services/textEncoding';
+import {
+  chipForLang,
+  chipIsNotAvailable,
+  getGroupedTests,
+  getSources,
+  parseSourceRefs,
+  resolveSources,
+  specialTestSlug,
+  type SpecialTestRecord,
+} from './src/services/specialTests';
+import {englishBodyFor} from './src/services/specialTests/en';
+import {specialTestsCopy} from './src/services/specialTests/uiStrings';
 import {EXERCISE_FINDER_STATIC_ARABIC_LABELS, EXERCISE_FINDER_STATIC_LABELS, EXERCISE_FINDER_STATIC_SLUGS} from './src/components/common/exercise-finder/constants';
 import {CALCULATOR_PAGE_CONFIGS} from './src/services/calculatorPages';
 import {INJURY_CANONICAL_PARENT_MAP, normalizeExerciseUrlSlug} from './src/services/seoAliases';
@@ -1554,7 +1566,135 @@ function sourcesRoute(lang: Lang): RouteDefinition {
   };
 }
 
+function specialTestFigures(test: SpecialTestRecord, lang: Lang): string {
+  const copy = specialTestsCopy(lang);
+  const figures = test.chips.map((chip) => chipForLang(chip, lang));
+  const shown = figures.filter((chip) => !chipIsNotAvailable(chip));
+  const parts: string[] = [];
+  if (shown.length > 0) {
+    parts.push(
+      `<p>${shown
+        .map((chip) => `<span dir="ltr" class="chip">${escapeHtml(chip)}</span>`)
+        .join(' ')}</p>`,
+    );
+  }
+  if (figures.some((chip) => chipIsNotAvailable(chip))) {
+    parts.push(`<p>${escapeHtml(copy.notAvailable)}</p>`);
+  }
+  if (test.chips.length === 0) {
+    parts.push(`<p>${escapeHtml(copy.noFigures)}</p>`);
+  }
+  return parts.join('');
+}
+
+function specialTestSourcesBlock(test: SpecialTestRecord, lang: Lang): string {
+  const copy = specialTestsCopy(lang);
+  const refs = parseSourceRefs(test.src);
+  const sources = resolveSources(refs);
+  const items = sources
+    .map(
+      (source) =>
+        `<li>${escapeHtml(source.key)} - ${escapeHtml(source.title)} <a href="${source.url}" rel="noopener noreferrer">${lang === 'ar' ? 'الرابط' : 'Link'}</a></li>`,
+    )
+    .join('');
+  const teaching = refs.teaching ? `<p>${escapeHtml(copy.teachingSource)}</p>` : '';
+  return `<ul>${items}</ul>${teaching}`;
+}
+
+function specialTestsRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  const copy = specialTestsCopy(lang);
+
+  return {
+    path: `/${lang}/tests`,
+    lang,
+    title: copy.metaTitle,
+    description: copy.description,
+    body: layout(lang, copy.eyebrow, copy.heroTitle, escapeHtml(copy.description), [
+      section(copy.howToReadHeading, `<p>${escapeHtml(copy.howToReadBody)}</p>`),
+      section(copy.lrHeading, `<p>${escapeHtml(copy.lrBody)}</p>`),
+      section(
+        copy.honestyHeading,
+        `<ul>${copy.honestyPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul>`,
+      ),
+      ...getGroupedTests().map((group) =>
+        section(
+          `${isAr ? group.region.ar : group.region.en} (${group.tests.length})`,
+          `<p class="muted">${escapeHtml(group.region.introAr)}</p><div class="grid two">${group.tests
+            .map((test) => {
+              const goal = isAr ? test.goalAr : englishBodyFor(test.code)?.goal;
+              return `<article class="card"><h3><a href="/${lang}/tests/${specialTestSlug(test.code)}">${escapeHtml(
+                isAr ? test.ar : test.en,
+              )}</a></h3><p class="meta">${escapeHtml(test.code)}</p>${
+                goal ? `<p>${escapeHtml(goal)}</p>` : ''
+              }</article>`;
+            })
+            .join('')}</div>`,
+        ),
+      ),
+      section(
+        copy.sourcesHeading,
+        `<p><a href="/${lang}/tests/sources">${escapeHtml(copy.sourcesLink)}</a></p>`,
+      ),
+    ]),
+  };
+}
+
+function specialTestRoute(lang: Lang, test: SpecialTestRecord): RouteDefinition {
+  const isAr = lang === 'ar';
+  const copy = specialTestsCopy(lang);
+  const english = englishBodyFor(test.code);
+  const displayName = isAr ? test.ar : test.en;
+  const goal = isAr ? test.goalAr : english?.goal;
+  const method = isAr ? test.methodAr : english?.method;
+  const positive = isAr ? test.posAr : english?.pos;
+  const note = isAr ? test.noteAr : english?.note;
+
+  return {
+    path: `/${lang}/tests/${specialTestSlug(test.code)}`,
+    lang,
+    title: `${displayName} (${test.code}) - ${copy.title}`,
+    description: (goal ?? copy.description).slice(0, 155),
+    body: layout(lang, copy.eyebrow, displayName, escapeHtml(isAr ? test.en : test.ar), [
+      goal ? section(copy.goalLabel, `<p>${escapeHtml(goal)}</p>`) : '',
+      method ? section(copy.methodLabel, `<p>${escapeHtml(method)}</p>`) : '',
+      positive ? section(copy.positiveLabel, `<p>${escapeHtml(positive)}</p>`) : '',
+      section(copy.figuresLabel, specialTestFigures(test, lang)),
+      note ? section(copy.statNoteLabel, `<p>${escapeHtml(note)}</p>`) : '',
+      section(copy.sourceLabel, specialTestSourcesBlock(test, lang)),
+    ].filter(Boolean)),
+  };
+}
+
+function specialTestSourcesRoute(lang: Lang): RouteDefinition {
+  const copy = specialTestsCopy(lang);
+  return {
+    path: `/${lang}/tests/sources`,
+    lang,
+    title: `${copy.sourcesHeading} - ${copy.title}`,
+    description: copy.sourcesIntro,
+    body: layout(lang, copy.eyebrow, copy.sourcesHeading, escapeHtml(copy.sourcesIntro), [
+      section(
+        copy.sourcesHeading,
+        `<ol>${getSources()
+          .map(
+            (source) =>
+              `<li>${escapeHtml(source.key)} - ${escapeHtml(source.title)} <a href="${source.url}" rel="noopener noreferrer">${source.url}</a></li>`,
+          )
+          .join('')}</ol>`,
+      ),
+    ]),
+  };
+}
+
 const staticRoutes: RouteDefinition[] = [
+  ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
+    specialTestsRoute(lang),
+    specialTestSourcesRoute(lang),
+    ...getGroupedTests().flatMap((group) =>
+      group.tests.map((test) => specialTestRoute(lang, test)),
+    ),
+  ]),
   ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
     homeRoute(lang),
     anatomyRoute(lang),

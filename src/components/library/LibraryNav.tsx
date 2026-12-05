@@ -1,10 +1,10 @@
 import {Link, useLocation} from 'react-router-dom';
-import {BookOpen, ClipboardList, Dumbbell, Layers3} from 'lucide-react';
+import {BookOpen, ClipboardList, Dumbbell, Layers3, Stethoscope} from 'lucide-react';
 import type {Language} from '../../services/translations';
 import {navigationPaths} from '../../utils/langUrlHelper';
 
 /**
- * One strip that ties the four library areas together. The user kept landing
+ * One strip that ties the library areas together. The user kept landing
  * on anatomy, exercises or protocols and feeling they were separate sites.
  */
 export default function LibraryNav({lang}: {lang: Language}) {
@@ -17,6 +17,12 @@ export default function LibraryNav({lang}: {lang: Language}) {
       label: isAr ? 'البروتوكولات' : 'Protocols',
       icon: ClipboardList,
       match: (path: string) => path.includes('/injuries') || path.includes('/injury-protocols'),
+    },
+    {
+      href: navigationPaths.tests(lang),
+      label: isAr ? 'الاختبارات الخاصة' : 'Special tests',
+      icon: Stethoscope,
+      match: (path: string) => /\/tests(\/|$)/.test(path),
     },
     {
       href: navigationPaths.exercises(lang),

@@ -26,6 +26,9 @@ const ComparePage = lazy(() => import('../pages/ComparePage'));
 const ElectrotherapyPage = lazy(() => import('../pages/ElectrotherapyPage'));
 const BiomechanicsTopicPage = lazy(() => import('../pages/BiomechanicsTopicPage'));
 const InjuryDetailPage = lazy(() => import('../pages/InjuryDetailPage'));
+const SpecialTestsPage = lazy(() => import('../pages/SpecialTestsPage'));
+const SpecialTestDetailPage = lazy(() => import('../pages/SpecialTestDetailPage'));
+const SpecialTestSourcesPage = lazy(() => import('../pages/SpecialTestSourcesPage'));
 const ArticleStudioPage = lazy(() => import('../pages/ArticleStudioPage'));
 const AdminDashboardPage = lazy(() => import('../pages/AdminDashboardPage'));
 const AdminContentPage = lazy(() => import('../pages/AdminContentPage'));
@@ -54,6 +57,8 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 const prefetchers: [RegExp, () => Promise<unknown>][] = [
   [/^\/(en|ar)\/injuries\/[^/]+/, () => import('../pages/InjuryDetailPage')],
   [/^\/(en|ar)\/injuries\/?$/, () => import('../pages/InjuryProtocolsPage')],
+  [/^\/(en|ar)\/tests\/[^/]+/, () => import('../pages/SpecialTestDetailPage')],
+  [/^\/(en|ar)\/tests\/?$/, () => import('../pages/SpecialTestsPage')],
   [/^\/(en|ar)\/exercises\/[^/]+/, () => import('../pages/ExerciseRegionPage')],
   [/^\/(en|ar)\/anatomy/, () => import('../pages/AnatomyPage')],
   [/^\/(en|ar)\/biomechanics\/[^/]+/, () => import('../pages/BiomechanicsTopicPage')],
@@ -149,6 +154,9 @@ export default function AppRoutes({theme, onToggleTheme}: {theme: 'light' | 'dar
       <Route path="/:lang/compare" element={<ComparePage />} />
       <Route path="/:lang/electrotherapy" element={<ElectrotherapyPage />} />
       <Route path="/:lang/injuries/:slug" element={<InjuryDetailPage />} />
+      <Route path="/:lang/tests" element={<SpecialTestsPage />} />
+      <Route path="/:lang/tests/sources" element={<SpecialTestSourcesPage />} />
+      <Route path="/:lang/tests/:slug" element={<SpecialTestDetailPage />} />
       <Route path="/:lang/admin" element={<AdminDashboardPage />} />
       <Route path="/:lang/admin/content" element={<AdminContentPage />} />
       <Route path="/:lang/admin/homepage" element={<AdminHomepagePage />} />
