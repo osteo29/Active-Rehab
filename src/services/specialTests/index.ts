@@ -159,16 +159,45 @@ const CHIP_PHRASES: Array<[string, string]> = [
   [' فقط', ' only'],
 ];
 
-/** Chips carry Arabic range wording ("Sn 30 إلى 50%"); English reads "to". */
+/**
+ * Chips carry Arabic range wording ("Sn 30 إلى 50%"). Arabic renders the range
+ * as one token with an en dash so the bidi algorithm cannot reorder the figures
+ * and the percent sign around the Arabic word; English reads "to".
+ */
 export function chipForLang(chip: string, lang: SpecialTestLang): string {
   if (lang === 'ar') {
-    return chip;
+    return chip.replaceAll(' إلى ', '–');
   }
   let result = chip.replaceAll(SPECIAL_TEST_NA_AR, SPECIAL_TEST_NA_EN);
   for (const [ar, en] of CHIP_PHRASES) {
     result = result.replaceAll(ar, en);
   }
   return result;
+}
+
+/**
+ * A chip that is only figures reads left-to-right; a chip carrying Arabic
+ * wording reads right-to-left. Rendering it in the wrong direction is what
+ * scrambles the percent sign.
+ */
+export function chipDirection(chip: string): 'ltr' | 'rtl' {
+  return /[\u0600-\u06FF]/.test(chip) ? 'rtl' : 'ltr';
+}
+
+/** Arabic counts: 1 اختبار واحد, 2 اختبارين, 3-10 اختبارات, 11+ اختبارًا. */
+export function arabicTestCount(count: number): string {
+  if (count === 1) return 'اختبار واحد';
+  if (count === 2) return 'اختبارين';
+  if (count >= 3 && count <= 10) return `${count} اختبارات`;
+  return `${count} اختبارًا`;
+}
+
+/** Arabic region counts: 1 منطقة جسم واحدة, 2 منطقتين, 3-10 مناطق جسم, 11+ منطقة جسم. */
+export function arabicRegionCount(count: number): string {
+  if (count === 1) return 'منطقة جسم واحدة';
+  if (count === 2) return 'منطقتين';
+  if (count >= 3 && count <= 10) return `${count} مناطق جسم`;
+  return `${count} منطقة جسم`;
 }
 
 /** True when any Arabic letter survives a chip's English rendering. */

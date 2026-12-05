@@ -4,6 +4,7 @@ import {Link, useSearchParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {buildAbsoluteUrl} from '../services/site';
 import {
+  chipDirection,
   getGroupedTests,
   getRegionOptions,
   specialTestSlug,
@@ -17,11 +18,17 @@ import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
 import PageLayout from './PageLayout';
 import usePreferredLang from './usePreferredLang';
 
-/** Sn/Sp figures read left-to-right even inside Arabic text. */
+/**
+ * Figure chips are isolated from the surrounding text and take their direction
+ * from their own content: figures read left-to-right, a chip with Arabic
+ * wording around the figures reads right-to-left. Without both, the percent
+ * sign jumps to the wrong end.
+ */
 function FigureChip({label}: {label: string}) {
   return (
     <span
-      dir="ltr"
+      dir={chipDirection(label)}
+      style={{unicodeBidi: 'isolate'}}
       className="inline-flex shrink-0 items-center rounded-full border border-line bg-paper-deep/60 px-2.5 py-1 text-[11px] font-bold tabular-nums text-ink"
     >
       {label}
@@ -120,14 +127,8 @@ export default function SpecialTestsPage() {
             ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-              <div>
-                <span className="text-lg font-black text-ink">{total}</span>{' '}
-                <span className="font-semibold text-ink-soft">{copy.testsLabel}</span>
-              </div>
-              <div>
-                <span className="text-lg font-black text-ink">{regionOptions.length}</span>{' '}
-                <span className="font-semibold text-ink-soft">{copy.regionsLabel}</span>
-              </div>
+              <div className="text-lg font-black text-ink">{copy.countTests(total)}</div>
+              <div className="text-lg font-black text-ink">{copy.countRegions(regionOptions.length)}</div>
               <Link
                 to={navigationPaths.testSources(lang)}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-ink hover:underline"
@@ -268,7 +269,7 @@ export default function SpecialTestsPage() {
                         )}
                       </h2>
                       <span className="text-xs font-bold text-ink-soft tabular-nums">
-                        {group.tests.length} {copy.testsLabel}
+                        {copy.countTests(group.tests.length)}
                       </span>
                     </div>
                     <p className="mb-4 max-w-3xl text-sm leading-relaxed text-ink-soft">{group.region.introAr}</p>

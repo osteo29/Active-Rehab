@@ -1,5 +1,8 @@
 import {describe, expect, it} from 'vitest';
 import {
+  arabicRegionCount,
+  arabicTestCount,
+  chipDirection,
   chipForLang,
   chipHasArabic,
   chipIsNotAvailable,
@@ -66,7 +69,28 @@ describe('special test regions', () => {
 describe('figures and the not-available marker', () => {
   it('reads Arabic range wording as English', () => {
     expect(chipForLang('Sn 30 إلى 50%', 'en')).toBe('Sn 30 to 50%');
-    expect(chipForLang('Sn 30 إلى 50%', 'ar')).toBe('Sn 30 إلى 50%');
+  });
+
+  it('renders an Arabic range as one token so bidi cannot reorder it', () => {
+    expect(chipForLang('Sn 30 إلى 50%', 'ar')).toBe('Sn 30–50%');
+    expect(chipForLang('Sp 74 إلى 93%', 'ar')).toBe('Sp 74–93%');
+    expect(chipForLang('Sn 95% (92 إلى 97%)', 'ar')).toBe('Sn 95% (92–97%)');
+    expect(chipForLang('Sn 30 إلى 50%', 'ar')).not.toMatch(/[\u0600-\u06FF]/);
+  });
+
+  it('gives each chip its own direction', () => {
+    expect(chipDirection('Sn 30–50%')).toBe('ltr');
+    expect(chipDirection('LR+ 6.07 (1.46–26.32)')).toBe('ltr');
+    expect(chipDirection('مزمن: Sn 92% / Sp 91%')).toBe('rtl');
+    expect(chipDirection('3 من 6 إيجابية: Sn 94%')).toBe('rtl');
+  });
+
+  it('counts in Arabic agreement', () => {
+    expect(arabicTestCount(1)).toBe('اختبار واحد');
+    expect(arabicTestCount(8)).toBe('8 اختبارات');
+    expect(arabicTestCount(94)).toBe('94 اختبارًا');
+    expect(arabicRegionCount(8)).toBe('8 مناطق جسم');
+    expect(arabicRegionCount(1)).toBe('منطقة جسم واحدة');
   });
 
   it('renders the marker in the page language, never as a dash', () => {

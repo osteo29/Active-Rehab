@@ -46,7 +46,9 @@ export default function SpecialTestSourcesPage() {
                     {source.key}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm leading-relaxed text-ink">{source.title}</p>
+                    <p dir="ltr" style={{unicodeBidi: 'isolate'}} className="text-start text-sm leading-relaxed text-ink">
+                      {source.title}
+                    </p>
                     <a
                       href={source.url}
                       target="_blank"

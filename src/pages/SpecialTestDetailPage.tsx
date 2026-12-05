@@ -3,6 +3,7 @@ import {Link, useParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {buildAbsoluteUrl} from '../services/site';
 import {
+  chipDirection,
   chipForLang,
   chipIsNotAvailable,
   getSpecialTest,
@@ -23,7 +24,8 @@ import usePreferredLang from './usePreferredLang';
 function FigureChip({label}: {label: string}) {
   return (
     <span
-      dir="ltr"
+      dir={chipDirection(label)}
+      style={{unicodeBidi: 'isolate'}}
       className="inline-flex items-center rounded-full border border-line bg-paper-deep/60 px-3 py-1.5 text-sm font-bold tabular-nums text-ink"
     >
       {label}
@@ -191,7 +193,9 @@ export default function SpecialTestDetailPage() {
                   {sources.map((source) => (
                     <div key={source.key}>
                       <span className="font-bold text-ink">{source.key}</span>{' '}
-                      <span className="text-ink-soft">{source.title}</span>{' '}
+                      <span dir="ltr" style={{unicodeBidi: 'isolate'}} className="text-ink-soft">
+                        {source.title}
+                      </span>{' '}
                       <a
                         href={source.url}
                         target="_blank"

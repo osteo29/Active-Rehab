@@ -9,6 +9,7 @@ import {
 } from './src/services/injuryI18n';
 import {decodeMojibake} from './src/services/textEncoding';
 import {
+  chipDirection,
   chipForLang,
   chipIsNotAvailable,
   getGroupedTests,
@@ -1574,7 +1575,10 @@ function specialTestFigures(test: SpecialTestRecord, lang: Lang): string {
   if (shown.length > 0) {
     parts.push(
       `<p>${shown
-        .map((chip) => `<span dir="ltr" class="chip">${escapeHtml(chip)}</span>`)
+        .map(
+          (chip) =>
+            `<span dir="${chipDirection(chip)}" class="chip" style="unicode-bidi:isolate">${escapeHtml(chip)}</span>`,
+        )
         .join(' ')}</p>`,
     );
   }

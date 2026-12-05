@@ -5,7 +5,7 @@
  * stands. The English is a faithful rendering of that same page: nothing added,
  * no extra clinical instruction.
  */
-import type {SpecialTestLang} from './index';
+import {arabicRegionCount, arabicTestCount, type SpecialTestLang} from './index';
 
 export type SpecialTestsCopy = {
   navLabel: string;
@@ -22,6 +22,8 @@ export type SpecialTestsCopy = {
   testsLabel: string;
   regionsLabel: string;
   resultsLabel: (count: number) => string;
+  countTests: (count: number) => string;
+  countRegions: (count: number) => string;
   noResults: string;
   noResultsHint: string;
   open: string;
@@ -56,8 +58,8 @@ const ar: SpecialTestsCopy = {
   title: 'الاختبارات الخاصة',
   metaTitle: 'الاختبارات الخاصة في التقييم العضلي الهيكلي | 94 اختبار',
   description:
-    'مرجع للاختبارات الخاصة: 94 اختبار في 8 مناطق جسم، لكل اختبار هدفه وطريقة أدائه والنتيجة الإيجابية وأرقام الحساسية والتخصص ومصدرها.',
-  heroTitle: '94 اختبار خاص، مرتبة حسب منطقة الجسم',
+    'مرجع للاختبارات الخاصة: 94 اختبارًا في 8 مناطق جسم، لكل اختبار هدفه وطريقة أدائه والنتيجة الإيجابية وأرقام الحساسية والتخصص ومصدرها.',
+  heroTitle: '94 اختبارًا خاصًا، مرتبة حسب منطقة الجسم',
   allRegions: 'كل المناطق',
   searchPlaceholder: 'اكتب اسم اختبار أو كوده…',
   searchLabel: 'بحث في الاختبارات',
@@ -65,7 +67,16 @@ const ar: SpecialTestsCopy = {
   clear: 'مسح',
   testsLabel: 'اختبار',
   regionsLabel: 'منطقة جسم',
-  resultsLabel: (count) => `${count} نتيجة`,
+  resultsLabel: (count) =>
+    count === 1
+      ? 'نتيجة واحدة'
+      : count === 2
+        ? 'نتيجتين'
+        : count >= 3 && count <= 10
+          ? `${count} نتائج`
+          : `${count} نتيجة`,
+  countTests: arabicTestCount,
+  countRegions: arabicRegionCount,
   noResults: 'مفيش نتائج مطابقة',
   noResultsHint: 'جرّب تشيل فلتر أو تكتب جزء من اسم الاختبار.',
   open: 'افتح الاختبار',
@@ -118,6 +129,8 @@ const en: SpecialTestsCopy = {
   testsLabel: 'tests',
   regionsLabel: 'body regions',
   resultsLabel: (count) => `${count} results`,
+  countTests: (count) => `${count} tests`,
+  countRegions: (count) => `${count} body regions`,
   noResults: 'No matching tests',
   noResultsHint: 'Try clearing a filter or using a shorter part of the name.',
   open: 'Open test',
