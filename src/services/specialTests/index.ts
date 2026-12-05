@@ -130,15 +130,50 @@ export function getSources(): Array<{key: string; title: string; url: string}> {
   return Object.entries(SPECIAL_TEST_SOURCES).map(([key, value]) => ({key, ...value}));
 }
 
+/**
+ * Wording the reference puts inside the Sn/Sp chips. Only the words around the
+ * figures are translated; the figures themselves are never touched.
+ * Longest phrases come first so a shorter one cannot eat part of a longer one.
+ */
+const CHIP_PHRASES: Array<[string, string]> = [
+  ['في أشخاص أصحاء فقط', 'in healthy people only'],
+  ['في أشخاص أصحاء', 'in healthy people'],
+  ['المرضى المشكوك فيهم فقط', 'suspected patients only'],
+  ['لما العناصر الأربعة كلها إيجابية', 'when all 4 items are positive'],
+  ['أقل من 1 من 5 إيجابي', 'fewer than 1 of 5 positive'],
+  ['3 من 5 إيجابي', '3 of 5 positive'],
+  ['3 من 6 إيجابية', '3 of 6 positive'],
+  ['أي full-thickness tear', 'any full-thickness tear'],
+  ['أي RCT', 'any RCT'],
+  ['full-thickness فقط', 'full-thickness only'],
+  ['تقريبًا', 'approximately'],
+  ['في دراسة واحدة', 'in one study'],
+  ['لـlabral tear', 'for labral tear'],
+  ['رعاية أولية', 'primary care'],
+  ['أخصائي MSK', 'MSK specialist'],
+  ['دراسة Beumer', 'Beumer study'],
+  ['مزمن', 'chronic'],
+  ['حاد', 'acute'],
+  [' إلى ', ' to '],
+  ['أقل من', 'under'],
+  [' فقط', ' only'],
+];
+
 /** Chips carry Arabic range wording ("Sn 30 إلى 50%"); English reads "to". */
 export function chipForLang(chip: string, lang: SpecialTestLang): string {
   if (lang === 'ar') {
     return chip;
   }
-  return chip
-    .replaceAll(SPECIAL_TEST_NA_AR, SPECIAL_TEST_NA_EN)
-    .replaceAll(' إلى ', ' to ')
-    .replaceAll('أقل من', 'under');
+  let result = chip.replaceAll(SPECIAL_TEST_NA_AR, SPECIAL_TEST_NA_EN);
+  for (const [ar, en] of CHIP_PHRASES) {
+    result = result.replaceAll(ar, en);
+  }
+  return result;
+}
+
+/** True when any Arabic letter survives a chip's English rendering. */
+export function chipHasArabic(chip: string): boolean {
+  return /[\u0600-\u06FF]/.test(chip);
 }
 
 export function chipIsNotAvailable(chip: string): boolean {

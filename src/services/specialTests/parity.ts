@@ -23,6 +23,19 @@ export function citedStudyNames(text: string): Array<{name: string; year: string
   return found;
 }
 
+/**
+ * Latin words inside the Arabic text: study names without a year (Wainner,
+ * Shah, Beumer) and anatomical terms alike. The Arabic embeds these as-is, so
+ * anything here that is missing from the English is a lost attribution or a
+ * lost term.
+ */
+export function latinWords(text: string): string[] {
+  // Capitalised only: the Arabic embeds author names as capitalised Latin words,
+  // while anatomical terms come in lower case after the Arabic article.
+  const words: string[] = text.match(/[A-Z][A-Za-z'-]{2,}/g) ?? [];
+  return Array.from(new Set(words.filter((word) => !['the', 'and', 'for', 'with', 'et', 'al'].includes(word.toLowerCase()))));
+}
+
 export function mentionsNotAvailable(text: string): boolean {
   const lower = text.toLowerCase();
   return lower.includes(SPECIAL_TEST_NA_AR) || lower.includes('not reliably available');
@@ -74,6 +87,11 @@ export function compareEntry(input: ParityInput): ParityIssue[] {
   for (const study of citedStudyNames(arText)) {
     if (!enText.includes(study.name) || !enText.includes(study.year)) {
       issues.push({kind: 'study', name: study.name, year: study.year});
+    }
+  }
+  for (const word of latinWords(arText)) {
+    if (!enText.toLowerCase().includes(word.toLowerCase())) {
+      issues.push({kind: 'study', name: word, year: '-'});
     }
   }
 
