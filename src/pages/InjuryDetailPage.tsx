@@ -921,7 +921,7 @@ export default function InjuryDetailPage() {
                       {normalizeCopy(currentPhase.duration) ? (
                         <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-4 py-2 text-sm font-semibold text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
                           <Clock3 className="h-4 w-4 text-gold-ink" />
-                          <span>{normalizeCopy(currentPhase.duration)}</span>
+                          <span>{normalizeCopy(translatePhaseDuration(currentPhase.duration, isAr ? 'ar' : 'en'))}</span>
                         </div>
                       ) : null}
                     </div>
