@@ -41,7 +41,16 @@ export function translateExerciseLabel(label: string, lang: 'en' | 'ar'): string
 /** Phase titles use the same base, looked up whole rather than composed. */
 export function translatePhaseLabel(label: string, lang: 'en' | 'ar'): string {
   if (lang !== 'ar' || !label) return label;
-  return base.phases[label] ?? base.phases[label.trim()] ?? label;
+  const trimmed = label.trim();
+  const direct = base.phases[trimmed];
+  if (direct) return direct;
+  // Records also label phases as "Phase 4: Long-term Maintenance & Return to Sport".
+  const numbered = /^Phase\s*(\d+)\s*[:.\-–]\s*(.+)$/i.exec(trimmed);
+  if (numbered) {
+    const inner = base.phases[numbered[2].trim()];
+    if (inner) return `المرحلة \u2066${numbered[1]}\u2069: ${inner}`;
+  }
+  return label;
 }
 
 export function hasReviewedTerms() {
@@ -59,10 +68,13 @@ export function translatePhaseDuration(duration: string, lang: 'en' | 'ar'): str
   const cleaned = duration.trim().replace(/\s+/g, ' ');
   const week = /^Weeks?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
   if (week) return `الأسبوع \u2066${week[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
-  const month = /^Months?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
-  if (month) return `الشهر \u2066${month[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
-  const day = /^Days?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
-  if (day) return `اليوم \u2066${day[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
+  const month = /^Months?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);
+  if (month) return `الشهر \u2066${month[1].replace(/\s*[–-]\s*/g, '–')}${month[2] ? '+' : ''}\u2069`;
+  const day = /^Days?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);
+  if (day) return `اليوم \u2066${day[1].replace(/\s*[–-]\s*/g, '–')}${day[2] ? '+' : ''}\u2069`;
+  const afterSurgery = /^Days?\s*([0-9]+\s*[–-]\s*[0-9]+)\s+after surgery$/i.exec(cleaned);
+  if (afterSurgery) return `اليوم \u2066${afterSurgery[1].replace(/\s*[–-]\s*/g, '–')}\u2069 بعد الجراحة`;
+  if (/^Ongoing$/i.test(cleaned)) return 'مستمر';
   return duration;
 }
 
