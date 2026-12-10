@@ -166,7 +166,22 @@
   "Agility and Change-of-Direction Drills": "تدريبات الرشاقة وتغيير الاتجاه",
   "Isometric Gluteal Squeeze": "ضغط عضلات الأرداف الثابت",
   "Isometric Quad Set (mid-range)": "شد عضلة الفخذ الأمامية الثابت (منتصف المدى)",
-  "PRICE Protocol Ice": "الثلج ضمن بروتوكول PRICE"
+  "PRICE Protocol Ice": "الثلج ضمن بروتوكول PRICE",
+  "Brachial Plexus Neural Tensioner (progressive)": "تمرين شد الضفيرة العضدية العصبي (متدرج)",
+  "Cervical AROM - all planes (immediate)": "مدى حركة العنق النشط - كل المستويات (مبكرًا)",
+  "Cervical Isometrics (multi-directional)": "تمارين ثابتة للعنق (متعددة الاتجاهات)",
+  "Cervical ROM - all planes": "مدى حركة العنق - كل المستويات",
+  "Cervical ROM - progressive": "مدى حركة العنق - متدرج",
+  "DCF Training (progressive)": "تدريب عضلات العنق العميقة (متدرج)",
+  "Deep Cervical Flexor Training (CCFT)": "تدريب قابضات العنق العميقة (CCFT)",
+  "Deep Neck Flexor Training (progressive load)": "تدريب قابضات العنق العميقة (حمل متدرج)",
+  "First Rib Mobilisation (self)": "تحريك الضلع الأول (ذاتي)",
+  "Graded Exercise / Aerobic Conditioning": "تمرين متدرج / تهيئة هوائية",
+  "Isometric Gluteal Sets": "شد عضلات الأرداف الثابت",
+  "Lateral Lunge": "الطعن الجانبي",
+  "Sciatic Nerve Mobilisation (progressive)": "تحريك العصب الوركي (متدرج)",
+  "Shoulder ER/IR Band (below 90°)": "دوران الكتف الخارجي/الداخلي بالمطاط (أقل من 90°)",
+  "Step-up (lateral and forward)": "الخطو على درجة (جانبي وأمامي)"
  },
  "modifiers": {
   "Single-leg": "على ساق واحدة",
@@ -419,6 +434,16 @@
   "Functional Restoration": "استعادة الوظيفة",
   "Graduated Return to Running": "عودة متدرجة للجري",
   "Progressive Weight Bearing & Strengthening": "تحميل متدرج للوزن وتقوية",
-  "Return to Full Sport & Recurrence Prevention": "العودة الكاملة للرياضة ومنع التكرار"
+  "Return to Full Sport & Recurrence Prevention": "العودة الكاملة للرياضة ومنع التكرار",
+  "Active Rehabilitation": "إعادة تأهيل نشطة",
+  "Core Activation & Mobility": "تنشيط الجذع والحركة",
+  "Deep Stabiliser Strengthening": "تقوية عضلات التثبيت العميقة",
+  "Extension Strengthening": "تقوية البسط",
+  "Full Function & Return to Activity": "وظيفة كاملة وعودة للنشاط",
+  "Long-Term Osteoporosis Management": "إدارة هشاشة العظام طويلة الأمد",
+  "Maintenance & Long-Term Management": "المحافظة والإدارة طويلة الأمد",
+  "Motor Control & Strengthening": "التحكم الحركي والتقوية",
+  "Postural Strengthening & Neural Mobilisation": "تقوية الوضعية وتحريك العصب",
+  "Sling System Strengthening": "تقوية نظام الحزام العضلي"
  }
 }
