@@ -1008,8 +1008,8 @@ export default function InjuryDetailPage() {
                           <div className="grid gap-3">
                             {nutritionGoalMatches.map((goal) => (
                               <div key={goal.key} className={injuryPanelMuted}>
-                                <div className="font-bold text-ink">{goal.label}</div>
-                                <p className="mt-2 text-sm leading-7 text-ink-soft dark:text-ink-soft">{goal.reason}</p>
+                                <div className="font-bold text-ink">{nt(goal.label)}</div>
+                                <p className="mt-2 text-sm leading-7 text-ink-soft dark:text-ink-soft">{nt(goal.reason)}</p>
                               </div>
                             ))}
                           </div>
