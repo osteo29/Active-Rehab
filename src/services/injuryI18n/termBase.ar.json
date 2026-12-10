@@ -161,7 +161,12 @@
   "Prone T/Y/W (with weights)": "تمارين T/Y/W على البطن (بأثقال)",
   "Side-lying ER": "دوران خارجي في الاستلقاء الجانبي",
   "TheraBand ER/IR (progressive)": "دوران خارجي/داخلي بالمطاط (متدرج)",
-  "Therapist-assisted, pain-free range PROM ER (0° abduction)": "دوران خارجي سلبي بمساعدة المعالج داخل المدى غير المؤلم (تبعيد 0°)"
+  "Therapist-assisted, pain-free range PROM ER (0° abduction)": "دوران خارجي سلبي بمساعدة المعالج داخل المدى غير المؤلم (تبعيد 0°)",
+  "Agility and Change-of-Direction": "الرشاقة وتغيير الاتجاه",
+  "Agility and Change-of-Direction Drills": "تدريبات الرشاقة وتغيير الاتجاه",
+  "Isometric Gluteal Squeeze": "ضغط عضلات الأرداف الثابت",
+  "Isometric Quad Set (mid-range)": "شد عضلة الفخذ الأمامية الثابت (منتصف المدى)",
+  "PRICE Protocol Ice": "الثلج ضمن بروتوكول PRICE"
  },
  "modifiers": {
   "Single-leg": "على ساق واحدة",
@@ -411,6 +416,9 @@
   "Long-Term Maintenance": "المحافظة طويلة الأمد",
   "Postural Control": "التحكم في الوضعية",
   "Function Restoration": "استعادة الوظيفة",
-  "Functional Restoration": "استعادة الوظيفة"
+  "Functional Restoration": "استعادة الوظيفة",
+  "Graduated Return to Running": "عودة متدرجة للجري",
+  "Progressive Weight Bearing & Strengthening": "تحميل متدرج للوزن وتقوية",
+  "Return to Full Sport & Recurrence Prevention": "العودة الكاملة للرياضة ومنع التكرار"
  }
 }
