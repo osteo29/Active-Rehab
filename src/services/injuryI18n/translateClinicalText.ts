@@ -48,7 +48,14 @@ export type ClinicalKind = 'goals' | 'cautions' | 'markers' | 'redFlags';
  */
 export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'en' | 'ar'): string {
   if (lang !== 'ar' || !text) return text;
-  const exact = base[kind][text.trim()];
+  // Watch-out lines are often cautions copied from a phase, so they fall back to the reviewed
+  // cautions wording when no red-flag entry matches.
+  const dicts = kind === 'redFlags' ? [base.redFlags, base.cautions] : [base[kind]];
+  const lookup = (key: string) => {
+    for (const dict of dicts) if (dict[key]) return dict[key];
+    return undefined;
+  };
+  const exact = lookup(text.trim());
   if (exact) return exact;
   // Imported data sometimes keeps the stage number in front of the criterion
   // ("3 Grip strength ≥90% of uninvolved hand"). The stage is already the
@@ -57,7 +64,7 @@ export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'e
     .trim()
     .replace(/\s+/g, ' ')
     .replace(/^\d{1,2}\s+(?=[A-Za-z])/, '');
-  const hit = base[kind][cleaned];
+  const hit = lookup(cleaned);
   if (hit) return hit;
   for (const rule of RULES) {
     const match = cleaned.match(rule.test);
