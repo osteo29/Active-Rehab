@@ -17,6 +17,8 @@ import {
   type RehabProtocolRow,
 } from './generatedRehabProtocolSource';
 import {decodeMojibake} from './textEncoding';
+import {PROTOCOL_TRANSLATIONS} from './injuryI18n/protocolDictionary.generated';
+import {translateBodyRegion} from './injuryI18n';
 import type {Language} from './translations';
 
 export type {RehabProtocolRow, RehabPhaseRow, RehabExerciseRow};
@@ -77,8 +79,15 @@ function deriveRedFlags(
   return [...new Set([...fromPrecautions, ...baseline])].slice(0, 6);
 }
 
-function buildOverview(name: string, category: string, phaseCount: number) {
+function buildOverview(name: string, category: string, phaseCount: number, lang: Language = 'en') {
   const region = inferGeneratedBodyRegion(category);
+  if (lang === 'ar') {
+    const slug = getGeneratedRehabProtocolSlug(name);
+    const arabicName = PROTOCOL_TRANSLATIONS[slug]?.nameAr?.trim() || cleanText(name);
+    const arabicRegion = translateBodyRegion(region, 'ar');
+    const phases = phaseCount === 1 ? 'مرحلة تأهيل واحدة' : `${phaseCount} مراحل تأهيل`;
+    return `${arabicName} بروتوكول تأهيل منظم لمنطقة ${arabicRegion} بـ${phases}، من التهدئة والتحكم في الأعراض إلى التحميل التدريجي والعودة للنشاط.`;
+  }
   return `${cleanText(name)} is a structured rehab protocol for the ${region.toLowerCase()} with ${phaseCount} staged rehab phase${phaseCount === 1 ? '' : 's'}.`;
 }
 
@@ -205,7 +214,7 @@ function buildProtocolFromRows(
         sets: cleanText(exercise.parameters) || undefined,
         cues: cleanText(exercise.clinical_cue_rationale) ? [cleanText(exercise.clinical_cue_rationale)] : [],
       })),
-      focus: index === 0 ? buildOverview(protocolRow.name, protocolRow.category, phaseRows.length) : undefined,
+      focus: index === 0 ? buildOverview(protocolRow.name, protocolRow.category, phaseRows.length, lang) : undefined,
       progressionMarkers: cleanList(phase.criteria_to_progress),
       cautions: cleanList(phase.precautions),
       nutritionNotes: nutrition.nutritionNotes,
@@ -226,7 +235,7 @@ function buildProtocolFromRows(
     category: category as InjuryProtocol['category'],
     bodyRegion: bodyRegion as InjuryProtocol['bodyRegion'],
     commonIn: [],
-    overview: buildOverview(protocolRow.name, protocolRow.category, mappedPhases.length),
+    overview: buildOverview(protocolRow.name, protocolRow.category, mappedPhases.length, lang),
     rehabSummary: mappedPhases.length
       ? `Structured ${mappedPhases.length}-phase rehab progression with goals, precautions, and exercise cues.`
       : 'Structured rehab progression.',
