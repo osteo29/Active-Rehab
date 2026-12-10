@@ -38,12 +38,30 @@ export function translateExerciseLabel(label: string, lang: 'en' | 'ar'): string
   return parts.length ? `${arabicNoun} ${parts.join(' ')}` : arabicNoun;
 }
 
-/** Phase titles use the same base, looked up whole rather than composed. */
+const LABEL_SEPARATORS: Array<{pattern: RegExp; joiner: string}> = [
+  {pattern: /\s+&\s+/, joiner: ' و'},
+  {pattern: /\s+\/\s+/, joiner: ' / '},
+  {pattern: /\s+—\s+/, joiner: ' — '},
+  {pattern: /\s+–\s+/, joiner: ' — '},
+];
+
+/**
+ * Phase titles use the same base, looked up whole rather than composed. Titles that join
+ * two named stages ("Pain Reduction & Activity Modification") are translated stage by stage
+ * when every stage is in the base; otherwise the English stays.
+ */
 export function translatePhaseLabel(label: string, lang: 'en' | 'ar'): string {
   if (lang !== 'ar' || !label) return label;
-  const trimmed = label.trim();
+  // A trailing "(Week 3" that lost its closing bracket is a timing fragment, not a title.
+  const trimmed = label.trim().replace(/\s*\([^)]*$/, '').trim();
   const direct = base.phases[trimmed];
   if (direct) return direct;
+  for (const {pattern, joiner} of LABEL_SEPARATORS) {
+    if (!pattern.test(trimmed)) continue;
+    const parts = trimmed.split(pattern).map((part) => part.trim()).filter(Boolean);
+    const translated = parts.map((part) => base.phases[part]);
+    if (translated.every(Boolean)) return translated.join(joiner);
+  }
   // Records also label phases as "Phase 4: Long-term Maintenance & Return to Sport".
   const numbered = /^Phase\s*(\d+)\s*[:.\-–]\s*(.+)$/i.exec(trimmed);
   if (numbered) {
