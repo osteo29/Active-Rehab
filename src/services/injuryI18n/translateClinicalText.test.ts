@@ -51,6 +51,9 @@ describe('template caution and marker coverage', () => {
       ['Full pain-free ROM', 'markers'],
       ['Normal gait', 'markers'],
       ['Surgeon clearance', 'markers'],
+      ["Reduce pain and inflammation in Baker's Cyst", 'goals'],
+      ['Full ROM 0 - 130°', 'goals'],
+      ['0 - 110° ROM', 'markers'],
     ];
     for (const [text, kind] of samples) {
       expect(/[\u0600-\u06FF]/.test(translateClinicalText(text, kind, 'ar'))).toBe(true);
