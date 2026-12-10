@@ -32,6 +32,9 @@ import musclesLibraryData from './json/muscles_library.json';
 import muscleExercisesIndex from './json/muscle_exercises_index.json';
 import videoPublishDates from './json/video-publish-dates.json';
 import {getBuildArticles, getBuildInjuries} from './scripts/buildContentSource';
+import {glossaryTerms} from './src/services/glossary';
+import {electroModalities, electroSources} from './src/services/electrotherapy';
+
 
 type Lang = 'en' | 'ar';
 
@@ -1691,6 +1694,116 @@ function specialTestSourcesRoute(lang: Lang): RouteDefinition {
   };
 }
 
+
+function glossaryRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/glossary`,
+    lang,
+    title: isAr ? 'قاموس المصطلحات' : 'Glossary',
+    description: isAr
+      ? 'تعريفات مبسطة للمصطلحات المستخدمة في الدروس والبروتوكولات، بمعاني الكتب الدراسية دون أرقام أو ادعاءات عن النتائج.'
+      : 'Plain-language definitions of the terms the lessons and protocols use, at textbook level: no numbers and no claims about outcomes.',
+    body: layout(
+      lang,
+      isAr ? 'المصطلحات' : 'Glossary',
+      isAr ? 'قاموس المصطلحات' : 'Glossary',
+      isAr
+        ? 'كل مصطلح هنا بمعناه الدراسي المباشر. لا أرقام ولا عتبات ولا وعود نتائج.'
+        : 'Every term here carries its straightforward textbook meaning. No numbers, no thresholds, no promises about outcomes.',
+      [
+        section(
+          isAr ? 'المصطلحات' : 'Terms',
+          `<ul>${glossaryTerms
+            .map((entry) => {
+              const abbr = entry.abbr ? ` (${escapeHtml(entry.abbr)})` : '';
+              return `<li><strong>${text(entry.term[lang])}</strong>${abbr}: ${text(entry.definition[lang])}</li>`;
+            })
+            .join('')}</ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
+function electrotherapyRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  return {
+    path: `/${lang}/electrotherapy`,
+    lang,
+    title: isAr ? 'العلاج الكهربائي' : 'Electrotherapy',
+    description: isAr
+      ? 'مرجع للعلاج الكهربائي: كل معامل مذكور في مصدر تم فتحه وقراءته، وما لا يذكره المصدر لا يُكتب.'
+      : 'Electrotherapy reference: every parameter is stated in a source that was opened and read, and anything a source does not state is left out.',
+    body: layout(
+      lang,
+      isAr ? 'العلاج الكهربائي' : 'Electrotherapy',
+      isAr ? 'العلاج الكهربائي' : 'Electrotherapy',
+      isAr
+        ? 'تعليمي فقط: المعاملات يضبطها مختص مرخص لمريض بعينه.'
+        : 'Educational only: parameters are set by a licensed clinician for a specific patient.',
+      [
+        section(
+          isAr ? 'الطرق' : 'Modalities',
+          `<ul>${electroModalities
+            .map(
+              (modality) =>
+                `<li><strong>${text(modality.name[lang])}</strong> (${escapeHtml(modality.abbr)}): ${text(modality.summary[lang])}` +
+                (modality.parameters.length
+                  ? `<br/>${modality.parameters
+                      .map((parameter) => `${text(parameter.label[lang])}: ${text(parameter.value[lang])}`)
+                      .join(' · ')}`
+                  : '') +
+                `</li>`,
+            )
+            .join('')}</ul>`,
+        ),
+        section(
+          isAr ? 'المصادر' : 'Sources',
+          `<ul class="link-list">${electroSources
+            .map(
+              (source) =>
+                `<li><a href="${escapeHtml(source.url)}">${text(source.label)}</a><br/>${text(source.claim[lang])}</li>`,
+            )
+            .join('')}</ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
+function compareRoute(lang: Lang): RouteDefinition {
+  const isAr = lang === 'ar';
+  const protocols = getCanonicalInjuries().slice(0, 24);
+  return {
+    path: `/${lang}/compare`,
+    lang,
+    title: isAr ? 'قارن بروتوكولين' : 'Compare two protocols',
+    description: isAr
+      ? 'قارن بروتوكولين جنبًا إلى جنب: المراحل والمدة والأهداف ومعايير التقدم، مع رابط لكل مقارنة.'
+      : 'Compare two rehab protocols side by side: phases, timing, goals and progression criteria, with a link for each comparison.',
+    body: layout(
+      lang,
+      isAr ? 'المقارنة' : 'Compare',
+      isAr ? 'قارن بروتوكولين' : 'Compare two protocols',
+      isAr
+        ? 'اختار بروتوكولين من القائمة، أو افتح رابط مقارنة جاهز. كل مقارنة لها رابط خاص يمكن مشاركته.'
+        : 'Pick two protocols from the list, or open a ready comparison link. Every comparison has its own shareable URL.',
+      [
+        section(
+          isAr ? 'بروتوكولات للمقارنة' : 'Protocols you can compare',
+          `<ul class="link-list">${protocols
+            .map(
+              (protocol) =>
+                `<li><a href="/${lang}/injuries/${escapeHtml(protocol.id.replace(/_/g, '-'))}">${text(protocol.name)}</a></li>`,
+            )
+            .join('')}</ul>`,
+        ),
+      ],
+    ),
+  };
+}
+
 const staticRoutes: RouteDefinition[] = [
   ...(['en', 'ar'] as Lang[]).flatMap((lang) => [
     specialTestsRoute(lang),
@@ -1715,6 +1828,9 @@ const staticRoutes: RouteDefinition[] = [
     sourcesRoute(lang),
     ...biomechanicsTopics.map((topic) => biomechanicsTopicRoute(lang, topic)),
     exercisesRoute(lang),
+    glossaryRoute(lang),
+    electrotherapyRoute(lang),
+    compareRoute(lang),
     ...EXERCISE_FINDER_STATIC_SLUGS.map((slug) => exercisesRoute(lang, slug)),
     exerciseSystemsRoute(lang),
     ...TRAINING_SYSTEMS.map((system) => exerciseSystemDetailRoute(lang, system)),
