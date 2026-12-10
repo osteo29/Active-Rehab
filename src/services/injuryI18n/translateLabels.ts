@@ -43,6 +43,7 @@ const LABEL_SEPARATORS: Array<{pattern: RegExp; joiner: string}> = [
   {pattern: /\s+\/\s+/, joiner: ' / '},
   {pattern: /\s+—\s+/, joiner: ' — '},
   {pattern: /\s+–\s+/, joiner: ' — '},
+  {pattern: /\s+-\s+/, joiner: ' — '},
 ];
 
 /**
