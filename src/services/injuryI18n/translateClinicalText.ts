@@ -48,9 +48,12 @@ export type ClinicalKind = 'goals' | 'cautions' | 'markers' | 'redFlags';
  */
 export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'en' | 'ar'): string {
   if (lang !== 'ar' || !text) return text;
-  // Watch-out lines are often cautions copied from a phase, so they fall back to the reviewed
-  // cautions wording when no red-flag entry matches.
-  const dicts = kind === 'redFlags' ? [base.redFlags, base.cautions] : [base[kind]];
+  // Imported protocol data files the same sentence under goals, cautions, markers and
+  // watch-outs inconsistently, so the matching dictionary is tried first and the reviewed
+  // wording from the others is the fallback.
+  const dicts = [base[kind], base.goals, base.cautions, base.markers, base.redFlags].filter(
+    (dict, index, all) => all.indexOf(dict) === index,
+  );
   const lookup = (key: string) => {
     for (const dict of dicts) if (dict[key]) return dict[key];
     return undefined;
