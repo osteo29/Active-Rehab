@@ -1215,7 +1215,9 @@ export default function InjuryDetailPage() {
                             </span>
                           ) : null}
                         </div>
-                        <div className="mt-3 text-lg font-black text-ink">{isAr ? exercise.name_ar || exercise.name : exercise.name}</div>
+                        <div className="mt-3 text-lg font-black text-ink">
+                          {isAr ? exercise.name_ar || translateExerciseLabel(exercise.name, 'ar') : exercise.name}
+                        </div>
                         <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح الفيديو في صفحة العضلة' : 'Open video on the muscle page'}
                           <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} />
