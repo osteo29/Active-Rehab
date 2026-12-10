@@ -34,6 +34,7 @@ import videoPublishDates from './json/video-publish-dates.json';
 import {getBuildArticles, getBuildInjuries} from './scripts/buildContentSource';
 import {glossaryTerms} from './src/services/glossary';
 import {electroModalities, electroSources} from './src/services/electrotherapy';
+import {translateClinicalList} from './src/services/injuryI18n/translateClinicalText';
 
 
 type Lang = 'en' | 'ar';
@@ -137,11 +138,13 @@ function getPhaseLabel(phase: InjuryProtocol['phases'][number], lang: Lang) {
 
 function getPhaseGoals(phase: InjuryProtocol['phases'][number], lang: Lang) {
   const withLocalizedFields = phase as typeof phase & {goals_ar?: string[]; goals_en?: string[]};
-  return lang === 'ar'
-    ? withLocalizedFields.goals_ar?.length
-      ? withLocalizedFields.goals_ar
-      : withLocalizedFields.goals_en || phase.goals
-    : withLocalizedFields.goals_en || phase.goals;
+  const goals =
+    lang === 'ar'
+      ? withLocalizedFields.goals_ar?.length
+        ? withLocalizedFields.goals_ar
+        : withLocalizedFields.goals_en || phase.goals
+      : withLocalizedFields.goals_en || phase.goals;
+  return translateClinicalList(goals || [], 'goals', lang);
 }
 
 function getPhaseNutritionFocus(phase: InjuryProtocol['phases'][number], lang: Lang) {
@@ -723,7 +726,7 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
     sections.push(
       section(
         isAr ? 'علامات التحذير والمحاذير (Red Flags)' : 'Safety Notes & Red Flags',
-        `<ul>${injury.redFlags.map((flag) => `<li>${text(flag)}</li>`).join('')}</ul>`,
+        `<ul>${translateClinicalList(injury.redFlags, 'redFlags', lang).map((flag) => `<li>${text(flag)}</li>`).join('')}</ul>`,
       ),
     );
   }
