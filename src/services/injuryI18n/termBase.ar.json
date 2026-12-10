@@ -139,7 +139,17 @@
   "Crunch": "تمرين تقصير البطن (كرانش)",
   "Calf Stretching": "إطالة السمانة",
   "Prone Lying": "الرقود على البطن",
-  "PIP Extension Splinting": "تجبير المفصل السلامي القريبي (PIP) في وضع البسط"
+  "PIP Extension Splinting": "تجبير المفصل السلامي القريبي (PIP) في وضع البسط",
+  "Lateral Band Walk": "المشي الجانبي بالمطاط",
+  "Lateral Band Walks": "المشي الجانبي بالمطاط",
+  "Linear Jog Program": "برنامج هرولة مستقيمة",
+  "Plyometrics": "بليومترك (تمارين الوثب)",
+  "Plyometrics (bilateral → unilateral)": "بليومترك (بالساقين ثم بساق واحدة)",
+  "Quadriceps Sets (Isometric)": "تمارين كوات ثابتة",
+  "Reactive Change-of-Direction": "تغيير الاتجاه برد فعل سريع",
+  "Sport-Specific Drills": "تدريبات خاصة بالرياضة",
+  "Step-downs": "النزول عن درجة",
+  "T-Agility Test Drills": "تدريبات اختبار الرشاقة T"
  },
  "modifiers": {
   "Single-leg": "على ساق واحدة",
@@ -375,6 +385,9 @@
   "Post-cast Mobilisation": "تحريك بعد إزالة الجبس",
   "Post-cast Mobilization": "تحريك بعد إزالة الجبس",
   "Acute Symptom Management": "التعامل مع الأعراض الحادة",
-  "Pain Reduction & Movement Optimisation": "تقليل الألم وتحسين الحركة"
+  "Pain Reduction & Movement Optimisation": "تقليل الألم وتحسين الحركة",
+  "Hip Strengthening": "تقوية الورك",
+  "Home / Outpatient": "المنزل / العيادة الخارجية",
+  "Return to Full Running": "العودة للجري الكامل"
  }
 }

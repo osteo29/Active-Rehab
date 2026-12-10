@@ -1,5 +1,6 @@
 import phrases from './clinicalPhrases.ar.json';
 import {composeClinical} from './composeClinical';
+import {PROTOCOL_TRANSLATIONS} from './protocolDictionary.generated';
 
 type PhraseBase = {
   goals: Record<string, string>;
@@ -8,6 +9,10 @@ type PhraseBase = {
   redFlags: Record<string, string>;
 };
 const base = phrases as PhraseBase;
+
+const TITLE_TO_AR: Record<string, string> = Object.fromEntries(
+  Object.values(PROTOCOL_TRANSLATIONS).map((entry) => [entry.titleEn, entry.nameAr]),
+);
 
 const NUM = '(\\d+(?:\\.\\d+)?)';
 const RULES: Array<{test: RegExp; build: (match: RegExpMatchArray) => string}> = [
@@ -19,6 +24,10 @@ const RULES: Array<{test: RegExp; build: (match: RegExpMatchArray) => string}> =
   {test: new RegExp(`^Hop test LSI\\s*[≥>]\\s*${NUM}%$`, 'i'), build: (m) => `اختبار الحجل LSI ≥${m[1]}%`},
   {test: new RegExp(`^LSI\\s*[≥>]\\s*${NUM}%$`, 'i'), build: (m) => `مؤشر تماثل الطرفين ≥${m[1]}%`},
   {test: new RegExp(`^ROM\\s*${NUM}°?\\s*[–-]\\s*${NUM}°?$`, 'i'), build: (m) => `مدى الحركة ${m[1]}–${m[2]}°`},
+  {test: new RegExp(`^${NUM}\\s*[-–]\\s*${NUM}° ROM$`, 'i'), build: (m) => `مدى حركة ${m[1]}–${m[2]}°`},
+  {test: new RegExp(`^Full ROM ${NUM}\\s*[-–]\\s*${NUM}°$`, 'i'), build: (m) => `مدى حركة كامل ${m[1]}–${m[2]}°`},
+  {test: new RegExp(`^Achieve ${NUM}\\s*[-–]\\s*${NUM}° ROM$`, 'i'), build: (m) => `الوصول لمدى حركة ${m[1]}–${m[2]}°`},
+  {test: new RegExp(`^${NUM}° flexion$`, 'i'), build: (m) => `ثني ${m[1]}°`},
   {test: new RegExp(`^${NUM}% weekly (.+)$`, 'i'), build: (m) => `${m[1]}% أسبوعيًا: ${m[2]}`},
   {test: new RegExp(`^Walking\\s+${NUM}\\s*min pain-free$`, 'i'), build: (m) => `مشي ${m[1]} دقيقة بدون ألم`},
   {test: new RegExp(`^Jogging pain-free\\s*[-–]\\s*(.+)$`, 'i'), build: (m) => `هرولة بدون ألم: ${m[1]}`},
@@ -53,6 +62,13 @@ export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'e
   for (const rule of RULES) {
     const match = cleaned.match(rule.test);
     if (match) return rule.build(match);
+  }
+  // Goals written against the protocol itself ("Reduce pain and inflammation in Baker's Cyst")
+  // are translated with the protocol's reviewed Arabic name.
+  const aboutProtocol = /^Reduce pain and inflammation in (.+)$/i.exec(cleaned);
+  if (aboutProtocol) {
+    const nameAr = TITLE_TO_AR[aboutProtocol[1].trim()];
+    if (nameAr) return `تقليل الألم والالتهاب في ${nameAr}`;
   }
   // Short goals, cautions and criteria are built from a reviewed term plus a fixed
   // frame ("Avoid X", "Full X", "Zero X"); anything the frames do not cover stays English.
