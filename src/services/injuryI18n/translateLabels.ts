@@ -46,6 +46,24 @@ const LABEL_SEPARATORS: Array<{pattern: RegExp; joiner: string}> = [
 ];
 
 /**
+ * A title built from named stages ("Pain Reduction & Neural Desensitisation",
+ * "Acute Phase — Pain Management & Containment") translated stage by stage. Nested
+ * separators are handled, and null means at least one stage has no reviewed Arabic.
+ */
+function composePhaseTitle(title: string): string | null {
+  const direct = base.phases[title];
+  if (direct) return direct;
+  for (const {pattern, joiner} of LABEL_SEPARATORS) {
+    if (!pattern.test(title)) continue;
+    const parts = title.split(pattern).map((part) => part.trim()).filter(Boolean);
+    if (parts.length < 2) continue;
+    const translated = parts.map((part) => composePhaseTitle(part));
+    if (translated.every((part): part is string => Boolean(part))) return translated.join(joiner);
+  }
+  return null;
+}
+
+/**
  * Phase titles use the same base, looked up whole rather than composed. Titles that join
  * two named stages ("Pain Reduction & Activity Modification") are translated stage by stage
  * when every stage is in the base; otherwise the English stays.
@@ -56,12 +74,8 @@ export function translatePhaseLabel(label: string, lang: 'en' | 'ar'): string {
   const trimmed = label.trim().replace(/\s*\([^)]*$/, '').trim();
   const direct = base.phases[trimmed];
   if (direct) return direct;
-  for (const {pattern, joiner} of LABEL_SEPARATORS) {
-    if (!pattern.test(trimmed)) continue;
-    const parts = trimmed.split(pattern).map((part) => part.trim()).filter(Boolean);
-    const translated = parts.map((part) => base.phases[part]);
-    if (translated.every(Boolean)) return translated.join(joiner);
-  }
+  const composed = composePhaseTitle(trimmed);
+  if (composed) return composed;
   // Records also label phases as "Phase 4: Long-term Maintenance & Return to Sport".
   const numbered = /^Phase\s*(\d+)\s*[:.\-–]\s*(.+)$/i.exec(trimmed);
   if (numbered) {
@@ -84,8 +98,10 @@ const AR_MONTH_NAMES = ['يناير', 'فبراير', 'مارس', 'أبريل', 
 export function translatePhaseDuration(duration: string, lang: 'en' | 'ar'): string {
   if (lang !== 'ar' || !duration) return duration;
   const cleaned = duration.trim().replace(/\s+/g, ' ');
-  const week = /^Weeks?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)$/i.exec(cleaned);
-  if (week) return `الأسبوع \u2066${week[1].replace(/\s*[–-]\s*/g, '–')}\u2069`;
+  const week = /^Weeks?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);
+  if (week) return `الأسبوع \u2066${week[1].replace(/\s*[–-]\s*/g, '–')}${week[2] ? '+' : ''}\u2069`;
+  const weekAfterCast = /^Weeks?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s+(?:post-cast removal|after cast removal)$/i.exec(cleaned);
+  if (weekAfterCast) return `الأسبوع \u2066${weekAfterCast[1].replace(/\s*[–-]\s*/g, '–')}\u2069 بعد إزالة الجبس`;
   const month = /^Months?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);
   if (month) return `الشهر \u2066${month[1].replace(/\s*[–-]\s*/g, '–')}${month[2] ? '+' : ''}\u2069`;
   const day = /^Days?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);

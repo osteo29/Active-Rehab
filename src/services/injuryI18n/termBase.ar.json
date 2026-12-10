@@ -136,7 +136,10 @@
   "Hip Adduction": "ضم الورك",
   "Calf Raise": "رفع السمانة",
   "Sit-Up": "تمرين الجلوس من الاستلقاء",
-  "Crunch": "تمرين تقصير البطن (كرانش)"
+  "Crunch": "تمرين تقصير البطن (كرانش)",
+  "Calf Stretching": "إطالة السمانة",
+  "Prone Lying": "الرقود على البطن",
+  "PIP Extension Splinting": "تجبير المفصل السلامي القريبي (PIP) في وضع البسط"
  },
  "modifiers": {
   "Single-leg": "على ساق واحدة",
