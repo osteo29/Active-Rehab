@@ -264,9 +264,11 @@ function PhaseSummaryCard({
         </div>
         <div className="flex items-center gap-2">
           {locked ? <LockKeyhole className={`h-3.5 w-3.5 ${active ? 'text-white/80' : 'text-amber-500'}`} /> : null}
-          <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>
-            {normalizeCopy(translatePhaseDuration(phase.duration, isAr ? 'ar' : 'en'))}
-          </div>
+          {normalizeCopy(translatePhaseDuration(phase.duration, isAr ? 'ar' : 'en')) ? (
+            <div className={`text-xs ${active ? 'text-white/80' : 'text-ink-soft'}`}>
+              {normalizeCopy(translatePhaseDuration(phase.duration, isAr ? 'ar' : 'en'))}
+            </div>
+          ) : null}
         </div>
       </div>
       <div className="mt-2 text-base font-black">{normalizeCopy(translatePhaseLabel(phase.label, isAr ? 'ar' : 'en'))}</div>
@@ -586,7 +588,6 @@ export default function InjuryDetailPage() {
           displayName={injuryDisplayName}
           plans={printPlans}
           lang={lang}
-          sourceLabel={sourceMeta.label}
           onDone={() => setPrintMode(false)}
         />
       </PageLayout>
@@ -616,11 +617,6 @@ export default function InjuryDetailPage() {
                     {label: injuryDisplayName},
                   ]}
                 />
-                <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] ${sourceMeta.className}`}>
-                  <Stethoscope className="h-3.5 w-3.5" />
-                  <span>{sourceMeta.label}</span>
-                </div>
-
                 <div>
                   <h1 className={injuryHeroTitle}>{injuryDisplayName}</h1>
                   <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-soft sm:text-base">
@@ -730,8 +726,8 @@ export default function InjuryDetailPage() {
                     <div className="mt-2 text-2xl font-black text-ink">{redFlags.length}</div>
                   </div>
                   <div className={injuryStatCard}>
-                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'مصدر الداتا' : 'Data source'}</div>
-                    <div className="mt-2 text-sm font-semibold leading-6 text-ink-soft">{sourceMeta.description}</div>
+                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft/80">{isAr ? 'مراحل الخطة' : 'Plan phases'}</div>
+                    <div className="mt-2 text-2xl font-black text-ink">{phases.length}</div>
                   </div>
                 </div>
 
@@ -922,10 +918,12 @@ export default function InjuryDetailPage() {
                         </div>
                         <h2 className="mt-2 text-2xl font-black text-ink">{normalizeCopy(translatePhaseLabel(currentPhase.label, isAr ? 'ar' : 'en'))}</h2>
                       </div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-4 py-2 text-sm font-semibold text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
-                        <Clock3 className="h-4 w-4 text-gold-ink" />
-                        <span>{normalizeCopy(currentPhase.duration)}</span>
-                      </div>
+                      {normalizeCopy(currentPhase.duration) ? (
+                        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper-deep/40 px-4 py-2 text-sm font-semibold text-ink-soft dark:border-line dark:bg-white/5 dark:text-ink-soft">
+                          <Clock3 className="h-4 w-4 text-gold-ink" />
+                          <span>{normalizeCopy(currentPhase.duration)}</span>
+                        </div>
+                      ) : null}
                     </div>
 
                     {currentPhase.focus ? (
