@@ -7,6 +7,7 @@ import {
   type RehabProtocolRow,
 } from './rehabProtocolSupabaseService';
 import {translateInjury} from './injuryI18n';
+import {categoryOverrideFor} from './injuryCategoryOverrides';
 import type {InjuryProtocol} from './injuryDatabase';
 import {safeMedicalText, safeMedicalTextDeep} from './textEncoding';
 import type {Language} from './translations';
@@ -113,8 +114,12 @@ export async function getInjuryProtocolBySlugWithFallback(
   const [protocol, rows] = await Promise.all([protocolPromise, rowsPromise]);
   const source = getLastRehabProtocolSource() === 'supabase' ? 'supabase' : 'generated';
 
+  const override = categoryOverrideFor(slug);
+  const corrected =
+    protocol && override && protocol.category !== override ? {...protocol, category: override as InjuryProtocol['category']} : protocol;
+
   return {
-    injury: protocol ? safeMedicalTextDeep(protocol) : null,
+    injury: corrected ? safeMedicalTextDeep(corrected) : null,
     source,
     remoteIds: rows.map((row) => getRehabProtocolSlug(row.name).replace(/-/g, '_')),
   };
