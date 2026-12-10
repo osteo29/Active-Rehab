@@ -6,6 +6,7 @@ import {TRAINING_SYSTEMS} from '../src/components/common/exercise-finder/data/tr
 import {CALCULATOR_PAGE_CONFIGS} from '../src/services/calculatorPages';
 import {dietRegimensCatalog} from '../src/services/dietRegimensCatalog';
 import {getInjuryPath} from '../src/services/injuryDatabase';
+import {SPECIAL_TEST_RECORDS, specialTestSlug} from '../src/services/specialTests';
 import {INJURY_CANONICAL_PARENT_MAP, normalizeExerciseUrlSlug} from '../src/services/seoAliases';
 import {buildAbsoluteUrl, getSiteUrl} from '../src/services/site';
 import {getBuildArticles, getBuildInjuries} from './buildContentSource';
@@ -66,6 +67,8 @@ const staticRoutes: RouteEntry[] = [
     lastmod: GENERATED_LASTMOD,
   })),
   {path: '/injuries', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
+  {path: '/tests', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
+  {path: '/tests/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
   {path: '/insights', changefreq: 'weekly', priority: '0.8', lastmod: GENERATED_LASTMOD},
   {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', lastmod: GENERATED_LASTMOD},
   {path: '/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
@@ -208,10 +211,22 @@ const dietRoutes: RouteGroup[] = dietRegimensCatalog.flatMap((diet) =>
   })),
 );
 
+const specialTestRoutes: RouteGroup[] = SPECIAL_TEST_RECORDS.flatMap((test) =>
+  LANGUAGES.map((lang) => ({
+    path: `/${lang}/tests/${specialTestSlug(test.code)}`,
+    lang,
+    groupKey: `/tests/${specialTestSlug(test.code)}`,
+    changefreq: 'monthly',
+    priority: '0.7',
+    lastmod: GENERATED_LASTMOD,
+  })),
+);
+
 const sitemapFiles: SitemapFile[] = [
   {filename: 'sitemap-static.xml', routes: langStaticRoutes},
   {filename: 'sitemap-articles.xml', routes: articleRoutes},
   {filename: 'sitemap-injuries.xml', routes: injuryRoutes},
+  {filename: 'sitemap-tests.xml', routes: specialTestRoutes},
   {filename: 'sitemap-diets.xml', routes: dietRoutes},
 ];
 

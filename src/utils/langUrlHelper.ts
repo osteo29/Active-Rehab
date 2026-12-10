@@ -94,6 +94,11 @@ export const navigationPaths = {
   // Injury pages
   injuries: (lang: Language) => `/${lang}/injuries`,
   injuryDetail: (lang: Language, slug: string) => `/${lang}/injuries/${slug}`,
+
+  // Special tests reference
+  tests: (lang: Language) => `/${lang}/tests`,
+  testDetail: (lang: Language, slug: string) => `/${lang}/tests/${slug}`,
+  testSources: (lang: Language) => `/${lang}/tests/sources`,
   
   // Features
   adminHome: (lang: Language) => `/${lang}/admin`,

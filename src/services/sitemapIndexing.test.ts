@@ -9,6 +9,7 @@ const sitemapFiles = [
   'sitemap-static.xml',
   'sitemap-articles.xml',
   'sitemap-injuries.xml',
+  'sitemap-tests.xml',
   'sitemap-diets.xml',
 ];
 
