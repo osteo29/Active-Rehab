@@ -42,7 +42,7 @@ describe('red flag phrases', () => {
 describe('template caution and marker coverage', () => {
   it('translates the most repeated template lines', async () => {
     const {translateClinicalText} = await import('./translateClinicalText');
-    const samples: Array<[string, 'cautions' | 'markers']> = [
+    const samples: Array<[string, 'goals' | 'cautions' | 'markers']> = [
       ['Avoid aggravating movements', 'cautions'],
       ['Monitor 24h pain response', 'cautions'],
       ['10% weekly load increase rule', 'cautions'],
