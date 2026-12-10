@@ -881,6 +881,13 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   .map-stage {
     min-height: 560px;
   }
+  /* While open the sheet borrows the hero's bottom gutter so phase 1 fits without a cut line. */
+  .map-stage.is-open .protocol-sheet {
+    bottom: -44px;
+  }
+  .map-stage.is-open .sheet-tab {
+    padding-block: 7px;
+  }
 }
 
 .map-frame {
@@ -952,11 +959,9 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
 
 @keyframes sheet-in {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
