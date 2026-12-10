@@ -1,6 +1,7 @@
 import phrases from './clinicalPhrases.ar.json';
 import {composeClinical} from './composeClinical';
 import {PROTOCOL_TRANSLATIONS} from './protocolDictionary.generated';
+import {KNOWN_TRUNCATED_CLINICAL_LINES} from './truncatedClinicalLines.generated';
 
 type PhraseBase = {
   goals: Record<string, string>;
@@ -117,6 +118,7 @@ export function isTruncatedClinicalLine(text: string): boolean {
   const t = (text || '').trim();
   if (!t) return false;
   if (/[\u0600-\u06FF]/.test(t)) return false;
+  if (KNOWN_TRUNCATED_CLINICAL_LINES.has(t)) return true;
   const open = (t.match(/[(\[]/g) || []).length;
   const close = (t.match(/[)\]]/g) || []).length;
   if (open > close) return true;

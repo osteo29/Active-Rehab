@@ -9,6 +9,7 @@ describe('truncated clinical lines', () => {
       'joints',
       'Spine J.',
       'DIP joint must NOT be allowed to flex — even',
+      'Reduce intrinsic hand muscle weakness and sensory',
     ]) {
       expect(isTruncatedClinicalLine(line)).toBe(true);
     }
