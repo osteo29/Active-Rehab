@@ -149,7 +149,19 @@
   "Reactive Change-of-Direction": "تغيير الاتجاه برد فعل سريع",
   "Sport-Specific Drills": "تدريبات خاصة بالرياضة",
   "Step-downs": "النزول عن درجة",
-  "T-Agility Test Drills": "تدريبات اختبار الرشاقة T"
+  "T-Agility Test Drills": "تدريبات اختبار الرشاقة T",
+  "ER Stretching (gentle)": "إطالة الدوران الخارجي (لطيفة)",
+  "ER with band (light resistance)": "دوران خارجي بالمطاط (مقاومة خفيفة)",
+  "Elbow ROM & grip strength": "مدى حركة الكوع وقوة القبض",
+  "Elbow and wrist ROM": "مدى حركة الكوع والرسغ",
+  "Functional Overhead Training": "تدريب وظيفي فوق الرأس",
+  "Pendulum (Codman's) Exercises": "تمارين البندول (كودمان)",
+  "Pendulums": "تمارين البندول",
+  "Progressive Overhead Loading": "تحميل تدريجي فوق الرأس",
+  "Prone T/Y/W (with weights)": "تمارين T/Y/W على البطن (بأثقال)",
+  "Side-lying ER": "دوران خارجي في الاستلقاء الجانبي",
+  "TheraBand ER/IR (progressive)": "دوران خارجي/داخلي بالمطاط (متدرج)",
+  "Therapist-assisted, pain-free range PROM ER (0° abduction)": "دوران خارجي سلبي بمساعدة المعالج داخل المدى غير المؤلم (تبعيد 0°)"
  },
  "modifiers": {
   "Single-leg": "على ساق واحدة",
@@ -388,6 +400,10 @@
   "Pain Reduction & Movement Optimisation": "تقليل الألم وتحسين الحركة",
   "Hip Strengthening": "تقوية الورك",
   "Home / Outpatient": "المنزل / العيادة الخارجية",
-  "Return to Full Running": "العودة للجري الكامل"
+  "Return to Full Running": "العودة للجري الكامل",
+  "Active Assisted & Early Active": "تحريك مساعد ونشط مبكر",
+  "ROM & Early Strength": "مدى الحركة وتقوية مبكرة",
+  "Stiffness / Frozen": "التيبس / التجمد",
+  "Thawing": "الإذابة"
  }
 }
