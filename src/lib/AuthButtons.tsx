@@ -128,7 +128,7 @@ export default function AuthButtons({
             {avatarUrl ? (
               <img
                 src={avatarUrl}
-                alt={profileName}
+                alt={`${profileName} profile picture`}
                 loading="lazy"
                 decoding="async"
                 className="h-14 w-14 rounded-full border border-line object-cover"
