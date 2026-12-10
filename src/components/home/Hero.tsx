@@ -143,7 +143,7 @@ const Hero = memo(function Hero({lang}: {lang: Language}) {
           </p>
 
           <form onSubmit={submit} role="search" className="mt-7 flex max-w-xl gap-2">
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--hero-soft)]" />
               <input
                 value={query}
@@ -191,8 +191,8 @@ const Hero = memo(function Hero({lang}: {lang: Language}) {
           </div>
         </div>
 
-        <div className="rise rise-2 flex justify-center lg:justify-end">
-          <div className="map-stage w-full max-w-[420px]">
+        <div className="rise rise-2 flex min-w-0 justify-center lg:justify-end">
+          <div className={`map-stage w-full max-w-[420px] ${region ? 'is-open' : ''}`}>
             <div aria-hidden="true" className="map-frame" />
             <div className="map-corner map-corner-tl" aria-hidden="true" />
             <div className="map-corner map-corner-br" aria-hidden="true" />

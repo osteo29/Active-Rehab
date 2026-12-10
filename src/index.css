@@ -864,10 +864,20 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
 /* The map sits on its own stage so a protocol can open over it without a page change. */
 .map-stage {
   position: relative;
+  min-width: 0;
   padding: 10px;
 }
 
 @media (min-width: 1024px) {
+  .sheet-actions::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -26px;
+    height: 26px;
+    background: linear-gradient(180deg, rgba(14, 12, 8, 0) 0%, rgba(14, 12, 8, 0.92) 100%);
+    pointer-events: none;
+  }
   .map-stage {
     min-height: 560px;
   }
@@ -910,18 +920,32 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   flex: none;
 }
 
+.sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 169, 80, 0.45) transparent;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  margin-inline-end: -6px;
+  padding-inline-end: 6px;
+}
+
 .protocol-sheet {
   position: absolute;
   inset: 0;
   z-index: 30;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
+  overflow: hidden;
   padding: 18px;
   border: 1px solid var(--stage-line);
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(24, 20, 14, 0.97), rgba(14, 12, 8, 0.99));
+  background: linear-gradient(180deg, #191510, #0e0c08);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
   animation: sheet-in 180ms ease-out;
 }
@@ -937,16 +961,52 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   }
 }
 
+/* On a phone the sheet takes the map's place in the page flow instead of floating
+   over the hero: nothing is covered, and the cookie bar and the home indicator sit
+   below it rather than on top of it. */
 @media (max-width: 1023px) {
   .protocol-sheet {
-    position: fixed;
-    /* Sits above the phone's fixed bottom nav so the sheet's buttons stay reachable. */
-    inset: auto 0 60px 0;
-    max-height: 74vh;
-    border-radius: 18px 18px 0 0;
-    /* Leaves room for the cookie bar the site floats over the bottom of the page. */
-    padding-bottom: calc(34px + env(safe-area-inset-bottom));
-    z-index: 70;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    overflow: hidden;
+    border-radius: 16px;
+    padding-bottom: 14px;
+  }
+
+  .sheet-scroll {
+    overflow: visible;
+  }
+
+  .sheet-doses li {
+    flex-wrap: wrap;
+  }
+
+  /* A record's duration can be a whole sentence; on a phone it wraps instead of forcing width. */
+  .sheet-tab-duration {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .sheet-dose-value {
+    white-space: normal;
+  }
+
+  .protocol-sheet {
+    overflow-wrap: anywhere;
+  }
+
+  .map-stage.is-open .body-map {
+    display: none;
+  }
+}
+
+/* The sheet owns the stage while it is open, so the map's own caption stays out of its way. */
+@media (min-width: 1024px) {
+  .map-stage.is-open .body-map > p {
+    visibility: hidden;
   }
 }
 
@@ -1004,6 +1064,7 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
   align-items: center;
   gap: 8px;
   flex: none;
+  min-width: 0;
   width: 100%;
   max-width: 100%;
   padding: 8px 10px;
@@ -1040,6 +1101,7 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
 
 /* A record's duration can be a whole sentence; the tab keeps one line and the phase shows it in full. */
 .sheet-tab-duration {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1166,15 +1228,15 @@ html.font-4[lang='ar'] .display{font-family:'Plex Arabic Display',var(--font-ara
 }
 
 .sheet-actions {
-  position: sticky;
-  bottom: 0;
+  position: relative;
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
-  padding: 10px 0 4px;
-  background: linear-gradient(180deg, rgba(16, 13, 9, 0), rgba(16, 13, 9, 0.96) 40%);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hero-line);
 }
 
 .sheet-actions .hero-cta {

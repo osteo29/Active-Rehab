@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowRight, Printer, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import type {Language} from '../../services/translations';
@@ -30,6 +30,7 @@ export default function ProtocolSheet({
 }: Props) {
   const isAr = lang === 'ar';
   const [phaseIndex, setPhaseIndex] = useState(0);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setPhaseIndex(0);
@@ -51,10 +52,12 @@ export default function ProtocolSheet({
 
   return (
     <div
+      ref={sheetRef}
       className="protocol-sheet"
       role="dialog"
       aria-label={isAr ? `بروتوكول ${regionLabel}` : `${regionLabel} protocol`}
     >
+      <div className="sheet-scroll">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="sheet-eyebrow">
@@ -155,6 +158,8 @@ export default function ProtocolSheet({
           </div>
         </div>
       ) : null}
+
+      </div>
 
       {preview ? (
         <div className="sheet-actions">
