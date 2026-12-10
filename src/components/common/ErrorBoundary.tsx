@@ -1,4 +1,5 @@
 import {Component, type ErrorInfo, type ReactNode} from 'react';
+import {isChunkLoadError, recoverFromStaleChunk} from '../../services/staleChunkRecovery';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -24,6 +25,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('[ErrorBoundary]', error, errorInfo);
+    // A failed dynamic import almost always means this tab is running an older build than the
+    // one being served. Try one guarded reload before falling back to the error card.
+    if (isChunkLoadError(error)) {
+      recoverFromStaleChunk();
+    }
   }
 
   componentDidUpdate(previous: ErrorBoundaryProps): void {

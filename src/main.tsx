@@ -5,7 +5,21 @@ import {BrowserRouter} from 'react-router-dom';
 import RouterApp from './RouterApp';
 import {applyThemePreference, getStoredThemePreference} from './hooks/useStoredTheme';
 import {initConsentGatedScripts} from './services/consentLoader';
+import {isChunkLoadError, recoverFromStaleChunk} from './services/staleChunkRecovery';
 import './index.css';
+
+// A tab left open across a deploy asks for chunk files the new build removed. One guarded
+// reload picks up the current build instead of showing the visitor an error card.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  recoverFromStaleChunk();
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  if (isChunkLoadError(event.reason)) {
+    recoverFromStaleChunk();
+  }
+});
 
 migrateLegacyStorageKeys();
 applyThemePreference(getStoredThemePreference());

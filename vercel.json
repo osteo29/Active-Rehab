@@ -64,6 +64,13 @@
       "continue": true
     },
     {
+      "src": "/(en|ar)(/.*)?",
+      "headers": {
+        "Cache-Control": "no-cache, must-revalidate"
+      },
+      "continue": true
+    },
+    {
       "handle": "filesystem"
     },
     {
