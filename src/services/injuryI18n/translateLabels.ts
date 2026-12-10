@@ -107,6 +107,8 @@ export function translatePhaseDuration(duration: string, lang: 'en' | 'ar'): str
   if (month) return `الشهر \u2066${month[1].replace(/\s*[–-]\s*/g, '–')}${month[2] ? '+' : ''}\u2069`;
   const day = /^Days?\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)\s*(\+)?$/i.exec(cleaned);
   if (day) return `اليوم \u2066${day[1].replace(/\s*[–-]\s*/g, '–')}${day[2] ? '+' : ''}\u2069`;
+  const dayToWeek = /^Days?\s*([0-9]+)\s*[-–]\s*Weeks?\s*([0-9]+)$/i.exec(cleaned);
+  if (dayToWeek) return `اليوم \u2066${dayToWeek[1]}\u2069 حتى الأسبوع \u2066${dayToWeek[2]}\u2069`;
   const afterSurgery = /^Days?\s*([0-9]+\s*[–-]\s*[0-9]+)\s+after surgery$/i.exec(cleaned);
   if (afterSurgery) return `اليوم \u2066${afterSurgery[1].replace(/\s*[–-]\s*/g, '–')}\u2069 بعد الجراحة`;
   if (/^Ongoing$/i.test(cleaned)) return 'مستمر';
