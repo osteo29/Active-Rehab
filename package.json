@@ -22,7 +22,7 @@
     "protocols:sync": "tsx scripts/organize-injury-data.ts --sync-supabase",
     "rehab:sync-supabase": "tsx scripts/sync-rehab-protocols-to-supabase.ts",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "generate:truncated-lines": "tsx scripts/build-truncated-clinical-lines.ts"
+    "generate:clinical-continuations": "tsx scripts/build-clinical-continuations.ts"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
