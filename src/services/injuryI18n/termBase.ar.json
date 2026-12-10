@@ -285,7 +285,7 @@
     "Maintenance & Prevention": "محافظة ووقاية",
     "Wellness Maintenance": "محافظة على العافية",
     "Impact Progress": "تدرج تحمل الصدمات",
-    "Independent Care": "رعاية ذاتية مستقلة",
+    "Independent Care": "رعاية ذاتية",
     "WB Progression": "تدرج التحمل الوزني",
     "Performance Ready": "جاهز للأداء",
     "Conditioning": "تهيئة بدنية",
@@ -295,6 +295,14 @@
     "Pain Reduction & Protection": "تقليل الألم والحماية",
     "Strengthening & Return to Function": "تقوية وعودة للوظيفة",
     "Functional Recovery & Return to Activity": "تعافٍ وظيفي وعودة للنشاط",
-    "Load Management & Symptom Control": "إدارة الحمل وضبط الأعراض"
+    "Load Management & Symptom Control": "إدارة الحمل وضبط الأعراض",
+    "Calming & Initial Strength": "تهدئة وقوة أولية",
+    "Hip & Core Loading": "تحميل الورك ومحيط الجذع",
+    "Impact & Running": "الصدمة والجري",
+    "Loading & Mechanics": "التحميل وميكانيكا الحركة",
+    "Phase of Calming": "مرحلة التهدئة",
+    "Return to Performance": "العودة للأداء",
+    "Running Re-integration": "العودة التدريجية للجري",
+    "Long-term Maintenance & Return to Sport": "المحافظة طويلة المدى والعودة للرياضة"
   }
 }
