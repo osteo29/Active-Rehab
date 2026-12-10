@@ -32,7 +32,7 @@ export default function LibraryNav({lang}: {lang: Language}) {
     },
     {
       href: navigationPaths.exerciseSystems(lang),
-      label: isAr ? 'الأنظمة' : 'Systems',
+      label: isAr ? 'أنظمة التمارين' : 'Systems',
       icon: Layers3,
       match: (path: string) => path.includes('/systems'),
     },

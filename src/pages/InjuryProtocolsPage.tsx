@@ -3,7 +3,7 @@ import {ArrowRight, ClipboardList, Search, X} from 'lucide-react';
 import {Link, useSearchParams} from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import {getCatalogInjuries, type InjuryCatalogEntry} from '../services/injuryService';
-import {translateBodyRegion} from '../services/injuryI18n';
+import {matchesProtocolRegion, toCanonicalBodyRegion, translateBodyRegion} from '../services/injuryI18n';
 import {injuryUiStrings} from '../services/injuryI18n/uiStrings';
 import {buildAbsoluteUrl} from '../services/site';
 import {buildHreflangs, navigationPaths} from '../utils/langUrlHelper';
@@ -44,7 +44,6 @@ export default function InjuryProtocolsPage() {
 
   const [injuries, setInjuries] = useState<InjuryCatalogEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [category, setCategory] = useState(() => searchParams.get('category') ?? '');
   const [bodyRegion, setBodyRegion] = useState(() => {
     const raw = searchParams.get('region');
     return raw ? translateBodyRegion(raw, lang) : '';
@@ -81,7 +80,6 @@ export default function InjuryProtocolsPage() {
   useEffect(() => {
     const next = new URLSearchParams();
     if (deferredQuery.trim()) next.set('q', deferredQuery.trim());
-    if (category) next.set('category', category);
     if (bodyRegion) {
       const raw = searchParams.get('region');
       const canonical = raw && translateBodyRegion(raw, lang) === bodyRegion ? raw : bodyRegion;
@@ -92,20 +90,49 @@ export default function InjuryProtocolsPage() {
       setSearchParams(next, {replace: true});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deferredQuery, category, bodyRegion]);
+  }, [deferredQuery, bodyRegion]);
 
-  const categories = useMemo(() => [...new Set(injuries.map((injury) => injury.category))], [injuries]);
   const bodyRegions = useMemo(() => {
     const present = new Set(injuries.map((injury) => injury.bodyRegion));
     return BODY_REGION_KEYS.map((key) => translateBodyRegion(key, lang)).filter((label) => present.has(label));
   }, [injuries, lang]);
-  const hasActiveFilters = Boolean(category || bodyRegion || deferredQuery.trim());
+  const hasActiveFilters = Boolean(bodyRegion || deferredQuery.trim());
+
+  // Regions that actually have protocols, so an empty region can point somewhere useful.
+  const regionOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    injuries.forEach((injury) => {
+      if (!injury.bodyRegion) return;
+      counts.set(injury.bodyRegion, (counts.get(injury.bodyRegion) ?? 0) + 1);
+    });
+    const rank = (value: string) => {
+      const index = BODY_REGION_KEYS.indexOf(toCanonicalBodyRegion(value, lang));
+      return index === -1 ? BODY_REGION_KEYS.length : index;
+    };
+    return [...counts.entries()]
+      .map(([label, count]) => ({label, key: toCanonicalBodyRegion(label, lang), count}))
+      // Keep the offered regions in step with the filter chips, which skip non-anatomical buckets.
+      .filter((option) => BODY_REGION_KEYS.includes(option.key))
+      .sort((a, b) => rank(a.key) - rank(b.key));
+  }, [injuries, lang]);
+
+  // Keep the region select on the region the page is actually filtered to, including when the
+  // link used a short key that resolves to a grouped catalogue region.
+  const selectedRegionLabel = useMemo(
+    () => regionOptions.find((option) => matchesProtocolRegion(option.label, bodyRegion, lang))?.label ?? '',
+    [regionOptions, bodyRegion, lang],
+  );
+
+  // A region link can point at a region the catalogue has no protocols for yet.
+  const regionHasProtocols = useMemo(
+    () => !bodyRegion || injuries.some((injury) => matchesProtocolRegion(injury.bodyRegion, bodyRegion, lang)),
+    [injuries, bodyRegion, lang],
+  );
 
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
     return injuries.filter((injury) => {
-      const byCategory = !category || injury.category === category;
-      const byRegion = !bodyRegion || injury.bodyRegion === bodyRegion;
+      const byRegion = matchesProtocolRegion(injury.bodyRegion, bodyRegion, lang);
       const byQuery =
         !q ||
         injury.name.toLowerCase().includes(q) ||
@@ -114,20 +141,19 @@ export default function InjuryProtocolsPage() {
         injury.overview.toLowerCase().includes(q) ||
         injury.commonIn.some((item) => item.toLowerCase().includes(q));
 
-      return byCategory && byRegion && byQuery;
+      return byRegion && byQuery;
     });
-  }, [bodyRegion, category, deferredQuery, injuries]);
+  }, [bodyRegion, deferredQuery, injuries]);
 
   const clearFilters = () => {
     setQuery('');
-    setCategory('');
     setBodyRegion('');
   };
 
   const title = isAr ? lib.title : 'Injury Protocol Library';
   const description = isAr
     ? lib.description
-    : 'The curated 100 injury protocols, browsable by body region and category, each with phased exercises and progression criteria.';
+    : 'The curated 100 injury protocols, browsable by body region, each with phased exercises and progression criteria.';
 
   const structuredData = [
     {
@@ -182,10 +208,6 @@ export default function InjuryProtocolsPage() {
                 <span className="text-lg font-black text-ink">{bodyRegions.length || 11}</span>{' '}
                 <span className="font-semibold text-ink-soft">{isAr ? 'منطقة جسم' : 'body regions'}</span>
               </div>
-              <div>
-                <span className="text-lg font-black text-ink">{categories.length || 11}</span>{' '}
-                <span className="font-semibold text-ink-soft">{isAr ? 'فئة إصابة' : 'injury categories'}</span>
-              </div>
             </div>
           </section>
 
@@ -219,7 +241,7 @@ export default function InjuryProtocolsPage() {
                     key={item}
                     type="button"
                     onClick={() => setBodyRegion((prev) => (prev === item ? '' : item))}
-                    className={`chip shrink-0 ${bodyRegion === item ? 'chip-active' : ''}`}
+                    className={`chip shrink-0 ${bodyRegion && matchesProtocolRegion(item, bodyRegion, lang) ? 'chip-active' : ''}`}
                   >
                     {item}
                   </button>
@@ -228,15 +250,15 @@ export default function InjuryProtocolsPage() {
 
               <div className="flex items-center gap-2">
                 <select
-                  aria-label={isAr ? 'تصفية بالفئة' : 'Filter by category'}
-                  value={category}
-                  onChange={(event) => setCategory(event.target.value)}
+                  aria-label={isAr ? 'تصفية حسب المنطقة' : 'Filter by region'}
+                  value={selectedRegionLabel}
+                  onChange={(event) => setBodyRegion(event.target.value)}
                   className="h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-ink dark:border-line dark:bg-[#17140f] dark:text-ink"
                 >
-                  <option value="">{isAr ? 'كل الفئات' : 'All categories'}</option>
-                  {categories.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
+                  <option value="">{isAr ? 'كل المناطق' : 'All regions'}</option>
+                  {regionOptions.map((option) => (
+                    <option key={option.key} value={option.label}>
+                      {translateBodyRegion(option.label, lang)} ({option.count})
                     </option>
                   ))}
                 </select>
@@ -277,15 +299,43 @@ export default function InjuryProtocolsPage() {
                 label={isAr ? 'جارٍ تحميل البروتوكولات' : 'Loading protocols'}
               />
             ) : filtered.length === 0 ? (
-              <div className="card-flat p-10 text-center">
-                <div className="text-lg font-black text-ink">{isAr ? lib.noResults : 'No matching protocols'}</div>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                  {isAr ? lib.tryFilters : 'Try clearing one of the filters or using a shorter search phrase.'}
-                </p>
-                <button type="button" onClick={clearFilters} className="btn btn-outline mt-4">
-                  {isAr ? lib.clearFilters : 'Clear filters'}
-                </button>
-              </div>
+              regionHasProtocols ? (
+                <div className="card-flat p-10 text-center">
+                  <div className="text-lg font-black text-ink">{isAr ? lib.noResults : 'No matching protocols'}</div>
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                    {isAr ? lib.tryFilters : 'Try clearing one of the filters or using a shorter search phrase.'}
+                  </p>
+                  <button type="button" onClick={clearFilters} className="btn btn-outline mt-4">
+                    {isAr ? lib.clearFilters : 'Clear filters'}
+                  </button>
+                </div>
+              ) : (
+                <div className="card-flat p-10 text-center">
+                  <div className="text-lg font-black text-ink">
+                    {isAr ? `لا توجد بروتوكولات لمنطقة ${bodyRegion} بعد` : `No protocols for ${bodyRegion} yet`}
+                  </div>
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                    {isAr
+                      ? 'المكتبة متاحة في المناطق التالية، ولكل بروتوكول مراحل بمعايير انتقال واضحة.'
+                      : 'The library covers these regions instead, each with phased exercises and progression criteria.'}
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    {regionOptions.map((option) => (
+                      <Link
+                        key={option.key}
+                        to={`${navigationPaths.injuries(lang)}?region=${encodeURIComponent(option.key)}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-ink transition hover:border-ink"
+                      >
+                        {translateBodyRegion(option.label, lang)}
+                        <span className="text-ink-soft">{option.count}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <button type="button" onClick={clearFilters} className="btn btn-outline mt-5">
+                    {isAr ? 'كل البروتوكولات' : 'Show all protocols'}
+                  </button>
+                </div>
+              )
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {filtered.map((injury) => (
