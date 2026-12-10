@@ -808,7 +808,7 @@ export default function InjuryDetailPage() {
                         ? /[\u0600-\u06FF]/.test(currentPhase?.focus || '')
                           ? normalizeCopy(currentPhase?.focus || '')
                           : localizedOverview
-                        : normalizeCopy(currentPhase?.focus || currentPhase?.goals[0] || '')}
+                        : [currentPhase?.focus, currentPhase?.goals?.[0]].map((line) => normalizeCopy(line || '')).find((line) => line && !isTruncatedClinicalLine(line)) || ''}
                   </div>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
