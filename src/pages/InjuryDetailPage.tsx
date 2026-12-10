@@ -483,23 +483,35 @@ export default function InjuryDetailPage() {
     : `I am recovering from ${injuryDisplayName}. Explain what I should focus on now, which exercises fit this phase, and when I can move to the next phase.`;
   const askPhaseLink = `/${lang}/assistant?prompt=${encodeURIComponent(askPhasePrompt)}`;
 
-  const faqItems =
-    injury.pageContent?.faq?.length
-      ? injury.pageContent.faq
-      : [
-          {
-            q: isAr ? 'ما هو الهدف الأساسي من هذا البروتوكول؟' : 'What is the main goal of this protocol?',
-            a: isAr
-              ? 'التدرج الآمن في التحميل وإعادة الأنسجة لطبيعتها لتجنب الإصابة مرة أخرى.'
-              : 'Gradual safe loading and restoring tissue capacity to prevent re-injury.',
-          },
-          {
-            q: isAr ? 'متى أراجع طبيبًا؟' : 'When should I see a doctor?',
-            a: isAr
-              ? 'إذا زاد الألم بشكل حاد، أو ظهر تورم مفاجئ، أو عدم استقرار ملحوظ في المفصل.'
-              : 'If you experience sharp pain, sudden swelling, or noticeable joint instability.',
-          },
-        ];
+  const liveFaq = injury.pageContent?.faq || [];
+  const liveFaqIsArabic = liveFaq.some((item) => /[\u0600-\u06FF]/.test(`${item.q} ${item.a}`));
+  const arabicFaq = [
+    {
+      q: 'ما هو الهدف الأساسي من هذا البروتوكول؟',
+      a: 'التدرج الآمن في التحميل وإعادة الأنسجة لطبيعتها لتجنب الإصابة مرة أخرى.',
+    },
+    {
+      q: 'كم عدد التمارين في هذا المسار؟',
+      a: `يضم هذا المسار ${totalExercisePlans} تمرينًا في المراحل الظاهرة، مع الجرعات والملاحظات والاحتياطات ومعايير التقدم حيث تتوفر.`,
+    },
+    {
+      q: 'متى أراجع طبيبًا؟',
+      a: 'إذا زاد الألم بشكل حاد، أو ظهر تورم مفاجئ، أو عدم استقرار ملحوظ في المفصل.',
+    },
+  ];
+  const englishFaq = [
+    {
+      q: 'What is the main goal of this protocol?',
+      a: 'Gradual safe loading and restoring tissue capacity to prevent re-injury.',
+    },
+    {
+      q: 'When should I see a doctor?',
+      a: 'If you experience sharp pain, sudden swelling, or noticeable joint instability.',
+    },
+  ];
+  // The FAQ comes from stored page content that is written in English; an Arabic page shows
+  // reviewed Arabic questions instead of leaving the English ones on the page.
+  const faqItems = isAr ? (liveFaqIsArabic ? liveFaq : arabicFaq) : liveFaq.length ? liveFaq : englishFaq;
 
   const canonicalParentId = INJURY_CANONICAL_PARENT_MAP[injury.id];
   const canonicalInjuryId =
