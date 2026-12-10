@@ -17,7 +17,7 @@ import {
   translatePhaseDuration,
   translatePhaseLabel,
 } from '../services/injuryI18n/translateLabels';
-import {translateClinicalText} from '../services/injuryI18n/translateClinicalText';
+import {isTruncatedClinicalLine, translateClinicalList, translateClinicalText} from '../services/injuryI18n/translateClinicalText';
 import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
@@ -237,7 +237,10 @@ function PhaseSummaryCard({
 }) {
   const summaryLine = (() => {
     const goalText = normalizeCopy(phase.goals[0] || '');
-    if (!isAr) return phase.focus ? normalizeCopy(phase.focus) : goalText;
+    if (!isAr) {
+      const englishLine = phase.focus ? normalizeCopy(phase.focus) : goalText;
+      return isTruncatedClinicalLine(englishLine) ? '' : englishLine;
+    }
     const raw = normalizeCopy(phase.focus || phase.goals[0] || '');
     if (/[\u0600-\u06FF]/.test(raw)) return raw;
     const translated = translateClinicalText(raw, 'markers', 'ar');
@@ -421,9 +424,7 @@ export default function InjuryDetailPage() {
   const localizedOverview = translated.overview;
   const phases = injury.phases || [];
   const printPlans = getRehabStagePlans(injury, lang);
-  const redFlags = normalizeStringList(injury.redFlags).map((flag) =>
-    translateClinicalText(normalizeCopy(flag), 'redFlags', isAr ? 'ar' : 'en'),
-  );
+  const redFlags = translateClinicalList(normalizeStringList(injury.redFlags), 'redFlags', isAr ? 'ar' : 'en');
   const commonIn = (injury.commonIn || [])
     .map((item) => translateActivityContext(normalizeCopy(item), lang))
     .filter(Boolean);
@@ -950,7 +951,7 @@ export default function InjuryDetailPage() {
                           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                           <span>{isAr ? 'الأهداف' : 'Goals'}</span>
                         </div>
-                        {renderBulletList(currentPhase.goals.map((goal) => translateClinicalText(normalizeCopy(goal), 'goals', isAr ? 'ar' : 'en')), 'success')}
+                        {renderBulletList(translateClinicalList(currentPhase.goals.map(normalizeCopy), 'goals', isAr ? 'ar' : 'en'), 'success')}
                       </div>
                       <div className={injuryPanelMuted}>
                         <div className="mb-3 flex items-center gap-2 text-sm font-black text-ink">
@@ -958,7 +959,7 @@ export default function InjuryDetailPage() {
                           <span>{isAr ? 'المحاذير' : 'Precautions'}</span>
                         </div>
                         {renderBulletList(
-                          (currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map((item) => translateClinicalText(normalizeCopy(item), 'cautions', isAr ? 'ar' : 'en')),
+                          translateClinicalList((currentPhase.cautions?.length ? currentPhase.cautions : [isAr ? 'لا توجد محاذير إضافية.' : 'No extra precautions.']).map(normalizeCopy), 'cautions', isAr ? 'ar' : 'en'),
                           'warning',
                         )}
                       </div>
@@ -968,9 +969,9 @@ export default function InjuryDetailPage() {
                           <span>{isAr ? 'الانتقال للمرحلة التالية' : 'Progression markers'}</span>
                         </div>
                         {renderBulletList(
-                          (currentPhase.progressionMarkers?.length
+                          translateClinicalList((currentPhase.progressionMarkers?.length
                             ? currentPhase.progressionMarkers
-                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map((item) => translateClinicalText(normalizeCopy(item), 'markers', isAr ? 'ar' : 'en')),
+                            : [isAr ? 'حسب تقييم الأخصائي.' : 'Follow clinician guidance.']).map(normalizeCopy), 'markers', isAr ? 'ar' : 'en'),
                           'accent',
                         )}
                       </div>
