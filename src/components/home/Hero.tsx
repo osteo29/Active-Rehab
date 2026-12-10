@@ -5,6 +5,7 @@ import type {Language} from '../../services/translations';
 import {navigationPaths} from '../../utils/langUrlHelper';
 import BodyMap from './BodyMap';
 import {BODY_REGIONS} from './bodyRegions';
+import {PLAN_PHASE_COUNT} from '../../services/homeStats';
 
 const Hero = memo(function Hero({lang}: {lang: Language}) {
   const isAr = lang === 'ar';
@@ -21,7 +22,7 @@ const Hero = memo(function Hero({lang}: {lang: Language}) {
     {value: '100', label: isAr ? 'بروتوكول' : 'protocols'},
     {value: '107', label: isAr ? 'عضلة' : 'muscles'},
     {value: '11', label: isAr ? 'حاسبة' : 'calculators'},
-    {value: '4', label: isAr ? 'مراحل لكل خطة' : 'phases per plan'},
+    {value: String(PLAN_PHASE_COUNT), label: isAr ? 'مراحل تأهيل لكل خطة' : 'rehab phases per plan'},
   ];
 
   return (
