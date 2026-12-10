@@ -99,3 +99,76 @@ export function translateClinicalText(text: string, kind: ClinicalKind, lang: 'e
   }
   return text;
 }
+
+const DANGLING_WORDS = new Set([
+  'and', 'or', 'of', 'in', 'to', 'for', 'with', 'the', 'a', 'an', 'by', 'on', 'at', 'as', 'if', 'per', 'via',
+  'than', 'vs', 'from', 'without', 'between', 'into', 'that', 'which', 'when', 'while', 'not', 'is', 'are', 'be',
+  'may', 'can', 'during', 'after', 'before', 'beyond', 'over', 'under', 'above', 'below', 'within', 'against', 'even',
+]);
+const CITATION_FRAGMENT = /^(?:[A-Za-z&]+\s){0,3}(?:J|Med|Ther|Surg|Sci|Res|Rev|Clin|Orthop|Phys|Sports|Br|Am)\.?$/;
+
+/**
+ * True when an English clinical line visibly stops mid-sentence: an open bracket, a dangling
+ * connective, a lowercase fragment or a citation leftover. Imported protocol text was
+ * hard-wrapped at a fixed width, and showing half a sentence to a patient is worse than
+ * showing nothing. Arabic text is treated as complete.
+ */
+export function isTruncatedClinicalLine(text: string): boolean {
+  const t = (text || '').trim();
+  if (!t) return false;
+  if (/[\u0600-\u06FF]/.test(t)) return false;
+  const open = (t.match(/[(\[]/g) || []).length;
+  const close = (t.match(/[)\]]/g) || []).length;
+  if (open > close) return true;
+  if (/[,;:(\[/&+×→><≥≤–—-]$/.test(t)) return true;
+  if (/[A-Za-z]$/.test(t)) {
+    const lastWord = t.split(/\s+/).pop()?.toLowerCase() || '';
+    if (DANGLING_WORDS.has(lastWord)) return true;
+  }
+  if (/^[a-z]/.test(t)) return true;
+  if (t.split(/\s+/).length <= 4 && CITATION_FRAGMENT.test(t)) return true;
+  return false;
+}
+
+/**
+ * Translates a list of goals, cautions, markers or watch-outs and leaves out lines that are cut
+ * off mid-sentence and have no reviewed Arabic. A reviewed translation always wins, because it
+ * is the clean wording. `onSuppressed` receives each dropped English line so it can be rewritten.
+ */
+export function translateClinicalList(
+  items: string[],
+  kind: ClinicalKind,
+  lang: 'en' | 'ar',
+  onSuppressed?: (line: string) => void,
+): string[] {
+  const out: Array<{raw: string; text: string; reviewed: boolean}> = [];
+  let previousSuppressed = false;
+  for (const raw of items) {
+    const parts = raw.includes(' • ') ? raw.split(' • ') : [raw];
+    const kept: string[] = [];
+    let reviewed = true;
+    for (const part of parts) {
+      const translated = translateClinicalText(part, kind, lang);
+      const isReviewed = lang === 'ar' && translated !== part;
+      if (!isReviewed && isTruncatedClinicalLine(part)) {
+        onSuppressed?.(part.trim());
+        // A lowercase fragment is the tail of the previous hard-wrapped line, so that line
+        // is half a sentence too.
+        const previous = out[out.length - 1];
+        if (!previousSuppressed && /^[a-z]/.test(part.trim()) && previous && !previous.reviewed && !/[.!?]$/.test(previous.text.trim())) {
+          onSuppressed?.(previous.text.trim());
+          out.pop();
+        }
+        previousSuppressed = true;
+        continue;
+      }
+      if (!isReviewed) reviewed = false;
+      previousSuppressed = false;
+      kept.push(translated);
+    }
+    if (kept.length === 0) continue;
+    const joined = kept.join(' • ');
+    out.push({raw, text: joined, reviewed});
+  }
+  return out.map((item) => item.text);
+}

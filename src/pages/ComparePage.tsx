@@ -6,7 +6,7 @@ import Seo from '../components/seo/Seo';
 import {getGeneratedRehabPhaseRows, getGeneratedRehabProtocolRows} from '../services/generatedRehabProtocolSource';
 import {getRehabProtocolSlug} from '../services/rehabProtocolSupabaseService';
 import {translatePhaseLabel, translatePhaseDuration} from '../services/injuryI18n/translateLabels';
-import {translateClinicalText} from '../services/injuryI18n/translateClinicalText';
+import {translateClinicalList} from '../services/injuryI18n/translateClinicalText';
 import {buildHreflangs} from '../utils/langUrlHelper';
 
 /**
@@ -78,9 +78,9 @@ export default function ComparePage() {
                           {ph.phase_number}. {translatePhaseLabel(ph.title, l)}
                           <span className="ms-2 text-xs font-bold text-ink-soft">{translatePhaseDuration(ph.timeline ?? '', l)}</span>
                         </div>
-                        <Block title={isAr ? 'الأهداف' : 'Goals'} items={(ph.goals ?? []).map((t) => translateClinicalText(t, 'goals', l))} />
-                        <Block title={isAr ? 'احتياطات' : 'Precautions'} items={(ph.precautions ?? []).map((t) => translateClinicalText(t, 'cautions', l))} />
-                        <Block title={isAr ? 'معايير التقدم' : 'Criteria to progress'} items={(ph.criteria_to_progress ?? []).map((t) => translateClinicalText(t, 'markers', l))} />
+                        <Block title={isAr ? 'الأهداف' : 'Goals'} items={translateClinicalList(ph.goals ?? [], 'goals', l)} />
+                        <Block title={isAr ? 'احتياطات' : 'Precautions'} items={translateClinicalList(ph.precautions ?? [], 'cautions', l)} />
+                        <Block title={isAr ? 'معايير التقدم' : 'Criteria to progress'} items={translateClinicalList(ph.criteria_to_progress ?? [], 'markers', l)} />
                       </li>
                     ))}
                   </ol>
