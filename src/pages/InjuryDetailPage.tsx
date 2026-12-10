@@ -1,6 +1,6 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
 import {Activity, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Clock3, LockKeyhole, Pill, Play, Printer, ShieldAlert, Sparkles, Stethoscope, Tags, Library} from 'lucide-react';
-import {Link, Navigate, useParams} from 'react-router-dom';
+import {Link, Navigate, useParams, useSearchParams} from 'react-router-dom';
 import {guidelineBasisByInjury} from '../services/guidelineBasis';
 import {translateNutritionText} from '../services/injuryI18n/translateNutrition';
 import Seo from '../components/seo/Seo';
@@ -319,9 +319,11 @@ function LockedProtocolGate({
 
 export default function InjuryDetailPage() {
   const {slug = ''} = useParams();
+  const [searchParams] = useSearchParams();
   const lang = usePreferredLang();
   const isAr = lang === 'ar';
-  const [printMode, setPrintMode] = useState(false);
+  // `?print=1` opens the patient sheet directly, so the home page can link straight to it.
+  const [printMode, setPrintMode] = useState(() => searchParams.get('print') === '1');
   const [injury, setInjury] = useState<InjuryProtocol | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
