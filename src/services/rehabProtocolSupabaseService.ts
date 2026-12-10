@@ -2,6 +2,7 @@ import {supabase} from '../lib/supabase';
 import type {TableInsert, TableUpdate} from '../lib/supabaseDatabase';
 import type {InjuryPhase, InjuryProtocol} from './injuryDatabase';
 import {getAllInjuries} from './injuryDatabase';
+import {categoryOverrideFor} from './injuryCategoryOverrides';
 import {
   buildGeneratedRedFlags,
   getGeneratedInjuryProtocolBySlug,
@@ -168,9 +169,13 @@ function buildProtocolFromRows(
   exerciseRows: RehabExerciseRow[],
   lang: Language,
 ): InjuryProtocol {
-  const localNutritionMatch = findBestLocalNutritionMatch(protocolRow.name, protocolRow.category);
-  const bodyRegion = localNutritionMatch?.bodyRegion || inferGeneratedBodyRegion(protocolRow.category);
-  const category = localNutritionMatch?.category || cleanText(protocolRow.category) || bodyRegion;
+  // A record whose category is wrong is corrected here before anything is derived from it, so the
+  // page text, the nutrition match and the category chip all follow the corrected category.
+  const correctedCategory = categoryOverrideFor(getGeneratedRehabProtocolSlug(protocolRow.name));
+  const sourceCategory = correctedCategory ?? protocolRow.category;
+  const localNutritionMatch = findBestLocalNutritionMatch(protocolRow.name, sourceCategory);
+  const bodyRegion = localNutritionMatch?.bodyRegion || inferGeneratedBodyRegion(sourceCategory);
+  const category = correctedCategory || localNutritionMatch?.category || cleanText(sourceCategory) || bodyRegion;
 
   const exercisesByPhaseId = new Map<number, RehabExerciseRow[]>();
   exerciseRows.forEach((exercise) => {
