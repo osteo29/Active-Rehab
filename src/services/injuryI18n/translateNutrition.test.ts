@@ -4,6 +4,8 @@ import {translateNutritionText} from './translateNutrition';
 describe('translateNutritionText', () => {
   it('returns reviewed Arabic for catalogue strings', () => {
     expect(translateNutritionText('Greek yogurt', 'ar')).toBe('زبادي يوناني');
+    expect(translateNutritionText('Recovery calories', 'ar')).toBe('سعرات التعافي');
+    expect(translateNutritionText('Anti-inflammatory support', 'ar')).toBe('دعم مضاد للالتهاب');
     expect(translateNutritionText('Supports collagen building and tissue healing', 'ar')).toBe('يدعم بناء الكولاجين والتئام الأنسجة');
   });
   it('turns doses into Arabic units', () => {
