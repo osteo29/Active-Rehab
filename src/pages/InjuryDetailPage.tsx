@@ -1216,7 +1216,11 @@ export default function InjuryDetailPage() {
                           ) : null}
                         </div>
                         <div className="mt-3 text-lg font-black text-ink">
-                          {isAr ? exercise.name_ar || translateExerciseLabel(exercise.name, 'ar') : exercise.name}
+                          {isAr
+                            ? /[\u0600-\u06FF]/.test(exercise.name_ar || '')
+                              ? exercise.name_ar
+                              : translateExerciseLabel(exercise.name, 'ar')
+                            : exercise.name}
                         </div>
                         <div className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold-ink">
                           {isAr ? 'افتح الفيديو في صفحة العضلة' : 'Open video on the muscle page'}
