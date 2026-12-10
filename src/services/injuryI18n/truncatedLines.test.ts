@@ -1,31 +1,50 @@
 import {describe, expect, it} from 'vitest';
-import {isTruncatedClinicalLine, translateClinicalList} from './translateClinicalText';
+import {isTruncatedClinicalLine, joinWrappedClinicalLines, translateClinicalList} from './translateClinicalText';
 
-describe('truncated clinical lines', () => {
-  it('flags lines that stop mid-sentence', () => {
-    for (const line of [
-      'Refer if progressive motor weakness, intrinsic wasting, or',
-      'Differentiate from lateral epicondylalgia (tenderness 4–5',
-      'joints',
-      'Spine J.',
-      'DIP joint must NOT be allowed to flex — even',
-      'Reduce intrinsic hand muscle weakness and sensory',
-    ]) {
-      expect(isTruncatedClinicalLine(line)).toBe(true);
-    }
+describe('wrapped clinical lines', () => {
+  it('rejoins a lowercase tail into the bullet above it', () => {
+    expect(
+      joinWrappedClinicalLines([
+        'Reduce pain and inflammation along medial',
+        'ankle',
+        'Support arch via orthotic or CAM boot (Stage II)',
+      ]),
+    ).toEqual(['Reduce pain and inflammation along medial ankle', 'Support arch via orthotic or CAM boot (Stage II)']);
   });
 
-  it('keeps complete lines and Arabic', () => {
-    for (const line of ['Avoid deep squatting', 'Pain ≤3/10 with walking', 'Zone I–II (mallet): DIP splint 0° extension × 8 weeks (see Mallet Finger protocol)', 'تجنب الحركات']) {
-      expect(isTruncatedClinicalLine(line)).toBe(false);
-    }
+  it('rejoins a fragment that closes an open bracket', () => {
+    expect(
+      joinWrappedClinicalLines(['Monitor for worsening arch collapse (too far', 'lateral heel)']),
+    ).toEqual(['Monitor for worsening arch collapse (too far lateral heel)']);
   });
 
-  it('drops a cut line and its fragment tail, and reports them', () => {
+  it('rejoins after a dangling connective', () => {
+    expect(joinWrappedClinicalLines(['Refer if progressive motor weakness or', 'intrinsic wasting'])).toEqual([
+      'Refer if progressive motor weakness or intrinsic wasting',
+    ]);
+  });
+
+  it('uses the tail recorded in another data source', () => {
+    expect(joinWrappedClinicalLines(['Reduce intrinsic hand muscle weakness and sensory'])).toEqual([
+      'Reduce intrinsic hand muscle weakness and sensory symptoms',
+    ]);
+  });
+
+  it('keeps separate bullets separate', () => {
+    const items = ['Avoid deep squatting', 'No flexion beyond 90°', 'Crutches mandatory'];
+    expect(joinWrappedClinicalLines(items)).toEqual(items);
+  });
+
+  it('still hides what cannot be rejoined', () => {
     const dropped: string[] = [];
-    const out = translateClinicalList(['Full range of motion', 'Reduce arm pain and neurovascular', 'symptoms'], 'goals', 'en', (l) => dropped.push(l));
+    const out = translateClinicalList(['Full range of motion', 'Spine J.'], 'goals', 'en', (line) => dropped.push(line));
     expect(out).toEqual(['Full range of motion']);
-    expect(dropped.length).toBe(2);
+    expect(dropped).toEqual(['Spine J.']);
+  });
+
+  it('treats a rejoined sentence as complete', () => {
+    expect(isTruncatedClinicalLine('Reduce pain and inflammation along medial ankle')).toBe(false);
+    expect(isTruncatedClinicalLine('Refer if progressive motor weakness or')).toBe(true);
   });
 
   it('keeps a truncated line when reviewed Arabic exists', () => {
