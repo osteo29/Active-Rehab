@@ -82,7 +82,7 @@ function DashboardSection({report}: {report: DashboardPdfData}) {
       {report.chartImageDataUrl ? (
         <>
           <SectionCard title={isAr ? 'الرسم البياني للاتجاه' : 'Trend chart'}>
-            <img src={report.chartImageDataUrl} alt="Trend chart" style={{width: '100%', borderRadius: 18}} />
+            <img src={report.chartImageDataUrl} alt="Pain level trend chart for this recovery journey" style={{width: '100%', borderRadius: 18}} />
           </SectionCard>
           <AccentDivider />
         </>
@@ -284,7 +284,7 @@ export default function PdfReportSheet({report}: {report: PdfReportData}) {
             <p style={{margin: 0, color: MUTED, maxWidth: 460, lineHeight: 1.7}}>{report.subtitle}</p>
           </div>
           <div style={{textAlign: isAr ? 'left' : 'right'}}>
-            <img src={report.branding.qrDataUrl} alt="QR code" style={{width: 96, height: 96, borderRadius: 12, background: '#fff', padding: 6}} />
+            <img src={report.branding.qrDataUrl} alt="QR code that opens this recovery report" style={{width: 96, height: 96, borderRadius: 12, background: '#fff', padding: 6}} />
             <div style={{marginTop: 8, fontSize: 12, color: MUTED}}>{report.generatedAt}</div>
           </div>
         </div>
