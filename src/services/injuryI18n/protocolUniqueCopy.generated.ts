@@ -13,19 +13,19 @@ export const PROTOCOL_UNIQUE_COPY: Record<string, {en: ProtocolUniqueCopy; ar: P
       "description": "4-phase post-surgical knee protocol for ACL Reconstruction (Hamstring Graft), ending on LSI ≥90% quad/hamstring/hop.",
       "faq": [
         {
-          "q": "How many exercises does each phase carry?",
+          "q": "How many exercises does each ACL Reconstruction (Hamstring Graft) phase carry?",
           "a": "Phase 1: 5, Phase 2: 7, Phase 3: 8, Phase 4: 5 (25 in total)."
         },
         {
-          "q": "Which phase introduces jogging?",
+          "q": "Which ACL Reconstruction (Hamstring Graft) phase introduces jogging?",
           "a": "Phase 3, Advanced Strengthening, which closes on jog pain-free 30 min."
         },
         {
-          "q": "What does the record test before return to sport?",
+          "q": "What does the ACL Reconstruction (Hamstring Graft) record test before return to sport?",
           "a": "LSI ≥90% quad/hamstring/hop, ACL-RSI ≥65, Clearance from surgeon + physio."
         },
         {
-          "q": "What is this protocol based on?",
+          "q": "What is the ACL Reconstruction (Hamstring Graft) protocol based on?",
           "a": "Grindem H et al, 2016, BJSM."
         }
       ]
@@ -35,20 +35,3614 @@ export const PROTOCOL_UNIQUE_COPY: Record<string, {en: ProtocolUniqueCopy; ar: P
       "description": "بروتوكول من 4 مراحل لمنطقة الركبة بعد الجراحة لإعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)، ينتهي بـتماثل ≥90% في الفخذ الأمامية والخلفية والحجل.",
       "faq": [
         {
-          "q": "كم عدد التمارين في كل مرحلة؟",
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)؟",
           "a": "المرحلة 1: 5، المرحلة 2: 7، المرحلة 3: 8، المرحلة 4: 5 (25 تمرينًا في المجموع)."
         },
         {
-          "q": "في أي مرحلة تبدأ الهرولة؟",
+          "q": "في أي مرحلة من بروتوكول إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي) تبدأ الهرولة؟",
           "a": "المرحلة 3، تقوية متقدمة، وتنتهي بـهرولة 30 دقيقة بدون ألم."
         },
         {
-          "q": "ما الذي يُختبر قبل العودة للرياضة؟",
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)؟",
           "a": "تماثل ≥90% في الفخذ الأمامية والخلفية والحجل، استبيان ACL-RSI ≥65، موافقة الجراح وأخصائي العلاج الطبيعي."
         },
         {
-          "q": "على أي مرجع يعتمد هذا البروتوكول؟",
+          "q": "على أي مرجع يعتمد بروتوكول إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)؟",
           "a": "Grindem H et al, 2016, BJSM."
+        }
+      ]
+    }
+  },
+  "acl-tear-conservative-management": {
+    "en": {
+      "intro": "ACL Tear — Conservative Management is a conservative knee protocol in 3 phases, from Acute to Functional & Return to Sport. Its end point is gated on hop test LSI ≥90%, no episodes of instability, sport clearance.",
+      "description": "3-phase knee protocol for ACL Tear — Conservative Management, ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each ACL Tear — Conservative Management phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 3 (14 in total)."
+        },
+        {
+          "q": "What does the ACL Tear — Conservative Management record test before return to sport?",
+          "a": "Hop test LSI ≥90%, No episodes of instability, Sport clearance."
+        },
+        {
+          "q": "What is the ACL Tear — Conservative Management protocol based on?",
+          "a": "Grindem H et al, 2014, JOSPT."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق الرباط الصليبي الأمامي — علاج محافظ بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة إلى Functional & Return to Sport. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، لا نوبات عدم ثبات، تصريح بالرياضة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لتمزق الرباط الصليبي الأمامي — علاج محافظ، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق الرباط الصليبي الأمامي — علاج محافظ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 3 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تمزق الرباط الصليبي الأمامي — علاج محافظ؟",
+          "a": "اختبار الحجل LSI ≥90%، لا نوبات عدم ثبات، تصريح بالرياضة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق الرباط الصليبي الأمامي — علاج محافظ؟",
+          "a": "Grindem H et al, 2014, JOSPT."
+        }
+      ]
+    }
+  },
+  "meniscus-repair-post-operative": {
+    "en": {
+      "intro": "Meniscus Repair (Post-operative) is a post-surgical knee protocol in 4 phases, from Protection to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase post-surgical knee protocol for meniscus Repair (Post-operative).",
+      "faq": [
+        {
+          "q": "How many exercises does each Meniscus Repair (Post-operative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 4, Phase 4: 2 (17 in total)."
+        },
+        {
+          "q": "What is the Meniscus Repair (Post-operative) protocol based on?",
+          "a": "Shea KG et al, 2004, AAOS."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصلاح الغضروف الهلالي (ما بعد العملية) بروتوكول بعد الجراحة لمنطقة الركبة في 4 مراحل، من الحماية إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة بعد الجراحة لإصلاح الغضروف الهلالي (ما بعد العملية).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصلاح الغضروف الهلالي (ما بعد العملية)؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 4، المرحلة 4: 2 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصلاح الغضروف الهلالي (ما بعد العملية)؟",
+          "a": "Shea KG et al, 2004, AAOS."
+        }
+      ]
+    }
+  },
+  "patellofemoral-pain-syndrome-pfps": {
+    "en": {
+      "intro": "Patellofemoral Pain Syndrome (PFPS) is a conservative knee protocol in 4 phases, from Pain Reduction to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase knee protocol for patellofemoral Pain Syndrome (PFPS).",
+      "faq": [
+        {
+          "q": "How many exercises does each Patellofemoral Pain Syndrome (PFPS) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 3, Phase 4: 3 (17 in total)."
+        },
+        {
+          "q": "What is the Patellofemoral Pain Syndrome (PFPS) protocol based on?",
+          "a": "Crossley KM et al, 2016, 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة ألم الرضفة الفخذية بروتوكول تحفظي لمنطقة الركبة في 4 مراحل، من تقليل الألم إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة لمتلازمة ألم الرضفة الفخذية.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة ألم الرضفة الفخذية؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 3، المرحلة 4: 3 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة ألم الرضفة الفخذية؟",
+          "a": "Crossley KM et al, 2016, 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral."
+        }
+      ]
+    }
+  },
+  "patellar-tendinopathy": {
+    "en": {
+      "intro": "Patellar Tendinopathy is a conservative knee protocol in 4 phases, from Load Reduction & Isometrics to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase knee protocol for patellar Tendinopathy.",
+      "faq": [
+        {
+          "q": "How many exercises does each Patellar Tendinopathy phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 4, Phase 4: 5 (15 in total)."
+        },
+        {
+          "q": "What is the Patellar Tendinopathy protocol based on?",
+          "a": "Cook JL & Purdam CR, 2009, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر الرضفة بروتوكول تحفظي لمنطقة الركبة في 4 مراحل، من تقليل الحمل وتمارين الثبات إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة لاعتلال وتر الرضفة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر الرضفة؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 4، المرحلة 4: 5 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر الرضفة؟",
+          "a": "Cook JL & Purdam CR, 2009, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    }
+  },
+  "mcl-sprain-grade-ii": {
+    "en": {
+      "intro": "MCL Sprain (Grade II) is a conservative knee protocol in 3 phases, from Protection to Return to Sport. Its end point is gated on hop test LSI >90%, confidence with valgus-loaded tasks, clearance from physio and MD.",
+      "description": "3-phase knee protocol for MCL Sprain (Grade II), ending on hop test LSI >90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each MCL Sprain (Grade II) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 4 (13 in total)."
+        },
+        {
+          "q": "What does the MCL Sprain (Grade II) record test before return to sport?",
+          "a": "Hop test LSI >90%, Confidence with valgus-loaded tasks, Clearance from physio and MD."
+        },
+        {
+          "q": "What is the MCL Sprain (Grade II) protocol based on?",
+          "a": "Phisitkul P et al, 2006, Iowa Orthop J."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التواء الرباط الجانبي الإنسي للركبة (درجة II) بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من الحماية إلى العودة للرياضة. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، ثقة في المهام ذات الحمل الفالجي، موافقة أخصائي العلاج الطبيعي والطبيب.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لالتواء الرباط الجانبي الإنسي للركبة (درجة II)، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التواء الرباط الجانبي الإنسي للركبة (درجة II)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 4 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التواء الرباط الجانبي الإنسي للركبة (درجة II)؟",
+          "a": "اختبار الحجل LSI ≥90%، ثقة في المهام ذات الحمل الفالجي، موافقة أخصائي العلاج الطبيعي والطبيب."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التواء الرباط الجانبي الإنسي للركبة (درجة II)؟",
+          "a": "Phisitkul P et al, 2006, Iowa Orthop J."
+        }
+      ]
+    }
+  },
+  "total-knee-arthroplasty-tka": {
+    "en": {
+      "intro": "Total Knee Arthroplasty (TKA) is a conservative knee protocol in 4 phases, from Acute Hospital to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase knee protocol for total Knee Arthroplasty (TKA).",
+      "faq": [
+        {
+          "q": "How many exercises does each Total Knee Arthroplasty (TKA) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 5, Phase 4: 2 (17 in total)."
+        },
+        {
+          "q": "What is the Total Knee Arthroplasty (TKA) protocol based on?",
+          "a": "Artz N et al, 2015, BMC Musculoskelet."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "استبدال مفصل الركبة الكامل بروتوكول تحفظي لمنطقة الركبة في 4 مراحل، من المرحلة الحادة في المستشفى إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة لاستبدال مفصل الركبة الكامل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول استبدال مفصل الركبة الكامل؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 5، المرحلة 4: 2 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول استبدال مفصل الركبة الكامل؟",
+          "a": "Artz N et al, 2015, BMC Musculoskelet."
+        }
+      ]
+    }
+  },
+  "pcl-tear-conservative": {
+    "en": {
+      "intro": "PCL Tear — Conservative is a conservative knee protocol in 4 phases, from Acute to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase knee protocol for PCL Tear — Conservative.",
+      "faq": [
+        {
+          "q": "How many exercises does each PCL Tear — Conservative phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 2, Phase 4: 1 (12 in total)."
+        },
+        {
+          "q": "What is the PCL Tear — Conservative protocol based on?",
+          "a": "Fanelli GC & Edson CJ, 1995, Arthroscopy."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق الرباط الصليبي الخلفي — علاج محافظ بروتوكول تحفظي لمنطقة الركبة في 4 مراحل، من المرحلة الحادة إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة لتمزق الرباط الصليبي الخلفي — علاج محافظ.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق الرباط الصليبي الخلفي — علاج محافظ؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 2، المرحلة 4: 1 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق الرباط الصليبي الخلفي — علاج محافظ؟",
+          "a": "Fanelli GC & Edson CJ, 1995, Arthroscopy."
+        }
+      ]
+    }
+  },
+  "rotator-cuff-repair-post-operative": {
+    "en": {
+      "intro": "Rotator Cuff Repair (Post-operative) is a post-surgical shoulder protocol in 4 phases, from Passive Motion to Return to Full Activity. Its end point is gated on isokinetic strength ≥90% symmetry, no pain with full demand, surgeon clearance.",
+      "description": "4-phase post-surgical shoulder protocol for rotator Cuff Repair (Post-operative), ending on isokinetic strength ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Rotator Cuff Repair (Post-operative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 6, Phase 4: 1 (18 in total)."
+        },
+        {
+          "q": "What does the Rotator Cuff Repair (Post-operative) record test before return to sport?",
+          "a": "Isokinetic strength ≥90% symmetry, No pain with full demand, Surgeon clearance."
+        },
+        {
+          "q": "What is the Rotator Cuff Repair (Post-operative) protocol based on?",
+          "a": "Thigpen CA et al, 2016, JSES."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصلاح الكفة المدورة (ما بعد العملية) بروتوكول بعد الجراحة لمنطقة الكتف في 4 مراحل، من الحركة السلبية إلى العودة للنشاط الكامل. ونهايته مشروطة بـقوة إيزوكينتيك ≥90% تماثل، لا ألم عند أقصى متطلبات، موافقة الجراح.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكتف بعد الجراحة لإصلاح الكفة المدورة (ما بعد العملية)، ينتهي بـقوة إيزوكينتيك ≥90% تماثل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصلاح الكفة المدورة (ما بعد العملية)؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 6، المرحلة 4: 1 (18 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصلاح الكفة المدورة (ما بعد العملية)؟",
+          "a": "قوة إيزوكينتيك ≥90% تماثل، لا ألم عند أقصى متطلبات، موافقة الجراح."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصلاح الكفة المدورة (ما بعد العملية)؟",
+          "a": "Thigpen CA et al, 2016, JSES."
+        }
+      ]
+    }
+  },
+  "shoulder-impingement-syndrome": {
+    "en": {
+      "intro": "Shoulder Impingement Syndrome is a conservative shoulder protocol in 3 phases, from Pain Reduction to Functional Return. Its end point is gated on symmetrical shoulder function, return to sport/occupation pain-free, semin Arthritis Rheum.",
+      "description": "3-phase shoulder protocol for shoulder Impingement Syndrome, ending on symmetrical shoulder function.",
+      "faq": [
+        {
+          "q": "How many exercises does each Shoulder Impingement Syndrome phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 3 (13 in total)."
+        },
+        {
+          "q": "What does the Shoulder Impingement Syndrome record test before return to sport?",
+          "a": "Symmetrical shoulder function, Return to sport/occupation pain-free, Semin Arthritis Rheum."
+        },
+        {
+          "q": "What is the Shoulder Impingement Syndrome protocol based on?",
+          "a": "Lewis J, 2016, Man Ther."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة انحشار الكتف بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من تقليل الألم إلى Functional Return. ونهايته مشروطة بـSymmetrical shoulder function، Return to sport/occupation pain-free، Semin Arthritis Rheum.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لمتلازمة انحشار الكتف، ينتهي بـSymmetrical shoulder function.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة انحشار الكتف؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 3 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة انحشار الكتف؟",
+          "a": "Symmetrical shoulder function، Return to sport/occupation pain-free، Semin Arthritis Rheum."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة انحشار الكتف؟",
+          "a": "Lewis J, 2016, Man Ther."
+        }
+      ]
+    }
+  },
+  "frozen-shoulder-adhesive-capsulitis": {
+    "en": {
+      "intro": "Frozen Shoulder (Adhesive Capsulitis) is a conservative shoulder protocol in 4 phases, from Painful / Freezing to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase shoulder protocol for frozen Shoulder (Adhesive Capsulitis).",
+      "faq": [
+        {
+          "q": "How many exercises does each Frozen Shoulder (Adhesive Capsulitis) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 3, Phase 3: 4, Phase 4: 1 (12 in total)."
+        },
+        {
+          "q": "What is the Frozen Shoulder (Adhesive Capsulitis) protocol based on?",
+          "a": "Kelley MJ et al, 2013, JOSPT."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تصلب الكتف (التصاق المحفظة) بروتوكول تحفظي لمنطقة الكتف في 4 مراحل، من المرحلة المؤلمة / التجمد إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكتف لتصلب الكتف (التصاق المحفظة).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تصلب الكتف (التصاق المحفظة)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 3، المرحلة 3: 4، المرحلة 4: 1 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تصلب الكتف (التصاق المحفظة)؟",
+          "a": "Kelley MJ et al, 2013, JOSPT."
+        }
+      ]
+    }
+  },
+  "anterior-shoulder-dislocation-first-time": {
+    "en": {
+      "intro": "Anterior Shoulder Dislocation (First-time) is a conservative shoulder protocol in 3 phases, from Immobilisation to Return to Sport. Its end point is gated on confidence restored, no apprehension in functional positions, strength symmetry.",
+      "description": "3-phase shoulder protocol for anterior Shoulder Dislocation (First-time), ending on confidence restored.",
+      "faq": [
+        {
+          "q": "How many exercises does each Anterior Shoulder Dislocation (First-time) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 1 (9 in total)."
+        },
+        {
+          "q": "What does the Anterior Shoulder Dislocation (First-time) record test before return to sport?",
+          "a": "Confidence restored, No apprehension in functional positions, Strength symmetry."
+        },
+        {
+          "q": "What is the Anterior Shoulder Dislocation (First-time) protocol based on?",
+          "a": "Owens BD et al, 2011, Recurrence of glenohumeral instability: Am J Sports Med."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خلع أمامي للكتف (أول مرة) بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من التثبيت إلى العودة للرياضة. ونهايته مشروطة بـConfidence restored، No apprehension in functional positions، تماثل القوة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لخلع أمامي للكتف (أول مرة)، ينتهي بـConfidence restored.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خلع أمامي للكتف (أول مرة)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 1 (9 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول خلع أمامي للكتف (أول مرة)؟",
+          "a": "Confidence restored، No apprehension in functional positions، تماثل القوة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خلع أمامي للكتف (أول مرة)؟",
+          "a": "Owens BD et al, 2011, Recurrence of glenohumeral instability: Am J Sports Med."
+        }
+      ]
+    }
+  },
+  "lateral-ankle-sprain-grade-i-ii": {
+    "en": {
+      "intro": "Lateral Ankle Sprain (Grade I-II) is a conservative ankle & foot protocol in 3 phases, from PEACE to Strength & Sport Return. Its end point is gated on single-leg hop symmetry ≥90%, balance ≤10% side difference, confident with sport demands.",
+      "description": "3-phase ankle & foot protocol for lateral Ankle Sprain (Grade I-II), ending on single-leg hop symmetry ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Lateral Ankle Sprain (Grade I-II) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 6, Phase 3: 5 (13 in total)."
+        },
+        {
+          "q": "What does the Lateral Ankle Sprain (Grade I-II) record test before return to sport?",
+          "a": "Single-leg hop symmetry ≥90%, Balance ≤10% side difference, Confident with sport demands."
+        },
+        {
+          "q": "What is the Lateral Ankle Sprain (Grade I-II) protocol based on?",
+          "a": "Bleakley CM et al, 2012, PRICE needs updating, should we call the POLICE? BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التواء الكاحل الجانبي (درجة I–II) بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من PEACE إلى Strength & Sport Return. ونهايته مشروطة بـتماثل الحجل على قدم واحدة ≥90%، فرق توازن بين الجانبين ≤10%، ثقة مع متطلبات الرياضة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لالتواء الكاحل الجانبي (درجة I–II)، ينتهي بـتماثل الحجل على قدم واحدة ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التواء الكاحل الجانبي (درجة I–II)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 6، المرحلة 3: 5 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التواء الكاحل الجانبي (درجة I–II)؟",
+          "a": "تماثل الحجل على قدم واحدة ≥90%، فرق توازن بين الجانبين ≤10%، ثقة مع متطلبات الرياضة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التواء الكاحل الجانبي (درجة I–II)؟",
+          "a": "Bleakley CM et al, 2012, PRICE needs updating, should we call the POLICE? BJSM."
+        }
+      ]
+    }
+  },
+  "achilles-tendinopathy": {
+    "en": {
+      "intro": "Achilles Tendinopathy is a conservative ankle & foot protocol in 4 phases, from Isometric Loading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase ankle & foot protocol for achilles Tendinopathy.",
+      "faq": [
+        {
+          "q": "How many exercises does each Achilles Tendinopathy phase carry?",
+          "a": "Phase 1: 1, Phase 2: 4, Phase 3: 4, Phase 4: 1 (10 in total)."
+        },
+        {
+          "q": "What is the Achilles Tendinopathy protocol based on?",
+          "a": "Alfredson H et al, 1998, Am J Sports Med."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر أخيل بروتوكول تحفظي لمنطقة الكاحل والقدم في 4 مراحل، من تحميل ثابت إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكاحل والقدم لاعتلال وتر أخيل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر أخيل؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 4، المرحلة 3: 4، المرحلة 4: 1 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر أخيل؟",
+          "a": "Alfredson H et al, 1998, Am J Sports Med."
+        }
+      ]
+    }
+  },
+  "plantar-fasciitis": {
+    "en": {
+      "intro": "Plantar Fasciitis is a conservative ankle & foot protocol in 4 phases, from Acute Pain Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase ankle & foot protocol for plantar Fasciitis.",
+      "faq": [
+        {
+          "q": "How many exercises does each Plantar Fasciitis phase carry?",
+          "a": "Phase 1: 5, Phase 2: 4, Phase 3: 2, Phase 4: 2 (13 in total)."
+        },
+        {
+          "q": "What is the Plantar Fasciitis protocol based on?",
+          "a": "Beeson P, 2014, Foot Ankle Surg."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التهاب اللفافة الأخمصية بروتوكول تحفظي لمنطقة الكاحل والقدم في 4 مراحل، من إدارة الألم الحاد إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكاحل والقدم لالتهاب اللفافة الأخمصية.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التهاب اللفافة الأخمصية؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 4، المرحلة 3: 2، المرحلة 4: 2 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التهاب اللفافة الأخمصية؟",
+          "a": "Beeson P, 2014, Foot Ankle Surg."
+        }
+      ]
+    }
+  },
+  "ankle-fracture-post-immobilisation": {
+    "en": {
+      "intro": "Ankle Fracture (Post-immobilisation) is a conservative ankle & foot protocol in 3 phases, from Post-Cast Restoration to Return to Activity. Its end point is gated on hop test LSI ≥90%, no pain with full activity, surgeon clearance.",
+      "description": "3-phase ankle & foot protocol for ankle Fracture (Post-immobilisation), ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Ankle Fracture (Post-immobilisation) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 4 (12 in total)."
+        },
+        {
+          "q": "What does the Ankle Fracture (Post-immobilisation) record test before return to sport?",
+          "a": "Hop test LSI ≥90%, No pain with full activity, Surgeon clearance."
+        },
+        {
+          "q": "What is the Ankle Fracture (Post-immobilisation) protocol based on?",
+          "a": "Lin CW et al, 2012, Cochrane."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر الكاحل (ما بعد التثبيت) بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من تأهيل ما بعد الجبس إلى العودة للنشاط. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، No pain with full activity، موافقة الجراح.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لكسر الكاحل (ما بعد التثبيت)، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر الكاحل (ما بعد التثبيت)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 4 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر الكاحل (ما بعد التثبيت)؟",
+          "a": "اختبار الحجل LSI ≥90%، No pain with full activity، موافقة الجراح."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر الكاحل (ما بعد التثبيت)؟",
+          "a": "Lin CW et al, 2012, Cochrane."
+        }
+      ]
+    }
+  },
+  "non-specific-low-back-pain-acute": {
+    "en": {
+      "intro": "Non-specific Low Back Pain (Acute) is a conservative spine protocol in 3 phases, from Acute Pain Management to Return to Full Activity. Its end point is gated on pain-free with full work and recreational demands, independent home exercise program, psychological readiness and confidence.",
+      "description": "3-phase spine protocol for non-specific Low Back Pain (Acute), ending on pain-free with full work and recreational demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Non-specific Low Back Pain (Acute) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 7, Phase 3: 5 (17 in total)."
+        },
+        {
+          "q": "What does the Non-specific Low Back Pain (Acute) record test before return to sport?",
+          "a": "Pain-free with full work and recreational demands, Independent home exercise program, Psychological readiness and confidence."
+        },
+        {
+          "q": "What is the Non-specific Low Back Pain (Acute) protocol based on?",
+          "a": "• Koes BW et al, 2006, Cochrane."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "ألم أسفل الظهر غير محدد (حاد) بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من إدارة الألم الحاد إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل متطلبات العمل والترفيه الكاملة، برنامج تمارين منزلي مستقل، جاهزية نفسية وثقة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لألم أسفل الظهر غير محدد (حاد)، ينتهي بـبدون ألم مع كل متطلبات العمل والترفيه الكاملة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول ألم أسفل الظهر غير محدد (حاد)؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 7، المرحلة 3: 5 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول ألم أسفل الظهر غير محدد (حاد)؟",
+          "a": "بدون ألم مع كل متطلبات العمل والترفيه الكاملة، برنامج تمارين منزلي مستقل، جاهزية نفسية وثقة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول ألم أسفل الظهر غير محدد (حاد)؟",
+          "a": "• Koes BW et al, 2006, Cochrane."
+        }
+      ]
+    }
+  },
+  "lumbar-disc-herniation-with-radiculopathy": {
+    "en": {
+      "intro": "Lumbar Disc Herniation with Radiculopathy is a conservative spine protocol in 3 phases, from Acute Radicular Pain Management to Return to Full Activity. Its end point is gated on pain-free with all functional demands, neurological symptoms fully resolved, self-managed home program in place.",
+      "description": "3-phase spine protocol for lumbar Disc Herniation with Radiculopathy, ending on pain-free with all functional demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Lumbar Disc Herniation with Radiculopathy phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 6 (16 in total)."
+        },
+        {
+          "q": "What does the Lumbar Disc Herniation with Radiculopathy record test before return to sport?",
+          "a": "Pain-free with all functional demands, Neurological symptoms fully resolved, Self-managed home program in place."
+        },
+        {
+          "q": "What is the Lumbar Disc Herniation with Radiculopathy protocol based on?",
+          "a": "• Koes BW et al, 2007, NEJM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "فتق القرص القطني مع إشعاع عصبي بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من التعامل مع الألم الجذري الحاد إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل المتطلبات الوظيفية، زوال الأعراض العصبية تمامًا، برنامج منزلي ذاتي الإدارة قائم.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لفتق القرص القطني مع إشعاع عصبي، ينتهي بـبدون ألم مع كل المتطلبات الوظيفية.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول فتق القرص القطني مع إشعاع عصبي؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 6 (16 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول فتق القرص القطني مع إشعاع عصبي؟",
+          "a": "بدون ألم مع كل المتطلبات الوظيفية، زوال الأعراض العصبية تمامًا، برنامج منزلي ذاتي الإدارة قائم."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول فتق القرص القطني مع إشعاع عصبي؟",
+          "a": "• Koes BW et al, 2007, NEJM."
+        }
+      ]
+    }
+  },
+  "cervical-radiculopathy": {
+    "en": {
+      "intro": "Cervical Radiculopathy is a conservative spine protocol in 3 phases, from Acute Nerve Root Management to Return to Full Activity. Its end point is gated on arm pain fully resolved, neurological signs cleared, full return to sport/work without restriction.",
+      "description": "3-phase spine protocol for cervical Radiculopathy, ending on arm pain fully resolved.",
+      "faq": [
+        {
+          "q": "How many exercises does each Cervical Radiculopathy phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 4 (13 in total)."
+        },
+        {
+          "q": "What does the Cervical Radiculopathy record test before return to sport?",
+          "a": "Arm pain fully resolved, Neurological signs cleared, Full return to sport/work without restriction."
+        },
+        {
+          "q": "What is the Cervical Radiculopathy protocol based on?",
+          "a": "• Eubanks JD, 2010, Am Fam."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "الإشعاع العصبي العنقي بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من التعامل مع ألم جذر العصب الحاد إلى العودة للنشاط الكامل. ونهايته مشروطة بـزوال ألم الذراع تمامًا، زوال العلامات العصبية، عودة كاملة للرياضة/العمل بدون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لالإشعاع العصبي العنقي، ينتهي بـزوال ألم الذراع تمامًا.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول الإشعاع العصبي العنقي؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 4 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول الإشعاع العصبي العنقي؟",
+          "a": "زوال ألم الذراع تمامًا، زوال العلامات العصبية، عودة كاملة للرياضة/العمل بدون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول الإشعاع العصبي العنقي؟",
+          "a": "• Eubanks JD, 2010, Am Fam."
+        }
+      ]
+    }
+  },
+  "spondylolisthesis-grade-iii-conservative": {
+    "en": {
+      "intro": "Spondylolisthesis (Grade I–II, Conservative) is a conservative spine protocol in 3 phases, from Pain Management & Education to Return to Sport. Its end point is gated on pain-free with all sport demands, no neurological symptoms with loading, clinician and surgeon clearance for full return.",
+      "description": "3-phase spine protocol for spondylolisthesis (Grade I–II, Conservative), ending on pain-free with all sport demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Spondylolisthesis (Grade I–II, Conservative) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 7, Phase 3: 6 (17 in total)."
+        },
+        {
+          "q": "What does the Spondylolisthesis (Grade I–II, Conservative) record test before return to sport?",
+          "a": "Pain-free with all sport demands, No neurological symptoms with loading, Clinician and surgeon clearance for full return."
+        },
+        {
+          "q": "What is the Spondylolisthesis (Grade I–II, Conservative) protocol based on?",
+          "a": "• Weinstein JN et al, 2009, Eur."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "انزلاق فقاري (درجة III) — علاج محافظ بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من إدارة الألم والتثقيف إلى العودة للرياضة. ونهايته مشروطة بـبدون ألم مع كل متطلبات الرياضة، No neurological symptoms with loading، Clinician and surgeon clearance for full return.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لانزلاق فقاري (درجة III) — علاج محافظ، ينتهي بـبدون ألم مع كل متطلبات الرياضة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول انزلاق فقاري (درجة III) — علاج محافظ؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 7، المرحلة 3: 6 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول انزلاق فقاري (درجة III) — علاج محافظ؟",
+          "a": "بدون ألم مع كل متطلبات الرياضة، No neurological symptoms with loading، Clinician and surgeon clearance for full return."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول انزلاق فقاري (درجة III) — علاج محافظ؟",
+          "a": "• Weinstein JN et al, 2009, Eur."
+        }
+      ]
+    }
+  },
+  "hip-labral-tear-conservative": {
+    "en": {
+      "intro": "Hip Labral Tear (Conservative) is a conservative hip protocol in 3 phases, from Pain Reduction & Activity Modification to Return to Sport & Function. Its end point is gated on hop test LSI ≥90%, running 30 min pain-free, full sport participation without pain or locking.",
+      "description": "3-phase hip protocol for hip Labral Tear (Conservative), ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Hip Labral Tear (Conservative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 5 (11 in total)."
+        },
+        {
+          "q": "What does the Hip Labral Tear (Conservative) record test before return to sport?",
+          "a": "Hop test LSI ≥90%, Running 30 min pain-free, Full sport participation without pain or locking."
+        },
+        {
+          "q": "What is the Hip Labral Tear (Conservative) protocol based on?",
+          "a": "• Groh MM & Herrera J, 2009, Int J Sports."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق الشفا الحقية في الورك — علاج محافظ بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من تقليل الألم وتعديل النشاط إلى Return to Sport & Function. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Full sport participation without pain or locking.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لتمزق الشفا الحقية في الورك — علاج محافظ، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق الشفا الحقية في الورك — علاج محافظ؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 5 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تمزق الشفا الحقية في الورك — علاج محافظ؟",
+          "a": "اختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Full sport participation without pain or locking."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق الشفا الحقية في الورك — علاج محافظ؟",
+          "a": "• Groh MM & Herrera J, 2009, Int J Sports."
+        }
+      ]
+    }
+  },
+  "total-hip-arthroplasty-tha": {
+    "en": {
+      "intro": "Total Hip Arthroplasty (THA) is a conservative hip protocol in 3 phases, from Acute Post-operative to Return to Function. Its end point is gated on walking 30 min without pain or assistive device, lower limb strength ≥80% symmetry, surgeon clearance for recreational activity at 6-month review.",
+      "description": "3-phase hip protocol for total Hip Arthroplasty (THA), ending on walking 30 min without pain or assistive device.",
+      "faq": [
+        {
+          "q": "How many exercises does each Total Hip Arthroplasty (THA) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 4 (12 in total)."
+        },
+        {
+          "q": "What does the Total Hip Arthroplasty (THA) record test before return to sport?",
+          "a": "Walking 30 min without pain or assistive device, Lower limb strength ≥80% symmetry, Surgeon clearance for recreational activity at 6-month review."
+        },
+        {
+          "q": "What is the Total Hip Arthroplasty (THA) protocol based on?",
+          "a": "• Bandholm T & Kehlet H, 2012, BMC Musculoskelet Disord."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "استبدال مفصل الورك الكامل بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من ما بعد الجراحة - المرحلة الحادة إلى العودة للوظيفة. ونهايته مشروطة بـWalking 30 min without pain or assistive device، Lower limb strength ≥80% symmetry، Surgeon clearance for recreational activity at 6-month review.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لاستبدال مفصل الورك الكامل، ينتهي بـWalking 30 min without pain or assistive device.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول استبدال مفصل الورك الكامل؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 4 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول استبدال مفصل الورك الكامل؟",
+          "a": "Walking 30 min without pain or assistive device، Lower limb strength ≥80% symmetry، Surgeon clearance for recreational activity at 6-month review."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول استبدال مفصل الورك الكامل؟",
+          "a": "• Bandholm T & Kehlet H, 2012, BMC Musculoskelet Disord."
+        }
+      ]
+    }
+  },
+  "lateral-epicondylalgia-tennis-elbow": {
+    "en": {
+      "intro": "Lateral Epicondylalgia (Tennis Elbow) is a conservative elbow & wrist protocol in 4 phases, from Isometric Loading & Load Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase elbow & wrist protocol for lateral Epicondylalgia (Tennis Elbow).",
+      "faq": [
+        {
+          "q": "How many exercises does each Lateral Epicondylalgia (Tennis Elbow) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 2, Phase 3: 3, Phase 4: 3 (10 in total)."
+        },
+        {
+          "q": "What is the Lateral Epicondylalgia (Tennis Elbow) protocol based on?",
+          "a": "• Coombes BK et al, 2015, Orthop J."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "ألم مرفق التنس (التهاب اللقيمة الجانبي) بروتوكول تحفظي لمنطقة الكوع والرسغ في 4 مراحل، من تحميل ثابت وإدارة الأحمال إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكوع والرسغ لألم مرفق التنس (التهاب اللقيمة الجانبي).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول ألم مرفق التنس (التهاب اللقيمة الجانبي)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 2، المرحلة 3: 3، المرحلة 4: 3 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول ألم مرفق التنس (التهاب اللقيمة الجانبي)؟",
+          "a": "• Coombes BK et al, 2015, Orthop J."
+        }
+      ]
+    }
+  },
+  "distal-radius-fracture-post-immobilisation": {
+    "en": {
+      "intro": "Distal Radius Fracture (Post-immobilisation) is a conservative elbow & wrist protocol in 3 phases, from Post-immobilisation Mobilisation to Return to Full Activity. Its end point is gated on wrist ROM ≥90% of contralateral side, grip strength ≥90% symmetry, pain-free with all sport and occupational demands.",
+      "description": "3-phase elbow & wrist protocol for distal Radius Fracture (Post-immobilisation), ending on wrist ROM ≥90% of contralateral side.",
+      "faq": [
+        {
+          "q": "How many exercises does each Distal Radius Fracture (Post-immobilisation) phase carry?",
+          "a": "Phase 1: 1, Phase 2: 2, Phase 3: 3 (6 in total)."
+        },
+        {
+          "q": "What does the Distal Radius Fracture (Post-immobilisation) record test before return to sport?",
+          "a": "Wrist ROM ≥90% of contralateral side, Grip strength ≥90% symmetry, Pain-free with all sport and occupational demands."
+        },
+        {
+          "q": "What is the Distal Radius Fracture (Post-immobilisation) protocol based on?",
+          "a": "• Bruder AM et al, 2017, J Bone Joint Surg."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر نهاية عظم الكعبرة (ما بعد التثبيت) بروتوكول تحفظي لمنطقة الكوع والرسغ في 3 مراحل، من تحريك المفصل بعد التثبيت إلى العودة للنشاط الكامل. ونهايته مشروطة بـمدى حركة الرسغ ≥90% من الجانب المقابل، قوة القبض ≥90% تماثل، بدون ألم مع كل متطلبات الرياضة والعمل.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكوع والرسغ لكسر نهاية عظم الكعبرة (ما بعد التثبيت)، ينتهي بـمدى حركة الرسغ ≥90% من الجانب المقابل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر نهاية عظم الكعبرة (ما بعد التثبيت)؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 2، المرحلة 3: 3 (6 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر نهاية عظم الكعبرة (ما بعد التثبيت)؟",
+          "a": "مدى حركة الرسغ ≥90% من الجانب المقابل، قوة القبض ≥90% تماثل، بدون ألم مع كل متطلبات الرياضة والعمل."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر نهاية عظم الكعبرة (ما بعد التثبيت)؟",
+          "a": "• Bruder AM et al, 2017, J Bone Joint Surg."
+        }
+      ]
+    }
+  },
+  "hamstring-strain-grade-ii": {
+    "en": {
+      "intro": "Hamstring Strain (Grade II) is a conservative hip protocol in 4 phases, from Acute Protection & Early Loading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase hip protocol for hamstring Strain (Grade II).",
+      "faq": [
+        {
+          "q": "How many exercises does each Hamstring Strain (Grade II) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 4, Phase 3: 5, Phase 4: 1 (13 in total)."
+        },
+        {
+          "q": "Which Hamstring Strain (Grade II) phase introduces jogging?",
+          "a": "Phase 2, Progressive Eccentric Strengthening, which closes on jogging 15 min continuously without pain or limp."
+        },
+        {
+          "q": "What is the Hamstring Strain (Grade II) protocol based on?",
+          "a": "• Askling CM et al, 2013, Curr Sports Med Rep."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلات الفخذ الخلفية (درجة II) بروتوكول تحفظي لمنطقة الورك في 4 مراحل، من حماية مبكرة وتحميل مبكر إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الورك لإجهاد عضلات الفخذ الخلفية (درجة II).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلات الفخذ الخلفية (درجة II)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 4، المرحلة 3: 5، المرحلة 4: 1 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "في أي مرحلة من بروتوكول إجهاد عضلات الفخذ الخلفية (درجة II) تبدأ الهرولة؟",
+          "a": "المرحلة 2، Progressive Eccentric Strengthening، وتنتهي بـهرولة 15 دقيقة متصلة بدون ألم أو عرج."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلات الفخذ الخلفية (درجة II)؟",
+          "a": "• Askling CM et al, 2013, Curr Sports Med Rep."
+        }
+      ]
+    }
+  },
+  "greater-trochanteric-pain-syndrome-gtps": {
+    "en": {
+      "intro": "Greater Trochanteric Pain Syndrome (GTPS) is a conservative hip protocol in 4 phases, from Load Reduction & Isometric Loading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase hip protocol for greater Trochanteric Pain Syndrome (GTPS).",
+      "faq": [
+        {
+          "q": "How many exercises does each Greater Trochanteric Pain Syndrome (GTPS) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 2, Phase 3: 5, Phase 4: 3 (12 in total)."
+        },
+        {
+          "q": "What is the Greater Trochanteric Pain Syndrome (GTPS) protocol based on?",
+          "a": "• Mellor R et al, 2018, J."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة ألم المدور الأكبر بروتوكول تحفظي لمنطقة الورك في 4 مراحل، من تقليل الحمل وتحميل ثابت إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الورك لمتلازمة ألم المدور الأكبر.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة ألم المدور الأكبر؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 2، المرحلة 3: 5، المرحلة 4: 3 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة ألم المدور الأكبر؟",
+          "a": "• Mellor R et al, 2018, J."
+        }
+      ]
+    }
+  },
+  "iliotibial-band-syndrome": {
+    "en": {
+      "intro": "Iliotibial Band Syndrome is a conservative knee protocol in 4 phases, from Reduce Irritation to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase knee protocol for iliotibial Band Syndrome.",
+      "faq": [
+        {
+          "q": "How many exercises does each Iliotibial Band Syndrome phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 0, Phase 4: 5 (11 in total)."
+        },
+        {
+          "q": "What is the Iliotibial Band Syndrome protocol based on?",
+          "a": "Noehren B et al, 2007, Clin."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة الشريط الحرقفي بروتوكول تحفظي لمنطقة الركبة في 4 مراحل، من تقليل التهيج إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة لمتلازمة الشريط الحرقفي.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة الشريط الحرقفي؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 0، المرحلة 4: 5 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة الشريط الحرقفي؟",
+          "a": "Noehren B et al, 2007, Clin."
+        }
+      ]
+    }
+  },
+  "ac-joint-sprain-grade-i-ii": {
+    "en": {
+      "intro": "AC Joint Sprain (Grade I-II) is a conservative shoulder protocol in 3 phases, from Protection to Return to Sport. Its end point is gated on full sport participation, strength symmetry ≥90%.",
+      "description": "3-phase shoulder protocol for AC Joint Sprain (Grade I-II), ending on full sport participation.",
+      "faq": [
+        {
+          "q": "How many exercises does each AC Joint Sprain (Grade I-II) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 1, Phase 3: 0 (4 in total)."
+        },
+        {
+          "q": "What does the AC Joint Sprain (Grade I-II) record test before return to sport?",
+          "a": "Full sport participation, Strength symmetry ≥90%."
+        },
+        {
+          "q": "What is the AC Joint Sprain (Grade I-II) protocol based on?",
+          "a": "Lemos MJ, 1998, Am J Sports Med."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التواء مفصل الأخرم والترقوة (درجة I–II) بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من الحماية إلى العودة للرياضة. ونهايته مشروطة بـمشاركة رياضية كاملة، تماثل القوة ≥90%.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لالتواء مفصل الأخرم والترقوة (درجة I–II)، ينتهي بـمشاركة رياضية كاملة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التواء مفصل الأخرم والترقوة (درجة I–II)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 1، المرحلة 3: 0 (4 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التواء مفصل الأخرم والترقوة (درجة I–II)؟",
+          "a": "مشاركة رياضية كاملة، تماثل القوة ≥90%."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التواء مفصل الأخرم والترقوة (درجة I–II)؟",
+          "a": "Lemos MJ, 1998, Am J Sports Med."
+        }
+      ]
+    }
+  },
+  "thoracic-outlet-syndrome-tos": {
+    "en": {
+      "intro": "Thoracic Outlet Syndrome (TOS) is a conservative spine protocol in 3 phases, from Symptom Control & Neural Offloading to Full Function & Return to Activity. Its end point is gated on full overhead sport/work demands met without provocation, no arm paraesthesia or vascular symptoms, self-management program independent.",
+      "description": "3-phase spine protocol for thoracic Outlet Syndrome (TOS), ending on full overhead sport/work demands met without provocation.",
+      "faq": [
+        {
+          "q": "How many exercises does each Thoracic Outlet Syndrome (TOS) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 6, Phase 3: 4 (13 in total)."
+        },
+        {
+          "q": "What does the Thoracic Outlet Syndrome (TOS) record test before return to sport?",
+          "a": "Full overhead sport/work demands met without provocation, No arm paraesthesia or vascular symptoms, Self-management program independent."
+        },
+        {
+          "q": "What is the Thoracic Outlet Syndrome (TOS) protocol based on?",
+          "a": "• Hooper TL et al, 2010, SPINE."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة مخرج الصدر بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من ضبط الأعراض وتخفيف الحمل على العصب إلى وظيفة كاملة وعودة للنشاط. ونهايته مشروطة بـأداء كامل لمتطلبات الرياضة/العمل فوق الرأس بدون إثارة الأعراض، لا تنميل في الذراع ولا أعراض وعائية، برنامج إدارة ذاتية مستقل.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لمتلازمة مخرج الصدر، ينتهي بـأداء كامل لمتطلبات الرياضة/العمل فوق الرأس بدون إثارة الأعراض.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة مخرج الصدر؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 6، المرحلة 3: 4 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة مخرج الصدر؟",
+          "a": "أداء كامل لمتطلبات الرياضة/العمل فوق الرأس بدون إثارة الأعراض، لا تنميل في الذراع ولا أعراض وعائية، برنامج إدارة ذاتية مستقل."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة مخرج الصدر؟",
+          "a": "• Hooper TL et al, 2010, SPINE."
+        }
+      ]
+    }
+  },
+  "quadriceps-tendinopathy": {
+    "en": {
+      "intro": "Quadriceps Tendinopathy is a conservative knee protocol in 3 phases, from Isometric Loading to Return to Sport. Its end point is gated on VISA-P ≥80, sport demands met.",
+      "description": "3-phase knee protocol for quadriceps Tendinopathy, ending on VISA-P ≥80.",
+      "faq": [
+        {
+          "q": "How many exercises does each Quadriceps Tendinopathy phase carry?",
+          "a": "Phase 1: 1, Phase 2: 3, Phase 3: 1 (5 in total)."
+        },
+        {
+          "q": "What does the Quadriceps Tendinopathy record test before return to sport?",
+          "a": "VISA-P ≥80, Sport demands met."
+        },
+        {
+          "q": "What is the Quadriceps Tendinopathy protocol based on?",
+          "a": "Cook JL & Purdam CR, 2009, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر الفخذة الرباعية بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من تحميل ثابت إلى العودة للرياضة. ونهايته مشروطة بـاستبيان VISA-P ≥80، تحققت متطلبات الرياضة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لاعتلال وتر الفخذة الرباعية، ينتهي بـاستبيان VISA-P ≥80.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر الفخذة الرباعية؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 3، المرحلة 3: 1 (5 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اعتلال وتر الفخذة الرباعية؟",
+          "a": "استبيان VISA-P ≥80، تحققت متطلبات الرياضة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر الفخذة الرباعية؟",
+          "a": "Cook JL & Purdam CR, 2009, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    }
+  },
+  "biceps-tendinopathy-long-head": {
+    "en": {
+      "intro": "Biceps Tendinopathy (Long Head) is a conservative shoulder protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase shoulder protocol for biceps Tendinopathy (Long Head), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Biceps Tendinopathy (Long Head) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Biceps Tendinopathy (Long Head) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Biceps Tendinopathy (Long Head) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر العضلة ذات الرأسين (الرأس الطويل) بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لاعتلال وتر العضلة ذات الرأسين (الرأس الطويل)، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر العضلة ذات الرأسين (الرأس الطويل)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اعتلال وتر العضلة ذات الرأسين (الرأس الطويل)؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر العضلة ذات الرأسين (الرأس الطويل)؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "slap-lesion-conservative": {
+    "en": {
+      "intro": "SLAP Lesion (Conservative) is a conservative shoulder protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase shoulder protocol for SLAP Lesion (Conservative), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each SLAP Lesion (Conservative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the SLAP Lesion (Conservative) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the SLAP Lesion (Conservative) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصابة SLAP في الكتف — علاج محافظ بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لإصابة SLAP في الكتف — علاج محافظ، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصابة SLAP في الكتف — علاج محافظ؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصابة SLAP في الكتف — علاج محافظ؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصابة SLAP في الكتف — علاج محافظ؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "posterior-shoulder-instability": {
+    "en": {
+      "intro": "Posterior Shoulder Instability is a conservative shoulder protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase shoulder protocol for posterior Shoulder Instability, ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Posterior Shoulder Instability phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Posterior Shoulder Instability record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Posterior Shoulder Instability protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "عدم استقرار الكتف الخلفي بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لعدم استقرار الكتف الخلفي، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول عدم استقرار الكتف الخلفي؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول عدم استقرار الكتف الخلفي؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول عدم استقرار الكتف الخلفي؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "supraspinatus-tear-partial-conservative": {
+    "en": {
+      "intro": "Supraspinatus Tear (Partial — Conservative) is a conservative shoulder protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase shoulder protocol for supraspinatus Tear (Partial — Conservative), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Supraspinatus Tear (Partial — Conservative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Supraspinatus Tear (Partial — Conservative) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Supraspinatus Tear (Partial — Conservative) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق جزئي للعضلة فوق الشوكة — علاج محافظ بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لتمزق جزئي للعضلة فوق الشوكة — علاج محافظ، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق جزئي للعضلة فوق الشوكة — علاج محافظ؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تمزق جزئي للعضلة فوق الشوكة — علاج محافظ؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق جزئي للعضلة فوق الشوكة — علاج محافظ؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "calcific-tendinitis": {
+    "en": {
+      "intro": "Calcific Tendinitis is a conservative shoulder protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase shoulder protocol for calcific Tendinitis, ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Calcific Tendinitis phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Calcific Tendinitis record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Calcific Tendinitis protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التهاب وتر تحت الكالسي بروتوكول تحفظي لمنطقة الكتف في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكتف لالتهاب وتر تحت الكالسي، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التهاب وتر تحت الكالسي؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التهاب وتر تحت الكالسي؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التهاب وتر تحت الكالسي؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "medial-epicondylalgia-golfers-elbow": {
+    "en": {
+      "intro": "Medial Epicondylalgia (Golfer's Elbow) is a conservative elbow & wrist protocol in 4 phases, from Isometric Loading & Load Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase elbow & wrist protocol for medial Epicondylalgia (Golfer's Elbow).",
+      "faq": [
+        {
+          "q": "How many exercises does each Medial Epicondylalgia (Golfer's Elbow) phase carry?",
+          "a": "Phase 1: 1, Phase 2: 1, Phase 3: 2, Phase 4: 1 (5 in total)."
+        },
+        {
+          "q": "What is the Medial Epicondylalgia (Golfer's Elbow) protocol based on?",
+          "a": "• Steunebrink M et al, 2013, J Orthop."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "ألم مرفق الجولف (التهاب اللقيمة الإنسي) بروتوكول تحفظي لمنطقة الكوع والرسغ في 4 مراحل، من تحميل ثابت وإدارة الأحمال إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكوع والرسغ لألم مرفق الجولف (التهاب اللقيمة الإنسي).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول ألم مرفق الجولف (التهاب اللقيمة الإنسي)؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 1، المرحلة 3: 2، المرحلة 4: 1 (5 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول ألم مرفق الجولف (التهاب اللقيمة الإنسي)؟",
+          "a": "• Steunebrink M et al, 2013, J Orthop."
+        }
+      ]
+    }
+  },
+  "ucl-sprain-elbow-ulnar-collateral": {
+    "en": {
+      "intro": "UCL Sprain — Elbow (Ulnar Collateral is a conservative elbow & wrist protocol in 3 phases, from Acute Protection & Early Mobilisation to Return to Throwing. Its end point is gated on full-intensity throwing without medial elbow pain, ITP completed without symptoms at each stage, valgus stress test pain-free at full velocity.",
+      "description": "3-phase elbow & wrist protocol for UCL Sprain — Elbow (Ulnar Collateral, ending on full-intensity throwing without medial elbow pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each UCL Sprain — Elbow (Ulnar Collateral phase carry?",
+          "a": "Phase 1: 4, Phase 2: 2, Phase 3: 3 (9 in total)."
+        },
+        {
+          "q": "What does the UCL Sprain — Elbow (Ulnar Collateral record test before return to sport?",
+          "a": "Full-intensity throwing without medial elbow pain, ITP completed without symptoms at each stage, Valgus stress test pain-free at full velocity."
+        },
+        {
+          "q": "What is the UCL Sprain — Elbow (Ulnar Collateral protocol based on?",
+          "a": "• Wilk KE et al, 2009, J."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التواء الرباط الزندي الجانبي للكوع بروتوكول تحفظي لمنطقة الكوع والرسغ في 3 مراحل، من حماية وتحرير مبكر إلى Return to Throwing. ونهايته مشروطة بـFull-intensity throwing without medial elbow pain، ITP completed without symptoms at each stage، Valgus stress test pain-free at full velocity.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكوع والرسغ لالتواء الرباط الزندي الجانبي للكوع، ينتهي بـFull-intensity throwing without medial elbow pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التواء الرباط الزندي الجانبي للكوع؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 2، المرحلة 3: 3 (9 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التواء الرباط الزندي الجانبي للكوع؟",
+          "a": "Full-intensity throwing without medial elbow pain، ITP completed without symptoms at each stage، Valgus stress test pain-free at full velocity."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التواء الرباط الزندي الجانبي للكوع؟",
+          "a": "• Wilk KE et al, 2009, J."
+        }
+      ]
+    }
+  },
+  "carpal-tunnel-syndrome-conservative": {
+    "en": {
+      "intro": "Carpal Tunnel Syndrome (Conservative) is a conservative elbow & wrist protocol in 3 phases, from Neural Desensitisation & Symptom Control to Phase 3: Long-term Maintenance & Return to Sport.",
+      "description": "3-phase elbow & wrist protocol for carpal Tunnel Syndrome (Conservative).",
+      "faq": [
+        {
+          "q": "How many exercises does each Carpal Tunnel Syndrome (Conservative) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 1, Phase 3: 0 (4 in total)."
+        },
+        {
+          "q": "What is the Carpal Tunnel Syndrome (Conservative) protocol based on?",
+          "a": "• Page MJ et al, 2012, Lancet Neurol."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة النفق الرسغي — علاج محافظ بروتوكول تحفظي لمنطقة الكوع والرسغ في 3 مراحل، من إزالة التحسس العصبي وضبط الأعراض إلى المرحلة ⁦3⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكوع والرسغ لمتلازمة النفق الرسغي — علاج محافظ.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة النفق الرسغي — علاج محافظ؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 1، المرحلة 3: 0 (4 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة النفق الرسغي — علاج محافظ؟",
+          "a": "• Page MJ et al, 2012, Lancet Neurol."
+        }
+      ]
+    }
+  },
+  "de-quervains-tenosynovitis": {
+    "en": {
+      "intro": "De Quervain's Tenosynovitis is a conservative elbow & wrist protocol in 4 phases, from Load Reduction & Isometric Loading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase elbow & wrist protocol for de Quervain's Tenosynovitis.",
+      "faq": [
+        {
+          "q": "How many exercises does each De Quervain's Tenosynovitis phase carry?",
+          "a": "Phase 1: 3, Phase 2: 2, Phase 3: 2, Phase 4: 1 (8 in total)."
+        },
+        {
+          "q": "What is the De Quervain's Tenosynovitis protocol based on?",
+          "a": "• Huisstede BM et al, 2010, J Hand Surg Am."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التهاب غمد وتر دي كيرفين بروتوكول تحفظي لمنطقة الكوع والرسغ في 4 مراحل، من تقليل الحمل وتحميل ثابت إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكوع والرسغ لالتهاب غمد وتر دي كيرفين.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التهاب غمد وتر دي كيرفين؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 2، المرحلة 3: 2، المرحلة 4: 1 (8 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التهاب غمد وتر دي كيرفين؟",
+          "a": "• Huisstede BM et al, 2010, J Hand Surg Am."
+        }
+      ]
+    }
+  },
+  "scaphoid-fracture-post-immobilisation": {
+    "en": {
+      "intro": "Scaphoid Fracture (Post-immobilisation) is a conservative elbow & wrist protocol in 3 phases, from Post-cast Mobilisation to Return to Full Activity. Its end point is gated on wrist ROM ≥90% of contralateral side, grip strength ≥90% symmetry, pain-free sport and occupational demands.",
+      "description": "3-phase elbow & wrist protocol for scaphoid Fracture (Post-immobilisation), ending on wrist ROM ≥90% of contralateral side.",
+      "faq": [
+        {
+          "q": "How many exercises does each Scaphoid Fracture (Post-immobilisation) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 1, Phase 3: 2 (6 in total)."
+        },
+        {
+          "q": "What does the Scaphoid Fracture (Post-immobilisation) record test before return to sport?",
+          "a": "Wrist ROM ≥90% of contralateral side, Grip strength ≥90% symmetry, Pain-free sport and occupational demands."
+        },
+        {
+          "q": "What is the Scaphoid Fracture (Post-immobilisation) protocol based on?",
+          "a": "• Suh N et al, 2010, J Bone Joint Surg."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر العظم الزورقي (ما بعد التثبيت) بروتوكول تحفظي لمنطقة الكوع والرسغ في 3 مراحل، من تحريك بعد إزالة الجبس إلى العودة للنشاط الكامل. ونهايته مشروطة بـمدى حركة الرسغ ≥90% من الجانب المقابل، قوة القبض ≥90% تماثل، متطلبات رياضية ومهنية بدون ألم.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكوع والرسغ لكسر العظم الزورقي (ما بعد التثبيت)، ينتهي بـمدى حركة الرسغ ≥90% من الجانب المقابل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر العظم الزورقي (ما بعد التثبيت)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 1، المرحلة 3: 2 (6 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر العظم الزورقي (ما بعد التثبيت)؟",
+          "a": "مدى حركة الرسغ ≥90% من الجانب المقابل، قوة القبض ≥90% تماثل، متطلبات رياضية ومهنية بدون ألم."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر العظم الزورقي (ما بعد التثبيت)؟",
+          "a": "• Suh N et al, 2010, J Bone Joint Surg."
+        }
+      ]
+    }
+  },
+  "tfcc-injury-triangular-fibrocartilage": {
+    "en": {
+      "intro": "TFCC Injury — Triangular Fibrocartilage is a conservative elbow & wrist protocol in 3 phases, from Protection & Pain Reduction to Return to Full Activity. Its end point is gated on pain-free with all sport and occupational demands, forearm rotation LSI ≥90%, grip strength ≥90% symmetry.",
+      "description": "3-phase elbow & wrist protocol for TFCC Injury — Triangular Fibrocartilage, ending on pain-free with all sport and occupational demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each TFCC Injury — Triangular Fibrocartilage phase carry?",
+          "a": "Phase 1: 3, Phase 2: 2, Phase 3: 4 (9 in total)."
+        },
+        {
+          "q": "What does the TFCC Injury — Triangular Fibrocartilage record test before return to sport?",
+          "a": "Pain-free with all sport and occupational demands, Forearm rotation LSI ≥90%, Grip strength ≥90% symmetry."
+        },
+        {
+          "q": "What is the TFCC Injury — Triangular Fibrocartilage protocol based on?",
+          "a": "• Atzei A & Luchetti R, 2011, Hand Clin."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصابة الغضروف المثلث في الرسغ بروتوكول تحفظي لمنطقة الكوع والرسغ في 3 مراحل، من الحماية وتقليل الألم إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل متطلبات الرياضة والعمل، Forearm rotation LSI ≥90%، قوة القبض ≥90% تماثل.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكوع والرسغ لإصابة الغضروف المثلث في الرسغ، ينتهي بـبدون ألم مع كل متطلبات الرياضة والعمل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصابة الغضروف المثلث في الرسغ؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 2، المرحلة 3: 4 (9 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصابة الغضروف المثلث في الرسغ؟",
+          "a": "بدون ألم مع كل متطلبات الرياضة والعمل، Forearm rotation LSI ≥90%، قوة القبض ≥90% تماثل."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصابة الغضروف المثلث في الرسغ؟",
+          "a": "• Atzei A & Luchetti R, 2011, Hand Clin."
+        }
+      ]
+    }
+  },
+  "femoroacetabular-impingement-fai": {
+    "en": {
+      "intro": "Femoroacetabular Impingement (FAI) is a conservative hip protocol in 3 phases, from Pain Reduction & Movement Optimisation to Return to Sport. Its end point is gated on hop test LSI ≥90%, running and cutting pain-free, full sport return without groin or anterior hip pain.",
+      "description": "3-phase hip protocol for femoroacetabular Impingement (FAI), ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Femoroacetabular Impingement (FAI) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 6 (17 in total)."
+        },
+        {
+          "q": "What does the Femoroacetabular Impingement (FAI) record test before return to sport?",
+          "a": "Hop test LSI ≥90%, Running and cutting pain-free, Full sport return without groin or anterior hip pain."
+        },
+        {
+          "q": "What is the Femoroacetabular Impingement (FAI) protocol based on?",
+          "a": "• Ganz R et al, 2003, BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "احتكاك عظمي فخذي-وركي بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من تقليل الألم وتحسين الحركة إلى العودة للرياضة. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، Running and cutting pain-free، Full sport return without groin or anterior hip pain.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لاحتكاك عظمي فخذي-وركي، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول احتكاك عظمي فخذي-وركي؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 6 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول احتكاك عظمي فخذي-وركي؟",
+          "a": "اختبار الحجل LSI ≥90%، Running and cutting pain-free، Full sport return without groin or anterior hip pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول احتكاك عظمي فخذي-وركي؟",
+          "a": "• Ganz R et al, 2003, BJSM."
+        }
+      ]
+    }
+  },
+  "hip-flexor-strain-iliopsoas": {
+    "en": {
+      "intro": "Hip Flexor Strain (Iliopsoas) is a conservative hip protocol in 4 phases, from Acute Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase hip protocol for hip Flexor Strain (Iliopsoas).",
+      "faq": [
+        {
+          "q": "How many exercises does each Hip Flexor Strain (Iliopsoas) phase carry?",
+          "a": "Phase 1: 1, Phase 2: 3, Phase 3: 5, Phase 4: 3 (12 in total)."
+        },
+        {
+          "q": "Which Hip Flexor Strain (Iliopsoas) phase introduces jogging?",
+          "a": "Phase 2, Progressive Strengthening, which closes on jogging 15 min continuously without pain."
+        },
+        {
+          "q": "What is the Hip Flexor Strain (Iliopsoas) protocol based on?",
+          "a": "• Philippon MJ et al, 2009, AJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلات مثني الورك (الإيليو-psoas) بروتوكول تحفظي لمنطقة الورك في 4 مراحل، من التعامل مع المرحلة الحادة إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الورك لإجهاد عضلات مثني الورك (الإيليو-psoas).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلات مثني الورك (الإيليو-psoas)؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 3، المرحلة 3: 5، المرحلة 4: 3 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "في أي مرحلة من بروتوكول إجهاد عضلات مثني الورك (الإيليو-psoas) تبدأ الهرولة؟",
+          "a": "المرحلة 2، تقوية متدرجة، وتنتهي بـJogging 15 min continuously without pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلات مثني الورك (الإيليو-psoas)؟",
+          "a": "• Philippon MJ et al, 2009, AJSM."
+        }
+      ]
+    }
+  },
+  "adductor-groin-strain": {
+    "en": {
+      "intro": "Adductor / Groin Strain is a conservative hip protocol in 4 phases, from Acute Phase & Isometric Loading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase hip protocol for adductor / Groin Strain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Adductor / Groin Strain phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 5, Phase 4: 3 (15 in total)."
+        },
+        {
+          "q": "Which Adductor / Groin Strain phase introduces jogging?",
+          "a": "Phase 2, Progressive Strengthening, which closes on jogging 15 min without medial groin pain."
+        },
+        {
+          "q": "What is the Adductor / Groin Strain protocol based on?",
+          "a": "• Holmich P et al, 1999, Effectiveness of active physical training as treatment for long-standing adductor-related groin pain."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلات الفخذ الداخلية (شد الفخذ) بروتوكول تحفظي لمنطقة الورك في 4 مراحل، من المرحلة الحادة وتحميل ثابت إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الورك لإجهاد عضلات الفخذ الداخلية (شد الفخذ).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلات الفخذ الداخلية (شد الفخذ)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 5، المرحلة 4: 3 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "في أي مرحلة من بروتوكول إجهاد عضلات الفخذ الداخلية (شد الفخذ) تبدأ الهرولة؟",
+          "a": "المرحلة 2، تقوية متدرجة، وتنتهي بـJogging 15 min without medial groin pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلات الفخذ الداخلية (شد الفخذ)؟",
+          "a": "• Holmich P et al, 1999, Effectiveness of active physical training as treatment for long-standing adductor-related groin pain."
+        }
+      ]
+    }
+  },
+  "piriformis-syndrome": {
+    "en": {
+      "intro": "Piriformis Syndrome is a conservative hip protocol in 3 phases, from Pain Reduction & Neural Desensitisation to Return to Activity. Its end point is gated on running 30 min on flat without deep gluteal pain, no sciatic symptoms with sport-specific demands.",
+      "description": "3-phase hip protocol for piriformis Syndrome, ending on running 30 min on flat without deep gluteal pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Piriformis Syndrome phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 5 (11 in total)."
+        },
+        {
+          "q": "What does the Piriformis Syndrome record test before return to sport?",
+          "a": "Running 30 min on flat without deep gluteal pain, No sciatic symptoms with sport-specific demands."
+        },
+        {
+          "q": "What is the Piriformis Syndrome protocol based on?",
+          "a": "• Hopayian K et al, 2010, Arch Phys Med Rehabil."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة العضلة الكمثرية بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من تقليل الألم وإزالة التحسس العصبي إلى العودة للنشاط. ونهايته مشروطة بـRunning 30 min on flat without deep gluteal pain، No sciatic symptoms with sport-specific demands.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لمتلازمة العضلة الكمثرية، ينتهي بـRunning 30 min on flat without deep gluteal pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة العضلة الكمثرية؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 5 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة العضلة الكمثرية؟",
+          "a": "Running 30 min on flat without deep gluteal pain، No sciatic symptoms with sport-specific demands."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة العضلة الكمثرية؟",
+          "a": "• Hopayian K et al, 2010, Arch Phys Med Rehabil."
+        }
+      ]
+    }
+  },
+  "hip-osteoarthritis-conservative": {
+    "en": {
+      "intro": "Hip Osteoarthritis (Conservative) is a conservative hip protocol in 3 phases, from Pain Management & Education to Long-term Maintenance.",
+      "description": "3-phase hip protocol for hip Osteoarthritis (Conservative).",
+      "faq": [
+        {
+          "q": "How many exercises does each Hip Osteoarthritis (Conservative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 1, Phase 3: 4 (10 in total)."
+        },
+        {
+          "q": "What is the Hip Osteoarthritis (Conservative) protocol based on?",
+          "a": "• Zhang W et al, 2008, Ann Rheum."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خشونة مفصل الورك — علاج محافظ بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من إدارة الألم والتثقيف إلى Long-term Maintenance.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لخشونة مفصل الورك — علاج محافظ.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خشونة مفصل الورك — علاج محافظ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 1، المرحلة 3: 4 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خشونة مفصل الورك — علاج محافظ؟",
+          "a": "• Zhang W et al, 2008, Ann Rheum."
+        }
+      ]
+    }
+  },
+  "snapping-hip-syndrome-coxa-saltans": {
+    "en": {
+      "intro": "Snapping Hip Syndrome (Coxa Saltans) is a conservative hip protocol in 3 phases, from Pain Reduction & Load Modification to Return to Activity. Its end point is gated on running 30 min pain-free (snap may persist — this is acceptable if pain-free), full sport and dance tolerance without pain.",
+      "description": "3-phase hip protocol for snapping Hip Syndrome (Coxa Saltans), ending on running 30 min pain-free (snap may persist — this is acceptable if pain-free).",
+      "faq": [
+        {
+          "q": "How many exercises does each Snapping Hip Syndrome (Coxa Saltans) phase carry?",
+          "a": "Phase 1: 1, Phase 2: 3, Phase 3: 3 (7 in total)."
+        },
+        {
+          "q": "What does the Snapping Hip Syndrome (Coxa Saltans) record test before return to sport?",
+          "a": "Running 30 min pain-free (snap may persist — this is acceptable if pain-free), Full sport and dance tolerance without pain."
+        },
+        {
+          "q": "What is the Snapping Hip Syndrome (Coxa Saltans) protocol based on?",
+          "a": "• Polesello GC et al, 2013, AJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة الورك الطقطاق بروتوكول تحفظي لمنطقة الورك في 3 مراحل، من تقليل الألم وتعديل الحمل إلى العودة للنشاط. ونهايته مشروطة بـRunning 30 min pain-free (snap may persist — this is acceptable if pain-free)، Full sport and dance tolerance without pain.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الورك لمتلازمة الورك الطقطاق، ينتهي بـRunning 30 min pain-free (snap may persist — this is acceptable if pain-free).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة الورك الطقطاق؟",
+          "a": "المرحلة 1: 1، المرحلة 2: 3، المرحلة 3: 3 (7 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة الورك الطقطاق؟",
+          "a": "Running 30 min pain-free (snap may persist — this is acceptable if pain-free)، Full sport and dance tolerance without pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة الورك الطقطاق؟",
+          "a": "• Polesello GC et al, 2013, AJSM."
+        }
+      ]
+    }
+  },
+  "pes-anserine-bursitis": {
+    "en": {
+      "intro": "Pes Anserine Bursitis is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for pes Anserine Bursitis, ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Pes Anserine Bursitis phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Pes Anserine Bursitis record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Pes Anserine Bursitis protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التهاب جراب الإوزة بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لالتهاب جراب الإوزة، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التهاب جراب الإوزة؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التهاب جراب الإوزة؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التهاب جراب الإوزة؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "bakers-cyst": {
+    "en": {
+      "intro": "Baker's Cyst is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for baker's Cyst, ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Baker's Cyst phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Baker's Cyst record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Baker's Cyst protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كيس بيكر (خراج خلف الركبة) بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لكيس بيكر (خراج خلف الركبة)، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كيس بيكر (خراج خلف الركبة)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كيس بيكر (خراج خلف الركبة)؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كيس بيكر (خراج خلف الركبة)؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "tibial-plateau-fracture-post-op": {
+    "en": {
+      "intro": "Tibial Plateau Fracture (Post-op) is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for tibial Plateau Fracture (Post-op), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Tibial Plateau Fracture (Post-op) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Tibial Plateau Fracture (Post-op) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Tibial Plateau Fracture (Post-op) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر صفيحة الساق (ما بعد العملية) بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لكسر صفيحة الساق (ما بعد العملية)، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر صفيحة الساق (ما بعد العملية)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر صفيحة الساق (ما بعد العملية)؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر صفيحة الساق (ما بعد العملية)؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "knee-osteoarthritis-conservative": {
+    "en": {
+      "intro": "Knee Osteoarthritis (Conservative) is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for knee Osteoarthritis (Conservative), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Knee Osteoarthritis (Conservative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Knee Osteoarthritis (Conservative) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Knee Osteoarthritis (Conservative) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خشونة الركبة — علاج محافظ بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لخشونة الركبة — علاج محافظ، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خشونة الركبة — علاج محافظ؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول خشونة الركبة — علاج محافظ؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خشونة الركبة — علاج محافظ؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "osgood-schlatter-disease": {
+    "en": {
+      "intro": "Osgood-Schlatter Disease is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for osgood-Schlatter Disease, ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Osgood-Schlatter Disease phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Osgood-Schlatter Disease record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Osgood-Schlatter Disease protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "مرض أوسجود-شلاتر بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لمرض أوسجود-شلاتر، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول مرض أوسجود-شلاتر؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول مرض أوسجود-شلاتر؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول مرض أوسجود-شلاتر؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "meniscectomy-post-operative": {
+    "en": {
+      "intro": "Meniscectomy (Post-operative) is a conservative knee protocol in 3 phases, from Acute / Protection to Return to Sport / Full Activity. Its end point is gated on functional tests ≥90% symmetry, psychological readiness confirmed, return to full unrestricted activity.",
+      "description": "3-phase knee protocol for meniscectomy (Post-operative), ending on functional tests ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Meniscectomy (Post-operative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Meniscectomy (Post-operative) record test before return to sport?",
+          "a": "Functional tests ≥90% symmetry, Psychological readiness confirmed, Return to full unrestricted activity."
+        },
+        {
+          "q": "What is the Meniscectomy (Post-operative) protocol based on?",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "استئصال الغضروف الهلالي (ما بعد العملية) بروتوكول تحفظي لمنطقة الركبة في 3 مراحل، من المرحلة الحادة / الحماية إلى العودة للرياضة / النشاط الكامل. ونهايته مشروطة بـاختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الركبة لاستئصال الغضروف الهلالي (ما بعد العملية)، ينتهي بـاختبارات وظيفية بتماثل ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول استئصال الغضروف الهلالي (ما بعد العملية)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول استئصال الغضروف الهلالي (ما بعد العملية)؟",
+          "a": "اختبارات وظيفية بتماثل ≥90%، الجاهزية النفسية مؤكدة، العودة الكاملة للنشاط دون قيود."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول استئصال الغضروف الهلالي (ما بعد العملية)؟",
+          "a": "Current best practice guidelines from Physiopedia Evidence-Based Rehabilitation, JOSPT Clinical Practice Guidelines — relevant condition-specific edition."
+        }
+      ]
+    }
+  },
+  "peroneal-tendinopathy": {
+    "en": {
+      "intro": "Peroneal Tendinopathy is a conservative ankle & foot protocol in 4 phases, from Isometric Loading & Load Reduction to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase ankle & foot protocol for peroneal Tendinopathy.",
+      "faq": [
+        {
+          "q": "How many exercises does each Peroneal Tendinopathy phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 1, Phase 4: 1 (10 in total)."
+        },
+        {
+          "q": "What is the Peroneal Tendinopathy protocol based on?",
+          "a": "• Dombek MF et al, 2003, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر الفيبياليس بروتوكول تحفظي لمنطقة الكاحل والقدم في 4 مراحل، من تحميل ثابت وتقليل الحمل إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكاحل والقدم لاعتلال وتر الفيبياليس.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر الفيبياليس؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 1، المرحلة 4: 1 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر الفيبياليس؟",
+          "a": "• Dombek MF et al, 2003, Is tendon pathology a continuum? BJSM."
+        }
+      ]
+    }
+  },
+  "posterior-tibial-tendon-dysfunction-pttd": {
+    "en": {
+      "intro": "Posterior Tibial Tendon Dysfunction (PTTD) is a conservative ankle & foot protocol in 4 phases, from Acute / Offloading to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase ankle & foot protocol for posterior Tibial Tendon Dysfunction (PTTD).",
+      "faq": [
+        {
+          "q": "How many exercises does each Posterior Tibial Tendon Dysfunction (PTTD) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 3, Phase 4: 2 (11 in total)."
+        },
+        {
+          "q": "What is the Posterior Tibial Tendon Dysfunction (PTTD) protocol based on?",
+          "a": "• Myerson MS, 1997, BMC Musculoskelet Disord."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خلل وتر الظنبوب الخلفي بروتوكول تحفظي لمنطقة الكاحل والقدم في 4 مراحل، من المرحلة الحادة / تخفيف الحمل إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكاحل والقدم لخلل وتر الظنبوب الخلفي.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خلل وتر الظنبوب الخلفي؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 3، المرحلة 4: 2 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خلل وتر الظنبوب الخلفي؟",
+          "a": "• Myerson MS, 1997, BMC Musculoskelet Disord."
+        }
+      ]
+    }
+  },
+  "sinus-tarsi-syndrome": {
+    "en": {
+      "intro": "Sinus Tarsi Syndrome is a conservative ankle & foot protocol in 4 phases, from Pain Reduction & Protection to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase ankle & foot protocol for sinus Tarsi Syndrome.",
+      "faq": [
+        {
+          "q": "How many exercises does each Sinus Tarsi Syndrome phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 2, Phase 4: 5 (15 in total)."
+        },
+        {
+          "q": "What is the Sinus Tarsi Syndrome protocol based on?",
+          "a": "• Pisani G, 1994, Arthroscopy."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة الجيب الجنبي للكاحل بروتوكول تحفظي لمنطقة الكاحل والقدم في 4 مراحل، من تقليل الألم والحماية إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الكاحل والقدم لمتلازمة الجيب الجنبي للكاحل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة الجيب الجنبي للكاحل؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 2، المرحلة 4: 5 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة الجيب الجنبي للكاحل؟",
+          "a": "• Pisani G, 1994, Arthroscopy."
+        }
+      ]
+    }
+  },
+  "5th-metatarsal-fracture-jones-fracture": {
+    "en": {
+      "intro": "5th Metatarsal Fracture (Jones Fracture) is a conservative ankle & foot protocol in 3 phases, from Protection / Immobilisation to Return to Activity. Its end point is gated on hop test LSI ≥90%, running 30 min pain-free, radiographic union confirmed.",
+      "description": "3-phase ankle & foot protocol for 5th Metatarsal Fracture (Jones Fracture), ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each 5th Metatarsal Fracture (Jones Fracture) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 4 (12 in total)."
+        },
+        {
+          "q": "What does the 5th Metatarsal Fracture (Jones Fracture) record test before return to sport?",
+          "a": "Hop test LSI ≥90%, Running 30 min pain-free, Radiographic union confirmed."
+        },
+        {
+          "q": "What is the 5th Metatarsal Fracture (Jones Fracture) protocol based on?",
+          "a": "• Jones R, 1902, Foot Ankle Int."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر العظم المشطي الخامس (كسر جونز) بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من الحماية / التثبيت إلى العودة للنشاط. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Radiographic union confirmed.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لكسر العظم المشطي الخامس (كسر جونز)، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر العظم المشطي الخامس (كسر جونز)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 4 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر العظم المشطي الخامس (كسر جونز)؟",
+          "a": "اختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Radiographic union confirmed."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر العظم المشطي الخامس (كسر جونز)؟",
+          "a": "• Jones R, 1902, Foot Ankle Int."
+        }
+      ]
+    }
+  },
+  "ankle-fracture-orif-post-operative": {
+    "en": {
+      "intro": "Ankle Fracture ORIF (Post-operative) is a conservative ankle & foot protocol in 3 phases, from Protection to Return to Function. Its end point is gated on hop test LSI ≥90%, running 30 min pain-free, surgeon clearance at 4–6 month review.",
+      "description": "3-phase ankle & foot protocol for ankle Fracture ORIF (Post-operative), ending on hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Ankle Fracture ORIF (Post-operative) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 4, Phase 3: 4 (10 in total)."
+        },
+        {
+          "q": "What does the Ankle Fracture ORIF (Post-operative) record test before return to sport?",
+          "a": "Hop test LSI ≥90%, Running 30 min pain-free, Surgeon clearance at 4–6 month review."
+        },
+        {
+          "q": "What is the Ankle Fracture ORIF (Post-operative) protocol based on?",
+          "a": "Full sport return with ankle brace for first 3–6 months • Lin CW et al, 2012, Injury."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر الكاحل مع تثبيت داخلي (ما بعد العملية) بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من الحماية إلى العودة للوظيفة. ونهايته مشروطة بـاختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Surgeon clearance at 4–6 month review.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لكسر الكاحل مع تثبيت داخلي (ما بعد العملية)، ينتهي بـاختبار الحجل LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر الكاحل مع تثبيت داخلي (ما بعد العملية)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 4، المرحلة 3: 4 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر الكاحل مع تثبيت داخلي (ما بعد العملية)؟",
+          "a": "اختبار الحجل LSI ≥90%، جري 30 دقيقة بدون ألم، Surgeon clearance at 4–6 month review."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر الكاحل مع تثبيت داخلي (ما بعد العملية)؟",
+          "a": "Full sport return with ankle brace for first 3–6 months • Lin CW et al, 2012, Injury."
+        }
+      ]
+    }
+  },
+  "hallux-valgus-post-surgical-rehabilitation": {
+    "en": {
+      "intro": "Hallux Valgus (Post-surgical Rehabilitation) is a conservative ankle & foot protocol in 3 phases, from Protection to Return to Activity. Its end point is gated on hallux MTP DF ≥60° full active ROM, 20 single-leg calf raises pain-free, running and sport pain-free.",
+      "description": "3-phase ankle & foot protocol for hallux Valgus (Post-surgical Rehabilitation), ending on hallux MTP DF ≥60° full active ROM.",
+      "faq": [
+        {
+          "q": "How many exercises does each Hallux Valgus (Post-surgical Rehabilitation) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 3, Phase 3: 4 (10 in total)."
+        },
+        {
+          "q": "What does the Hallux Valgus (Post-surgical Rehabilitation) record test before return to sport?",
+          "a": "Hallux MTP DF ≥60° full active ROM, 20 single-leg calf raises pain-free, Running and sport pain-free."
+        },
+        {
+          "q": "What is the Hallux Valgus (Post-surgical Rehabilitation) protocol based on?",
+          "a": "• Ferrari J et al, 2004, Foot Ankle Int."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تأهيل إبهام القدم بعد جراحة الانحراف بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من الحماية إلى العودة للنشاط. ونهايته مشروطة بـHallux MTP DF ≥60° full active ROM، 20 single-leg calf raises pain-free، Running and sport pain-free.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لتأهيل إبهام القدم بعد جراحة الانحراف، ينتهي بـHallux MTP DF ≥60° full active ROM.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تأهيل إبهام القدم بعد جراحة الانحراف؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 3، المرحلة 3: 4 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تأهيل إبهام القدم بعد جراحة الانحراف؟",
+          "a": "Hallux MTP DF ≥60° full active ROM، 20 single-leg calf raises pain-free، Running and sport pain-free."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تأهيل إبهام القدم بعد جراحة الانحراف؟",
+          "a": "• Ferrari J et al, 2004, Foot Ankle Int."
+        }
+      ]
+    }
+  },
+  "tibialis-anterior-tendinopathy": {
+    "en": {
+      "intro": "Tibialis Anterior Tendinopathy is a conservative ankle & foot protocol in 3 phases, from Isometric Loading & Load Management to Return to Sport. Its end point is gated on running 30 min pain-free, dorsiflexion strength LSI ≥90%, full sport participation without anterior ankle pain.",
+      "description": "3-phase ankle & foot protocol for tibialis Anterior Tendinopathy, ending on running 30 min pain-free.",
+      "faq": [
+        {
+          "q": "How many exercises does each Tibialis Anterior Tendinopathy phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 5 (15 in total)."
+        },
+        {
+          "q": "What does the Tibialis Anterior Tendinopathy record test before return to sport?",
+          "a": "Running 30 min pain-free, Dorsiflexion strength LSI ≥90%, Full sport participation without anterior ankle pain."
+        },
+        {
+          "q": "What is the Tibialis Anterior Tendinopathy protocol based on?",
+          "a": "• Mengiardi B et al, 2005, SPINE."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر الظنبوب الأمامي بروتوكول تحفظي لمنطقة الكاحل والقدم في 3 مراحل، من تحميل ثابت وإدارة الأحمال إلى العودة للرياضة. ونهايته مشروطة بـجري 30 دقيقة بدون ألم، Dorsiflexion strength LSI ≥90%، Full sport participation without anterior ankle pain.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الكاحل والقدم لاعتلال وتر الظنبوب الأمامي، ينتهي بـجري 30 دقيقة بدون ألم.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر الظنبوب الأمامي؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 5 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اعتلال وتر الظنبوب الأمامي؟",
+          "a": "جري 30 دقيقة بدون ألم، Dorsiflexion strength LSI ≥90%، Full sport participation without anterior ankle pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر الظنبوب الأمامي؟",
+          "a": "• Mengiardi B et al, 2005, SPINE."
+        }
+      ]
+    }
+  },
+  "spinal-stenosis-lumbar-conservative": {
+    "en": {
+      "intro": "Spinal Stenosis (Lumbar — Conservative) is a conservative spine protocol in 4 phases, from Symptom Management & Flexion-Based Mobility to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase spine protocol for spinal Stenosis (Lumbar — Conservative).",
+      "faq": [
+        {
+          "q": "How many exercises does each Spinal Stenosis (Lumbar — Conservative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 7, Phase 3: 5, Phase 4: 4 (21 in total)."
+        },
+        {
+          "q": "What is the Spinal Stenosis (Lumbar — Conservative) protocol based on?",
+          "a": "• Weinstein JN et al, 2008, Arch Phys Med Rehabil."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تضيق القناة الشوكية القطني — علاج محافظ بروتوكول تحفظي لمنطقة العمود الفقري في 4 مراحل، من إدارة الأعراض وحركية قائمة على الثني إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة العمود الفقري لتضيق القناة الشوكية القطني — علاج محافظ.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تضيق القناة الشوكية القطني — علاج محافظ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 7، المرحلة 3: 5، المرحلة 4: 4 (21 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تضيق القناة الشوكية القطني — علاج محافظ؟",
+          "a": "• Weinstein JN et al, 2008, Arch Phys Med Rehabil."
+        }
+      ]
+    }
+  },
+  "facet-joint-dysfunction-lumbar": {
+    "en": {
+      "intro": "Facet Joint Dysfunction (Lumbar) is a conservative spine protocol in 3 phases, from Pain Control & Mobilisation to Return to Full Activity. Its end point is gated on pain-free with all sport and work demands, independent maintenance program, no recurrence for 4 weeks.",
+      "description": "3-phase spine protocol for facet Joint Dysfunction (Lumbar), ending on pain-free with all sport and work demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Facet Joint Dysfunction (Lumbar) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 4 (12 in total)."
+        },
+        {
+          "q": "What does the Facet Joint Dysfunction (Lumbar) record test before return to sport?",
+          "a": "Pain-free with all sport and work demands, Independent maintenance program, No recurrence for 4 weeks."
+        },
+        {
+          "q": "What is the Facet Joint Dysfunction (Lumbar) protocol based on?",
+          "a": "• Manchikanti L et al, 2008, Pathogenesis, diagnosis, and treatment of lumbar zygapophysial (facet) joint pain."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خلل مفصل الوجه القطني بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من ضبط الألم والتحريك إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل متطلبات الرياضة والعمل، برنامج محافظة مستقل، لا تكرار لمدة 4 أسابيع.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لخلل مفصل الوجه القطني، ينتهي بـبدون ألم مع كل متطلبات الرياضة والعمل.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خلل مفصل الوجه القطني؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 4 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول خلل مفصل الوجه القطني؟",
+          "a": "بدون ألم مع كل متطلبات الرياضة والعمل، برنامج محافظة مستقل، لا تكرار لمدة 4 أسابيع."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خلل مفصل الوجه القطني؟",
+          "a": "• Manchikanti L et al, 2008, Pathogenesis, diagnosis, and treatment of lumbar zygapophysial (facet) joint pain."
+        }
+      ]
+    }
+  },
+  "sacroiliac-joint-dysfunction": {
+    "en": {
+      "intro": "Sacroiliac Joint Dysfunction is a conservative spine protocol in 4 phases, from Pain Control & Joint Stabilisation to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase spine protocol for sacroiliac Joint Dysfunction.",
+      "faq": [
+        {
+          "q": "How many exercises does each Sacroiliac Joint Dysfunction phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 4, Phase 4: 4 (19 in total)."
+        },
+        {
+          "q": "What is the Sacroiliac Joint Dysfunction protocol based on?",
+          "a": "• Vleeming A et al, 2012, A systematic evaluation of prevalence and diagnostic accuracy of sacroiliac joint interventions."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "خلل مفصل العجزي الحرقفي بروتوكول تحفظي لمنطقة العمود الفقري في 4 مراحل، من ضبط الألم وتثبيت المفصل إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة العمود الفقري لخلل مفصل العجزي الحرقفي.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول خلل مفصل العجزي الحرقفي؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 4، المرحلة 4: 4 (19 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول خلل مفصل العجزي الحرقفي؟",
+          "a": "• Vleeming A et al, 2012, A systematic evaluation of prevalence and diagnostic accuracy of sacroiliac joint interventions."
+        }
+      ]
+    }
+  },
+  "piriformis-syndrome-sciatic-nerve-compression": {
+    "en": {
+      "intro": "Piriformis Syndrome / Sciatic Nerve Compression is a conservative spine protocol in 3 phases, from Acute Symptom Management to Return to Activity. Its end point is gated on running 30 min pain-free, no sciatic referral with any activity, full sport participation.",
+      "description": "3-phase spine protocol for piriformis Syndrome / Sciatic Nerve Compression, ending on running 30 min pain-free.",
+      "faq": [
+        {
+          "q": "How many exercises does each Piriformis Syndrome / Sciatic Nerve Compression phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 1 (10 in total)."
+        },
+        {
+          "q": "What does the Piriformis Syndrome / Sciatic Nerve Compression record test before return to sport?",
+          "a": "Running 30 min pain-free, No sciatic referral with any activity, Full sport participation."
+        },
+        {
+          "q": "What is the Piriformis Syndrome / Sciatic Nerve Compression protocol based on?",
+          "a": "• Boyajian-O'Neill LA et al, 2008, Spine."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة العضلة الكمثرية مع ضغط العصب الوركي بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من التعامل مع الأعراض الحادة إلى العودة للنشاط. ونهايته مشروطة بـجري 30 دقيقة بدون ألم، No sciatic referral with any activity، مشاركة رياضية كاملة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لمتلازمة العضلة الكمثرية مع ضغط العصب الوركي، ينتهي بـجري 30 دقيقة بدون ألم.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة العضلة الكمثرية مع ضغط العصب الوركي؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 1 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة العضلة الكمثرية مع ضغط العصب الوركي؟",
+          "a": "جري 30 دقيقة بدون ألم، No sciatic referral with any activity، مشاركة رياضية كاملة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة العضلة الكمثرية مع ضغط العصب الوركي؟",
+          "a": "• Boyajian-O'Neill LA et al, 2008, Spine."
+        }
+      ]
+    }
+  },
+  "cervical-facet-joint-pain": {
+    "en": {
+      "intro": "Cervical Facet Joint Pain is a conservative spine protocol in 3 phases, from Pain Control & Mobility to Return to Full Activity. Its end point is gated on pain-free with all sport demands, full cervical ROM and strength, self-managed exercise program in place.",
+      "description": "3-phase spine protocol for cervical Facet Joint Pain, ending on pain-free with all sport demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Cervical Facet Joint Pain phase carry?",
+          "a": "Phase 1: 2, Phase 2: 6, Phase 3: 3 (11 in total)."
+        },
+        {
+          "q": "What does the Cervical Facet Joint Pain record test before return to sport?",
+          "a": "Pain-free with all sport demands, Full cervical ROM and strength, Self-managed exercise program in place."
+        },
+        {
+          "q": "What is the Cervical Facet Joint Pain protocol based on?",
+          "a": "• Manchikanti L et al, 2002, Phys Ther."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "ألم مفصل الوجه العنقي بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من ضبط الألم والحركة إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل متطلبات الرياضة، مدى حركة وقوة عنق كاملين، برنامج تمارين ذاتي الإدارة قائم.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لألم مفصل الوجه العنقي، ينتهي بـبدون ألم مع كل متطلبات الرياضة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول ألم مفصل الوجه العنقي؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 6، المرحلة 3: 3 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول ألم مفصل الوجه العنقي؟",
+          "a": "بدون ألم مع كل متطلبات الرياضة، مدى حركة وقوة عنق كاملين، برنامج تمارين ذاتي الإدارة قائم."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول ألم مفصل الوجه العنقي؟",
+          "a": "• Manchikanti L et al, 2002, Phys Ther."
+        }
+      ]
+    }
+  },
+  "whiplash-associated-disorder-wad-grade-ii": {
+    "en": {
+      "intro": "Whiplash Associated Disorder (WAD Grade II) is a conservative spine protocol in 3 phases, from Acute Management to Return to Full Activity. Its end point is gated on pain-free with all activity demands, psychological readiness and confidence, self-managed without ongoing therapy.",
+      "description": "3-phase spine protocol for whiplash Associated Disorder (WAD Grade II), ending on pain-free with all activity demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Whiplash Associated Disorder (WAD Grade II) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 2 (10 in total)."
+        },
+        {
+          "q": "What does the Whiplash Associated Disorder (WAD Grade II) record test before return to sport?",
+          "a": "Pain-free with all activity demands, Psychological readiness and confidence, Self-managed without ongoing therapy."
+        },
+        {
+          "q": "What is the Whiplash Associated Disorder (WAD Grade II) protocol based on?",
+          "a": "• Spitzer WO et al, 1995, J Orthop Res."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اضطراب ارتجاج الرقبة (درجة II) بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من التعامل مع المرحلة الحادة إلى العودة للنشاط الكامل. ونهايته مشروطة بـبدون ألم مع كل متطلبات النشاط، جاهزية نفسية وثقة، إدارة ذاتية بدون علاج مستمر.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لاضطراب ارتجاج الرقبة (درجة II)، ينتهي بـبدون ألم مع كل متطلبات النشاط.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اضطراب ارتجاج الرقبة (درجة II)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 2 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اضطراب ارتجاج الرقبة (درجة II)؟",
+          "a": "بدون ألم مع كل متطلبات النشاط، جاهزية نفسية وثقة، إدارة ذاتية بدون علاج مستمر."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اضطراب ارتجاج الرقبة (درجة II)؟",
+          "a": "• Spitzer WO et al, 1995, J Orthop Res."
+        }
+      ]
+    }
+  },
+  "osteoporotic-vertebral-fracture-conservative": {
+    "en": {
+      "intro": "Osteoporotic Vertebral Fracture (Conservative) is a conservative spine protocol in 4 phases, from Protection & Pain Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase spine protocol for osteoporotic Vertebral Fracture (Conservative).",
+      "faq": [
+        {
+          "q": "How many exercises does each Osteoporotic Vertebral Fracture (Conservative) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 1, Phase 4: 2 (13 in total)."
+        },
+        {
+          "q": "What is the Osteoporotic Vertebral Fracture (Conservative) protocol based on?",
+          "a": "• Kanis JA et al, 2013, European guidance for the diagnosis and management of osteoporosis in postmenopausal women."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر فقري هش (علاج محافظ) بروتوكول تحفظي لمنطقة العمود الفقري في 4 مراحل، من حماية وإدارة الألم إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة العمود الفقري لكسر فقري هش (علاج محافظ).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر فقري هش (علاج محافظ)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 1، المرحلة 4: 2 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر فقري هش (علاج محافظ)؟",
+          "a": "• Kanis JA et al, 2013, European guidance for the diagnosis and management of osteoporosis in postmenopausal women."
+        }
+      ]
+    }
+  },
+  "scheuermanns-kyphosis-conservative": {
+    "en": {
+      "intro": "Scheuermann's Kyphosis (Conservative) is a conservative spine protocol in 3 phases, from Postural Awareness & Flexibility to Maintenance & Long-Term Management. Its end point is gated on no pain with daily or sporting activities, maintenance program independently performed.",
+      "description": "3-phase spine protocol for scheuermann's Kyphosis (Conservative), ending on no pain with daily or sporting activities.",
+      "faq": [
+        {
+          "q": "How many exercises does each Scheuermann's Kyphosis (Conservative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 4, Phase 3: 3 (12 in total)."
+        },
+        {
+          "q": "What does the Scheuermann's Kyphosis (Conservative) record test before return to sport?",
+          "a": "No pain with daily or sporting activities, Maintenance program independently performed."
+        },
+        {
+          "q": "What is the Scheuermann's Kyphosis (Conservative) protocol based on?",
+          "a": "• Lowe TG, 1990, Scoliosis."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "حداب شوييرمان — علاج محافظ بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من الوعي بالوضعية والمرونة إلى المحافظة والإدارة طويلة الأمد. ونهايته مشروطة بـلا ألم مع الأنشطة اليومية أو الرياضية، أداء برنامج المحافظة باستقلالية.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لحداب شوييرمان — علاج محافظ، ينتهي بـلا ألم مع الأنشطة اليومية أو الرياضية.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول حداب شوييرمان — علاج محافظ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 4، المرحلة 3: 3 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول حداب شوييرمان — علاج محافظ؟",
+          "a": "لا ألم مع الأنشطة اليومية أو الرياضية، أداء برنامج المحافظة باستقلالية."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول حداب شوييرمان — علاج محافظ؟",
+          "a": "• Lowe TG, 1990, Scoliosis."
+        }
+      ]
+    }
+  },
+  "thoracic-disc-herniation": {
+    "en": {
+      "intro": "Thoracic Disc Herniation is a conservative spine protocol in 4 phases, from Acute Management to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase spine protocol for thoracic Disc Herniation.",
+      "faq": [
+        {
+          "q": "How many exercises does each Thoracic Disc Herniation phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 3, Phase 4: 2 (15 in total)."
+        },
+        {
+          "q": "What is the Thoracic Disc Herniation protocol based on?",
+          "a": "• Stillerman CB et al, 1998, Patient management and clinical outcome after thoracoscopic thoracic discectomy."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "فتق القرص الصدري بروتوكول تحفظي لمنطقة العمود الفقري في 4 مراحل، من التعامل مع المرحلة الحادة إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة العمود الفقري لفتق القرص الصدري.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول فتق القرص الصدري؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 3، المرحلة 4: 2 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول فتق القرص الصدري؟",
+          "a": "• Stillerman CB et al, 1998, Patient management and clinical outcome after thoracoscopic thoracic discectomy."
+        }
+      ]
+    }
+  },
+  "post-laminectomy-rehabilitation": {
+    "en": {
+      "intro": "Post-Laminectomy Rehabilitation is a conservative spine protocol in 3 phases, from Immediate Post-operative to Progressive Strengthening & Return to Activity. Its end point is gated on pain-free with all work and recreational demands, neurological function fully restored, core endurance — plank ≥60 sec, dead bug full 3 × 10, elbow & Wrist Evidence-Based, surgeon clearance at 3–6 month review.",
+      "description": "3-phase spine protocol for post-Laminectomy Rehabilitation, ending on pain-free with all work and recreational demands.",
+      "faq": [
+        {
+          "q": "How many exercises does each Post-Laminectomy Rehabilitation phase carry?",
+          "a": "Phase 1: 3, Phase 2: 4, Phase 3: 7 (14 in total)."
+        },
+        {
+          "q": "What does the Post-Laminectomy Rehabilitation record test before return to sport?",
+          "a": "Pain-free with all work and recreational demands, Neurological function fully restored, Core endurance — plank ≥60 sec, dead bug full 3 × 10, Elbow & Wrist Evidence-Based, Surgeon clearance at 3–6 month review."
+        },
+        {
+          "q": "What is the Post-Laminectomy Rehabilitation protocol based on?",
+          "a": "• Ostelo RW et al, 2003, Spine."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تأهيل ما بعد استئصال القوس الفقري بروتوكول تحفظي لمنطقة العمود الفقري في 3 مراحل، من ما بعد الجراحة مباشرة إلى تقوية متدرجة والعودة للنشاط. ونهايته مشروطة بـبدون ألم مع كل متطلبات العمل والترفيه، استعادة كاملة للوظيفة العصبية، Core endurance — plank ≥60 sec, dead bug full 3 × 10، Elbow & Wrist Evidence-Based، Surgeon clearance at 3–6 month review.",
+      "description": "بروتوكول من 3 مراحل لمنطقة العمود الفقري لتأهيل ما بعد استئصال القوس الفقري، ينتهي بـبدون ألم مع كل متطلبات العمل والترفيه.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تأهيل ما بعد استئصال القوس الفقري؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 4، المرحلة 3: 7 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تأهيل ما بعد استئصال القوس الفقري؟",
+          "a": "بدون ألم مع كل متطلبات العمل والترفيه، استعادة كاملة للوظيفة العصبية، Core endurance — plank ≥60 sec, dead bug full 3 × 10، Elbow & Wrist Evidence-Based، Surgeon clearance at 3–6 month review."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تأهيل ما بعد استئصال القوس الفقري؟",
+          "a": "• Ostelo RW et al, 2003, Spine."
+        }
+      ]
+    }
+  },
+  "cubital-tunnel-syndrome": {
+    "en": {
+      "intro": "Cubital Tunnel Syndrome is a conservative upper limb protocol in 3 phases, from Conservative Management & Nerve Protection to Return to Full Activity. Its end point is gated on grip strength ≥90% of uninvolved side, no provoked paresthesia with full upper limb loading, return to sport and work without restriction.",
+      "description": "3-phase upper limb protocol for cubital Tunnel Syndrome, ending on grip strength ≥90% of uninvolved side.",
+      "faq": [
+        {
+          "q": "How many exercises does each Cubital Tunnel Syndrome phase carry?",
+          "a": "Phase 1: 5, Phase 2: 5, Phase 3: 3 (13 in total)."
+        },
+        {
+          "q": "What does the Cubital Tunnel Syndrome record test before return to sport?",
+          "a": "Grip strength ≥90% of uninvolved side, No provoked paresthesia with full upper limb loading, Return to sport and work without restriction."
+        },
+        {
+          "q": "What is the Cubital Tunnel Syndrome protocol based on?",
+          "a": "• Bartels RH et al, 2009, J Hand Surg Am."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة النفق الزندي بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من علاج تحفظي وحماية العصب إلى العودة للنشاط الكامل. ونهايته مشروطة بـGrip strength ≥90% of uninvolved side، No provoked paresthesia with full upper limb loading، Return to sport and work without restriction.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لمتلازمة النفق الزندي، ينتهي بـGrip strength ≥90% of uninvolved side.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة النفق الزندي؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 5، المرحلة 3: 3 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة النفق الزندي؟",
+          "a": "Grip strength ≥90% of uninvolved side، No provoked paresthesia with full upper limb loading، Return to sport and work without restriction."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة النفق الزندي؟",
+          "a": "• Bartels RH et al, 2009, J Hand Surg Am."
+        }
+      ]
+    }
+  },
+  "radial-tunnel-syndrome": {
+    "en": {
+      "intro": "Radial Tunnel Syndrome is a conservative upper limb protocol in 3 phases, from Load Reduction & Pain Management to Return to Full Activity. Its end point is gated on strength symmetry ≥90% supination and wrist extension, return to full sport and work without lateral forearm pain, no radial nerve provocation with functional tasks.",
+      "description": "3-phase upper limb protocol for radial Tunnel Syndrome, ending on strength symmetry ≥90% supination and wrist extension.",
+      "faq": [
+        {
+          "q": "How many exercises does each Radial Tunnel Syndrome phase carry?",
+          "a": "Phase 1: 3, Phase 2: 4, Phase 3: 4 (11 in total)."
+        },
+        {
+          "q": "What does the Radial Tunnel Syndrome record test before return to sport?",
+          "a": "Strength symmetry ≥90% supination and wrist extension, Return to full sport and work without lateral forearm pain, No radial nerve provocation with functional tasks."
+        },
+        {
+          "q": "What is the Radial Tunnel Syndrome protocol based on?",
+          "a": "• Lister GD et al, 1979, J Hand Surg Am."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة النفق الكعبري بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من تقليل الحمل وإدارة الألم إلى العودة للنشاط الكامل. ونهايته مشروطة بـStrength symmetry ≥90% supination and wrist extension، Return to full sport and work without lateral forearm pain، No radial nerve provocation with functional tasks.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لمتلازمة النفق الكعبري، ينتهي بـStrength symmetry ≥90% supination and wrist extension.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة النفق الكعبري؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 4، المرحلة 3: 4 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة النفق الكعبري؟",
+          "a": "Strength symmetry ≥90% supination and wrist extension، Return to full sport and work without lateral forearm pain، No radial nerve provocation with functional tasks."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة النفق الكعبري؟",
+          "a": "• Lister GD et al, 1979, J Hand Surg Am."
+        }
+      ]
+    }
+  },
+  "trigger-finger-post-injection-post-op": {
+    "en": {
+      "intro": "Trigger Finger (Post-injection / Post-op) is a conservative upper limb protocol in 3 phases, from Oedema Control & Early Mobilisation to Return to Full Function. Its end point is gated on grip strength ≥90% of uninvolved hand, full active ROM — no triggering, return to full occupational and recreational function.",
+      "description": "3-phase upper limb protocol for trigger Finger (Post-injection / Post-op), ending on grip strength ≥90% of uninvolved hand.",
+      "faq": [
+        {
+          "q": "How many exercises does each Trigger Finger (Post-injection / Post-op) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 2 (9 in total)."
+        },
+        {
+          "q": "What does the Trigger Finger (Post-injection / Post-op) record test before return to sport?",
+          "a": "Grip strength ≥90% of uninvolved hand, Full active ROM — no triggering, Return to full occupational and recreational function."
+        },
+        {
+          "q": "What is the Trigger Finger (Post-injection / Post-op) protocol based on?",
+          "a": "• Nimigan AS et al, 2006, Acta Orthop Scand."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصبع الزناد (ما بعد الحقن أو العملية) بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من ضبط التورم وتحريك مبكر إلى العودة للوظيفة الكاملة. ونهايته مشروطة بـقوة القبض ≥90% من اليد السليمة، Full active ROM — no triggering، Return to full occupational and recreational function.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لإصبع الزناد (ما بعد الحقن أو العملية)، ينتهي بـقوة القبض ≥90% من اليد السليمة.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصبع الزناد (ما بعد الحقن أو العملية)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 2 (9 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصبع الزناد (ما بعد الحقن أو العملية)؟",
+          "a": "قوة القبض ≥90% من اليد السليمة، Full active ROM — no triggering، Return to full occupational and recreational function."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصبع الزناد (ما بعد الحقن أو العملية)؟",
+          "a": "• Nimigan AS et al, 2006, Acta Orthop Scand."
+        }
+      ]
+    }
+  },
+  "mallet-finger": {
+    "en": {
+      "intro": "Mallet Finger is a conservative upper limb protocol in 3 phases, from Immobilisation to Return to Full Function. Its end point is gated on DIP extension 0° — no lag, DIP flexion ≥80°, grip strength ≥90% of uninvolved hand, return to full sport and work.",
+      "description": "3-phase upper limb protocol for mallet Finger, ending on DIP extension 0° — no lag.",
+      "faq": [
+        {
+          "q": "How many exercises does each Mallet Finger phase carry?",
+          "a": "Phase 1: 2, Phase 2: 3, Phase 3: 4 (9 in total)."
+        },
+        {
+          "q": "What does the Mallet Finger record test before return to sport?",
+          "a": "DIP extension 0° — no lag, DIP flexion ≥80°, Grip strength ≥90% of uninvolved hand, Return to full sport and work."
+        },
+        {
+          "q": "What is the Mallet Finger protocol based on?",
+          "a": "• Smit JM et al, 2010, Hand."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصبع المطرقة بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من التثبيت إلى العودة للوظيفة الكاملة. ونهايته مشروطة بـDIP extension 0° — no lag، DIP flexion ≥80°، قوة القبض ≥90% من اليد السليمة، Return to full sport and work.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لإصبع المطرقة، ينتهي بـDIP extension 0° — no lag.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصبع المطرقة؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 3، المرحلة 3: 4 (9 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصبع المطرقة؟",
+          "a": "DIP extension 0° — no lag، DIP flexion ≥80°، قوة القبض ≥90% من اليد السليمة، Return to full sport and work."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصبع المطرقة؟",
+          "a": "• Smit JM et al, 2010, Hand."
+        }
+      ]
+    }
+  },
+  "boutonniere-deformity": {
+    "en": {
+      "intro": "Boutonniere Deformity is a conservative upper limb protocol in 3 phases, from PIP Extension Splinting to Strengthening & Return to Function. Its end point is gated on PIP extension 0°, flexion ≥100°, grip strength ≥90% of uninvolved hand, no deformity recurrence with full loading.",
+      "description": "3-phase upper limb protocol for boutonniere Deformity, ending on PIP extension 0°, flexion ≥100°.",
+      "faq": [
+        {
+          "q": "How many exercises does each Boutonniere Deformity phase carry?",
+          "a": "Phase 1: 3, Phase 2: 4, Phase 3: 3 (10 in total)."
+        },
+        {
+          "q": "What does the Boutonniere Deformity record test before return to sport?",
+          "a": "PIP extension 0°, flexion ≥100°, Grip strength ≥90% of uninvolved hand, No deformity recurrence with full loading."
+        },
+        {
+          "q": "What is the Boutonniere Deformity protocol based on?",
+          "a": "• Wehbe MA & Schneider LH, 1984, J Bone Joint Surg Br."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تشوه زر السترة بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من PIP Extension Splinting إلى تقوية وعودة للوظيفة. ونهايته مشروطة بـPIP extension 0°, flexion ≥100°، قوة القبض ≥90% من اليد السليمة، No deformity recurrence with full loading.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لتشوه زر السترة، ينتهي بـPIP extension 0°, flexion ≥100°.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تشوه زر السترة؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 4، المرحلة 3: 3 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تشوه زر السترة؟",
+          "a": "PIP extension 0°, flexion ≥100°، قوة القبض ≥90% من اليد السليمة، No deformity recurrence with full loading."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تشوه زر السترة؟",
+          "a": "• Wehbe MA & Schneider LH, 1984, J Bone Joint Surg Br."
+        }
+      ]
+    }
+  },
+  "flexor-tendon-repair-zone-ii": {
+    "en": {
+      "intro": "Flexor Tendon Repair (Zone II) is a post-surgical upper limb protocol in 3 phases, from Early Protected Mobilisation to Progressive Strengthening & Return to Function. Its end point is gated on TAM ≥90% of uninvolved hand, grip strength ≥90% of uninvolved hand, return to full occupational and sport demands.",
+      "description": "3-phase post-surgical upper limb protocol for flexor Tendon Repair (Zone II), ending on TAM ≥90% of uninvolved hand.",
+      "faq": [
+        {
+          "q": "How many exercises does each Flexor Tendon Repair (Zone II) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 4 (12 in total)."
+        },
+        {
+          "q": "What does the Flexor Tendon Repair (Zone II) record test before return to sport?",
+          "a": "TAM ≥90% of uninvolved hand, Grip strength ≥90% of uninvolved hand, Return to full occupational and sport demands."
+        },
+        {
+          "q": "What is the Flexor Tendon Repair (Zone II) protocol based on?",
+          "a": "• Strickland JW, 2005, J Hand."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصلاح وتر المثني (المنطقة II) بروتوكول بعد الجراحة لمنطقة الطرف العلوي في 3 مراحل، من تحريك محمي مبكر إلى تقوية متدرجة وعودة للوظيفة. ونهايته مشروطة بـTAM ≥90% of uninvolved hand، قوة القبض ≥90% من اليد السليمة، Return to full occupational and sport demands.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي بعد الجراحة لإصلاح وتر المثني (المنطقة II)، ينتهي بـTAM ≥90% of uninvolved hand.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصلاح وتر المثني (المنطقة II)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 4 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصلاح وتر المثني (المنطقة II)؟",
+          "a": "TAM ≥90% of uninvolved hand، قوة القبض ≥90% من اليد السليمة، Return to full occupational and sport demands."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصلاح وتر المثني (المنطقة II)؟",
+          "a": "• Strickland JW, 2005, J Hand."
+        }
+      ]
+    }
+  },
+  "extensor-tendon-repair": {
+    "en": {
+      "intro": "Extensor Tendon Repair is a post-surgical upper limb protocol in 3 phases, from Immobilisation / Early Mobilisation by Zone to Progressive Loading & Return to Function. Its end point is gated on full active ROM — lag-free, grip strength ≥90% of uninvolved hand, return to full sport and work without restriction.",
+      "description": "3-phase post-surgical upper limb protocol for extensor Tendon Repair, ending on full active ROM — lag-free.",
+      "faq": [
+        {
+          "q": "How many exercises does each Extensor Tendon Repair phase carry?",
+          "a": "Phase 1: 3, Phase 2: 5, Phase 3: 5 (13 in total)."
+        },
+        {
+          "q": "What does the Extensor Tendon Repair record test before return to sport?",
+          "a": "Full active ROM — lag-free, Grip strength ≥90% of uninvolved hand, Return to full sport and work without restriction."
+        },
+        {
+          "q": "What is the Extensor Tendon Repair protocol based on?",
+          "a": "• Hooper G & McMahon J, 2009, J Hand Ther."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصلاح وتر الباسط بروتوكول بعد الجراحة لمنطقة الطرف العلوي في 3 مراحل، من التثبيت / تحريك مبكر حسب المنطقة إلى تحميل متدرج والعودة للوظيفة. ونهايته مشروطة بـFull active ROM — lag-free، قوة القبض ≥90% من اليد السليمة، Return to full sport and work without restriction.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي بعد الجراحة لإصلاح وتر الباسط، ينتهي بـFull active ROM — lag-free.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصلاح وتر الباسط؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 5، المرحلة 3: 5 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصلاح وتر الباسط؟",
+          "a": "Full active ROM — lag-free، قوة القبض ≥90% من اليد السليمة، Return to full sport and work without restriction."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصلاح وتر الباسط؟",
+          "a": "• Hooper G & McMahon J, 2009, J Hand Ther."
+        }
+      ]
+    }
+  },
+  "dupuytrens-contracture-post-surgical": {
+    "en": {
+      "intro": "Dupuytren's Contracture (Post-surgical) is a conservative upper limb protocol in 3 phases, from Wound Healing & Oedema Control to Return to Full Function & Maintenance. Its end point is gated on maximum extension achieved (biological limit respected), grip strength ≥90% of uninvolved hand, return to full occupational and sport function.",
+      "description": "3-phase upper limb protocol for dupuytren's Contracture (Post-surgical), ending on maximum extension achieved (biological limit respected).",
+      "faq": [
+        {
+          "q": "How many exercises does each Dupuytren's Contracture (Post-surgical) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 3 (10 in total)."
+        },
+        {
+          "q": "What does the Dupuytren's Contracture (Post-surgical) record test before return to sport?",
+          "a": "Maximum extension achieved (biological limit respected), Grip strength ≥90% of uninvolved hand, Return to full occupational and sport function."
+        },
+        {
+          "q": "What is the Dupuytren's Contracture (Post-surgical) protocol based on?",
+          "a": "• Dias J et al, 2013, Plast Reconstr Surg."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تشنج دوبوترين (ما بعد الجراحة) بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من التئام الجرح وضبط التورم إلى العودة للوظيفة الكاملة والمحافظة. ونهايته مشروطة بـMaximum extension achieved (biological limit respected)، قوة القبض ≥90% من اليد السليمة، Return to full occupational and sport function.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لتشنج دوبوترين (ما بعد الجراحة)، ينتهي بـMaximum extension achieved (biological limit respected).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تشنج دوبوترين (ما بعد الجراحة)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 3 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تشنج دوبوترين (ما بعد الجراحة)؟",
+          "a": "Maximum extension achieved (biological limit respected)، قوة القبض ≥90% من اليد السليمة، Return to full occupational and sport function."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تشنج دوبوترين (ما بعد الجراحة)؟",
+          "a": "• Dias J et al, 2013, Plast Reconstr Surg."
+        }
+      ]
+    }
+  },
+  "thumb-ucl-sprain-skiers-thumb": {
+    "en": {
+      "intro": "Thumb UCL Sprain (Skier's Thumb) is a conservative upper limb protocol in 3 phases, from Immobilisation & Protection to Return to Sport & Work. Its end point is gated on pinch strength ≥90% of uninvolved hand, valgus stress test negative, full return to sport with protective thumb guard.",
+      "description": "3-phase upper limb protocol for thumb UCL Sprain (Skier's Thumb), ending on pinch strength ≥90% of uninvolved hand.",
+      "faq": [
+        {
+          "q": "How many exercises does each Thumb UCL Sprain (Skier's Thumb) phase carry?",
+          "a": "Phase 1: 2, Phase 2: 5, Phase 3: 1 (8 in total)."
+        },
+        {
+          "q": "What does the Thumb UCL Sprain (Skier's Thumb) record test before return to sport?",
+          "a": "Pinch strength ≥90% of uninvolved hand, Valgus stress test negative, Full return to sport with protective thumb guard."
+        },
+        {
+          "q": "What is the Thumb UCL Sprain (Skier's Thumb) protocol based on?",
+          "a": "• Stener B, 1962, J Hand Surg Eur."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "التواء الرباط الجانبي للإبهام (إبهام المتزلج) بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من تثبيت وحماية إلى العودة للرياضة والعمل. ونهايته مشروطة بـPinch strength ≥90% of uninvolved hand، Valgus stress test negative، Full return to sport with protective thumb guard.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لالتواء الرباط الجانبي للإبهام (إبهام المتزلج)، ينتهي بـPinch strength ≥90% of uninvolved hand.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول التواء الرباط الجانبي للإبهام (إبهام المتزلج)؟",
+          "a": "المرحلة 1: 2، المرحلة 2: 5، المرحلة 3: 1 (8 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول التواء الرباط الجانبي للإبهام (إبهام المتزلج)؟",
+          "a": "Pinch strength ≥90% of uninvolved hand، Valgus stress test negative، Full return to sport with protective thumb guard."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول التواء الرباط الجانبي للإبهام (إبهام المتزلج)؟",
+          "a": "• Stener B, 1962, J Hand Surg Eur."
+        }
+      ]
+    }
+  },
+  "proximal-humerus-fracture-non-operative": {
+    "en": {
+      "intro": "Proximal Humerus Fracture (Non-operative) is a conservative upper limb protocol in 3 phases, from Protection & Pendular Exercises to Progressive Strengthening & Return to Function. Its end point is gated on shoulder flexion ≥160°, ER ≥60°, strength ≥90% symmetry — rotator cuff and deltoid, return to full overhead sport and occupational demands.",
+      "description": "3-phase upper limb protocol for proximal Humerus Fracture (Non-operative), ending on shoulder flexion ≥160°, ER ≥60°.",
+      "faq": [
+        {
+          "q": "How many exercises does each Proximal Humerus Fracture (Non-operative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 3, Phase 3: 6 (14 in total)."
+        },
+        {
+          "q": "What does the Proximal Humerus Fracture (Non-operative) record test before return to sport?",
+          "a": "Shoulder flexion ≥160°, ER ≥60°, Strength ≥90% symmetry — rotator cuff and deltoid, Return to full overhead sport and occupational demands."
+        },
+        {
+          "q": "What is the Proximal Humerus Fracture (Non-operative) protocol based on?",
+          "a": "• Neer CS 2nd, 1970, SPORTS & TRAUMA."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر قريب من رأس العضد — علاج غير جراحي بروتوكول تحفظي لمنطقة الطرف العلوي في 3 مراحل، من حماية وتمارين النواس إلى تقوية متدرجة وعودة للوظيفة. ونهايته مشروطة بـShoulder flexion ≥160°, ER ≥60°، Strength ≥90% symmetry — rotator cuff and deltoid، Return to full overhead sport and occupational demands.",
+      "description": "بروتوكول من 3 مراحل لمنطقة الطرف العلوي لكسر قريب من رأس العضد — علاج غير جراحي، ينتهي بـShoulder flexion ≥160°, ER ≥60°.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر قريب من رأس العضد — علاج غير جراحي؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 3، المرحلة 3: 6 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر قريب من رأس العضد — علاج غير جراحي؟",
+          "a": "Shoulder flexion ≥160°, ER ≥60°، Strength ≥90% symmetry — rotator cuff and deltoid، Return to full overhead sport and occupational demands."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر قريب من رأس العضد — علاج غير جراحي؟",
+          "a": "• Neer CS 2nd, 1970, SPORTS & TRAUMA."
+        }
+      ]
+    }
+  },
+  "quadriceps-strain-grade-ii": {
+    "en": {
+      "intro": "Quadriceps Strain (Grade II) is a conservative sports & trauma protocol in 3 phases, from Acute Management to Return to Sport. Its end point is gated on quadriceps strength LSI ≥90% (isokinetic or single-leg press), single-leg hop test LSI ≥90%, full sprint and sport demands without pain, psychological readiness — ACL-RSI or equivalent confidence scale.",
+      "description": "3-phase sports & trauma protocol for quadriceps Strain (Grade II), ending on quadriceps strength LSI ≥90% (isokinetic or single-leg press).",
+      "faq": [
+        {
+          "q": "How many exercises does each Quadriceps Strain (Grade II) phase carry?",
+          "a": "Phase 1: 3, Phase 2: 6, Phase 3: 5 (14 in total)."
+        },
+        {
+          "q": "What does the Quadriceps Strain (Grade II) record test before return to sport?",
+          "a": "Quadriceps strength LSI ≥90% (isokinetic or single-leg press), Single-leg hop test LSI ≥90%, Full sprint and sport demands without pain, Psychological readiness — ACL-RSI or equivalent confidence scale."
+        },
+        {
+          "q": "What is the Quadriceps Strain (Grade II) protocol based on?",
+          "a": "• Volpi P et al, 2004, BJSM."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلة الفخذة الرباعية (درجة II) بروتوكول تحفظي لمنطقة عام في 3 مراحل، من التعامل مع المرحلة الحادة إلى العودة للرياضة. ونهايته مشروطة بـQuadriceps strength LSI ≥90% (isokinetic or single-leg press)، اختبار الحجل على قدم واحدة LSI ≥90%، Full sprint and sport demands without pain، Psychological readiness — ACL-RSI or equivalent confidence scale.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لإجهاد عضلة الفخذة الرباعية (درجة II)، ينتهي بـQuadriceps strength LSI ≥90% (isokinetic or single-leg press).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلة الفخذة الرباعية (درجة II)؟",
+          "a": "المرحلة 1: 3، المرحلة 2: 6، المرحلة 3: 5 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إجهاد عضلة الفخذة الرباعية (درجة II)؟",
+          "a": "Quadriceps strength LSI ≥90% (isokinetic or single-leg press)، اختبار الحجل على قدم واحدة LSI ≥90%، Full sprint and sport demands without pain، Psychological readiness — ACL-RSI or equivalent confidence scale."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلة الفخذة الرباعية (درجة II)؟",
+          "a": "• Volpi P et al, 2004, BJSM."
+        }
+      ]
+    }
+  },
+  "calf-strain-gastrocnemius": {
+    "en": {
+      "intro": "Calf Strain (Gastrocnemius) is a conservative sports & trauma protocol in 3 phases, from Acute Management to Return to Sport. Its end point is gated on single-leg heel raise ≥25 reps and strength LSI ≥90%, hop test LSI ≥90%, full sprint and sport without pain, psychological readiness for competition.",
+      "description": "3-phase sports & trauma protocol for calf Strain (Gastrocnemius), ending on single-leg heel raise ≥25 reps and strength LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Calf Strain (Gastrocnemius) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 3, Phase 3: 3 (10 in total)."
+        },
+        {
+          "q": "Which Calf Strain (Gastrocnemius) phase introduces jogging?",
+          "a": "Phase 2, Progressive Loading, which closes on jogging pain-free — flat surface."
+        },
+        {
+          "q": "What does the Calf Strain (Gastrocnemius) record test before return to sport?",
+          "a": "Single-leg heel raise ≥25 reps and strength LSI ≥90%, Hop test LSI ≥90%, Full sprint and sport without pain, Psychological readiness for competition."
+        },
+        {
+          "q": "What is the Calf Strain (Gastrocnemius) protocol based on?",
+          "a": "• Orchard J & Best TM, 2002, Br J Sports Med."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلة السمانة بروتوكول تحفظي لمنطقة عام في 3 مراحل، من التعامل مع المرحلة الحادة إلى العودة للرياضة. ونهايته مشروطة بـSingle-leg heel raise ≥25 reps and strength LSI ≥90%، اختبار الحجل LSI ≥90%، Full sprint and sport without pain، Psychological readiness for competition.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لإجهاد عضلة السمانة، ينتهي بـSingle-leg heel raise ≥25 reps and strength LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلة السمانة؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 3، المرحلة 3: 3 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "في أي مرحلة من بروتوكول إجهاد عضلة السمانة تبدأ الهرولة؟",
+          "a": "المرحلة 2، تحميل متدرج، وتنتهي بـJogging pain-free — flat surface."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إجهاد عضلة السمانة؟",
+          "a": "Single-leg heel raise ≥25 reps and strength LSI ≥90%، اختبار الحجل LSI ≥90%، Full sprint and sport without pain، Psychological readiness for competition."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلة السمانة؟",
+          "a": "• Orchard J & Best TM, 2002, Br J Sports Med."
+        }
+      ]
+    }
+  },
+  "rectus-femoris-strain": {
+    "en": {
+      "intro": "Rectus Femoris Strain is a conservative sports & trauma protocol in 3 phases, from Acute Management to Return to Sport. Its end point is gated on quadriceps strength LSI ≥90%, single-leg hop test LSI ≥90%, full sprint and kicking without pain, return to full training cleared by sports physician.",
+      "description": "3-phase sports & trauma protocol for rectus Femoris Strain, ending on quadriceps strength LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Rectus Femoris Strain phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 5 (14 in total)."
+        },
+        {
+          "q": "What does the Rectus Femoris Strain record test before return to sport?",
+          "a": "Quadriceps strength LSI ≥90%, Single-leg hop test LSI ≥90%, Full sprint and kicking without pain, Return to full training cleared by sports physician."
+        },
+        {
+          "q": "What is the Rectus Femoris Strain protocol based on?",
+          "a": "• Heiderscheit BC et al, 2010, J Orthop."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد العضلة المستقيمة للفخذ بروتوكول تحفظي لمنطقة عام في 3 مراحل، من التعامل مع المرحلة الحادة إلى العودة للرياضة. ونهايته مشروطة بـقوة الرباعية LSI ≥90%، اختبار الحجل على قدم واحدة LSI ≥90%، عدو كامل وركل بدون ألم، عودة للتدريب الكامل بموافقة طبيب الرياضة.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لإجهاد العضلة المستقيمة للفخذ، ينتهي بـقوة الرباعية LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد العضلة المستقيمة للفخذ؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 5 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إجهاد العضلة المستقيمة للفخذ؟",
+          "a": "قوة الرباعية LSI ≥90%، اختبار الحجل على قدم واحدة LSI ≥90%، عدو كامل وركل بدون ألم، عودة للتدريب الكامل بموافقة طبيب الرياضة."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد العضلة المستقيمة للفخذ؟",
+          "a": "• Heiderscheit BC et al, 2010, J Orthop."
+        }
+      ]
+    }
+  },
+  "gluteal-muscle-strain": {
+    "en": {
+      "intro": "Gluteal Muscle Strain is a conservative sports & trauma protocol in 3 phases, from Acute Management to Return to Sport. Its end point is gated on single-leg hop test LSI ≥90%, full sprint and sport demands without pain.",
+      "description": "3-phase sports & trauma protocol for gluteal Muscle Strain, ending on single-leg hop test LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Gluteal Muscle Strain phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 5 (15 in total)."
+        },
+        {
+          "q": "Which Gluteal Muscle Strain phase introduces jogging?",
+          "a": "Phase 2, Progressive Strengthening, which closes on jogging pain-free — flat surface."
+        },
+        {
+          "q": "What does the Gluteal Muscle Strain record test before return to sport?",
+          "a": "Single-leg hop test LSI ≥90%, Full sprint and sport demands without pain."
+        },
+        {
+          "q": "What is the Gluteal Muscle Strain protocol based on?",
+          "a": "• Lempainen L et al, 2009, Am J Sports."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إجهاد عضلات الأرداف بروتوكول تحفظي لمنطقة عام في 3 مراحل، من التعامل مع المرحلة الحادة إلى العودة للرياضة. ونهايته مشروطة بـاختبار الحجل على قدم واحدة LSI ≥90%، Full sprint and sport demands without pain.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لإجهاد عضلات الأرداف، ينتهي بـاختبار الحجل على قدم واحدة LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إجهاد عضلات الأرداف؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 5 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "في أي مرحلة من بروتوكول إجهاد عضلات الأرداف تبدأ الهرولة؟",
+          "a": "المرحلة 2، تقوية متدرجة، وتنتهي بـJogging pain-free — flat surface."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إجهاد عضلات الأرداف؟",
+          "a": "اختبار الحجل على قدم واحدة LSI ≥90%، Full sprint and sport demands without pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إجهاد عضلات الأرداف؟",
+          "a": "• Lempainen L et al, 2009, Am J Sports."
+        }
+      ]
+    }
+  },
+  "tibial-stress-fracture-return-to-running": {
+    "en": {
+      "intro": "Tibial Stress Fracture (Return to Running) is a conservative sports & trauma protocol in 3 phases, from Rest & Load Reduction to Return to Full Running & Sport. Its end point is gated on running full training volume without tibial pain, competition/race completed without pain, bone health factors addressed — nutrition and load management plan in place, running gait optimised — cadence and foot strike corrected.",
+      "description": "3-phase sports & trauma protocol for tibial Stress Fracture (Return to Running), ending on running full training volume without tibial pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Tibial Stress Fracture (Return to Running) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 4, Phase 3: 2 (11 in total)."
+        },
+        {
+          "q": "What does the Tibial Stress Fracture (Return to Running) record test before return to sport?",
+          "a": "Running full training volume without tibial pain, Competition/race completed without pain, Bone health factors addressed — nutrition and load management plan in place, Running gait optimised — cadence and foot strike corrected."
+        },
+        {
+          "q": "What is the Tibial Stress Fracture (Return to Running) protocol based on?",
+          "a": "• Warden SJ et al, 2014, |."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كسر إجهاد الساق — العودة للجري بروتوكول تحفظي لمنطقة عام في 3 مراحل، من الراحة وتقليل الحمل إلى Return to Full Running & Sport. ونهايته مشروطة بـRunning full training volume without tibial pain، Competition/race completed without pain، Bone health factors addressed — nutrition and load management plan in place، Running gait optimised — cadence and foot strike corrected.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لكسر إجهاد الساق — العودة للجري، ينتهي بـRunning full training volume without tibial pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كسر إجهاد الساق — العودة للجري؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 4، المرحلة 3: 2 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كسر إجهاد الساق — العودة للجري؟",
+          "a": "Running full training volume without tibial pain، Competition/race completed without pain، Bone health factors addressed — nutrition and load management plan in place، Running gait optimised — cadence and foot strike corrected."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كسر إجهاد الساق — العودة للجري؟",
+          "a": "• Warden SJ et al, 2014, |."
+        }
+      ]
+    }
+  },
+  "medial-tibial-stress-syndrome-shin": {
+    "en": {
+      "intro": "Medial Tibial Stress Syndrome (Shin Splints) is a conservative sports & trauma protocol in 3 phases, from Load Reduction & Bone Stress Protection to Return to Full Sport & Recurrence Prevention. Its end point is gated on running 45 min at race pace without pain, hop test LSI ≥90%, full sport-specific demands met without tibial symptoms.",
+      "description": "3-phase sports & trauma protocol for medial Tibial Stress Syndrome (Shin Splints), ending on running 45 min at race pace without pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Medial Tibial Stress Syndrome (Shin Splints) phase carry?",
+          "a": "Phase 1: 4, Phase 2: 6, Phase 3: 5 (15 in total)."
+        },
+        {
+          "q": "What does the Medial Tibial Stress Syndrome (Shin Splints) record test before return to sport?",
+          "a": "Running 45 min at race pace without pain, Hop test LSI ≥90%, Full sport-specific demands met without tibial symptoms."
+        },
+        {
+          "q": "What is the Medial Tibial Stress Syndrome (Shin Splints) protocol based on?",
+          "a": "• Galbraith RM & Lavallee ME, 2009, | LOWER LIMB."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة إجهاد الساق الإنسي (ألم الظنب) بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تقليل الحمل وحماية العظم من الإجهاد إلى العودة الكاملة للرياضة ومنع التكرار. ونهايته مشروطة بـRunning 45 min at race pace without pain، اختبار الحجل LSI ≥90%، Full sport-specific demands met without tibial symptoms.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لمتلازمة إجهاد الساق الإنسي (ألم الظنب)، ينتهي بـRunning 45 min at race pace without pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة إجهاد الساق الإنسي (ألم الظنب)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 6، المرحلة 3: 5 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة إجهاد الساق الإنسي (ألم الظنب)؟",
+          "a": "Running 45 min at race pace without pain، اختبار الحجل LSI ≥90%، Full sport-specific demands met without tibial symptoms."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة إجهاد الساق الإنسي (ألم الظنب)؟",
+          "a": "• Galbraith RM & Lavallee ME, 2009, | LOWER LIMB."
+        }
+      ]
+    }
+  },
+  "stress-reaction-femoral-neck": {
+    "en": {
+      "intro": "Stress Reaction (Femoral Neck) is a conservative sports & trauma protocol in 3 phases, from Protected Weight Bearing & Bone Protection to Return to Running & Sport. Its end point is gated on running 30 min pain-free, hop test LSI ≥90%, full sport-specific demands without groin or hip pain.",
+      "description": "3-phase sports & trauma protocol for stress Reaction (Femoral Neck), ending on running 30 min pain-free.",
+      "faq": [
+        {
+          "q": "How many exercises does each Stress Reaction (Femoral Neck) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 4 (15 in total)."
+        },
+        {
+          "q": "What does the Stress Reaction (Femoral Neck) record test before return to sport?",
+          "a": "Running 30 min pain-free, Hop test LSI ≥90%, Full sport-specific demands without groin or hip pain."
+        },
+        {
+          "q": "What is the Stress Reaction (Femoral Neck) protocol based on?",
+          "a": "• Behrens SB et al, 2013, | UPPER LIMB."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "رد فعل إجهادي في عنق عظم الفخذ بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تحمل وزني محمي وحماية العظم إلى العودة للجري والرياضة. ونهايته مشروطة بـجري 30 دقيقة بدون ألم، اختبار الحجل LSI ≥90%، Full sport-specific demands without groin or hip pain.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لرد فعل إجهادي في عنق عظم الفخذ، ينتهي بـجري 30 دقيقة بدون ألم.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول رد فعل إجهادي في عنق عظم الفخذ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 4 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول رد فعل إجهادي في عنق عظم الفخذ؟",
+          "a": "جري 30 دقيقة بدون ألم، اختبار الحجل LSI ≥90%، Full sport-specific demands without groin or hip pain."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول رد فعل إجهادي في عنق عظم الفخذ؟",
+          "a": "• Behrens SB et al, 2013, | UPPER LIMB."
+        }
+      ]
+    }
+  },
+  "pectoralis-major-tear-conservative": {
+    "en": {
+      "intro": "Pectoralis Major Tear (Conservative) is a conservative sports & trauma protocol in 3 phases, from Protection & Pain Management to Return to Full Sport. Its end point is gated on pec major strength ≥90% symmetry, full bench press with sport-specific load pain-free, sport-specific demands met without pain or weakness.",
+      "description": "3-phase sports & trauma protocol for pectoralis Major Tear (Conservative), ending on pec major strength ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "How many exercises does each Pectoralis Major Tear (Conservative) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 5, Phase 3: 6 (16 in total)."
+        },
+        {
+          "q": "What does the Pectoralis Major Tear (Conservative) record test before return to sport?",
+          "a": "Pec major strength ≥90% symmetry, Full bench press with sport-specific load pain-free, Sport-specific demands met without pain or weakness."
+        },
+        {
+          "q": "What is the Pectoralis Major Tear (Conservative) protocol based on?",
+          "a": "• Bak K et al, 2000, Scand J Med Sci."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق العضلة الصدرية الكبرى — علاج محافظ بروتوكول تحفظي لمنطقة عام في 3 مراحل، من حماية وإدارة الألم إلى العودة للرياضة الكاملة. ونهايته مشروطة بـPec major strength ≥90% symmetry، Full bench press with sport-specific load pain-free، Sport-specific demands met without pain or weakness.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لتمزق العضلة الصدرية الكبرى — علاج محافظ، ينتهي بـPec major strength ≥90% symmetry.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق العضلة الصدرية الكبرى — علاج محافظ؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 5، المرحلة 3: 6 (16 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول تمزق العضلة الصدرية الكبرى — علاج محافظ؟",
+          "a": "Pec major strength ≥90% symmetry، Full bench press with sport-specific load pain-free، Sport-specific demands met without pain or weakness."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق العضلة الصدرية الكبرى — علاج محافظ؟",
+          "a": "• Bak K et al, 2000, Scand J Med Sci."
+        }
+      ]
+    }
+  },
+  "biceps-rupture-distal-post-op": {
+    "en": {
+      "intro": "Biceps Rupture — Distal (Post-op) is a conservative sports & trauma protocol in 4 phases, from Protection & Wound Healing to Phase 4: Long-term Maintenance & Return to Sport.",
+      "description": "4-phase sports & trauma protocol for biceps Rupture — Distal (Post-op).",
+      "faq": [
+        {
+          "q": "How many exercises does each Biceps Rupture — Distal (Post-op) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 5, Phase 3: 6, Phase 4: 2 (18 in total)."
+        },
+        {
+          "q": "What is the Biceps Rupture — Distal (Post-op) protocol based on?",
+          "a": "• Chavan PR et al, 2008, | UPPER LIMB."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "تمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية) بروتوكول تحفظي لمنطقة عام في 4 مراحل، من الحماية والتئام الجرح إلى المرحلة ⁦4⁩: المحافظة طويلة المدى والعودة للرياضة.",
+      "description": "بروتوكول من 4 مراحل لمنطقة عام لتمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول تمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية)؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 5، المرحلة 3: 6، المرحلة 4: 2 (18 تمرينًا في المجموع)."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول تمزق وتر العضلة ذات الرأسين البعيد (ما بعد العملية)؟",
+          "a": "• Chavan PR et al, 2008, | UPPER LIMB."
+        }
+      ]
+    }
+  },
+  "triceps-tendinopathy": {
+    "en": {
+      "intro": "Triceps Tendinopathy is a conservative sports & trauma protocol in 3 phases, from Isometric Loading & Load Management to Return to Sport. Its end point is gated on triceps strength LSI ≥90%, throwing or pressing to full sport demand without pain, running and sport-specific test pain-free.",
+      "description": "3-phase sports & trauma protocol for triceps Tendinopathy, ending on triceps strength LSI ≥90%.",
+      "faq": [
+        {
+          "q": "How many exercises does each Triceps Tendinopathy phase carry?",
+          "a": "Phase 1: 4, Phase 2: 3, Phase 3: 7 (14 in total)."
+        },
+        {
+          "q": "What does the Triceps Tendinopathy record test before return to sport?",
+          "a": "Triceps strength LSI ≥90%, Throwing or pressing to full sport demand without pain, Running and sport-specific test pain-free."
+        },
+        {
+          "q": "What is the Triceps Tendinopathy protocol based on?",
+          "a": "• Childress MA & Beutler A, 2013, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اعتلال وتر العضلة ثلاثية الرؤوس بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تحميل ثابت وإدارة الأحمال إلى العودة للرياضة. ونهايته مشروطة بـTriceps strength LSI ≥90%، Throwing or pressing to full sport demand without pain، Running and sport-specific test pain-free.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لاعتلال وتر العضلة ثلاثية الرؤوس، ينتهي بـTriceps strength LSI ≥90%.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اعتلال وتر العضلة ثلاثية الرؤوس؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 3، المرحلة 3: 7 (14 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اعتلال وتر العضلة ثلاثية الرؤوس؟",
+          "a": "Triceps strength LSI ≥90%، Throwing or pressing to full sport demand without pain، Running and sport-specific test pain-free."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اعتلال وتر العضلة ثلاثية الرؤوس؟",
+          "a": "• Childress MA & Beutler A, 2013, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    }
+  },
+  "severs-disease-calcaneal": {
+    "en": {
+      "intro": "Sever's Disease (Calcaneal is a conservative paediatric protocol in 3 phases, from Load Management & Pain Reduction to Full Sport Return & Prevention. Its end point is gated on full sport participation without heel pain, normal calf flexibility and strength, family educated on load management and recurrence prevention.",
+      "description": "3-phase paediatric protocol for sever's Disease (Calcaneal, ending on full sport participation without heel pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Sever's Disease (Calcaneal phase carry?",
+          "a": "Phase 1: 5, Phase 2: 2, Phase 3: 5 (12 in total)."
+        },
+        {
+          "q": "What does the Sever's Disease (Calcaneal record test before return to sport?",
+          "a": "Full sport participation without heel pain, Normal calf flexibility and strength, Family educated on load management and recurrence prevention."
+        },
+        {
+          "q": "What is the Sever's Disease (Calcaneal protocol based on?",
+          "a": "• Scharfbillig RW et al, 2008, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "مرض سيفر (التهاب عظم الكعب عند الأطفال) بروتوكول تحفظي لمنطقة عام في 3 مراحل، من إدارة الحمل وتقليل الألم إلى Full Sport Return & Prevention. ونهايته مشروطة بـFull sport participation without heel pain، Normal calf flexibility and strength، Family educated on load management and recurrence prevention.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لمرض سيفر (التهاب عظم الكعب عند الأطفال)، ينتهي بـFull sport participation without heel pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول مرض سيفر (التهاب عظم الكعب عند الأطفال)؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 2، المرحلة 3: 5 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول مرض سيفر (التهاب عظم الكعب عند الأطفال)؟",
+          "a": "Full sport participation without heel pain، Normal calf flexibility and strength، Family educated on load management and recurrence prevention."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول مرض سيفر (التهاب عظم الكعب عند الأطفال)؟",
+          "a": "• Scharfbillig RW et al, 2008, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    }
+  },
+  "little-leaguers-shoulder-proximal": {
+    "en": {
+      "intro": "Little Leaguer's Shoulder (Proximal is a conservative paediatric protocol in 3 phases, from Rest & Physeal Protection to Return to Throwing & Pitching. Its end point is gated on full pitching at game speed and distance without pain, rotator cuff strength symmetry maintained, pitch count limits being respected.",
+      "description": "3-phase paediatric protocol for little Leaguer's Shoulder (Proximal, ending on full pitching at game speed and distance without pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Little Leaguer's Shoulder (Proximal phase carry?",
+          "a": "Phase 1: 4, Phase 2: 5, Phase 3: 4 (13 in total)."
+        },
+        {
+          "q": "What does the Little Leaguer's Shoulder (Proximal record test before return to sport?",
+          "a": "Full pitching at game speed and distance without pain, Rotator cuff strength symmetry maintained, Pitch count limits being respected."
+        },
+        {
+          "q": "What is the Little Leaguer's Shoulder (Proximal protocol based on?",
+          "a": "• Dotter WE, 1953, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "كتف لاعبي البيسبول الصغار (إصابة نمو قريبة) بروتوكول تحفظي لمنطقة عام في 3 مراحل، من الراحة وحماية الصفيحة النامية إلى Return to Throwing & Pitching. ونهايته مشروطة بـFull pitching at game speed and distance without pain، Rotator cuff strength symmetry maintained، Pitch count limits being respected.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لكتف لاعبي البيسبول الصغار (إصابة نمو قريبة)، ينتهي بـFull pitching at game speed and distance without pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول كتف لاعبي البيسبول الصغار (إصابة نمو قريبة)؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 5، المرحلة 3: 4 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول كتف لاعبي البيسبول الصغار (إصابة نمو قريبة)؟",
+          "a": "Full pitching at game speed and distance without pain، Rotator cuff strength symmetry maintained، Pitch count limits being respected."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول كتف لاعبي البيسبول الصغار (إصابة نمو قريبة)؟",
+          "a": "• Dotter WE, 1953, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    }
+  },
+  "juvenile-osgood-schlatter": {
+    "en": {
+      "intro": "Juvenile Osgood-Schlatter is a conservative paediatric protocol in 3 phases, from Load Management & Symptom Control to Return to Full Sport. Its end point is gated on full sport training and match participation without pain, plyometric and agility demands met, family understands recurrence risk and self-management strategies.",
+      "description": "3-phase paediatric protocol for juvenile Osgood-Schlatter, ending on full sport training and match participation without pain.",
+      "faq": [
+        {
+          "q": "How many exercises does each Juvenile Osgood-Schlatter phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 2 (10 in total)."
+        },
+        {
+          "q": "What does the Juvenile Osgood-Schlatter record test before return to sport?",
+          "a": "Full sport training and match participation without pain, Plyometric and agility demands met, Family understands recurrence risk and self-management strategies."
+        },
+        {
+          "q": "What is the Juvenile Osgood-Schlatter protocol based on?",
+          "a": "• Gholve PA et al, 2007, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "أوسجود-شلاتر عند المراهقين بروتوكول تحفظي لمنطقة عام في 3 مراحل، من إدارة الحمل وضبط الأعراض إلى العودة للرياضة الكاملة. ونهايته مشروطة بـFull sport training and match participation without pain، Plyometric and agility demands met، Family understands recurrence risk and self-management strategies.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لأوسجود-شلاتر عند المراهقين، ينتهي بـFull sport training and match participation without pain.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول أوسجود-شلاتر عند المراهقين؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 2 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول أوسجود-شلاتر عند المراهقين؟",
+          "a": "Full sport training and match participation without pain، Plyometric and agility demands met، Family understands recurrence risk and self-management strategies."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول أوسجود-شلاتر عند المراهقين؟",
+          "a": "• Gholve PA et al, 2007, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    }
+  },
+  "sinding-larsen-johansson": {
+    "en": {
+      "intro": "Sinding-Larsen-Johansson is a conservative paediatric protocol in 3 phases, from Load Reduction & Protection to Return to Full Sport. Its end point is gated on full unrestricted sport training and competition, patellar pole non-tender, athlete and family confident in self-management.",
+      "description": "3-phase paediatric protocol for sinding-Larsen-Johansson, ending on full unrestricted sport training and competition.",
+      "faq": [
+        {
+          "q": "How many exercises does each Sinding-Larsen-Johansson phase carry?",
+          "a": "Phase 1: 4, Phase 2: 4, Phase 3: 3 (11 in total)."
+        },
+        {
+          "q": "What does the Sinding-Larsen-Johansson record test before return to sport?",
+          "a": "Full unrestricted sport training and competition, Patellar pole non-tender, Athlete and family confident in self-management."
+        },
+        {
+          "q": "What is the Sinding-Larsen-Johansson protocol based on?",
+          "a": "• Sinding-Larsen C, 1921, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة سيندينغ-لارسن-يوهانسون بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تقليل الحمل والحماية إلى العودة للرياضة الكاملة. ونهايته مشروطة بـFull unrestricted sport training and competition، Patellar pole non-tender، Athlete and family confident in self-management.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لمتلازمة سيندينغ-لارسن-يوهانسون، ينتهي بـFull unrestricted sport training and competition.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة سيندينغ-لارسن-يوهانسون؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 4، المرحلة 3: 3 (11 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة سيندينغ-لارسن-يوهانسون؟",
+          "a": "Full unrestricted sport training and competition، Patellar pole non-tender، Athlete and family confident in self-management."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة سيندينغ-لارسن-يوهانسون؟",
+          "a": "• Sinding-Larsen C, 1921, | PAEDIATRIC & SPECIAL."
+        }
+      ]
+    }
+  },
+  "perthes-disease-rehabilitation": {
+    "en": {
+      "intro": "Perthes Disease (Rehabilitation) is a conservative paediatric protocol in 3 phases, from Acute Phase — Pain Management & Containment (Week 0– to Return to Activity & Long-Term Monitoring. Its end point is gated on hip strength and ROM optimised for residual deformity, child and family understand long-term monitoring requirements.",
+      "description": "3-phase paediatric protocol for perthes Disease (Rehabilitation), ending on hip strength and ROM optimised for residual deformity.",
+      "faq": [
+        {
+          "q": "How many exercises does each Perthes Disease (Rehabilitation) phase carry?",
+          "a": "Phase 1: 6, Phase 2: 4, Phase 3: 2 (12 in total)."
+        },
+        {
+          "q": "What does the Perthes Disease (Rehabilitation) record test before return to sport?",
+          "a": "Hip strength and ROM optimised for residual deformity, Child and family understand long-term monitoring requirements."
+        },
+        {
+          "q": "What is the Perthes Disease (Rehabilitation) protocol based on?",
+          "a": "• Herring JA et al, 2004, | NEUROLOGICAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "مرض بيرثس — تأهيل بروتوكول تحفظي لمنطقة عام في 3 مراحل، من المرحلة الحادة — إدارة الألم والاحتواء إلى العودة للنشاط والمتابعة طويلة الأمد. ونهايته مشروطة بـHip strength and ROM optimised for residual deformity، Child and family understand long-term monitoring requirements.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لمرض بيرثس — تأهيل، ينتهي بـHip strength and ROM optimised for residual deformity.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول مرض بيرثس — تأهيل؟",
+          "a": "المرحلة 1: 6، المرحلة 2: 4، المرحلة 3: 2 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول مرض بيرثس — تأهيل؟",
+          "a": "Hip strength and ROM optimised for residual deformity، Child and family understand long-term monitoring requirements."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول مرض بيرثس — تأهيل؟",
+          "a": "• Herring JA et al, 2004, | NEUROLOGICAL."
+        }
+      ]
+    }
+  },
+  "peripheral-nerve-injury-peroneal": {
+    "en": {
+      "intro": "Peripheral Nerve Injury (Peroneal is a conservative neurological protocol in 3 phases, from Nerve Protection & Functional Maintenance to Functional Recovery & Return to Activity. Its end point is gated on tibialis anterior ≥4/5 MRC (ideally 5/5), safe walking and running without AFO, return to functional work and sport demands.",
+      "description": "3-phase neurological protocol for peripheral Nerve Injury (Peroneal, ending on tibialis anterior ≥4/5 MRC (ideally 5/5).",
+      "faq": [
+        {
+          "q": "How many exercises does each Peripheral Nerve Injury (Peroneal phase carry?",
+          "a": "Phase 1: 6, Phase 2: 1, Phase 3: 6 (13 in total)."
+        },
+        {
+          "q": "What does the Peripheral Nerve Injury (Peroneal record test before return to sport?",
+          "a": "Tibialis anterior ≥4/5 MRC (ideally 5/5), Safe walking and running without AFO, Return to functional work and sport demands."
+        },
+        {
+          "q": "What is the Peripheral Nerve Injury (Peroneal protocol based on?",
+          "a": "• Aprile I et al, 2005, Common peroneal mononeuropathy: a clinical and electrophysiologic study of 116 lesions."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "إصابة العصب الوركي الشعاعي بروتوكول تحفظي لمنطقة عام في 3 مراحل، من حماية العصب والمحافظة الوظيفية إلى تعافٍ وظيفي وعودة للنشاط. ونهايته مشروطة بـTibialis anterior ≥4/5 MRC (ideally 5/5)، Safe walking and running without AFO، Return to functional work and sport demands.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لإصابة العصب الوركي الشعاعي، ينتهي بـTibialis anterior ≥4/5 MRC (ideally 5/5).",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول إصابة العصب الوركي الشعاعي؟",
+          "a": "المرحلة 1: 6، المرحلة 2: 1، المرحلة 3: 6 (13 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول إصابة العصب الوركي الشعاعي؟",
+          "a": "Tibialis anterior ≥4/5 MRC (ideally 5/5)، Safe walking and running without AFO، Return to functional work and sport demands."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول إصابة العصب الوركي الشعاعي؟",
+          "a": "• Aprile I et al, 2005, Common peroneal mononeuropathy: a clinical and electrophysiologic study of 116 lesions."
+        }
+      ]
+    }
+  },
+  "complex-regional-pain-syndrome": {
+    "en": {
+      "intro": "Complex Regional Pain Syndrome is a conservative neurological protocol in 3 phases, from Pain Desensitisation & Gentle Activation to Functional Restoration & Self-Management. Its end point is gated on return to functional work and recreational activities, pain ≤3/10 with all daily demands, independent self-management program in place, psychological wellbeing maintained.",
+      "description": "3-phase neurological protocol for complex Regional Pain Syndrome, ending on return to functional work and recreational activities.",
+      "faq": [
+        {
+          "q": "How many exercises does each Complex Regional Pain Syndrome phase carry?",
+          "a": "Phase 1: 6, Phase 2: 5, Phase 3: 4 (15 in total)."
+        },
+        {
+          "q": "What does the Complex Regional Pain Syndrome record test before return to sport?",
+          "a": "Return to functional work and recreational activities, Pain ≤3/10 with all daily demands, Independent self-management program in place, Psychological wellbeing maintained."
+        },
+        {
+          "q": "What is the Complex Regional Pain Syndrome protocol based on?",
+          "a": "• Harden RN et al, 2010, | NEUROLOGICAL."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "متلازمة الألم الإقليمي المعقد بروتوكول تحفظي لمنطقة عام في 3 مراحل، من إزالة التحسس تجاه الألم وتنشيط لطيف إلى Functional Restoration & Self-Management. ونهايته مشروطة بـReturn to functional work and recreational activities، Pain ≤3/10 with all daily demands، Independent self-management program in place، Psychological wellbeing maintained.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لمتلازمة الألم الإقليمي المعقد، ينتهي بـReturn to functional work and recreational activities.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول متلازمة الألم الإقليمي المعقد؟",
+          "a": "المرحلة 1: 6، المرحلة 2: 5، المرحلة 3: 4 (15 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول متلازمة الألم الإقليمي المعقد؟",
+          "a": "Return to functional work and recreational activities، Pain ≤3/10 with all daily demands، Independent self-management program in place، Psychological wellbeing maintained."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول متلازمة الألم الإقليمي المعقد؟",
+          "a": "• Harden RN et al, 2010, | NEUROLOGICAL."
+        }
+      ]
+    }
+  },
+  "brachial-plexus-neuropraxia": {
+    "en": {
+      "intro": "Brachial Plexus Neuropraxia is a conservative neurological protocol in 3 phases, from Acute Management & Symptom Resolution to Return to Full Contact Sport. Its end point is gated on full contact practice completed without symptoms, cervical and shoulder strength maintained, recurrence prevention program in place, physician clearance for return to competition.",
+      "description": "3-phase neurological protocol for brachial Plexus Neuropraxia, ending on full contact practice completed without symptoms.",
+      "faq": [
+        {
+          "q": "How many exercises does each Brachial Plexus Neuropraxia phase carry?",
+          "a": "Phase 1: 4, Phase 2: 3, Phase 3: 3 (10 in total)."
+        },
+        {
+          "q": "What does the Brachial Plexus Neuropraxia record test before return to sport?",
+          "a": "Full contact practice completed without symptoms, Cervical and shoulder strength maintained, Recurrence prevention program in place, Physician clearance for return to competition."
+        },
+        {
+          "q": "What is the Brachial Plexus Neuropraxia protocol based on?",
+          "a": "• Charbonneau RM et al, 2012, | NEUROLOGICAL / OTHER."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "شلل عصبي عابر لضفيرة الذراع بروتوكول تحفظي لمنطقة عام في 3 مراحل، من التعامل مع المرحلة الحادة وزوال الأعراض إلى Return to Full Contact Sport. ونهايته مشروطة بـFull contact practice completed without symptoms، Cervical and shoulder strength maintained، Recurrence prevention program in place، Physician clearance for return to competition.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لشلل عصبي عابر لضفيرة الذراع، ينتهي بـFull contact practice completed without symptoms.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول شلل عصبي عابر لضفيرة الذراع؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 3، المرحلة 3: 3 (10 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول شلل عصبي عابر لضفيرة الذراع؟",
+          "a": "Full contact practice completed without symptoms، Cervical and shoulder strength maintained، Recurrence prevention program in place، Physician clearance for return to competition."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول شلل عصبي عابر لضفيرة الذراع؟",
+          "a": "• Charbonneau RM et al, 2012, | NEUROLOGICAL / OTHER."
+        }
+      ]
+    }
+  },
+  "thoracic-hyperkyphosis-postural": {
+    "en": {
+      "intro": "Thoracic Hyperkyphosis (Postural) is a conservative neurological protocol in 3 phases, from Postural Education & Mobility to Long-Term Maintenance & Prevention. Its end point is gated on thoracic kyphosis angle improved or stabilised, pain-free with all daily and sport demands, independent maintenance program adhered to.",
+      "description": "3-phase neurological protocol for thoracic Hyperkyphosis (Postural), ending on thoracic kyphosis angle improved or stabilised.",
+      "faq": [
+        {
+          "q": "How many exercises does each Thoracic Hyperkyphosis (Postural) phase carry?",
+          "a": "Phase 1: 5, Phase 2: 6, Phase 3: 1 (12 in total)."
+        },
+        {
+          "q": "What does the Thoracic Hyperkyphosis (Postural) record test before return to sport?",
+          "a": "Thoracic kyphosis angle improved or stabilised, Pain-free with all daily and sport demands, Independent maintenance program adhered to."
+        },
+        {
+          "q": "What is the Thoracic Hyperkyphosis (Postural) protocol based on?",
+          "a": "• Sinaki M et al, 2002, | NEUROLOGICAL / OTHER."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "زيادة حداب الصدر الوضعي بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تثقيف الوضعية والحركة إلى المحافظة طويلة الأمد والوقاية. ونهايته مشروطة بـThoracic kyphosis angle improved or stabilised، Pain-free with all daily and sport demands، Independent maintenance program adhered to.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لزيادة حداب الصدر الوضعي، ينتهي بـThoracic kyphosis angle improved or stabilised.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول زيادة حداب الصدر الوضعي؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 6، المرحلة 3: 1 (12 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول زيادة حداب الصدر الوضعي؟",
+          "a": "Thoracic kyphosis angle improved or stabilised، Pain-free with all daily and sport demands، Independent maintenance program adhered to."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول زيادة حداب الصدر الوضعي؟",
+          "a": "• Sinaki M et al, 2002, | NEUROLOGICAL / OTHER."
+        }
+      ]
+    }
+  },
+  "temporomandibular-joint": {
+    "en": {
+      "intro": "Temporomandibular Joint is a conservative neurological protocol in 3 phases, from Pain Reduction & Joint Protection to Long-Term Self-Management & Prevention. Its end point is gated on full pain-free jaw opening ≥40 mm maintained, eating all food textures without restriction, independent self-management program in place, stress and bruxism management strategies implemented.",
+      "description": "3-phase neurological protocol for temporomandibular Joint, ending on full pain-free jaw opening ≥40 mm maintained.",
+      "faq": [
+        {
+          "q": "How many exercises does each Temporomandibular Joint phase carry?",
+          "a": "Phase 1: 4, Phase 2: 8, Phase 3: 5 (17 in total)."
+        },
+        {
+          "q": "What does the Temporomandibular Joint record test before return to sport?",
+          "a": "Full pain-free jaw opening ≥40 mm maintained, Eating all food textures without restriction, Independent self-management program in place, Stress and bruxism management strategies implemented."
+        },
+        {
+          "q": "What is the Temporomandibular Joint protocol based on?",
+          "a": "• Dworkin SF & LeResche L, 1992, Curr Rheumatol Rev."
+        }
+      ]
+    },
+    "ar": {
+      "intro": "اضطراب المفصل الصدغي الفكي بروتوكول تحفظي لمنطقة عام في 3 مراحل، من تقليل الألم وحماية المفصل إلى Long-Term Self-Management & Prevention. ونهايته مشروطة بـFull pain-free jaw opening ≥40 mm maintained، Eating all food textures without restriction، Independent self-management program in place، Stress and bruxism management strategies implemented.",
+      "description": "بروتوكول من 3 مراحل لمنطقة عام لاضطراب المفصل الصدغي الفكي، ينتهي بـFull pain-free jaw opening ≥40 mm maintained.",
+      "faq": [
+        {
+          "q": "كم عدد التمارين في كل مرحلة من بروتوكول اضطراب المفصل الصدغي الفكي؟",
+          "a": "المرحلة 1: 4، المرحلة 2: 8، المرحلة 3: 5 (17 تمرينًا في المجموع)."
+        },
+        {
+          "q": "ما الذي يُختبر قبل العودة للرياضة في بروتوكول اضطراب المفصل الصدغي الفكي؟",
+          "a": "Full pain-free jaw opening ≥40 mm maintained، Eating all food textures without restriction، Independent self-management program in place، Stress and bruxism management strategies implemented."
+        },
+        {
+          "q": "على أي مرجع يعتمد بروتوكول اضطراب المفصل الصدغي الفكي؟",
+          "a": "• Dworkin SF & LeResche L, 1992, Curr Rheumatol Rev."
         }
       ]
     }
