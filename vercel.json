@@ -130,6 +130,13 @@
       }
     },
     {
+      "src": "/injuries(.*)",
+      "status": 301,
+      "headers": {
+        "Location": "/en/injuries$1"
+      }
+    },
+    {
       "src": "/.*\\.(xml|txt)$",
       "status": 404
     },
@@ -138,7 +145,7 @@
       "dest": "/index.html"
     },
     {
-      "src": "/((en|ar)/)?(calculators|privacy|terms|cookies|disclaimer|about|contact|insights|injury-protocols|injuries|admin|studio|assistant|auth|dashboard|diets|exercises|anatomy|muscles|glossary|electrotherapy|compare|one-rep-max|activity-calories|search|tools)(/.*)?",
+      "src": "/((en|ar)/)?(search|injury-protocols|one-rep-max|activity-calories|tools|admin|studio|assistant|auth|dashboard)(/.*)?",
       "dest": "/index.html"
     },
     {
