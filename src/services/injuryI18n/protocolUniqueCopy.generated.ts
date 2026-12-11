@@ -9,62 +9,46 @@ export type ProtocolUniqueCopy = {
 export const PROTOCOL_UNIQUE_COPY: Record<string, {en: ProtocolUniqueCopy; ar: ProtocolUniqueCopy}> = {
   "acl-reconstruction-hamstring-graft": {
     "en": {
-      "intro": "ACL Reconstruction (Hamstring Graft) is a post-surgical knee protocol in 4 phases with 25 exercises across them. Phase 1 (Immediate Post-op) targets control pain & swelling, achieve full passive knee extension, quadriceps activation, independent ambulation with crutches, and moves on once full passive extension achieved, SLR without extension lag, swelling <1+ on effusion scale. Phase 2 (Early Strengthening) targets 0–120° ROM, normalise gait without crutches, begin CKC loading, neuromuscular re-education, and moves on once full ROM 0–120°, single-leg stance ≥30 sec, normal gait pattern without device. Phase 3 (Advanced Strengthening) targets limb Symmetry Index (LSI) >70%, begin jogging, develop strength & power, proprioception training, and moves on once LSI ≥80% quad & hamstring strength, hop test symmetry ≥80%, jog pain-free 30 min. Phase 4 (Return to Sport) targets LSI ≥90% all hop tests, sport-specific agility, psychological readiness, full return to unrestricted sport, and moves on once LSI ≥90% quad/hamstring/hop, ACL-RSI ≥65, clearance from surgeon + physio.",
-      "description": "4-phase knee protocol for ACL Reconstruction (Hamstring Graft), gated on full passive extension achieved.",
+      "intro": "ACL Reconstruction (Hamstring Graft) is a post-surgical knee protocol in 4 phases, from Immediate Post-op to Return to Sport. Its end point is gated on LSI ≥90% quad/hamstring/hop, ACL-RSI ≥65, clearance from surgeon + physio.",
+      "description": "4-phase post-surgical knee protocol for ACL Reconstruction (Hamstring Graft), ending on LSI ≥90% quad/hamstring/hop.",
       "faq": [
         {
-          "q": "What are the 4 phases?",
-          "a": "Immediate Post-op, Early Strengthening, Advanced Strengthening, Return to Sport."
+          "q": "How many exercises does each phase carry?",
+          "a": "Phase 1: 5, Phase 2: 7, Phase 3: 8, Phase 4: 5 (25 in total)."
         },
         {
-          "q": "What has to be true before leaving phase 1?",
-          "a": "Full passive extension achieved, SLR without extension lag, Swelling <1+ on effusion scale."
+          "q": "Which phase introduces jogging?",
+          "a": "Phase 3, Advanced Strengthening, which closes on jog pain-free 30 min."
         },
         {
-          "q": "What has to be true before leaving phase 2?",
-          "a": "Full ROM 0–120°, Single-leg stance ≥30 sec, Normal gait pattern without device."
-        },
-        {
-          "q": "What has to be true before leaving phase 3?",
-          "a": "LSI ≥80% quad & hamstring strength, Hop test symmetry ≥80%, Jog pain-free 30 min."
-        },
-        {
-          "q": "What has to be true before leaving phase 4?",
+          "q": "What does the record test before return to sport?",
           "a": "LSI ≥90% quad/hamstring/hop, ACL-RSI ≥65, Clearance from surgeon + physio."
         },
         {
           "q": "What is this protocol based on?",
-          "a": "Its listed reference: Grindem H et al. (2016). Simple decision rules can reduce reinjury risk by 84%. BJSM."
+          "a": "Grindem H et al, 2016, BJSM."
         }
       ]
     },
     "ar": {
-      "intro": "إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي) بروتوكول بعد الجراحة لمنطقة الركبة في 4 مراحل تشمل 25 تمرينًا. المرحلة 1 (ما بعد الجراحة مباشرة) تستهدف التحكم في الألم والتورم، الوصول لبسط الركبة السلبي الكامل، تنشيط الـquadriceps، المشي باستقلالية باستخدام العكازين، ولا تنتقل إلا عند تحقيق بسط سلبي كامل، رفع الساق المستقيم بدون تأخر البسط، تورم <1+ على مقياس الانصباب. المرحلة 2 (تقوية مبكرة) تستهدف مدى حركة 0–120°، تقويم المشي بدون عكازين، بدء التحميل المغلق السلسلة (CKC)، إعادة التعليم العصبي العضلي، ولا تنتقل إلا عند مدى حركة كامل 0–120°، الوقوف على ساق واحدة ≥30 ثانية، نمط مشي طبيعي بدون أداة مساعدة. المرحلة 3 (تقوية متقدمة) تستهدف مؤشر تماثل الطرفين (LSI) >70%، بدء الهرولة، تطوير القوة والقدرة، تدريب الحس العميق، ولا تنتقل إلا عند تماثل ≥80% في قوة الفخذ الأمامية والخلفية، تماثل اختبار الحجل ≥80%، هرولة 30 دقيقة بدون ألم. المرحلة 4 (العودة للرياضة) تستهدف تماثل الطرفين ≥90% في كل اختبارات الحجل، رشاقة خاصة بالرياضة، الجاهزية النفسية، العودة الكاملة للرياضة بدون قيود، ولا تنتقل إلا عند تماثل ≥90% في الفخذ الأمامية والخلفية والحجل، استبيان ACL-RSI ≥65، موافقة الجراح وأخصائي العلاج الطبيعي.",
-      "description": "بروتوكول من 4 مراحل لمنطقة الركبة بعد إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)، بشرط تحقيق بسط سلبي كامل.",
+      "intro": "إعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي) بروتوكول بعد الجراحة لمنطقة الركبة في 4 مراحل، من ما بعد الجراحة مباشرة إلى العودة للرياضة. ونهايته مشروطة بـتماثل ≥90% في الفخذ الأمامية والخلفية والحجل، استبيان ACL-RSI ≥65، موافقة الجراح وأخصائي العلاج الطبيعي.",
+      "description": "بروتوكول من 4 مراحل لمنطقة الركبة بعد الجراحة لإعادة بناء الرباط الصليبي الأمامي (ترقيع وتر الفخذ الخلفي)، ينتهي بـتماثل ≥90% في الفخذ الأمامية والخلفية والحجل.",
       "faq": [
         {
-          "q": "ما المراحل 4؟",
-          "a": "ما بعد الجراحة مباشرة، تقوية مبكرة، تقوية متقدمة، العودة للرياضة."
+          "q": "كم عدد التمارين في كل مرحلة؟",
+          "a": "المرحلة 1: 5، المرحلة 2: 7، المرحلة 3: 8، المرحلة 4: 5 (25 تمرينًا في المجموع)."
         },
         {
-          "q": "ما المطلوب قبل الانتقال من المرحلة 1؟",
-          "a": "تحقيق بسط سلبي كامل، رفع الساق المستقيم بدون تأخر البسط، تورم <1+ على مقياس الانصباب."
+          "q": "في أي مرحلة تبدأ الهرولة؟",
+          "a": "المرحلة 3، تقوية متقدمة، وتنتهي بـهرولة 30 دقيقة بدون ألم."
         },
         {
-          "q": "ما المطلوب قبل الانتقال من المرحلة 2؟",
-          "a": "مدى حركة كامل 0–120°، الوقوف على ساق واحدة ≥30 ثانية، نمط مشي طبيعي بدون أداة مساعدة."
-        },
-        {
-          "q": "ما المطلوب قبل الانتقال من المرحلة 3؟",
-          "a": "تماثل ≥80% في قوة الفخذ الأمامية والخلفية، تماثل اختبار الحجل ≥80%، هرولة 30 دقيقة بدون ألم."
-        },
-        {
-          "q": "ما المطلوب قبل الانتقال من المرحلة 4؟",
+          "q": "ما الذي يُختبر قبل العودة للرياضة؟",
           "a": "تماثل ≥90% في الفخذ الأمامية والخلفية والحجل، استبيان ACL-RSI ≥65، موافقة الجراح وأخصائي العلاج الطبيعي."
         },
         {
           "q": "على أي مرجع يعتمد هذا البروتوكول؟",
-          "a": "المرجع المذكور: Grindem H et al. (2016). Simple decision rules can reduce reinjury risk by 84%. BJSM."
+          "a": "Grindem H et al, 2016, BJSM."
         }
       ]
     }

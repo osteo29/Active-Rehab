@@ -1,8 +1,13 @@
 /**
  * Builds the per-protocol intro, FAQ and meta description from each protocol's own record.
- * Every sentence is a slot filled from json/protocols_v3.json: region, surgical flag, phase
- * titles, goals, exit criteria, exercise counts and references. Nothing is added that the record
- * does not hold, and a sentence is skipped when its field is missing.
+ *
+ * Rules this file enforces:
+ * - The intro is two sentences: what the protocol is, and what its end point is gated on. The
+ *   phase cards already list goals and exit criteria, so the intro does not repeat them.
+ * - The FAQ only answers what the page does not already show: exercise counts per phase, where a
+ *   milestone like jogging appears, and the record's own citation.
+ * - Citations keep author, year and journal; the effect-size sentence is dropped.
+ * - Arabic reuses the reviewed dictionary phrases; a definite article is never glued to a Latin word.
  *
  * Regenerate with: npm run generate:protocol-copy
  */
@@ -28,122 +33,119 @@ type Protocol = {
   title: string;
   region?: string;
   metadata?: {surgical?: boolean};
-  references?: Array<{raw?: string; title?: string; authors?: string}>;
+  references?: Array<{raw?: string; title?: string; authors?: string; year?: string; journal?: string}>;
   phases?: Phase[];
 };
 
 const protocols = JSON.parse(readFileSync('json/protocols_v3.json', 'utf8')) as Protocol[];
-
-const lower = (value: string) => (/^[A-Z][a-z]/.test(value) ? value.charAt(0).toLowerCase() + value.slice(1) : value);
 const clean = (value: string) => value.replace(/\s+/g, ' ').trim();
+const lower = (value: string) => (/^[A-Z][a-z]/.test(value) ? value.charAt(0).toLowerCase() + value.slice(1) : value);
 
 function criteriaOf(phase: Phase): string[] {
   return (phase.criteria_to_progress || phase.progression_markers || []).map(clean).filter(Boolean);
 }
 
+/** "Grindem H et al. (2016). Simple decision rules can reduce reinjury risk by 84%. BJSM." -> "Grindem H et al., 2016, BJSM." */
+function citation(raw?: string): string {
+  if (!raw) return '';
+  const authors = (raw.match(/^[^.(]+/) || [''])[0].trim();
+  const year = (raw.match(/\((\d{4})\)/) || [])[1] || '';
+  const parts = raw.split('.').map((part) => part.trim()).filter(Boolean);
+  const journal = parts[parts.length - 1] || '';
+  return [authors, year, journal].filter(Boolean).join(', ') + '.';
+}
+
+/** The reviewed Arabic for a goal sometimes glues "الـ" onto a Latin word; drop the article there. */
+const fixArabicLatin = (value: string) => value.replace(/الـ(?=[A-Za-z])/g, '');
+
 function buildEnglish(protocol: Protocol) {
   const phases = (protocol.phases || []).filter((phase) => phase.title);
-  const region = protocol.region || '';
+  const region = (protocol.region || '').toLowerCase();
   const surgical = Boolean(protocol.metadata?.surgical);
-  const exerciseCount = phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0);
+  const last = phases[phases.length - 1];
+  const lastGate = last ? criteriaOf(last) : [];
+  const ref = citation((protocol.references || [])[0]?.raw);
 
-  const opening =
-    `${protocol.title} is a ${surgical ? 'post-surgical' : 'conservative'} ${region.toLowerCase()} protocol in ${phases.length} phases` +
-    (exerciseCount ? ` with ${exerciseCount} exercises across them. ` : '. ');
+  const intro = clean(
+    `${protocol.title} is a ${surgical ? 'post-surgical' : 'conservative'} ${region} protocol in ${phases.length} phases, from ${phases[0]?.title || ''} to ${last?.title || ''}.` +
+      (lastGate.length ? ` Its end point is gated on ${lastGate.map(lower).join(', ')}.` : ''),
+  );
 
-  const phaseSentences = phases
-    .map((phase) => {
-      const goals = (phase.goals || []).map(clean).filter(Boolean);
-      const criteria = criteriaOf(phase);
-      const targets = goals.length ? ` targets ${goals.map(lower).join(', ')}` : '';
-      const gate = criteria.length ? `, and moves on once ${criteria.map(lower).join(', ')}` : '';
-      if (!targets && !gate) return '';
-      return `Phase ${phase.phase_number || ''} (${phase.title})${targets}${gate}. `.replace(' )', ')');
-    })
-    .join('');
+  const description = clean(
+    `${phases.length}-phase ${surgical ? 'post-surgical ' : ''}${region} protocol for ${lower(protocol.title)}` +
+      (lastGate.length ? `, ending on ${lower(lastGate[0])}.` : '.'),
+  );
 
   const faq: Array<{q: string; a: string}> = [];
-  if (phases.length) {
+  const counts = phases.map((phase) => `Phase ${phase.phase_number}: ${phase.exercises?.length || 0}`).join(', ');
+  if (phases.some((phase) => phase.exercises?.length)) {
     faq.push({
-      q: `What are the ${phases.length} phases?`,
-      a: `${phases.map((phase) => phase.title).join(', ')}.`,
+      q: 'How many exercises does each phase carry?',
+      a: `${counts} (${phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0)} in total).`,
     });
   }
-  phases.forEach((phase) => {
-    const criteria = criteriaOf(phase);
-    if (criteria.length) {
-      faq.push({
-        q: `What has to be true before leaving phase ${phase.phase_number || ''}?`.replace('  ', ' '),
-        a: `${criteria.join(', ')}.`,
-      });
-    }
-  });
-  const reference = (protocol.references || [])[0]?.raw;
-  if (reference) {
-    faq.push({q: 'What is this protocol based on?', a: `Its listed reference: ${reference}`});
+  const jogPhase = phases.find((phase) => (phase.goals || []).some((goal) => /jog/i.test(goal)));
+  if (jogPhase) {
+    const gate = criteriaOf(jogPhase).find((item) => /jog/i.test(item));
+    faq.push({
+      q: 'Which phase introduces jogging?',
+      a: `Phase ${jogPhase.phase_number}, ${jogPhase.title}${gate ? `, which closes on ${lower(gate)}` : ''}.`,
+    });
   }
+  if (last && lastGate.length) {
+    faq.push({
+      q: 'What does the record test before return to sport?',
+      a: `${lastGate.join(', ')}.`,
+    });
+  }
+  if (ref) faq.push({q: 'What is this protocol based on?', a: ref});
 
-  const firstGate = criteriaOf(phases[0] || {})[0];
-  const description =
-    `${phases.length}-phase ${region.toLowerCase()} protocol for ${lower(protocol.title)}` +
-    (firstGate ? `, gated on ${lower(firstGate)}` : '') +
-    (reference ? `.` : '.');
-
-  return {intro: clean(opening + phaseSentences), description: clean(description), faq};
+  return {intro, description, faq};
 }
 
 function buildArabic(protocol: Protocol) {
-  const ar = (value: string, kind: 'goals' | 'markers') => translateClinicalText(value, kind, 'ar');
   const phases = (protocol.phases || []).filter((phase) => phase.title);
-  const regionAr = translateInjury(
+  const injuryAr = translateInjury(
     {slugOrId: protocol.slug, nameEn: protocol.title, category: '', regionEn: protocol.region || '', overviewEn: ''},
     'ar',
-  ).bodyRegion;
-  const titleAr = translateInjury(
-    {slugOrId: protocol.slug, nameEn: protocol.title, category: '', regionEn: protocol.region || '', overviewEn: ''},
-    'ar',
-  ).name;
+  );
+  const titleAr = fixArabicLatin(injuryAr.name);
+  const regionAr = injuryAr.bodyRegion;
   const surgical = Boolean(protocol.metadata?.surgical);
-  const exerciseCount = phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0);
+  const last = phases[phases.length - 1];
+  const lastGate = last ? criteriaOf(last).map((item) => fixArabicLatin(translateClinicalText(item, 'markers', 'ar'))) : [];
+  const ref = citation((protocol.references || [])[0]?.raw);
 
-  const opening =
-    `${titleAr} بروتوكول ${surgical ? 'بعد الجراحة' : 'تحفظي'} لمنطقة ${regionAr || protocol.region} في ${phases.length} مراحل` +
-    (exerciseCount ? ` تشمل ${exerciseCount} تمرينًا. ` : '. ');
+  const intro = clean(
+    `${titleAr} بروتوكول ${surgical ? 'بعد الجراحة' : 'تحفظي'} لمنطقة ${regionAr} في ${phases.length} مراحل، من ${translatePhaseLabel(phases[0]?.title || '', 'ar')} إلى ${translatePhaseLabel(last?.title || '', 'ar')}.` +
+      (lastGate.length ? ` ونهايته مشروطة بـ${lastGate.join('، ')}.` : ''),
+  );
 
-  const phaseSentences = phases
-    .map((phase) => {
-      const goals = (phase.goals || []).map((goal) => ar(goal, 'goals'));
-      const criteria = criteriaOf(phase).map((item) => ar(item, 'markers'));
-      const targets = goals.length ? ` تستهدف ${goals.join('، ')}` : '';
-      const gate = criteria.length ? `، ولا تنتقل إلا عند ${criteria.join('، ')}` : '';
-      if (!targets && !gate) return '';
-      return `المرحلة ${phase.phase_number || ''} (${translatePhaseLabel(phase.title || '', 'ar')})${targets}${gate}. `;
-    })
-    .join('');
+  const description = clean(
+    `بروتوكول من ${phases.length} مراحل لمنطقة ${regionAr} ${surgical ? 'بعد الجراحة ' : ''}${/^[A-Za-z]/.test(titleAr) ? 'لـ' : 'ل'}${titleAr}` +
+      (lastGate.length ? `، ينتهي بـ${lastGate[0]}.` : '.'),
+  );
 
   const faq: Array<{q: string; a: string}> = [];
-  if (phases.length) {
+  if (phases.some((phase) => phase.exercises?.length)) {
+    const counts = phases.map((phase) => `المرحلة ${phase.phase_number}: ${phase.exercises?.length || 0}`).join('، ');
+    const total = phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0);
+    faq.push({q: 'كم عدد التمارين في كل مرحلة؟', a: `${counts} (${total} تمرينًا في المجموع).`});
+  }
+  const jogPhase = phases.find((phase) => (phase.goals || []).some((goal) => /jog/i.test(goal)));
+  if (jogPhase) {
+    const gate = criteriaOf(jogPhase).find((item) => /jog/i.test(item));
     faq.push({
-      q: `ما المراحل ${phases.length}؟`,
-      a: `${phases.map((phase) => translatePhaseLabel(phase.title || '', 'ar')).join('، ')}.`,
+      q: 'في أي مرحلة تبدأ الهرولة؟',
+      a: `المرحلة ${jogPhase.phase_number}، ${translatePhaseLabel(jogPhase.title || '', 'ar')}${gate ? `، وتنتهي بـ${fixArabicLatin(translateClinicalText(gate, 'markers', 'ar'))}` : ''}.`,
     });
   }
-  phases.forEach((phase) => {
-    const criteria = criteriaOf(phase).map((item) => ar(item, 'markers'));
-    if (criteria.length) {
-      faq.push({q: `ما المطلوب قبل الانتقال من المرحلة ${phase.phase_number || ''}؟`, a: `${criteria.join('، ')}.`});
-    }
-  });
-  const reference = (protocol.references || [])[0]?.raw;
-  if (reference) faq.push({q: 'على أي مرجع يعتمد هذا البروتوكول؟', a: `المرجع المذكور: ${reference}`});
+  if (last && lastGate.length) {
+    faq.push({q: 'ما الذي يُختبر قبل العودة للرياضة؟', a: `${lastGate.join('، ')}.`});
+  }
+  if (ref) faq.push({q: 'على أي مرجع يعتمد هذا البروتوكول؟', a: ref});
 
-  const firstGate = criteriaOf(phases[0] || {})[0];
-  const description =
-    `بروتوكول من ${phases.length} مراحل لمنطقة ${regionAr || protocol.region} بعد ${titleAr}` +
-    (firstGate ? `، بشرط ${ar(firstGate, 'markers')}` : '') +
-    '.';
-
-  return {intro: clean(opening + phaseSentences), description: clean(description), faq};
+  return {intro, description, faq};
 }
 
 const entries: string[] = [];
@@ -152,9 +154,7 @@ for (const slug of ENABLED_SLUGS) {
   if (!protocol) throw new Error(`protocol not found: ${slug}`);
   const en = buildEnglish(protocol);
   const ar = buildArabic(protocol);
-  entries.push(
-    `  ${JSON.stringify(slug)}: ${JSON.stringify({en, ar}, null, 2).split('\n').join('\n  ')},`,
-  );
+  entries.push(`  ${JSON.stringify(slug)}: ${JSON.stringify({en, ar}, null, 2).split('\n').join('\n  ')},`);
 }
 
 const file = `// Generated by scripts/build-protocol-unique-copy.ts. Do not edit by hand.
