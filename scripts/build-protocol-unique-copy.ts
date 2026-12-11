@@ -60,6 +60,15 @@ function citation(raw?: string): string {
 /** The reviewed Arabic for a goal sometimes glues "الـ" onto a Latin word; drop the article there. */
 const fixArabicLatin = (value: string) => value.replace(/الـ(?=[A-Za-z])/g, '');
 
+/**
+ * Small grammar repairs applied to every Arabic slot at the template, so the fix reaches all 100
+ * pages: "الفخذ" is masculine, so the adjectives need "عضلات" in front of them.
+ */
+const fixArabicGrammar = (value: string) =>
+  value
+    .replace(/في قوة الفخذ الأمامية والخلفية/g, 'في قوة عضلات الفخذ الأمامية والخلفية')
+    .replace(/في الفخذ الأمامية والخلفية/g, 'في عضلات الفخذ الأمامية والخلفية');
+
 function buildEnglish(protocol: Protocol) {
   const phases = (protocol.phases || []).filter((phase) => phase.title);
   const region = (protocol.region || '').toLowerCase();
@@ -115,7 +124,9 @@ function buildArabic(protocol: Protocol) {
   const regionAr = injuryAr.bodyRegion;
   const surgical = Boolean(protocol.metadata?.surgical);
   const last = phases[phases.length - 1];
-  const lastGate = last ? criteriaOf(last).map((item) => fixArabicLatin(translateClinicalText(item, 'markers', 'ar'))) : [];
+  const lastGate = last
+    ? criteriaOf(last).map((item) => fixArabicGrammar(fixArabicLatin(translateClinicalText(item, 'markers', 'ar'))))
+    : [];
   const ref = citation((protocol.references || [])[0]?.raw);
 
   const intro = clean(
@@ -130,7 +141,10 @@ function buildArabic(protocol: Protocol) {
 
   const faq: Array<{q: string; a: string}> = [];
   if (phases.some((phase) => phase.exercises?.length)) {
-    const counts = phases.map((phase) => `المرحلة ${phase.phase_number}: ${phase.exercises?.length || 0}`).join('، ');
+    const ordinals = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'];
+    const counts = phases
+      .map((phase, index) => `${ordinals[index] || phase.phase_number}: ${phase.exercises?.length || 0} تمارين`)
+      .join('، ');
     const total = phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0);
     faq.push({q: `كم عدد التمارين في كل مرحلة من بروتوكول ${titleAr}؟`, a: `${counts} (${total} تمرينًا في المجموع).`});
   }

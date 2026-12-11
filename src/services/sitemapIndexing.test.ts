@@ -5,13 +5,7 @@ import {describe, expect, it} from 'vitest';
 const PUBLIC_DIR = resolve(process.cwd(), 'public');
 const SITE_ORIGIN = 'https://activerehab.vercel.app';
 
-const sitemapFiles = [
-  'sitemap-static.xml',
-  'sitemap-articles.xml',
-  'sitemap-injuries.xml',
-  'sitemap-tests.xml',
-  'sitemap-diets.xml',
-];
+const sitemapFiles = ['sitemap-en.xml', 'sitemap-ar.xml'];
 
 const privatePathPrefixes = [
   '/admin',

@@ -211,13 +211,25 @@ const specialTestRoutes: RouteGroup[] = SPECIAL_TEST_RECORDS.flatMap((test) =>
       })),
 );
 
-const sitemapFiles: SitemapFile[] = [
-  {filename: 'sitemap-static.xml', routes: langStaticRoutes},
-  {filename: 'sitemap-articles.xml', routes: articleRoutes},
-  {filename: 'sitemap-injuries.xml', routes: injuryRoutes},
-  {filename: 'sitemap-tests.xml', routes: specialTestRoutes},
-  {filename: 'sitemap-diets.xml', routes: dietRoutes},
-];
+// Pages that carry no unique value for a search result. They stay reachable for users but are not
+// advertised to crawlers, and the prerender marks them noindex so the two signals agree.
+const THIN_PATHS = ['/privacy', '/terms', '/cookies', '/disclaimer'];
+
+// One sitemap per language: a single clean crawl target per half of the site, and a separate
+// report in Search Console for each.
+const allRoutes: RouteGroup[] = [
+  ...langStaticRoutes,
+  ...articleRoutes,
+  ...injuryRoutes,
+  ...specialTestRoutes,
+  ...dietRoutes,
+].filter((route) => !THIN_PATHS.some((thin) => route.path === `/${route.lang}${thin}`));
+
+const sitemapFiles: SitemapFile[] = LANGUAGES.map((lang) => ({
+  filename: `sitemap-${lang}.xml`,
+  routes: allRoutes.filter((route) => route.lang === lang),
+}));
+
 
 const publicDir = resolve(process.cwd(), 'public');
 

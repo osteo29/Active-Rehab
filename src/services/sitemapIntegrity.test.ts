@@ -2,12 +2,7 @@ import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 
 const SITE = 'https://activerehab.vercel.app';
-const SITEMAPS = [
-  'public/sitemap-static.xml',
-  'public/sitemap-articles.xml',
-  'public/sitemap-injuries.xml',
-  'public/sitemap-diets.xml',
-];
+const SITEMAPS = ['public/sitemap-en.xml', 'public/sitemap-ar.xml'];
 
 function urls(file: string): string[] {
   return [...readFileSync(file, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
