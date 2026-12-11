@@ -35,6 +35,7 @@ import {getBuildArticles, getBuildInjuries} from './scripts/buildContentSource';
 import {glossaryTerms} from './src/services/glossary';
 import {electroModalities, electroSources} from './src/services/electrotherapy';
 import {translateClinicalList} from './src/services/injuryI18n/translateClinicalText';
+import {PROTOCOL_UNIQUE_COPY} from './src/services/injuryI18n/protocolUniqueCopy.generated';
 
 
 type Lang = 'en' | 'ar';
@@ -728,7 +729,12 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
   const localizedName = injuryTranslation.name;
   const localizedBodyRegion = injuryTranslation.bodyRegion;
   const localizedCategory = injuryTranslation.category;
-  const relatedArticles = getArticles(lang).slice(0, 3);
+  const safetyLine = isAr
+    ? `راجع مختصًا مؤهلًا إذا ازداد الألم أو التورم أو الأعراض أثناء بروتوكول ${translateInjury(
+        {slugOrId: injury.id.replace(/_/g, '-'), nameEn: injury.name, category: injury.category, regionEn: injury.bodyRegion, overviewEn: injury.overview},
+        'ar',
+      ).bodyRegion}.`
+    : `Seek qualified advice if pain, swelling or symptoms worsen during this ${injury.bodyRegion} protocol.`;
   const localizedDescription = isAr
     ? `دليل عملي لإصابة ${localizedName} يشمل الأعراض الشائعة، مراحل التعافي، التمارين المناسبة، والتركيز الغذائي المرتبط بـ ${localizedBodyRegion}.`
     : `${injury.name} recovery guide covering common symptoms, staged rehab, exercise focus, and nutrition considerations for the ${injury.bodyRegion.toLowerCase()}.`;
@@ -749,7 +755,13 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
         : 'If you experience sharp pain, sudden swelling, or noticeable joint instability.',
     },
   ];
-  const faqItems = injury.pageContent?.faq?.length ? injury.pageContent.faq : fallbackFaqItems;
+  // Per-protocol FAQ when the generated copy exists; the shared fallback only fills the gaps.
+  const uniqueCopy = PROTOCOL_UNIQUE_COPY[injury.id.replace(/_/g, '-')]?.[lang];
+  const faqItems = uniqueCopy?.faq?.length
+    ? uniqueCopy.faq
+    : injury.pageContent?.faq?.length
+      ? injury.pageContent.faq
+      : fallbackFaqItems;
 
   const allCanonical = getCanonicalInjuries();
   const relatedInjuries = allCanonical
@@ -857,7 +869,6 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
             return `<article class="card">
               <h3><a href="${getInjuryPath(rel, lang)}">${escapeHtml(relName)}</a></h3>
               <p class="meta">${escapeHtml(isAr ? relTrans.category : rel.category)} · ${escapeHtml(isAr ? relTrans.bodyRegion : rel.bodyRegion)}</p>
-              <p>${escapeHtml(text(getLocalizedOverview(rel, lang)))}</p>
             </article>`;
           })
           .join('')}</div>`,
@@ -866,22 +877,7 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
   }
 
   sections.push(
-    section(
-      isAr ? 'روابط مفيدة مرتبطة بالتعافي' : 'Helpful recovery links',
-      `<ul class="link-list">
-        <li><a href="/${lang}/calculators">${isAr ? 'حاسبات البروتين والسعرات والماء' : 'Protein, calorie, and hydration calculators'}</a></li>
-        <li><a href="/${lang}/diets">${isAr ? 'أنواع الدايت المناسبة للتعافي' : 'Diet styles that support recovery'}</a></li>
-        <li><a href="/${lang}/insights">${isAr ? 'مقالات تعليمية عن الألم والتعافي' : 'Articles about pain, nutrition, and recovery'}</a></li>
-      </ul>
-      <div class="grid two">${relatedArticles
-        .map(
-          (article) => `<article class="card">
-            <h3><a href="/${lang}/insights/${article.slug}">${text(article.title)}</a></h3>
-            <p>${text(article.excerpt)}</p>
-          </article>`,
-        )
-        .join('')}</div>`,
-    ),
+    section(isAr ? 'متى تراجع مختصًا' : 'When to seek advice', `<p>${safetyLine}</p>`),
   );
 
   return {
@@ -893,7 +889,7 @@ function injuryRoute(lang: Lang, injury: InjuryProtocol): RouteDefinition {
       lang,
       isAr ? 'بروتوكول إصابة' : 'Injury protocol',
       decodeMojibake(localizedName),
-      text(getLocalizedOverview(injury, lang)),
+      uniqueCopy?.intro ? text(uniqueCopy.intro) : text(getLocalizedOverview(injury, lang)),
       sections,
     ),
     structuredData: [

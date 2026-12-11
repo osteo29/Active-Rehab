@@ -16,8 +16,10 @@ import {translateClinicalText} from '../src/services/injuryI18n/translateClinica
 import {translatePhaseLabel} from '../src/services/injuryI18n/translateLabels';
 import {translateInjury} from '../src/services/injuryI18n';
 
-/** Only these protocols get the generated copy until the user has reviewed the wording. */
-const ENABLED_SLUGS = ['acl-reconstruction-hamstring-graft'];
+/** Every protocol in the record gets the generated copy. */
+const ENABLED_SLUGS = (JSON.parse(readFileSync('json/protocols_v3.json', 'utf8')) as Array<{slug: string}>).map(
+  (item) => item.slug,
+);
 
 type Phase = {
   phase_number?: number;
@@ -89,7 +91,7 @@ function buildEnglish(protocol: Protocol) {
   const counts = phases.map((phase) => `Phase ${phase.phase_number}: ${phase.exercises?.length || 0}`).join(', ');
   if (phases.some((phase) => phase.exercises?.length)) {
     faq.push({
-      q: 'How many exercises does each phase carry?',
+      q: `How many exercises does each ${protocol.title} phase carry?`,
       a: `${counts} (${phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0)} in total).`,
     });
   }
@@ -97,17 +99,17 @@ function buildEnglish(protocol: Protocol) {
   if (jogPhase) {
     const gate = criteriaOf(jogPhase).find((item) => /jog/i.test(item));
     faq.push({
-      q: 'Which phase introduces jogging?',
+      q: `Which ${protocol.title} phase introduces jogging?`,
       a: `Phase ${jogPhase.phase_number}, ${jogPhase.title}${gate ? `, which closes on ${lower(gate)}` : ''}.`,
     });
   }
   if (last && lastGate.length) {
     faq.push({
-      q: 'What does the record test before return to sport?',
+      q: `What does the ${protocol.title} record test before return to sport?`,
       a: `${lastGate.join(', ')}.`,
     });
   }
-  if (ref) faq.push({q: 'What is this protocol based on?', a: ref});
+  if (ref) faq.push({q: `What is the ${protocol.title} protocol based on?`, a: ref});
 
   return {intro, description, faq};
 }
@@ -144,20 +146,20 @@ function buildArabic(protocol: Protocol) {
       .map((phase, index) => `${ordinals[index] || phase.phase_number}: ${phase.exercises?.length || 0} تمارين`)
       .join('، ');
     const total = phases.reduce((sum, phase) => sum + (phase.exercises?.length || 0), 0);
-    faq.push({q: 'كم عدد التمارين في كل مرحلة؟', a: `المرحلة ${counts} (${total} تمرينًا في المجموع).`});
+    faq.push({q: `كم عدد التمارين في كل مرحلة من بروتوكول ${titleAr}؟`, a: `${counts} (${total} تمرينًا في المجموع).`});
   }
   const jogPhase = phases.find((phase) => (phase.goals || []).some((goal) => /jog/i.test(goal)));
   if (jogPhase) {
     const gate = criteriaOf(jogPhase).find((item) => /jog/i.test(item));
     faq.push({
-      q: 'في أي مرحلة تبدأ الهرولة؟',
-      a: `المرحلة ${['الأولى','الثانية','الثالثة','الرابعة','الخامسة'][(jogPhase.phase_number || 1) - 1] || jogPhase.phase_number}، ${translatePhaseLabel(jogPhase.title || '', 'ar')}${gate ? `، وتنتهي بـ${fixArabicGrammar(fixArabicLatin(translateClinicalText(gate, 'markers', 'ar')))}` : ''}.`,
+      q: `في أي مرحلة من بروتوكول ${titleAr} تبدأ الهرولة؟`,
+      a: `المرحلة ${jogPhase.phase_number}، ${translatePhaseLabel(jogPhase.title || '', 'ar')}${gate ? `، وتنتهي بـ${fixArabicLatin(translateClinicalText(gate, 'markers', 'ar'))}` : ''}.`,
     });
   }
   if (last && lastGate.length) {
-    faq.push({q: 'ما الذي يُختبر قبل العودة للرياضة؟', a: `${lastGate.join('، ')}.`});
+    faq.push({q: `ما الذي يُختبر قبل العودة للرياضة في بروتوكول ${titleAr}؟`, a: `${lastGate.join('، ')}.`});
   }
-  if (ref) faq.push({q: 'على أي مرجع يعتمد هذا البروتوكول؟', a: ref});
+  if (ref) faq.push({q: `على أي مرجع يعتمد بروتوكول ${titleAr}؟`, a: ref});
 
   return {intro, description, faq};
 }
