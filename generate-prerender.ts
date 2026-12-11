@@ -239,9 +239,14 @@ function injectRoot(html: string, body: string, structuredData: unknown[] = [], 
 
 function writeRoute(route: RouteDefinition) {
   const canonical = absoluteUrl(route.path);
+  const otherLang: Lang = route.lang === 'ar' ? 'en' : 'ar';
+  const otherPath = route.path.replace(/^\/(en|ar)(?=\/|$)/, `/${otherLang}`);
+  const languageAnchor = `<nav class="lang-switch" dir="ltr"><a href="${otherPath}" hreflang="${otherLang}" rel="alternate" lang="${otherLang}">${
+    route.lang === 'ar' ? 'English version' : 'النسخة العربية'
+  }</a></nav>`;
   const html = injectRoot(
     replaceMeta(template, route.title, route.description, canonical, route.lang, route.noIndex),
-    route.body,
+    `${languageAnchor}${route.body}`,
     route.structuredData,
     buildHreflangs(route.path),
   );
@@ -1324,14 +1329,54 @@ function infoPageRoute(lang: Lang, page: 'about' | 'contact' | 'privacy' | 'term
 }
 function anatomyRoute(lang: Lang): RouteDefinition {
   const ar = lang === 'ar';
-  return {path:`/${lang}/anatomy`,lang,
-    title:ar?'مكتبة التشريح والتمارين | Active Rehab':'Anatomy and exercise library | Active Rehab',
-    description:ar?'مكتبة تعليمية للعضلات والتشريح الوظيفي والبحث عن التمارين. ليست بديلًا عن التقييم الطبي.':'Educational muscle anatomy and exercise library. Browse muscle details and exercise demonstrations, not a replacement for medical assessment.',
-    body:layout(lang,ar?'مكتبة تعليمية':'Educational library',ar?'التشريح والتمارين':'Anatomy and exercises',ar?'ابحث في أسماء العضلات ومعلومات التشريح الوظيفي والتمارين. المحتوى للتعليم وليس خطة علاج فردية.':'Search muscle names, functional anatomy details and exercises. Content is educational, not an individual treatment plan.',[
-      `<section class="card"><h2>${ar?'تصفح المكتبة':'Browse the library'}</h2><ul class="link-list"><li><a href="/${lang}/exercises">${ar?'دليل التمارين':'Exercise finder'}</a></li><li><a href="/${lang}/injuries">${ar?'بروتوكولات الإصابات':'Injury protocols'}</a></li><li><a href="/${lang}/disclaimer">${ar?'إخلاء المسؤولية الطبية':'Medical disclaimer'}</a></li></ul></section>`
-    ])};
+  const muscles = Object.values((musclesLibraryData as unknown as {muscles: Record<string, MuscleRecord>}).muscles);
+  const byRegion = Object.keys(MUSCLE_REGION_LABEL).map((region) => ({
+    region,
+    label: ar ? MUSCLE_REGION_LABEL[region].ar : MUSCLE_REGION_LABEL[region].en,
+    items: muscles.filter((muscle) => muscle.region === region),
+  }));
+  const muscleLists = byRegion
+    .filter((group) => group.items.length)
+    .map(
+      (group) =>
+        `<h3>${escapeHtml(group.label)}</h3><ul class="link-list">${group.items
+          .map(
+            (muscle) =>
+              `<li><a href="/${lang}/anatomy/${muscle.slug}">${escapeHtml(
+                ar && muscle.name_ar ? muscle.name_ar : muscle.name,
+              )}</a></li>`,
+          )
+          .join('')}</ul>`,
+    )
+    .join('');
+  return {
+    path: `/${lang}/anatomy`,
+    lang,
+    title: ar ? 'مكتبة التشريح والتمارين | Active Rehab' : 'Anatomy and exercise library | Active Rehab',
+    description: ar
+      ? 'مكتبة تعليمية للعضلات والتشريح الوظيفي والبحث عن التمارين حسب المنطقة.'
+      : 'Educational anatomy library: muscles by region with origin, insertion, action and rehab exercises.',
+    body: layout(
+      lang,
+      ar ? 'مكتبة تعليمية' : 'Educational library',
+      ar ? 'التشريح والتمارين' : 'Anatomy and exercises',
+      ar
+        ? 'كل عضلة في صفحة مستقلة: المنشأ والارتكاز والوظيفة والتعصيب، مع تمارين تأهيل مستهدفة.'
+        : 'Every muscle has its own page: origin, insertion, action and innervation, with targeted rehab exercises.',
+      [
+        section(
+          ar ? 'تصفح المكتبة' : 'Browse the library',
+          `<ul class="link-list"><li><a href="/${lang}/exercises">${ar ? 'دليل التمارين' : 'Exercise finder'}</a></li><li><a href="/${lang}/injuries">${ar ? 'بروتوكولات الإصابات' : 'Injury protocols'}</a></li><li><a href="/${lang}/calculators">${ar ? 'الحاسبات' : 'Calculators'}</a></li><li><a href="/${lang}/disclaimer">${ar ? 'إخلاء المسؤولية الطبية' : 'Medical disclaimer'}</a></li></ul>`,
+        ),
+        section(ar ? 'كل العضلات حسب المنطقة' : 'All muscles by region', muscleLists),
+        section(
+          ar ? 'بروتوكولات التعافي' : 'Recovery protocols',
+          protocolLinks(lang, getCanonicalInjuries(), 24),
+        ),
+      ],
+    ),
+  };
 }
-
 
 type MuscleRecord = {
   id: string;
@@ -1555,6 +1600,18 @@ function biomechanicsIndexRoute(lang: Lang): RouteDefinition {
       [
         section(isAr ? 'الأساسيات' : 'Foundations', list(foundations)),
         ...(regional.length ? [section(isAr ? 'حسب المنطقة' : 'By region', list(regional))] : []),
+        section(
+          isAr ? 'بروتوكولات التعافي' : 'Recovery protocols',
+          protocolLinks(lang, getCanonicalInjuries(), 24),
+        ),
+        section(
+          isAr ? 'أدوات وحاسبات' : 'Tools and calculators',
+          `<ul class="link-list">${CALCULATOR_PAGE_CONFIGS.map(
+            (calculator) => `<li><a href="/${lang}/calculators/${calculator.slug}">${escapeHtml(
+              isAr ? calculator.titleAr : calculator.titleEn,
+            )}</a></li>`,
+          ).join('')}</ul>`,
+        ),
       ],
     ),
   };
