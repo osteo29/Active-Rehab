@@ -18,6 +18,7 @@ import {
   translatePhaseLabel,
 } from '../services/injuryI18n/translateLabels';
 import {isTruncatedClinicalLine, translateClinicalList, translateClinicalText} from '../services/injuryI18n/translateClinicalText';
+import {PROTOCOL_UNIQUE_COPY} from '../services/injuryI18n/protocolUniqueCopy.generated';
 import ProtocolPrintSheet from '../components/injury/ProtocolPrintSheet';
 import {translateActivityContext, translateInjury} from '../services/injuryI18n';
 import {
@@ -424,6 +425,8 @@ export default function InjuryDetailPage() {
   const categoryDisplay = translated.category;
   const bodyRegionDisplay = translated.bodyRegion;
   const localizedOverview = translated.overview;
+  // Per-protocol copy built from this protocol's own record; only protocols that have it use it.
+  const uniqueCopy = PROTOCOL_UNIQUE_COPY[(injury?.id || '').replace(/_/g, '-')]?.[isAr ? 'ar' : 'en'];
   const phases = injury.phases || [];
   const printPlans = getRehabStagePlans(injury, lang);
   const redFlags = translateClinicalList(normalizeStringList(injury.redFlags), 'redFlags', isAr ? 'ar' : 'en');
@@ -613,7 +616,7 @@ export default function InjuryDetailPage() {
     <>
       <Seo
         title={labels.title}
-        description={labels.description}
+        description={uniqueCopy ? uniqueCopy.description : labels.description}
         canonicalPath={canonicalPath}
         structuredData={structuredData}
         hreflangs={hreflangs}
@@ -635,8 +638,23 @@ export default function InjuryDetailPage() {
                 <div>
                   <h1 className={injuryHeroTitle}>{injuryDisplayName}</h1>
                   <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-soft sm:text-base">
-                    {normalizeCopy(localizedOverview)}
+                    {uniqueCopy ? uniqueCopy.intro : normalizeCopy(localizedOverview)}
                   </p>
+                  {uniqueCopy?.faq.length ? (
+                    <div className="mt-6 max-w-3xl space-y-3">
+                      <h2 className="text-sm font-black uppercase tracking-[0.16em] text-ink-soft/80">
+                        {isAr ? 'أسئلة عن هذا البروتوكول' : 'Questions about this protocol'}
+                      </h2>
+                      <dl className="space-y-3">
+                        {uniqueCopy.faq.map((item) => (
+                          <div key={item.q} className="rounded-xl border border-line bg-white/60 p-3 dark:bg-white/5">
+                            <dt className="text-sm font-bold text-ink">{item.q}</dt>
+                            <dd className="mt-1 text-sm leading-7 text-ink-soft">{item.a}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ) : null}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">

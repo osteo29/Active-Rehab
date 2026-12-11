@@ -22,7 +22,8 @@
     "protocols:sync": "tsx scripts/organize-injury-data.ts --sync-supabase",
     "rehab:sync-supabase": "tsx scripts/sync-rehab-protocols-to-supabase.ts",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "generate:clinical-continuations": "tsx scripts/build-clinical-continuations.ts"
+    "generate:clinical-continuations": "tsx scripts/build-clinical-continuations.ts",
+    "generate:protocol-copy": "tsx scripts/build-protocol-unique-copy.ts"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
