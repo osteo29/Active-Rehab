@@ -15,7 +15,6 @@ import musclesLibraryData from '../json/muscles_library.json';
 const SITE_URL = getSiteUrl();
 const LANGUAGES = ['en', 'ar'] as const;
 type Language = (typeof LANGUAGES)[number];
-const GENERATED_LASTMOD = new Date().toISOString().slice(0, 10);
 
 type RouteEntry = {
   path: string;
@@ -35,62 +34,57 @@ type SitemapFile = {
 };
 
 const staticRoutes: RouteEntry[] = [
-  {path: '/', changefreq: 'weekly', priority: '1.0', lastmod: GENERATED_LASTMOD},
-  {path: '/calculators', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
-  {path: '/tools/nutrition', changefreq: 'monthly', priority: '0.7', lastmod: GENERATED_LASTMOD},
+  {path: '/', changefreq: 'weekly', priority: '1.0', },
+  {path: '/calculators', changefreq: 'weekly', priority: '0.9', },
+  {path: '/tools/nutrition', changefreq: 'monthly', priority: '0.7', },
   ...CALCULATOR_PAGE_CONFIGS.map((calculator) => ({
     path: `/calculators/${calculator.slug}`,
     changefreq: 'weekly',
     priority: '0.85',
-    lastmod: GENERATED_LASTMOD,
-  })),
+      })),
   {path: '/anatomy', changefreq: 'monthly', priority: '0.8', lastmod: '2026-11-23'},
   ...Object.keys((musclesLibraryData as {muscles: Record<string, unknown>}).muscles).map((slug) => ({
     path: `/anatomy/${slug}`,
     changefreq: 'monthly',
     priority: '0.7',
-    lastmod: GENERATED_LASTMOD,
-  })),
-  {path: '/exercises', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
-  {path: '/exercises/systems', changefreq: 'weekly', priority: '0.85', lastmod: GENERATED_LASTMOD},
+      })),
+  {path: '/exercises', changefreq: 'weekly', priority: '0.9', },
+  {path: '/exercises/systems', changefreq: 'weekly', priority: '0.85', },
   ...TRAINING_SYSTEMS.map((system) => ({
     path: `/exercises/systems/${system.id}`,
     changefreq: 'weekly',
     priority: '0.8',
-    lastmod: GENERATED_LASTMOD,
-  })),
+      })),
   ...EXERCISE_FINDER_STATIC_SLUGS.map((slug) => ({
     path: `/exercises/${normalizeExerciseUrlSlug(slug)}`,
     changefreq: 'weekly',
     priority:
       slug === 'chest' || slug === 'back' || slug === 'shoulders' || slug === 'legs' ? '0.85' : '0.8',
-    lastmod: GENERATED_LASTMOD,
-  })),
-  {path: '/injuries', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
-  {path: '/tests', changefreq: 'weekly', priority: '0.9', lastmod: GENERATED_LASTMOD},
-  {path: '/tests/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
-  {path: '/insights', changefreq: 'weekly', priority: '0.8', lastmod: GENERATED_LASTMOD},
-  {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', lastmod: GENERATED_LASTMOD},
-  {path: '/sources', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
-  {path: '/one-rep-max', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/activity-calories', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/glossary', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/compare', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/electrotherapy', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
+      })),
+  {path: '/injuries', changefreq: 'weekly', priority: '0.9', },
+  {path: '/tests', changefreq: 'weekly', priority: '0.9', },
+  {path: '/tests/sources', changefreq: 'monthly', priority: '0.6', },
+  {path: '/insights', changefreq: 'weekly', priority: '0.8', },
+  {path: '/biomechanics', changefreq: 'monthly', priority: '0.8', },
+  {path: '/sources', changefreq: 'monthly', priority: '0.6', },
+  {path: '/one-rep-max', changefreq: 'monthly', priority: '0.5', },
+  {path: '/activity-calories', changefreq: 'monthly', priority: '0.5', },
+  {path: '/glossary', changefreq: 'monthly', priority: '0.5', },
+  {path: '/compare', changefreq: 'monthly', priority: '0.5', },
+  {path: '/electrotherapy', changefreq: 'monthly', priority: '0.6', },
   ...biomechanicsTopics.map((topic) => ({
     path: `/biomechanics/${topic.slug}`,
     changefreq: 'monthly' as const,
     priority: '0.75',
-    lastmod: GENERATED_LASTMOD,
-  })),
-  {path: '/diets', changefreq: 'monthly', priority: '0.85', lastmod: GENERATED_LASTMOD},
-  {path: '/privacy', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
-  {path: '/about', changefreq: 'monthly', priority: '0.7', lastmod: GENERATED_LASTMOD},
-  {path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: GENERATED_LASTMOD},
-  {path: '/terms', changefreq: 'monthly', priority: '0.6', lastmod: GENERATED_LASTMOD},
-  {path: '/cookies', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/disclaimer', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
-  {path: '/attribution', changefreq: 'monthly', priority: '0.5', lastmod: GENERATED_LASTMOD},
+      })),
+  {path: '/diets', changefreq: 'monthly', priority: '0.85', },
+  {path: '/privacy', changefreq: 'monthly', priority: '0.6', },
+  {path: '/about', changefreq: 'monthly', priority: '0.7', },
+  {path: '/contact', changefreq: 'monthly', priority: '0.7', },
+  {path: '/terms', changefreq: 'monthly', priority: '0.6', },
+  {path: '/cookies', changefreq: 'monthly', priority: '0.5', },
+  {path: '/disclaimer', changefreq: 'monthly', priority: '0.5', },
+  {path: '/attribution', changefreq: 'monthly', priority: '0.5', },
 ];
 
 function absoluteUrl(path: string) {
@@ -142,8 +136,7 @@ ${alternates
   )
   .join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(xDefault)}" />
-    <lastmod>${route.lastmod || GENERATED_LASTMOD}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
+${route.lastmod ? `    <lastmod>${route.lastmod}</lastmod>\n` : ''}    <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`;
   })
@@ -159,7 +152,6 @@ ${files
   .map(
     (file) => `  <sitemap>
     <loc>${SITE_URL}/${file.filename}</loc>
-    <lastmod>${GENERATED_LASTMOD}</lastmod>
   </sitemap>`,
   )
   .join('\n')}
@@ -184,7 +176,7 @@ const articleRoutes: RouteGroup[] = LANGUAGES.flatMap((lang) =>
     groupKey: `/insights/${article.slug}`,
     changefreq: 'monthly',
     priority: '0.8',
-    lastmod: article.date || GENERATED_LASTMOD,
+    lastmod: article.date,
   })),
 );
 const canonicalInjuries = buildInjuries.filter((injury) => !INJURY_CANONICAL_PARENT_MAP[injury.id]);
@@ -196,8 +188,7 @@ const injuryRoutes: RouteGroup[] = canonicalInjuries.flatMap((injury) =>
     groupKey: getInjuryPath(injury, 'en').replace(/^\/en/, ''),
     changefreq: 'weekly',
     priority: '0.8',
-    lastmod: GENERATED_LASTMOD,
-  })),
+      })),
 );
 
 const dietRoutes: RouteGroup[] = dietRegimensCatalog.flatMap((diet) =>
@@ -207,8 +198,7 @@ const dietRoutes: RouteGroup[] = dietRegimensCatalog.flatMap((diet) =>
     groupKey: `/diets/${diet.id}`,
     changefreq: 'monthly',
     priority: '0.8',
-    lastmod: GENERATED_LASTMOD,
-  })),
+      })),
 );
 
 const specialTestRoutes: RouteGroup[] = SPECIAL_TEST_RECORDS.flatMap((test) =>
@@ -218,8 +208,7 @@ const specialTestRoutes: RouteGroup[] = SPECIAL_TEST_RECORDS.flatMap((test) =>
     groupKey: `/tests/${specialTestSlug(test.code)}`,
     changefreq: 'monthly',
     priority: '0.7',
-    lastmod: GENERATED_LASTMOD,
-  })),
+      })),
 );
 
 const sitemapFiles: SitemapFile[] = [
