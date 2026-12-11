@@ -1319,11 +1319,13 @@ function infoPageRoute(lang: Lang, page: 'about' | 'contact' | 'privacy' | 'term
     },
   }[page];
 
+  const thin = ['privacy', 'terms', 'cookies', 'disclaimer'].includes(page);
   return {
     path: `/${lang}/${page}`,
     lang,
     title: config.title,
     description: config.description,
+    noIndex: thin,
     body: layout(lang, config.eyebrow, config.heading, config.intro, config.sections),
   };
 }
