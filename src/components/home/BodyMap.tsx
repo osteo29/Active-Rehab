@@ -27,13 +27,26 @@ const JOINTS: Joint[] = [
   {key: 'Ankle', cx: 214, cy: 470, anchor: 'start'},
 ];
 
-export default function BodyMap({lang}: {lang: Language}) {
+export default function BodyMap({
+  lang,
+  onSelect,
+  selected,
+}: {
+  lang: Language;
+  /** When given, a tap opens the protocol in place instead of leaving the page. */
+  onSelect?: (key: BodyRegionKey) => void;
+  selected?: BodyRegionKey | null;
+}) {
   const isAr = lang === 'ar';
   const navigate = useNavigate();
   const [active, setActive] = useState<BodyRegionKey | null>(null);
 
   const go = (key: BodyRegionKey) => (event: React.MouseEvent) => {
     event.preventDefault();
+    if (onSelect) {
+      onSelect(key);
+      return;
+    }
     navigate(`${navigationPaths.injuries(lang)}?region=${encodeURIComponent(key)}`);
   };
 
@@ -87,6 +100,7 @@ export default function BodyMap({lang}: {lang: Language}) {
         {/* Joints */}
         {JOINTS.map((joint) => {
           const isActive = active === joint.key;
+          const isSelected = selected === joint.key;
           const label = regionLabel(joint.key, isAr);
           return (
             <a
@@ -98,13 +112,14 @@ export default function BodyMap({lang}: {lang: Language}) {
               onFocus={() => setActive(joint.key)}
               onBlur={() => setActive(null)}
               aria-label={isAr ? `بروتوكولات ${label}` : `${label} protocols`}
-              className="body-map-joint cursor-pointer"
+              aria-pressed={onSelect ? isSelected : undefined}
+              className={`body-map-joint cursor-pointer ${isSelected ? 'is-selected' : ''}`}
             >
               <circle cx={joint.cx} cy={joint.cy} r="18" fill="transparent" />
-              {isActive ? (
+              {isActive || isSelected ? (
                 <circle cx={joint.cx} cy={joint.cy} r="11" fill="none" stroke="#e3b65f" strokeWidth="1.2" opacity="0.75" />
               ) : null}
-              <circle cx={joint.cx} cy={joint.cy} r={isActive ? 7 : 5} fill="#e3b65f" />
+              <circle cx={joint.cx} cy={joint.cy} r={isActive || isSelected ? 7 : 5} fill="#e3b65f" />
               <circle
                 cx={joint.cx}
                 cy={joint.cy}
@@ -118,7 +133,7 @@ export default function BodyMap({lang}: {lang: Language}) {
                 x={joint.anchor === 'end' ? joint.cx - 18 : joint.cx + 18}
                 y={joint.cy + 4}
                 textAnchor={joint.anchor}
-                className={`body-map-label ${isActive ? 'is-active' : ''}`}
+                className={`body-map-label ${isActive || isSelected ? 'is-active' : ''}`}
               >
                 {label}
               </text>
