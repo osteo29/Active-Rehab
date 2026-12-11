@@ -326,6 +326,39 @@ function buildArticleSections(content: string) {
   return blocks.join('');
 }
 
+
+const MUSCLE_REGION_TO_INJURY_REGION: Record<string, string> = {
+  neck: 'Spine',
+  shoulder: 'Shoulder',
+  arm: 'Upper Limb',
+  spine_core: 'Spine',
+  hip_pelvis: 'Hip',
+  knee_thigh: 'Knee',
+  ankle_foot: 'Ankle & Foot',
+};
+
+/** Real server-side links to protocol pages, so crawlers reach them without running the app. */
+function protocolLinks(lang: Lang, injuries: InjuryProtocol[], limit?: number) {
+  const isAr = lang === 'ar';
+  const picked = typeof limit === 'number' ? injuries.slice(0, limit) : injuries;
+  return `<ul class="link-list">${picked
+    .map((injury) => {
+      const injuryTrans = translateInjury(
+        {
+          slugOrId: injury.id.replace(/_/g, '-'),
+          nameEn: injury.name,
+          category: injury.category,
+          regionEn: injury.bodyRegion,
+          overviewEn: injury.overview,
+        },
+        lang,
+      );
+      const displayName = isAr ? decodeMojibake(injuryTrans.name) : injury.name;
+      return `<li><a href="${getInjuryPath(injury, lang)}">${escapeHtml(displayName)}</a></li>`;
+    })
+    .join('')}</ul>`;
+}
+
 function homeRoute(lang: Lang): RouteDefinition {
   const isAr = lang === 'ar';
   const articles = getArticles(lang).slice(0, 4);
@@ -350,6 +383,16 @@ function homeRoute(lang: Lang): RouteDefinition {
           </article>`,
         )
         .join('')}</div>`,
+    ),
+    section(
+      isAr ? 'بروتوكولات التعافي حسب المنطقة' : 'Recovery protocols by body region',
+      Array.from(new Set(getCanonicalInjuries().map((injury) => injury.bodyRegion)))
+        .sort()
+        .map((region) => {
+          const regionInjuries = getCanonicalInjuries().filter((injury) => injury.bodyRegion === region);
+          return `<h3>${text(region)}</h3>${protocolLinks(lang, regionInjuries)}`;
+        })
+        .join(''),
     ),
   ];
 
@@ -1366,6 +1409,9 @@ function musclePageRoute(lang: Lang, muscle: MuscleRecord): RouteDefinition {
         ['Innervation', muscle.innervation],
         ['Blood supply', muscle.blood_supply],
       ];
+  const relatedRegion = MUSCLE_REGION_TO_INJURY_REGION[muscle.region] || '';
+  const relatedInjuries = getCanonicalInjuries().filter((injury) => injury.bodyRegion === relatedRegion);
+
   const factList = factRows
     .filter(([, value]) => value)
     .map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(text(value as string))}</li>`)
@@ -1428,6 +1474,14 @@ function musclePageRoute(lang: Lang, muscle: MuscleRecord): RouteDefinition {
       section(isAr ? 'نظرة تشريحية سريعة' : 'Anatomy at a glance', `<ul>${factList}</ul>`),
       imageSection,
       ...exerciseSections,
+      relatedInjuries.length
+        ? section(
+            isAr
+              ? `بروتوكولات تأهيل لمنطقة ${regionLabel?.ar || ''}`
+              : `Recovery protocols for ${regionLabel?.en || 'this region'}`,
+            protocolLinks(lang, relatedInjuries, 6),
+          )
+        : '',
       section(isAr ? 'روابط مرتبطة' : 'Related links', `<ul class="link-list">${regionLinks}</ul>`),
     ].filter(Boolean),
   );
